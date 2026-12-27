@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">日屿</string>
+    <string name="widget_scene_title">日屿 · 风景</string>
+    <string name="widget_scene_description">以插画或照片为封面，查看一个日子的天数</string>
+    <string name="widget_mini_title">日屿 · 方卡</string>
+    <string name="widget_mini_description">小尺寸日子卡片，突出天数和专属图标</string>
+    <string name="widget_strip_title">日屿 · 横条</string>
+    <string name="widget_strip_description">一行显示名称、天数和日期</string>
+    <string name="widget_agenda_title">日屿 · 清单</string>
+    <string name="widget_agenda_description">查看最近三个即将到来的日子</string>
+    <color name="launch">#F5F8FC</color>
+    <color name="sky">#86D4FF</color>
+    <style name="DayIsleTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#176FE6</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
