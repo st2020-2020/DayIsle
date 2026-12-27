@@ -1,8 +1,11 @@
 # 日屿美术资源
 
-五张封面和十六款日子贴纸均以内置 image_gen 工具生成。安装包只使用 app/src/main/res/drawable-nodpi 中的 WebP。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
+25 张封面和 16 款日子贴纸均以内置 image_gen 工具生成。安装包只使用 app/src/main/res/drawable-nodpi 中的 WebP。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
 
 - 晴海主图为 [sea.png](sea.png)。其余四幅的原稿和提示词在 [covers](covers/prompts.md)。
+- 1.0.1 新增[光影](collection/lens/prompts.md)、[东方](collection/east/prompts.md)、[手作](collection/craft/prompts.md)、[画报](collection/print/prompts.md)，每组五幅。每个链接包含实际提示词，原稿在同一目录。光影组使用摄影风格的生成图。
+- 新增封面保留 1536 × 1024 分辨率，以 WebP 质量 92 编码。选择器使用单独的 384 × 256 缩略图，质量 85。运行时通过 `CoverCatalog.kt` 选择图稿、缩略图和文字色。压缩不需要在构建时重复执行。
+- `CoverCatalogTest` 检查资源、缩略图尺寸和文字区的抽样对比度，并把示例输出到测试应用的 `cache/previews/covers` 下。`WidgetLayoutTest` 对比真实 Compose 首页和 Android RemoteViews 在不同宽高比下的数字形状。
 - 贴纸原稿、透明通道处理与生成提示词在 [stickers](stickers/README.md)。
 - 应用内数字采用 Outfit 的 620 字重，SIL OFL 1.1。界面符号来自 Lucide，转换为 VectorDrawable。授权文本在 app/src/main/assets/licenses。
 - 桌面小组件选择器的预览图由 WidgetArtTest 在 Android 系统内生成，再编码为 WebP。示例日期、名称不写入应用的个人记录。

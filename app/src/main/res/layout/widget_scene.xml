@@ -1,0 +1,12 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    style="@style/WidgetContainer">
+    <!-- Only the scenery can crop. The caption is fitted by the host at its real size. -->
+    <ImageView android:id="@+id/widgetCover"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:contentDescription="@null" android:scaleType="centerCrop"/>
+    <ImageView android:id="@+id/widgetBanner"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:contentDescription="@null" android:scaleType="fitStart"/>
+</FrameLayout>

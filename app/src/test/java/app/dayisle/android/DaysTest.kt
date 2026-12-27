@@ -137,6 +137,25 @@ class DaysTest {
         assertEquals(emptyList<Day>(), Codec.restore(Codec.backup(emptyList())))
     }
 
+    @Test fun allBuiltInCoversSurviveBackupAndUseTheirStableNames() {
+        val days = Cover.entries.map { base.copy(id = UUID.randomUUID().toString(), cover = it) }
+        assertEquals(days, Codec.restore(Codec.backup(days)))
+        assertTrue(setOf("SEA", "SPRING", "FIELD", "DUSK", "WINTER").all { name ->
+            Cover.valueOf(name).group == CoverGroup.ISLE
+        })
+    }
+
+    @Test fun widgetArtDoesNotMutateTheDayOrAnotherInstance() {
+        val personal = base.copy(cover = Cover.SPRING, photo = UUID.randomUUID().toString())
+        val library = Library(listOf(personal), Preferences())
+        val linked = WidgetSpec(WidgetStyle.SCENE, dayId = personal.id)
+        val independent = linked.copy(cover = Cover.PIXEL)
+        val rendered = independent.counts(library, today).single().day
+        assertEquals(personal.copy(cover = Cover.PIXEL, photo = null), rendered)
+        assertEquals(personal, linked.counts(library, today).single().day)
+        assertEquals(personal, library[personal.id])
+    }
+
     @Test fun invalidOrMalformedBackupIsRejected() {
         listOf(base.copy(title = " "), base.copy(advance = 4), base.copy(minute = 1440),
             base.copy(photo = "../a"), base.copy(date = date("2101-02-01")),

@@ -1,4 +1,5 @@
 .local/
+.codex-attachments/
 .idea/
 .gradle/
 .kotlin/

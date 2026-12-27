@@ -11,7 +11,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 enum class WidgetStyle(val title: String, val grid: String, val width: Int, val height: Int) {
-    SCENE("风景", "4 × 2", 344, 166),
+    SCENE("风景", "4 × 2", 344, 220),
     MINI("方卡", "2 × 2", 160, 166),
     STRIP("横条", "4 × 1", 344, 76),
     AGENDA("清单", "4 × 2", 344, 166);
@@ -30,22 +30,33 @@ enum class WidgetTone(val label: String, val paper: Int, val ink: Int, val accen
     NIGHT("深海", 0xFF142334.toInt(), 0xFFF2F8FF.toInt(), 0xFF8DC4FF.toInt(), 0xFFB5C6DB.toInt())
 }
 
-data class WidgetSpec(val style: WidgetStyle, val tone: WidgetTone = WidgetTone.MILK, val dayId: String? = null) {
+data class WidgetSpec(
+    val style: WidgetStyle,
+    val tone: WidgetTone = WidgetTone.MILK,
+    val dayId: String? = null,
+    val cover: Cover? = null,
+) {
     fun counts(library: Library, today: LocalDate): List<Count> {
         if (style == WidgetStyle.AGENDA) {
             return library.visible.mapNotNull { day ->
                 day.next(today)?.let { day.count(today, it) }
             }.sortedWith(compareBy<Count> { it.target }.thenBy { it.day.preset }).take(3)
         }
-        if (dayId == null) return listOfNotNull(library.front(today))
-        return listOfNotNull(library.visible.find { it.id == dayId }?.count(today))
+        val count = (if (dayId == null) library.front(today) else library.visible.find { it.id == dayId }?.count(today))
+            ?: return emptyList()
+        if (style != WidgetStyle.SCENE || cover == null) return listOf(count)
+        return listOf(count.copy(day = count.day.copy(cover = cover, photo = null)))
     }
 }
 
 object WidgetArt {
     fun draw(ctx: Context, spec: WidgetSpec, items: List<Count>, widthDp: Int = spec.style.width,
-             heightDp: Int = spec.style.height, preview: Boolean = false): Bitmap {
-        val maxEdge = if (preview) 1280f else 1000f
+             heightDp: Int = spec.style.height, preview: Boolean = false, compact: Boolean = false): Bitmap {
+        val maxEdge = when {
+            compact -> 640f
+            preview -> 1280f
+            else -> 1440f
+        }
         val scale = min(ctx.resources.displayMetrics.density, maxEdge / maxOf(widthDp, heightDp))
         val width = (widthDp * scale).roundToInt()
         val height = (heightDp * scale).roundToInt()

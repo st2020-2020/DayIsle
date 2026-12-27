@@ -8,6 +8,9 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,10 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -40,10 +40,10 @@ import java.time.ZonedDateTime
 
 private val daySaver = Saver<Day, String>({ Codec.encode(it).toString() }, { Codec.decode(JSONObject(it)) })
 private fun Kind.style() = when (this) {
-    Kind.COUNTDOWN -> Sticker.TRIP to Cover.SEA
-    Kind.ANNIVERSARY -> Sticker.HEART to Cover.SPRING
-    Kind.BIRTHDAY -> Sticker.CAKE to Cover.DUSK
-}
+    Kind.COUNTDOWN -> Sticker.TRIP
+    Kind.ANNIVERSARY -> Sticker.HEART
+    Kind.BIRTHDAY -> Sticker.CAKE
+} to defaultCover
 
 @Composable fun Editor(source: Day?, chosen: LocalDate? = null, kind: Kind = Kind.COUNTDOWN,
                        milestone: Day? = null, showReminder: Boolean = false) {
@@ -244,8 +244,12 @@ private fun Kind.style() = when (this) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 BlockTitle("封面")
                 Spacer(Modifier.weight(1f))
-                TextButton({ show("cover") }, enabled = !busy) {
-                    Text(if (draft.photo != null) "调整照片" else "预览封面", fontSize = 14.sp)
+                if (draft.photo != null) {
+                    TextButton({ show("cover") }, enabled = !busy) { Text("调整照片", fontSize = 14.sp) }
+                }
+                TextButton({ show("gallery") }, enabled = !busy) {
+                    Text("全部 ${gallery.size} 张", fontSize = 14.sp)
+                    Glyph(R.drawable.ic_chevron_right, 16.dp, colors.primary)
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -254,23 +258,31 @@ private fun Kind.style() = when (this) {
                     .semantics { contentDescription = "从相册选择封面" }
                     .clickable(enabled = !busy) { focus.clearFocus(); albums.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_image_plus, 23.dp, colors.primary) }
-                val covers = buildList<Cover?> { if (picture != null) add(null); addAll(Cover.entries) }
+                val covers = remember(picture) { buildList<Cover?> {
+                    if (picture != null) add(null)
+                    addAll(gallery)
+                } }
                 val selected = covers.indexOf(if (draft.photo != null) null else draft.cover)
-                val step = with(LocalDensity.current) { 102.dp.roundToPx() }
-                val offset = (selected - 1).coerceAtLeast(0) * step
-                val strip = rememberScrollState(offset)
-                LaunchedEffect(selected) { strip.animateScrollTo(offset) }
-                Row(Modifier.weight(1f).horizontalScroll(strip), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                    covers.forEachIndexed { index, image ->
+                val start = (selected - 1).coerceAtLeast(0)
+                val strip = rememberLazyListState(start)
+                LaunchedEffect(selected) {
+                    if (strip.layoutInfo.visibleItemsInfo.none { it.index == selected }) strip.scrollToItem(start)
+                    else strip.animateScrollToItem(start)
+                }
+                LazyRow(Modifier.weight(1f), state = strip, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                    itemsIndexed(covers, key = { _, cover -> cover?.name ?: "photo" }) { index, image ->
                         val active = index == selected
-                        val shape = RoundedCornerShape(16.dp)
-                        Box(Modifier.size(93.dp, 65.dp).clip(shape)
+                        val shape = RoundedCornerShape(14.dp)
+                        val modifier = Modifier.size(93.dp, 65.dp).clip(shape)
                             .semantics { contentDescription = image?.label ?: "我的照片" }
-                            .selectable(active) {
-                                draft = if (image == null) draft.copy(photo = picture) else draft.copy(cover = image, photo = null)
-                            }.then(if (active) Modifier.border(2.5.dp, colors.primary, shape) else Modifier)) {
-                            if (image != null) Image(painterResource(image.art), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                            else PhotoOrArt(draft.copy(photo = picture), Modifier.fillMaxSize())
+                            .selectable(active, enabled = !busy) {
+                                if (active) show(if (image == null) "cover" else "gallery")
+                                else draft = if (image == null) draft.copy(photo = picture)
+                                    else draft.copy(cover = image, photo = null)
+                            }
+                        if (image != null) CoverThumbnail(image, active, modifier)
+                        else Box(modifier.then(if (active) Modifier.border(2.5.dp, colors.primary, shape) else Modifier)) {
+                            PhotoOrArt(draft.copy(photo = picture), Modifier.fillMaxSize())
                             if (active) Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(20.dp).background(Blue, CircleShape),
                                 contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_check, 14.dp, Color.White) }
                         }
@@ -292,8 +304,12 @@ private fun Kind.style() = when (this) {
     }
 
     when (sheet) {
-        "cover" -> CoverOptions(draft, close) { cover, frame ->
-            draft = draft.copy(cover = cover, frame = frame)
+        "gallery" -> CoverGallery(draft.withPreviewTitle().count(today), draft.cover, close) { cover ->
+            if (cover != null) draft = draft.copy(cover = cover, photo = null)
+            close()
+        }
+        "cover" -> PhotoOptions(draft.withPreviewTitle(), close) { frame ->
+            draft = draft.copy(frame = frame)
             close()
         }
         "date" -> ChooseDate(draft.date, draft.lunar, close) { date, lunar ->
@@ -326,43 +342,25 @@ private fun Kind.style() = when (this) {
     }
 }
 
-@Composable private fun CoverOptions(day: Day, close: () -> Unit, accept: (Cover, PhotoFrame) -> Unit) {
-    var cover by rememberSaveable { mutableStateOf(day.cover) }
+private fun Day.withPreviewTitle() = copy(title = title.trim().ifEmpty {
+    when (kind) { Kind.COUNTDOWN -> "出发"; Kind.ANNIVERSARY -> "相遇"; Kind.BIRTHDAY -> "生日" }
+})
+
+@Composable private fun PhotoOptions(day: Day, close: () -> Unit, accept: (PhotoFrame) -> Unit) {
     var zoom by rememberSaveable { mutableFloatStateOf(day.frame.zoom) }
     var x by rememberSaveable { mutableFloatStateOf(day.frame.x) }
     var y by rememberSaveable { mutableFloatStateOf(day.frame.y) }
     val frame = PhotoFrame(zoom, x, y)
-    val preview = day.copy(title = day.title.trim().ifEmpty {
-        when (day.kind) { Kind.COUNTDOWN -> "出发"; Kind.ANNIVERSARY -> "相遇"; Kind.BIRTHDAY -> "生日" }
-    }, cover = cover, frame = frame)
-    val photo = day.photo != null
-    Sheet(if (photo) "调整封面照片" else "预览封面", close) {
-        CoverCard(preview.count(LocalToday.current), Modifier.fillMaxWidth(),
-            adjust = if (photo) ({ pos -> zoom = pos.zoom; x = pos.x; y = pos.y }) else null)
-        if (photo) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Caption("拖动照片调整位置，双指或滑杆缩放。", Modifier.weight(1f))
-                TextButton({ zoom = 1f; x = .5f; y = .5f }) { Text("重置") }
-            }
-            Slider(zoom, { zoom = it }, Modifier.fillMaxWidth().semantics { contentDescription = "照片缩放" },
-                valueRange = 1f..3f, colors = SliderDefaults.colors(inactiveTrackColor = colors.primaryContainer))
-        } else {
-            Row(Modifier.fillMaxWidth().padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Cover.entries.forEach { option ->
-                    val active = cover == option
-                    val shape = RoundedCornerShape(13.dp)
-                    Column(Modifier.weight(1f).clip(shape).selectable(active) { cover = option },
-                        horizontalAlignment = Alignment.CenterHorizontally) {
-                        Image(painterResource(option.art), null, Modifier.fillMaxWidth().aspectRatio(1.07f).clip(shape)
-                            .then(if (active) Modifier.border(2.dp, colors.primary, shape) else Modifier),
-                            contentScale = ContentScale.Crop)
-                        Caption(option.label, Modifier.padding(top = 5.dp),
-                            if (active) colors.primary else colors.onSurfaceVariant)
-                    }
-                }
-            }
+    Sheet("调整封面照片", close) {
+        CoverCard(day.copy(frame = frame).count(LocalToday.current), Modifier.fillMaxWidth(),
+            adjust = { pos -> zoom = pos.zoom; x = pos.x; y = pos.y })
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Caption("拖动照片调整位置，双指或滑杆缩放。", Modifier.weight(1f))
+            TextButton({ zoom = 1f; x = .5f; y = .5f }) { Text("重置") }
         }
+        Slider(zoom, { zoom = it }, Modifier.fillMaxWidth().semantics { contentDescription = "照片缩放" },
+            valueRange = 1f..3f, colors = SliderDefaults.colors(inactiveTrackColor = colors.primaryContainer))
         Spacer(Modifier.height(16.dp))
-        Primary("使用这张封面", Modifier.fillMaxWidth()) { accept(cover, frame) }
+        Primary("使用这张封面", Modifier.fillMaxWidth()) { accept(frame) }
     }
 }

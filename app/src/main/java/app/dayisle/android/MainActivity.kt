@@ -242,7 +242,7 @@ class WidgetSetup : ComponentActivity() {
                 finish()
             }
         }
-        val initial = DayWidget.read(this, id, style)
+        val initial = DayWidget.resolve(this, id, style)
         lifecycleScope.launch(Dispatchers.IO) { repository.load() }
         setContent {
             val data by repository.library.collectAsStateWithLifecycle()

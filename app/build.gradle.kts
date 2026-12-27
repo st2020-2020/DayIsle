@@ -14,8 +14,8 @@ android {
         applicationId = "app.dayisle.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -25,7 +25,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     androidResources { localeFilters += listOf("zh", "en") }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
     val signingFile = rootProject.file("signing.properties")
     if (signingFile.isFile) {
         val credentials = Properties().apply { signingFile.inputStream().use(::load) }

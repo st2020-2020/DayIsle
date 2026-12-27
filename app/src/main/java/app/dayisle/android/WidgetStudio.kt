@@ -36,24 +36,18 @@ import kotlinx.coroutines.*
     val ctx = LocalContext.current
     val db = LocalLibrary.current
     val today = LocalToday.current
-    val scope = rememberCoroutineScope()
     var kind by rememberSaveable { mutableStateOf(initial.style) }
     var chosen by rememberSaveable { mutableStateOf(initial.dayId) }
     var tone by rememberSaveable { mutableStateOf(initial.tone) }
+    var cover by rememberSaveable { mutableStateOf(initial.cover) }
+    var showCovers by rememberSaveable { mutableStateOf(false) }
     var selecting by rememberSaveable { mutableStateOf(false) }
-    var guide by rememberSaveable { mutableStateOf(false) }
     var managing by rememberSaveable { mutableStateOf(false) }
     var pinning by remember { mutableStateOf(false) }
     val id = if (kind == WidgetStyle.AGENDA) null else chosen
-    val spec = WidgetSpec(kind, tone, id)
+    val spec = WidgetSpec(kind, tone, id, if (kind == WidgetStyle.SCENE) cover else null)
     val counts = remember(spec, db, today) { spec.counts(db, today) }
     val current = if (id == null) "跟随首页封面" else db[id]?.title ?: "重新选择"
-    val canPin = remember { DayWidget.canPin(ctx) }
-    val button = when {
-        configure != null -> "保存小组件"
-        canPin -> "添加到桌面"
-        else -> "查看添加步骤"
-    }
     Column(Modifier.fillMaxSize()) {
         Bar(if (configure == null) "桌面小组件" else "编辑小组件", back) {
             if (configure == null) {
@@ -86,7 +80,7 @@ import kotlinx.coroutines.*
                                     Modifier.size((style.width * scale).dp, (style.height * scale).dp)
                                         .shadow(7.dp, RoundedCornerShape((22 * scale).dp), clip = false,
                                             ambientColor = Color(0x40133159), spotColor = Color(0x45133159)),
-                                    contentScale = ContentScale.FillBounds)
+                                    contentScale = ContentScale.Fit)
                             }
                         }
                     }
@@ -115,8 +109,14 @@ import kotlinx.coroutines.*
             }
             Spacer(Modifier.height(20.dp))
             if (kind != WidgetStyle.AGENDA) {
-                Group { ActionRow(R.drawable.ic_calendar_heart, "显示日子", current) { selecting = true } }
-                Caption(if (kind == WidgetStyle.SCENE) "随所选日子显示插画或照片，轻点小组件查看详情。"
+                Group {
+                    ActionRow(R.drawable.ic_calendar_heart, "显示日子", current) { selecting = true }
+                    if (kind == WidgetStyle.SCENE && counts.isNotEmpty()) {
+                        Rule()
+                        ActionRow(R.drawable.ic_palette, "组件封面", cover?.label ?: "跟随日子") { showCovers = true }
+                    }
+                }
+                Caption(if (kind == WidgetStyle.SCENE) "可为这张小组件单独换图，首页的封面会保留。"
                     else "轻点小组件，打开这个日子的详情。", Modifier.padding(top = 9.dp, start = 4.dp))
             } else {
                 Group { ActionRow(R.drawable.ic_calendar_days, "即将到来", "最近 3 个日子") }
@@ -142,31 +142,16 @@ import kotlinx.coroutines.*
                     }
                 }
             }
-            if (configure == null && canPin) {
-                TextButton(onClick = { guide = true }, modifier = Modifier.padding(top = 7.dp).align(Alignment.CenterHorizontally)) {
-                    Text("如何从桌面手动添加？", color = colors.onSurfaceVariant, fontSize = 13.sp)
-                }
+        }
+        val enabled = id == null || counts.isNotEmpty()
+        if (configure == null) WidgetAdd(spec, enabled)
+        else {
+            Primary("保存小组件", Modifier.fillMaxWidth().padding(horizontal = edge, vertical = 12.dp),
+                enabled = !pinning && enabled, icon = R.drawable.ic_check) {
+                pinning = true
+                configure(spec)
             }
         }
-        Box(Modifier.fillMaxWidth().padding(horizontal = edge, vertical = 12.dp)) {
-            Primary(button, Modifier.fillMaxWidth(), enabled = !pinning && (id == null || counts.isNotEmpty()),
-                icon = if (configure == null) R.drawable.ic_plus else R.drawable.ic_check) {
-                when {
-                    configure != null -> { pinning = true; configure(spec) }
-                    !canPin -> guide = true
-                    else -> scope.launch {
-                        pinning = true
-                        try { if (!DayWidget.pin(ctx, spec)) guide = true }
-                        finally { pinning = false }
-                    }
-                }
-            }
-        }
-    }
-    if (guide) Sheet("从桌面添加", { guide = false }) {
-        Text("长按桌面空白处，在小组件列表中找到「日屿」。选择「${kind.title}」${kind.grid}，拖到桌面后选择日子或配色。", lineHeight = 25.sp)
-        Spacer(Modifier.height(12.dp))
-        Caption("不同桌面上的入口和实际占用格数可能不同。需要调整时，长按已添加的组件。")
     }
     if (configure == null) {
         val nav = LocalNav.current
@@ -190,6 +175,13 @@ import kotlinx.coroutines.*
             items(all, key = { it.day.id }) { count ->
                 DayRow(count) { chosen = count.day.id; selecting = false }
             }
+        }
+    }
+    if (showCovers && kind == WidgetStyle.SCENE) {
+        val original = spec.copy(cover = null).counts(db, today).firstOrNull()
+        if (original != null) CoverGallery(original, cover, { showCovers = false }, allowFollow = true) {
+            cover = it
+            showCovers = false
         }
     }
 }
@@ -237,7 +229,8 @@ import kotlinx.coroutines.*
                             Column(Modifier.weight(1f)) {
                                 Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                                val color = if (style == WidgetStyle.SCENE) "" else "  ·  ${spec.tone.label}"
+                                val color = if (style == WidgetStyle.SCENE) spec.cover?.let { "  ·  ${it.label}" }.orEmpty()
+                                    else "  ·  ${spec.tone.label}"
                                 Caption("${style.title}  ${style.grid}$color")
                             }
                             Glyph(R.drawable.ic_chevron_right, 18.dp, colors.onSurfaceVariant)

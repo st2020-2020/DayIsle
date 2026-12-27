@@ -237,6 +237,25 @@ class JourneyTest {
         }
     }
 
+    @Test fun widgetGuideExplainsWhereVivoKeepsAppWidgets() {
+        awaitDesc("设置")
+        desc("设置").performClick()
+        awaitText("桌面小组件")
+        text("桌面小组件").performClick()
+        awaitText("方卡")
+        text("方卡").performClick()
+        val guide = if (DayWidget.canPin(ui.activity)) "找不到日屿？查看手动添加方法" else "查看添加步骤"
+        text(guide).performClick()
+        awaitText("vivo / iQOO")
+        text("vivo / iQOO").performClick()
+        awaitText("滑到列表最底部")
+        ui.onNodeWithText("应用挂件", substring = true).assertExists()
+        text("拖动「方卡」到桌面").assertExists()
+        text("去桌面手动添加").performScrollTo().assertIsEnabled()
+        text("其他手机").performScrollTo().performClick()
+        awaitText("在应用列表找到「日屿」")
+    }
+
     @Test fun configureWidgetSizesAndCardThemes() {
         awaitDesc("设置")
         desc("设置").performClick()
@@ -294,11 +313,36 @@ class JourneyTest {
         awaitText("编辑日子")
         text("编辑日子").performClick()
         awaitDesc("日子名称")
-        text("预览封面").performScrollTo().performClick()
+        text("全部 ${Cover.entries.size} 张").performScrollTo().performClick()
         awaitText("使用这张封面")
+        text("日屿").performClick()
+        awaitText("麦田")
         text("麦田").performScrollTo().performClick()
-        text("使用这张封面").performScrollTo().performClick()
+        text("使用这张封面").assertIsDisplayed().performClick()
+        awaitDesc("麦田")
         desc("麦田").assertIsSelected()
+    }
+
+    @Test fun widgetsCanOverrideAndRejoinTheDayCover() {
+        awaitDesc("设置")
+        val original = repo.load()
+        desc("设置").performClick()
+        awaitText("桌面小组件")
+        text("桌面小组件").performClick()
+        awaitText("组件封面")
+        text("组件封面").performScrollTo().performClick()
+        awaitText("封面图库")
+        text("画报").performClick()
+        awaitText("像素海港")
+        text("像素海港").performScrollTo().performClick()
+        text("使用这张封面").assertIsDisplayed().performClick()
+        awaitText("像素海港")
+        text("组件封面").performScrollTo().performClick()
+        awaitText("封面图库")
+        text("跟随日子").performClick()
+        text("跟随日子封面").performClick()
+        awaitText("跟随日子")
+        assertEquals(original, repo.load())
     }
 
     @Test fun categoryShowsItsOwnCoverWithoutDuplicatingAPinnedDay() {

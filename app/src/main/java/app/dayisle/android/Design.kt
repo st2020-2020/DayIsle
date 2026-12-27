@@ -40,21 +40,6 @@ import androidx.compose.ui.unit.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val Cover.art: Int get() = when (this) {
-    Cover.SEA -> R.drawable.cover_sea
-    Cover.SPRING -> R.drawable.cover_spring
-    Cover.FIELD -> R.drawable.cover_field
-    Cover.WINTER -> R.drawable.cover_winter
-    Cover.DUSK -> R.drawable.cover_dusk
-}
-
-val Cover.ink: Color get() = when (this) {
-    Cover.SEA, Cover.WINTER -> Color(0xFF103655)
-    Cover.SPRING -> Color(0xFF672F46)
-    Cover.FIELD -> Color(0xFF184632)
-    Cover.DUSK -> Color(0xFF622D20)
-}
-
 val Sticker.art: Int get() = when (this) {
     Sticker.GULL -> R.drawable.sticker_gull
     Sticker.CAKE -> R.drawable.sticker_cake

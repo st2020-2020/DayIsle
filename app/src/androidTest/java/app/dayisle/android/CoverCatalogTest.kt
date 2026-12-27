@@ -1,0 +1,85 @@
+package app.dayisle.android
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Color
+import androidx.core.graphics.get
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
+import java.time.LocalDate
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class CoverCatalogTest {
+    private val ctx get() = InstrumentationRegistry.getInstrumentation().targetContext
+
+    @Test fun everyCoverHasAReadableFullSizeAndThumbnailResource() {
+        assertEquals(Cover.entries.toSet(), gallery.toSet())
+        assertEquals(Cover.entries.size, gallery.size)
+        assertEquals(CoverGroup.entries.size, gallery.take(CoverGroup.entries.size).distinctBy { it.group }.size)
+        assertEquals(gallery.size, gallery.distinctBy { it.art }.size)
+        assertEquals(gallery.size, gallery.distinctBy { it.thumb }.size)
+        for (cover in gallery) {
+            val art = BitmapFactory.decodeResource(ctx.resources, cover.art)
+            val thumb = BitmapFactory.decodeResource(ctx.resources, cover.thumb)
+            try {
+                assertTrue(art.width >= 1280)
+                assertEquals(1.5f, art.width.toFloat() / art.height, .01f)
+                assertEquals(384, thumb.width)
+                assertEquals(256, thumb.height)
+                // Sample inside the text columns, accounting for the softer date color.
+                val contrast = buildList {
+                    for (y in 12..68 step 2) {
+                        val last = if (y < 58) 50 else 38
+                        for (x in 7..last step 2) {
+                            val pixel = art[art.width * x / 100, art.height * y / 100]
+                            val ink = cover.ink.copy(alpha = if (y < 58) 1f else .88f).toArgb()
+                            add(ColorUtils.calculateContrast(ink, pixel))
+                        }
+                    }
+                }
+                assertTrue(cover.label, contrast.count { it >= 4.5 } >= contrast.size * .97)
+            } finally {
+                art.recycle()
+                thumb.recycle()
+            }
+        }
+    }
+
+    @Test fun renderAllCoversWithRealDatesAndCounts() {
+        val today = LocalDate.of(2026, 12, 27)
+        val directory = File(ctx.cacheDir, "previews/covers").apply { mkdirs() }
+        val examples = mapOf(
+            Cover.SEA to ("去看海" to 12L), Cover.SPRING to ("小满的生日" to 345L),
+            Cover.FIELD to ("回家" to 7L), Cover.DUSK to ("相遇" to -520L), Cover.WINTER to ("滑雪" to 18L),
+            Cover.ALPINE to ("追日出" to 26L), Cover.TULIPS to ("妈妈的生日" to 28L),
+            Cover.STREET to ("重逢" to 11L), Cover.COAST to ("海岛假期" to 56L), Cover.COSMOS to ("看月亮" to 5L),
+            Cover.INK to ("去江南" to 19L), Cover.LANTERN to ("春节" to 41L),
+            Cover.KOI to ("高考" to 162L), Cover.OSMANTHUS to ("团圆" to 263L), Cover.LOTUS to ("毕业" to 183L),
+            Cover.CAKE to ("我的生日" to 33L), Cover.WHALE to ("去水族馆" to 7L), Cover.MAIL to ("在一起" to -1314L),
+            Cover.WOOL to ("小猫到家" to -365L), Cover.ORBIT to ("流星雨" to 17L),
+            Cover.PIXEL to ("见面" to 3L), Cover.CANYON to ("自驾游" to 21L), Cover.VINYL to ("演唱会" to 99L),
+            Cover.CITRUS to ("暑假" to 188L), Cover.SPORT to ("决赛" to 16L),
+        )
+        for (cover in gallery) {
+            val (title, delta) = examples.getValue(cover)
+            val day = Day(title = title, date = today.plusDays(delta), cover = cover,
+                kind = if (delta < 0) Kind.ANNIVERSARY else Kind.COUNTDOWN)
+            val spec = WidgetSpec(WidgetStyle.SCENE, dayId = day.id)
+            val counts = spec.counts(Library(listOf(day), Preferences()), today)
+            val b = WidgetArt.draw(ctx, spec, counts, 298, 186, preview = true)
+            try {
+                assertEquals(0, Color.alpha(b[0, 0]))
+                assertEquals(255, Color.alpha(b[b.width / 2, b.height / 2]))
+                File(directory, cover.name.lowercase() + ".png").outputStream().use {
+                    assertTrue(b.compress(Bitmap.CompressFormat.PNG, 100, it))
+                }
+            } finally { b.recycle() }
+        }
+    }
+}

@@ -1,8 +1,16 @@
-# 日屿
+# 日屿 DayIsle
 
-中文版原生 Android 纪念日应用。一个首页封面、一个按月浏览的日历、四种桌面小组件。应用不需要账号，不申请网络权限。个人日子、备注和封面照片保存在本机。
+日屿是一款原生 Android 纪念日应用。记下生日、旅行和相遇的日子，在首页、日历和桌面上查看还有几天，或已经一起走过多久。应用不需要账号，不申请网络权限。个人日子、备注和封面照片都保存在本机。
 
-版本为 1.0.0，versionCode 为 1，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+版本为 1.0.1，versionCode 为 2，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+
+## 1.0.1 更新
+
+- 日屿、光影、东方、手作、画报共 25 张离线封面。在新建或编辑日子的“封面”栏点“全部 25 张”，可以用自己的标题、日期和天数预览效果。选中后点“使用这张封面”，再保存日子。
+- Android 12 以上的风景组件分层显示封面和文字。调整网格时，图片按比例裁切，文字独立等比缩放。旧系统等比显示已合成的圆角卡片。
+- 每张风景组件可单独选择封面。同签名覆盖安装后已有的日子、卡片和配色继续有效。应用或系统桌面重新加载后会刷新组件。
+
+[![日屿的 25 张封面，使用 Android 实际绘制的示例日子](art/collection/gallery.webp)](art/README.md)
 
 ## 如何使用
 
@@ -17,9 +25,13 @@
 
 从日子详情进入“添加到桌面”，或进入“设置 → 桌面小组件”。在支持应用内添加的启动器上，点底部按钮并通过系统确认。也可长按桌面空白处，在系统小组件列表里找到日屿。若要更新现有组件，进入组件页右上角“管理”，选择卡片，修改后点“保存小组件”。不同启动器的网格大小及操作入口有差异。
 
+**vivo / iQOO** 的系统桌面可以长按空白处，打开“组件”或“原子组件”，滑到列表底部，在“更多组件”或“应用挂件”里找日屿。入口名称会随桌面版本变化，可参考[滴答清单的 VIVO 添加步骤](https://help.dida365.com/articles/6950366960659988480)和[钱迹的 vivo 图解](https://docs.qianjiapp.com/widget/android.html)。
+
+在应用内点“找不到日屿？查看手动添加方法”或“查看添加步骤”，可查看系统识别的组件数量。选择“去桌面手动添加”后，10 分钟内新增的第一张同款组件会沿用当前选择。应用通过新绑定的组件 ID 判断结果。系统已识别组件、桌面接受请求和成功添加分别对应不同状态。
+
 | 样式 | 建议网格 | 内容 |
 | --- | --- | --- |
-| 风景 | 4 × 2 | 单个日子的插画或自选照片，可跟随首页 |
+| 风景 | 4 × 2 | 可跟随日子的封面或照片，也可以独立选图 |
 | 方卡 | 2 × 2 | 大号天数、图标和日期 |
 | 横条 | 4 × 1 | 标题、日期、天数并排显示 |
 | 清单 | 4 × 2 | 最近三项即将到来的日期，按行打开详情 |
@@ -61,8 +73,10 @@
 | `MainActivity.kt`、`Design.kt` | 导航、界面状态、主题和通用组件 |
 | `Home.kt`、`Calendar.kt`、`Editor.kt`、`DatePicker.kt`、`Detail.kt`、`Library.kt` | 主要页面 |
 | `SystemLinks.kt`、`WidgetStudio.kt`、`WidgetArt.kt` | 通知、桌面组件配置和渲染 |
+| `WidgetAdd.kt`、`WidgetPlacement.kt` | 系统添加状态和手动添加时的一次性配置 |
+| `CoverCatalog.kt`、`CoverGallery.kt` | 封面索引、预览和分组选择 |
 | `Banner.kt`、`Share.kt` | 绘制风景卡片、明信片和导出 PNG |
 | `app/src/test`、`app/src/androidTest` | 本地单元测试和 Android 设备测试 |
 | `art`、`app/src/main/assets/licenses` | 图稿与来源说明、第三方许可文本 |
 
-源文件位于 `app/src/main/java/app/dayisle/android`。更多说明见 [美术与字体](art/README.md)。农历边界采用 [lunar-java](https://github.com/6tail/lunar-java) 的月份数据。桌面交互和闹钟调度参考 [Android AppWidgetManager](https://developer.android.com/reference/android/appwidget/AppWidgetManager) 与 [Android 闹钟文档](https://developer.android.com/develop/background-work/services/alarms)。
+源文件位于 `app/src/main/java/app/dayisle/android`。更多说明见 [美术与字体](art/README.md)。农历边界采用 [lunar-java](https://github.com/6tail/lunar-java) 的月份数据。桌面交互和闹钟调度参考 [AppWidgetManager](https://developer.android.com/reference/android/appwidget/AppWidgetManager)、[组件尺寸适配](https://developer.android.com/develop/ui/views/appwidgets/layouts)和 [Android 闹钟文档](https://developer.android.com/develop/background-work/services/alarms)。

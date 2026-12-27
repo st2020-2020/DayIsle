@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.content.res.Configuration
+import android.util.SizeF
 import android.widget.RemoteViews
 import androidx.core.content.edit
 import kotlinx.coroutines.launch
@@ -17,7 +18,10 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 const val DAY_ID = "day_id"
 private const val REMINDER = "app.dayisle.android.REMINDER"
@@ -131,8 +135,13 @@ open class DayWidget : AppWidgetProvider() {
         }
         val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
         val style = styleOf(context, id) ?: return
+        if (intent.getStringExtra("style")?.let { it != style.name } == true) return
+        if (intent.getIntArrayExtra("existing")?.contains(id) == true) return
         val tone = WidgetTone.entries.find { it.name == intent.getStringExtra("tone") } ?: WidgetTone.MILK
-        remember(context, id, WidgetSpec(style, tone, intent.getStringExtra(DAY_ID)))
+        val coverName = intent.getStringExtra("cover")
+        val cover = Cover.entries.find { it.name == coverName }
+        remember(context, id, WidgetSpec(style, tone, intent.getStringExtra(DAY_ID), cover))
+        finishAutomatic(context, style)
         dispatch(context) { updateAll(context) }
     }
 
@@ -146,7 +155,7 @@ open class DayWidget : AppWidgetProvider() {
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         store(context).edit {
-            appWidgetIds.forEach { remove(it.toString()); remove("tone-$it") }
+            appWidgetIds.forEach { remove(it.toString()); remove("tone-$it"); remove("cover-$it") }
         }
     }
 
@@ -158,7 +167,7 @@ open class DayWidget : AppWidgetProvider() {
     override fun onRestored(context: Context, oldWidgetIds: IntArray, newWidgetIds: IntArray) {
         val prefs = store(context)
         val specs = oldWidgetIds.map { read(context, it, WidgetStyle.SCENE) }
-        prefs.edit { oldWidgetIds.forEach { remove(it.toString()); remove("tone-$it") } }
+        prefs.edit { oldWidgetIds.forEach { remove(it.toString()); remove("tone-$it"); remove("cover-$it") } }
         newWidgetIds.forEachIndexed { i, id -> specs.getOrNull(i)?.let { remember(context, id, it) } }
     }
 
@@ -178,51 +187,104 @@ open class DayWidget : AppWidgetProvider() {
         }
 
         private fun store(ctx: Context): SharedPreferences = ctx.getSharedPreferences("widgets", Context.MODE_PRIVATE)
+        private val placementLock = Any()
 
-        fun remember(ctx: Context, id: Int, spec: WidgetSpec) {
+        fun remember(ctx: Context, id: Int, spec: WidgetSpec) = synchronized(placementLock) {
             store(ctx).edit {
                 putString(id.toString(), spec.dayId)
                 putString("tone-$id", spec.tone.name)
+                putString("cover-$id", spec.cover?.name)
             }
         }
 
         fun read(ctx: Context, id: Int, style: WidgetStyle): WidgetSpec {
             val prefs = store(ctx)
-            val tone = WidgetTone.entries.find { it.name == prefs.getString("tone-$id", null) } ?: WidgetTone.MILK
-            return WidgetSpec(style, tone, prefs.getString(id.toString(), null))
+            val toneName = prefs.getString("tone-$id", null)
+            val tone = WidgetTone.entries.find { it.name == toneName } ?: WidgetTone.MILK
+            val coverName = prefs.getString("cover-$id", null)
+            val cover = Cover.entries.find { it.name == coverName }
+            return WidgetSpec(style, tone, prefs.getString(id.toString(), null), cover)
         }
 
-        fun canPin(ctx: Context): Boolean = AppWidgetManager.getInstance(ctx).isRequestPinAppWidgetSupported
+        fun prepareManual(ctx: Context, spec: WidgetSpec, existing: IntArray) = synchronized(placementLock) {
+            WidgetPlacement(store(ctx)).prepare(spec, existing)
+        }
 
-        suspend fun pin(ctx: Context, spec: WidgetSpec): Boolean = runCatching {
+        fun resolve(ctx: Context, id: Int, style: WidgetStyle): WidgetSpec = synchronized(placementLock) {
+            val selected = WidgetPlacement(store(ctx)).claim(id, style) ?: return@synchronized read(ctx, id, style)
+            remember(ctx, id, selected)
+            selected
+        }
+
+        fun canPin(ctx: Context): Boolean = runCatching {
+            AppWidgetManager.getInstance(ctx).isRequestPinAppWidgetSupported
+        }.getOrDefault(false)
+
+        fun finishAutomatic(ctx: Context, style: WidgetStyle) = synchronized(placementLock) {
+            WidgetPlacement(store(ctx)).cancel(style, automaticOnly = true)
+        }
+
+        suspend fun pin(ctx: Context, spec: WidgetSpec, existing: IntArray?): Boolean {
             val manager = AppWidgetManager.getInstance(ctx)
-            if (!manager.isRequestPinAppWidgetSupported) return false
+            if (!canPin(ctx)) return false
             val target = spec.style.component(ctx)
             val confirmation = Intent(ctx, DayWidget::class.java).setAction(PIN_COMPLETE)
                 .putExtra(DAY_ID, spec.dayId).putExtra("tone", spec.tone.name)
+                .putExtra("cover", spec.cover?.name)
+                .putExtra("style", spec.style.name).putExtra("existing", existing)
             // The launcher fills in the new widget ID. Only this explicit receiver may consume it, once.
             val mutable = if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
             val callback = PendingIntent.getBroadcast(ctx, spec.hashCode(), confirmation,
                 mutable or PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_ONE_SHOT)
-            val preview = withContext(Dispatchers.IO) {
-                val counts = spec.counts(ctx.repository.load(), LocalDate.now())
-                Bundle().apply {
-                    putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,
-                        render(ctx, spec, counts, spec.style.width, spec.style.height, null))
+            val preview = try {
+                withContext(Dispatchers.IO) {
+                    val counts = spec.counts(ctx.repository.load(), LocalDate.now())
+                    Bundle().apply {
+                        putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW,
+                            render(ctx, spec, counts, spec.style.width, spec.style.height, null))
+                    }
+                }
+            } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+            // Some hosts send the first update before (or without) the pin callback.
+            synchronized(placementLock) {
+                val placement = WidgetPlacement(store(ctx))
+                if (existing == null) placement.cancel(spec.style)
+                else placement.prepare(spec, existing, automatic = true)
+            }
+            val requested = try {
+                manager.requestPinAppWidget(target, preview, callback)
+            } catch (_: RuntimeException) {
+                // Some hosts only accept the manifest preview.
+                preview != null && runCatching { manager.requestPinAppWidget(target, null, callback) }.getOrDefault(false)
+            }
+            if (!requested) {
+                callback.cancel()
+                finishAutomatic(ctx, spec.style)
+            }
+            return requested
+        }
+
+        internal fun render(ctx: Context, spec: WidgetSpec, counts: List<Count>, width: Int,
+                            height: Int, id: Int?, compact: Boolean = false): RemoteViews {
+            val scene = spec.style == WidgetStyle.SCENE && counts.isNotEmpty()
+            // Before Android 12 widget XML cannot clip a layered cover to the rounded
+            // outline. Use a single pre-rounded, proportionally fitted card there.
+            val layered = Build.VERSION.SDK_INT >= 31 && id != null
+            val views = if (scene && layered) {
+                Banner.views(ctx, counts.first(), width, height, compact)
+            } else {
+                val layout = if (id == null) R.layout.widget_request else R.layout.widget_banner
+                RemoteViews(ctx.packageName, layout).apply {
+                    val art = WidgetArt.draw(ctx, spec, counts, width, height,
+                        compact = compact || id == null)
+                    if (layered) setInt(R.id.widgetBanner, "setBackgroundColor", spec.tone.paper)
+                    setImageViewBitmap(R.id.widgetBanner, art)
                 }
             }
-            manager.requestPinAppWidget(target, preview, callback)
-        }.getOrDefault(false)
-
-        private fun render(ctx: Context, spec: WidgetSpec, counts: List<Count>, width: Int,
-                           height: Int, id: Int?): RemoteViews {
-            val art = WidgetArt.draw(ctx, spec, counts, width, height)
-            val views = RemoteViews(ctx.packageName, if (id == null) R.layout.widget_request else R.layout.widget_banner)
-            views.setImageViewBitmap(R.id.widgetBanner, art)
             val label = counts.joinToString("，") { "${it.day.title}，${it.spoken}，${it.dateLine}" }.ifEmpty { "打开日屿" }
             if (id == null) return views
             val cells = listOf(R.id.widgetFirst, R.id.widgetSecond, R.id.widgetThird)
-            if (counts.size > 1) {
+            if (!scene && counts.size > 1) {
                 views.setViewVisibility(R.id.widgetLinks, android.view.View.VISIBLE)
                 cells.forEachIndexed { index, view ->
                     val c = counts.getOrNull(index)
@@ -233,7 +295,7 @@ open class DayWidget : AppWidgetProvider() {
                     }
                 }
             } else {
-                views.setViewVisibility(R.id.widgetLinks, android.view.View.GONE)
+                if (!scene) views.setViewVisibility(R.id.widgetLinks, android.view.View.GONE)
                 val action = if (spec.dayId != null && counts.isEmpty()) {
                     val setup = Intent(ctx, WidgetSetup::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
                     PendingIntent.getActivity(ctx, id, setup, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -244,28 +306,40 @@ open class DayWidget : AppWidgetProvider() {
             return views
         }
 
+        // Exact sizes are optional even on Android 12+. Never pair extrema across
+        // orientations if the host provided a concrete width and height together.
+        @Suppress("DEPRECATION")
+        internal fun widgetSize(bounds: Bundle, landscape: Boolean, style: WidgetStyle): Pair<Int, Int> {
+            val firstAxis = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
+            val secondAxis = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
+            val width = bounds.getInt(firstAxis).takeIf { it > 0 } ?: style.width
+            val height = bounds.getInt(secondAxis).takeIf { it > 0 } ?: style.height
+            val exact = if (Build.VERSION.SDK_INT >= 31) {
+                bounds.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+                    ?.filter { it.width > 0 && it.height > 0 }
+                    ?.minByOrNull { abs(it.width - width) + abs(it.height - height) }
+            } else null
+            return (exact?.width?.roundToInt() ?: width).coerceIn(100, 1000) to
+                (exact?.height?.roundToInt() ?: height).coerceIn(42, 1000)
+        }
+
         @Synchronized fun updateAll(ctx: Context) {
             val manager = AppWidgetManager.getInstance(ctx)
             val landscape = ctx.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
             val today = LocalDate.now()
-            val firstAxis = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
-            val secondAxis = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
             var any = false
             val library by lazy { ctx.repository.load() }
             for (style in WidgetStyle.entries) {
                 for (id in manager.getAppWidgetIds(style.component(ctx))) {
                     any = true
-                    val spec = read(ctx, id, style)
+                    val spec = resolve(ctx, id, style)
                     val counts = spec.counts(library, today)
-                    val bounds = manager.getAppWidgetOptions(id)
-                    val width = bounds.getInt(firstAxis, style.width).takeIf { it > 0 } ?: style.width
-                    val height = bounds.getInt(secondAxis, style.height).takeIf { it > 0 } ?: style.height
-                    // A large or resized widget must not prevent others from updating.
-                    val views = render(ctx, spec, counts, width.coerceIn(110, 1000), height.coerceIn(50, 1000), id)
+                    val (width, height) = widgetSize(manager.getAppWidgetOptions(id), landscape, style)
                     try {
-                        manager.updateAppWidget(id, views)
+                        manager.updateAppWidget(id, render(ctx, spec, counts, width, height, id))
                     } catch (_: IllegalArgumentException) {
-                        manager.updateAppWidget(id, render(ctx, spec, counts, width / 2 + 1, height / 2 + 1, id))
+                        // Hosts with a lower bitmap budget get the same layout at reduced resolution.
+                        runCatching { manager.updateAppWidget(id, render(ctx, spec, counts, width, height, id, compact = true)) }
                     }
                 }
             }

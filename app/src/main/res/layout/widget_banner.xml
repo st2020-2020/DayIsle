@@ -1,7 +1,9 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent">
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    style="@style/WidgetContainer">
     <ImageView android:id="@+id/widgetBanner" android:layout_width="match_parent"
-        android:layout_height="match_parent" android:scaleType="fitXY"
+        android:layout_height="match_parent" android:scaleType="fitCenter"
         android:contentDescription="@null" />
     <LinearLayout android:id="@+id/widgetLinks" android:visibility="gone"
         android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">

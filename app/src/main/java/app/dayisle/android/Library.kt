@@ -153,7 +153,7 @@ fun Navigator.notificationSettings() {
             Group {
                 ActionRow(R.drawable.ic_shield_check, "隐私说明") { panel = "privacy" }
                 Rule()
-                ActionRow(R.drawable.ic_info, "关于日屿", "1.0.0") { panel = "about" }
+                ActionRow(R.drawable.ic_info, "关于日屿", BuildConfig.VERSION_NAME) { panel = "about" }
             }
         }
     }
@@ -183,7 +183,7 @@ fun Navigator.notificationSettings() {
             Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 StickerImage(Sticker.GULL, 86.dp)
                 Text("日屿", fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Caption("版本 1.0.0")
+                Caption("版本 ${BuildConfig.VERSION_NAME}")
                 Spacer(Modifier.height(12.dp))
                 Text("那些值得一数再数的日子。", fontSize = 15.sp)
             }

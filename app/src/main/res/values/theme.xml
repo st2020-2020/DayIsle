@@ -10,6 +10,7 @@
     <string name="widget_agenda_description">查看最近三个即将到来的日子</string>
     <color name="launch">#F5F8FC</color>
     <color name="sky">#86D4FF</color>
+    <style name="WidgetContainer"/>
     <style name="DayIsleTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/launch</item>
         <item name="android:windowLightStatusBar">true</item>

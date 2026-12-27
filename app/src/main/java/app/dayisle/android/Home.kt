@@ -80,12 +80,8 @@ import java.time.YearMonth
                                         hold = { shortcuts = entry.day.id },
                                         share = { nav.push("share/${entry.day.id}") })
                                 } else {
-                                    val art = when (category) {
-                                        Kind.BIRTHDAY -> Cover.DUSK
-                                        Kind.ANNIVERSARY -> Cover.SPRING
-                                        else -> Cover.SEA
-                                    }
-                                    Box(Modifier.fillMaxWidth().aspectRatio(1.565f).clip(coverShape).pressable("添加日子", action = create)) {
+                                    val art = category?.defaultCover ?: Cover.SEA
+                                    Box(Modifier.fillMaxWidth().aspectRatio(COVER_ASPECT).clip(coverShape).pressable("添加日子", action = create)) {
                                         Image(painterResource(art.art), null, Modifier.fillMaxSize(),
                                             contentScale = androidx.compose.ui.layout.ContentScale.FillBounds)
                                         Column(Modifier.padding(start = 22.dp, top = 26.dp)) {
@@ -237,16 +233,16 @@ import java.time.YearMonth
     val day = count.day
     val ink = if (day.photo != null) Color.White else day.cover.ink
     val click = if (onClick != null) Modifier.pressable("查看详情", hold, onClick) else Modifier
-    BoxWithConstraints(modifier.aspectRatio(1.565f).clip(coverShape).then(click)) {
+    BoxWithConstraints(modifier.aspectRatio(COVER_ASPECT).clip(coverShape).then(click)) {
         val w = maxWidth.value
-        val typeScale = (w / 350f).coerceAtMost(1.25f)
+        val typeScale = (w / COVER_WIDTH).coerceAtMost(1.25f)
         val suffix = count.suffix
         PhotoOrArt(day, Modifier.fillMaxSize(), adjust = adjust)
-        Column(Modifier.padding(start = (w * .068f).dp, top = (w * .063f).dp).clearAndSetSemantics {
+        Column(Modifier.padding(start = (w * COVER_INSET).dp, top = (w * .063f).dp).clearAndSetSemantics {
             contentDescription = "${day.title}，${count.spoken}，${count.target.longDate()}，${count.target.weekday()}"
         }) {
-            val titleSize = if (day.title.length + suffix.length > 11) 16f else 18f
-            Row(Modifier.width((w * .73f).dp)) {
+            val titleSize = count.coverTitleSize
+            Row(Modifier.width((w * count.coverTitleWidth).dp)) {
                 Text(count.heading, Modifier.weight(1f, false),
                     color = ink, fontWeight = FontWeight.SemiBold, fontSize = artworkSp(typeScale * titleSize),
                     lineHeight = artworkSp(typeScale * 25f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -254,12 +250,7 @@ import java.time.YearMonth
                     fontSize = artworkSp(typeScale * titleSize), lineHeight = artworkSp(typeScale * 25f), maxLines = 1)
             }
             val n = count.number.toString()
-            val size = typeScale * when {
-                count.isToday -> 43f
-                n.length >= 5 -> 48f
-                n.length == 4 -> 59f
-                else -> 74f
-            }
+            val size = typeScale * count.coverNumberSize
             Row(Modifier.height((typeScale * 83).dp), verticalAlignment = Alignment.CenterVertically) {
                 if (count.isToday) {
                     Text("就是今天", color = ink, fontSize = artworkSp(size), fontWeight = FontWeight.Bold)
@@ -278,8 +269,9 @@ import java.time.YearMonth
             Box(Modifier.align(Alignment.TopEnd).padding(7.dp).size(48.dp).clip(CircleShape)
                 .semantics { contentDescription = "分享日子" }.clickable(role = Role.Button, onClick = share),
                 contentAlignment = Alignment.Center) {
-                Box(Modifier.size(33.dp).background(Color.White.copy(alpha = .68f), CircleShape), contentAlignment = Alignment.Center) {
-                    Glyph(R.drawable.ic_share_2, 17.dp, day.cover.ink)
+                val plate = if (ink.luminance() > .5f) Color(0x990B1727) else Color.White.copy(alpha = .78f)
+                Box(Modifier.size(33.dp).background(plate, CircleShape), contentAlignment = Alignment.Center) {
+                    Glyph(R.drawable.ic_share_2, 17.dp, ink)
                 }
             }
         }

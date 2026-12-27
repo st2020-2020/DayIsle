@@ -10,7 +10,44 @@ import kotlin.math.abs
 
 enum class Kind(val label: String) { COUNTDOWN("倒数日"), ANNIVERSARY("纪念日"), BIRTHDAY("生日") }
 enum class Cycle(val label: String) { ONCE("不重复"), WEEKLY("每周"), MONTHLY("每月"), YEARLY("每年") }
-enum class Cover(val label: String) { SEA("晴海"), SPRING("樱花"), FIELD("麦田"), DUSK("落日"), WINTER("初雪") }
+enum class CoverGroup(val label: String) {
+    ISLE("日屿"), LENS("光影"), EAST("东方"), CRAFT("手作"), PRINT("画报")
+}
+
+enum class Cover(val label: String, val group: CoverGroup) {
+    SEA("晴海", CoverGroup.ISLE),
+    SPRING("樱花", CoverGroup.ISLE),
+    FIELD("麦田", CoverGroup.ISLE),
+    DUSK("落日", CoverGroup.ISLE),
+    WINTER("初雪", CoverGroup.ISLE),
+    ALPINE("日照金山", CoverGroup.LENS),
+    TULIPS("花影", CoverGroup.LENS),
+    STREET("雨巷", CoverGroup.LENS),
+    COAST("逐浪", CoverGroup.LENS),
+    COSMOS("月相", CoverGroup.LENS),
+    INK("山水", CoverGroup.EAST),
+    LANTERN("灯笼", CoverGroup.EAST),
+    KOI("锦鲤", CoverGroup.EAST),
+    OSMANTHUS("桂月", CoverGroup.EAST),
+    LOTUS("荷风", CoverGroup.EAST),
+    CAKE("许愿", CoverGroup.CRAFT),
+    WHALE("鲸与月", CoverGroup.CRAFT),
+    MAIL("情书", CoverGroup.CRAFT),
+    WOOL("午睡", CoverGroup.CRAFT),
+    ORBIT("星环", CoverGroup.CRAFT),
+    PIXEL("像素海港", CoverGroup.PRINT),
+    CANYON("峡谷公路", CoverGroup.PRINT),
+    VINYL("黑胶", CoverGroup.PRINT),
+    CITRUS("柠檬海岸", CoverGroup.PRINT),
+    SPORT("蓝色球场", CoverGroup.PRINT)
+}
+
+val Kind.defaultCover: Cover get() = when (this) {
+    Kind.COUNTDOWN -> Cover.SEA
+    Kind.ANNIVERSARY -> Cover.MAIL
+    Kind.BIRTHDAY -> Cover.CAKE
+}
+
 enum class Sticker(val label: String) {
     GULL("海鸥"), CAKE("蛋糕"), HEART("情书"), TRIP("旅行"), BOOK("书本"), LANTERN("灯笼"),
     FIREWORK("烟花"), TREE("圣诞树"), FLOWER("向日葵"), FLAG("山顶"), MOON("月亮"), GIFT("礼物"),
@@ -195,12 +232,12 @@ fun firstDays(): List<Day> {
             sticker = sticker, cover = cover, lunar = lunar, cycle = Cycle.YEARLY, preset = true, created = 0L)
     return listOf(
         holiday("元旦", LocalDate.of(2000, 1, 1), Sticker.FIREWORK, Cover.SEA),
-        holiday("春节", MoonDate(2000, 1, 1).at(), Sticker.LANTERN, Cover.WINTER, true),
-        holiday("情人节", LocalDate.of(2000, 2, 14), Sticker.HEART, Cover.SPRING),
+        holiday("春节", MoonDate(2000, 1, 1).at(), Sticker.LANTERN, Cover.LANTERN, true),
+        holiday("情人节", LocalDate.of(2000, 2, 14), Sticker.HEART, Cover.MAIL),
         holiday("劳动节", LocalDate.of(2000, 5, 1), Sticker.FLOWER, Cover.FIELD),
-        holiday("端午节", MoonDate(2000, 5, 5).at(), Sticker.BOAT, Cover.SEA, true),
-        holiday("中秋节", MoonDate(2000, 8, 15).at(), Sticker.MOON, Cover.DUSK, true),
-        holiday("国庆节", LocalDate.of(2000, 10, 1), Sticker.FLAG, Cover.FIELD),
+        holiday("端午节", MoonDate(2000, 5, 5).at(), Sticker.BOAT, Cover.LOTUS, true),
+        holiday("中秋节", MoonDate(2000, 8, 15).at(), Sticker.MOON, Cover.OSMANTHUS, true),
+        holiday("国庆节", LocalDate.of(2000, 10, 1), Sticker.FLAG, Cover.ALPINE),
         holiday("圣诞节", LocalDate.of(2000, 12, 25), Sticker.TREE, Cover.WINTER)
     )
 }
