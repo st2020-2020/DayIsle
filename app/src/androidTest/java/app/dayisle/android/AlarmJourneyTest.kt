@@ -21,7 +21,7 @@ class AlarmJourneyTest {
         val manager = ctx.getSystemService(NotificationManager::class.java)
         val target = ZonedDateTime.now().plusSeconds(70).withSecond(0).withNano(0)
         val item = Day(title = "自动测试 · 提醒", date = target.toLocalDate().plusDays(1),
-            advance = 1, minute = target.hour * 60 + target.minute)
+            advance = 0, otherAdvances = setOf(1, 7), minute = target.hour * 60 + target.minute)
         val cutoff = SystemClock.elapsedRealtime() + 210000
         try {
             ctx.repository.save(item)

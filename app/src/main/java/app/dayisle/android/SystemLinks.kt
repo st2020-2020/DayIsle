@@ -66,8 +66,8 @@ object Alerts {
                 val expected = planned[item.id] ?: continue
                 if (epoch - expected !in 0..(12 * 3600000L)) continue
                 val start = Instant.ofEpochMilli(expected - 1).atZone(now.zone)
-                val due = item.nextAlarm(start) ?: continue
-                if (due.toInstant().toEpochMilli() == expected) send(ctx, item, due, now.toLocalDate())
+                val due = item.nextNotice(start) ?: continue
+                if (due.at.toInstant().toEpochMilli() == expected) send(ctx, item, due.target, now.toLocalDate())
             }
         }
         val times = items.mapNotNull { d -> d.nextAlarm(now)?.let { d.id to it.toInstant().toEpochMilli() } }
@@ -79,11 +79,10 @@ object Alerts {
         ctx.alarm(REMINDER, next)
     }
 
-    private fun send(ctx: Context, day: Day, due: ZonedDateTime, today: LocalDate) {
+    private fun send(ctx: Context, day: Day, target: LocalDate, today: LocalDate) {
         if (Build.VERSION.SDK_INT >= 33 && ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val manager = ctx.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, "重要日子提醒", NotificationManager.IMPORTANCE_DEFAULT))
-        val target = due.toLocalDate().plusDays(day.advance.toLong())
         val remaining = java.time.temporal.ChronoUnit.DAYS.between(today, target)
         val title = when {
             remaining > 0 -> "${day.title}还有 ${remaining} 天"

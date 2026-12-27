@@ -126,7 +126,7 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
             }
         }
     }
-    if (picker) ChooseDate(active ?: month.atDay(1), false, { picker = false }) { date, _ -> jump(date) }
+    if (picker) ChooseDate(active ?: month.atDay(1), false, { picker = false }) { date, _, _ -> jump(date) }
 }
 
 @Composable private fun DayCell(date: LocalDate, today: Boolean, chosen: Boolean, events: List<Count>,

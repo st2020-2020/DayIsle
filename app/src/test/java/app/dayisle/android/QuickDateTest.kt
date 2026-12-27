@@ -17,7 +17,11 @@ class QuickDateTest {
         assertEquals(2027, parse("5月1日出发")?.date?.year)
         assertEquals(2026, parse("5月1日相识", Kind.ANNIVERSARY)?.date?.year)
         assertEquals(2028, parse("2月29日出发")?.date?.year)
-        assertNull(parse("2月7日生日", Kind.BIRTHDAY))
+        val birthday = parse("2月7日生日", Kind.BIRTHDAY)!!
+        assertTrue(birthday.monthDayOnly)
+        assertEquals("2月7日", birthday.date.shortDate())
+        assertNull(parse("2月30日生日", Kind.BIRTHDAY))
+        assertFalse(parse("1998年2月7日妈妈生日", Kind.BIRTHDAY)!!.monthDayOnly)
         assertEquals(1998, parse("1998年2月7日妈妈生日", Kind.BIRTHDAY)?.date?.year)
     }
     @Test fun relativeDatesFollowLocalWeeks() {

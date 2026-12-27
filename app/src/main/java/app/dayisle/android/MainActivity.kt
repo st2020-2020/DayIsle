@@ -54,14 +54,19 @@ class Navigator(
 ) {
     val store get() = activity.repository
     val stack get() = history.value
+    // A message belongs to the screen that requested it. On a compact display a
+    // lingering undo bar can otherwise intercept taps intended for the next page.
+    private fun navigate(routes: List<String>) {
+        snackbar.currentSnackbarData?.dismiss()
+        history.value = routes
+    }
     fun pop() {
-        if (stack.size > 1) history.value = stack.dropLast(1)
-        else activity.finish()
+        if (stack.size > 1) navigate(stack.dropLast(1)) else activity.finish()
     }
     fun push(route: String) {
-        if (route != stack.last()) history.value = stack + route
+        if (route != stack.last()) navigate(stack + route)
     }
-    fun returnHome() { history.value = listOf("main") }
+    fun returnHome() = navigate(listOf("main"))
     fun detail(id: String) = push("detail/$id")
     fun add(date: LocalDate? = null, kind: Kind = Kind.COUNTDOWN) = push("add/${date ?: ""}/${kind.name}")
     fun milestone(day: Day, date: LocalDate) = push("add/$date/COUNTDOWN/${day.id}")
@@ -174,7 +179,8 @@ val LocalNotifications = compositionLocalOf { true }
                 val stack = nav.stack
                 BackHandler(stack.size > 1) { nav.pop() }
                 CompositionLocalProvider(LocalNav provides nav, LocalLibrary provides data, LocalToday provides today,
-                    LocalNotifications provides enabled, LocalSmall provides (maxWidth < 370.dp)) {
+                    LocalNotifications provides enabled, LocalSmall provides (maxWidth < 370.dp),
+                    LocalShort provides (maxHeight < 710.dp)) {
                     AnimatedContent(stack, Modifier.fillMaxSize(), contentKey = { it.last() }, transitionSpec = {
                         val forward = targetState.size > initialState.size
                         val offset = if (forward) 1 else -1
@@ -195,6 +201,9 @@ val LocalNotifications = compositionLocalOf { true }
                                         "settings" -> Settings()
                                         "widgets" -> WidgetStudio(WidgetSpec(WidgetStyle.SCENE, dayId = day?.id), nav::pop)
                                         "archive" -> Archive()
+                                        "trash" -> RecentlyDeleted()
+                                        "covers" -> HomeCoverSettings()
+                                        "reminders" -> ReminderPage()
                                         "search" -> Search()
                                         "detail" -> if (day != null) Detail(day)
                                         "share" -> if (day != null) Share(day)

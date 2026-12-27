@@ -81,14 +81,25 @@ data class Day(
     val preset: Boolean = false,
     val created: Long = System.currentTimeMillis(),
     val frame: PhotoFrame = PhotoFrame(),
+    val otherAdvances: Set<Int> = emptySet(),
+    val coverOrder: Int = 0,
+    val monthDayOnly: Boolean = false,
 ) {
     val hasReminder get() = advance >= 0
+    val reminderOffsets: List<Int> get() = if (!hasReminder) emptyList() else listOf(advance) + otherAdvances.sorted()
     val time: LocalTime get() = LocalTime.of(minute / 60, minute % 60)
     val repeatText get() = if (lunar && cycle == Cycle.YEARLY) "每年农历" else cycle.label
-    val reminderText get() = when (advance) {
-        -1 -> "不提醒"
-        0 -> "当天  ${time}"
+    val reminderText get() = when {
+        !hasReminder -> "不提醒"
+        otherAdvances.isNotEmpty() -> "${otherAdvances.size + 1} 次提醒  $time"
+        advance == 0 -> "当天  ${time}"
         else -> "提前 ${advance} 天  ${time}"
+    }
+
+    fun withReminders(days: Collection<Int>, minuteOfDay: Int): Day {
+        require(days.all { it >= 0 && it in offsets })
+        val sorted = days.toSortedSet()
+        return copy(advance = sorted.firstOrNull() ?: -1, otherAdvances = sorted.drop(1).toSet(), minute = minuteOfDay)
     }
 
     fun validate(): Day {
@@ -97,6 +108,9 @@ data class Day(
         require(note.length <= NOTE_LENGTH && minute in 0..1439 && advance in offsets)
         require(date.year in MIN_YEAR..MAX_YEAR)
         require(kind != Kind.BIRTHDAY || cycle == Cycle.YEARLY)
+        require(!monthDayOnly || kind == Kind.BIRTHDAY && date == date.asBirthdayReference(lunar))
+        require(otherAdvances.isEmpty() || (hasReminder && otherAdvances.all { it in offsets && it > advance }))
+        require(coverOrder >= 0)
         require(kind != Kind.ANNIVERSARY || cycle == Cycle.YEARLY || cycle == Cycle.ONCE)
         require(!lunar || cycle == Cycle.YEARLY || cycle == Cycle.ONCE)
         require(photo == null || UUID.fromString(photo).toString() == photo)
@@ -105,7 +119,7 @@ data class Day(
 
     // Anchor every recurrence to the original day so a short month never causes drift.
     fun next(from: LocalDate): LocalDate? {
-        if (!date.isBefore(from)) return date
+        if (!monthDayOnly && !date.isBefore(from)) return date
         return when (cycle) {
             Cycle.ONCE -> null
             Cycle.WEEKLY -> date.plusWeeks((DAYS.between(date, from) + 6) / 7)
@@ -141,16 +155,7 @@ data class Day(
         return Count(this, target, delta, abs(delta) + (if (plusOne) 1 else 0), plusOne)
     }
 
-    fun nextAlarm(now: ZonedDateTime): ZonedDateTime? {
-        if (archived || !hasReminder) return null
-        val days = advance.toLong()
-        val from = now.toLocalDate().plusDays(days)
-        fun alarm(d: LocalDate) = d.minusDays(days).atTime(time).atZone(now.zone)
-        val target = next(from) ?: return null
-        val first = alarm(target)
-        if (first.isAfter(now)) return first
-        return next(target.plusDays(1))?.let(::alarm)
-    }
+    fun nextAlarm(now: ZonedDateTime): ZonedDateTime? = nextNotice(now)?.at
 }
 
 data class Count(val day: Day, val target: LocalDate, val delta: Int, val number: Int, val ordinal: Boolean) {
@@ -213,7 +218,7 @@ fun visibleCounts(days: List<Day>, today: LocalDate, order: Ordering, showPreset
     val sorter = when (order) {
         Ordering.NEAREST -> compareBy<Count> { abs(it.delta) }.thenBy { it.delta < 0 }
         Ordering.NEWEST -> compareByDescending { it.day.created }
-        Ordering.EARLIEST -> compareBy { it.day.date }
+        Ordering.EARLIEST -> compareBy { if (it.day.monthDayOnly) it.target else it.day.date }
         Ordering.TITLE -> {
             val collator = java.text.Collator.getInstance(Locale.CHINA)
             Comparator { a, b -> collator.compare(a.day.title, b.day.title) }
@@ -222,9 +227,12 @@ fun visibleCounts(days: List<Day>, today: LocalDate, order: Ordering, showPreset
     return counts.sortedWith(sorter.thenByDescending { it.day.created })
 }
 
-fun featured(counts: List<Count>): Count? = counts.firstOrNull { it.day.pinned }
+fun featured(counts: List<Count>): Count? = counts.asSequence().filter { it.day.pinned }.minByOrNull { it.day.coverOrder }
     ?: counts.filterNot { it.day.preset }.minByOrNull { abs(it.delta) }
     ?: counts.minByOrNull { abs(it.delta) }
+
+fun homeCovers(counts: List<Count>): List<Count> =
+    counts.filter { it.day.pinned }.sortedBy { it.day.coverOrder }.ifEmpty { listOfNotNull(featured(counts)) }
 
 fun firstDays(): List<Day> {
     fun holiday(title: String, date: LocalDate, sticker: Sticker, cover: Cover, lunar: Boolean = false) =

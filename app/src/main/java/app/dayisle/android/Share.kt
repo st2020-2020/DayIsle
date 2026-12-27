@@ -170,7 +170,7 @@ object Postcard {
         Segments(listOf("明信片", "横版卡片"), style, Modifier.widthIn(max = 290.dp).padding(bottom = 12.dp)) { style = it }
         Caption("分享卡片不包含备注")
         Row(Modifier.fillMaxWidth().padding(horizontal = edge, vertical = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedButton({ export.launch("日屿-${day.date}.png") }, Modifier.weight(1f).heightIn(min = 52.dp),
+            OutlinedButton({ export.launch("日屿-${day.count(today).target}.png") }, Modifier.weight(1f).heightIn(min = 52.dp),
                 shape = RoundedCornerShape(18.dp), enabled = image != null) {
                 Glyph(R.drawable.ic_download, 18.dp, colors.primary)
                 Spacer(Modifier.width(6.dp))

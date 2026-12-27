@@ -39,7 +39,8 @@ import java.time.LocalDate
     val found = remember(days, term) {
         val key = term.trim()
         days.filter { it.day.title.contains(key, true) || it.day.note.contains(key, true) ||
-                it.dateLine.contains(key) || it.target.shortDate().contains(key) || it.day.date.toString().contains(key) }
+                it.dateLine.contains(key) || it.target.shortDate().contains(key) ||
+                    (if (it.day.monthDayOnly) it.day.birthdayMonthDay else it.day.date.toString()).contains(key) }
     }
     LaunchedEffect(Unit) { keyboard.requestFocus() }
     Column(Modifier.fillMaxSize().padding(horizontal = edge)) {
@@ -73,7 +74,7 @@ import java.time.LocalDate
 @Composable fun Archive() {
     val nav = LocalNav.current
     val today = LocalToday.current
-    val archived = LocalLibrary.current.days.filter { it.archived }.sortedByDescending { it.date }
+    val archived = LocalLibrary.current.days.filter { it.archived }.sortedByDescending { if (it.monthDayOnly) it.count(today).target else it.date }
     Column(Modifier.fillMaxSize()) {
         Bar("已归档", nav::pop)
         LazyColumn(Modifier.padding(horizontal = edge), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -134,11 +135,16 @@ fun Navigator.notificationSettings() {
             }
             BlockTitle("日子与提醒")
             Group {
+                val count = data.visible.count { it.pinned }
+                ActionRow(R.drawable.ic_house, "首页封面", if (count == 0) "自动选择" else "$count 张") { nav.push("covers") }
+                Rule()
                 ActionRow(R.drawable.ic_bell, "系统通知", if (enabled) "已开启" else "未开启") { nav.notificationSettings() }
                 Rule()
                 ActionRow(R.drawable.ic_panels_top_left, "桌面小组件") { nav.push("widgets") }
                 Rule()
                 ActionRow(R.drawable.ic_archive, "已归档", "${data.days.count { it.archived }} 个") { nav.push("archive") }
+                Rule()
+                ActionRow(R.drawable.ic_trash_2, "最近删除", "${data.removed.size} 个") { nav.push("trash") }
             }
             BlockTitle("备份与恢复")
             Group {
@@ -164,9 +170,9 @@ fun Navigator.notificationSettings() {
         "week" -> ChoiceSheet("每周开始于", listOf(true, false), prefs.monday, { if (it) "周一" else "周日" }, close) {
             nav.savePrefs(prefs.copy(monday = it))
         }
-        "backup" -> Confirm("导出备份？", "备份包含全部日子、备注和封面照片，未加密。请保存在可信的位置。",
+        "backup" -> Confirm("导出备份？", "备份包含日子、备注和封面照片，最近删除的内容除外。文件未加密，请保存在可信的位置。",
             "选择位置", close) { close(); output.launch("日屿-$today.zip") }
-        "confirm" -> Confirm("导入这份备份？", "只补充本机缺少的日子，保留已有的个人记录。导入后会恢复对应的提醒。",
+        "confirm" -> Confirm("导入这份备份？", "只补充本机缺少的日子，保留已有的个人记录，跳过最近删除中的日子。导入后会恢复对应的提醒。",
             "导入", close) {
             close()
             val path = uri
@@ -174,6 +180,8 @@ fun Navigator.notificationSettings() {
         }
         "privacy" -> Sheet("隐私说明", close) {
             Text("日屿不需要账号，也不申请网络权限。日期、备注和选择的照片保存在应用私有目录中。卸载应用会删除这些数据。", lineHeight = 25.sp)
+            Spacer(Modifier.height(12.dp))
+            Text("删除的日子和封面副本在本机保留 30 天，不会进入新备份。可在「最近删除」提前彻底删除。", lineHeight = 25.sp)
             BlockTitle("你可以选择")
             Text("开启提醒时，系统会询问是否允许通知。通知可能在锁屏显示日子名称。选择封面时，日屿只读取你选中的照片。", lineHeight = 25.sp)
             Spacer(Modifier.height(12.dp))

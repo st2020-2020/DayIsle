@@ -46,8 +46,9 @@ import java.time.YearMonth
     val scope = rememberCoroutineScope()
     val kind = Kind.entries.getOrNull(filter - 1)
     val group = remember(counts, kind) { if (kind == null) counts else counts.filter { it.day.kind == kind } }
-    val top = remember(group) { featured(group) }
-    val rows = remember(group, top) { group.filterNot { it.day.id == top?.day?.id } }
+    val covers = remember(group) { homeCovers(group) }
+    val top = covers.firstOrNull()
+    val rows = remember(group, top) { group.filterNot { it.day.pinned || it.day.id == top?.day?.id } }
     val create = {
         val month = YearMonth.parse(calendarMonth)
         val date = calendarDate?.let(LocalDate::parse) ?: if (month == YearMonth.from(today)) today else month.atDay(1)
@@ -70,15 +71,14 @@ import java.time.YearMonth
                             Spacer(Modifier.width(7.dp))
                             StickerImage(Sticker.GULL, 34.dp, Modifier.offset(y = 1.dp))
                             Spacer(Modifier.weight(1f))
+                            GlyphButton(R.drawable.ic_bell, "提醒日程", size = 23.dp) { nav.push("reminders") }
                             GlyphButton(R.drawable.ic_search, "搜索日子", size = 24.dp) { nav.push("search") }
                             GlyphButton(R.drawable.ic_settings, "设置") { nav.push("settings") }
                         }
                         val hero: @Composable () -> Unit = {
-                            Crossfade(top to kind, animationSpec = tween(225), label = "切换封面") { (entry, category) ->
-                                if (entry != null) {
-                                    CoverCard(entry, Modifier.fillMaxWidth(), onClick = { nav.detail(entry.day.id) },
-                                        hold = { shortcuts = entry.day.id },
-                                        share = { nav.push("share/${entry.day.id}") })
+                            Crossfade(covers to kind, animationSpec = tween(225), label = "切换封面") { (deck, category) ->
+                                if (deck.isNotEmpty()) {
+                                    HomeCoverPager(deck) { shortcuts = it }
                                 } else {
                                     val art = category?.defaultCover ?: Cover.SEA
                                     Box(Modifier.fillMaxWidth().aspectRatio(COVER_ASPECT).clip(coverShape).pressable("添加日子", action = create)) {
@@ -108,6 +108,12 @@ import java.time.YearMonth
                                 }
                                 if (rows.isEmpty()) item("empty") {
                                     when {
+                                        covers.size > 1 -> Group {
+                                            ActionRow(R.drawable.ic_house, "管理首页封面", "左右滑动可切换") { nav.push("covers") }
+                                            Rule()
+                                            ActionRow(R.drawable.ic_circle_plus, "再记一个${kind?.label ?: "日子"}",
+                                                tint = colors.primary, action = create)
+                                        }
                                         filter == 0 && top != null -> EmptyView("再记一个日子", "生日、旅行，或是第一次相遇", Sticker.BOAT,
                                             "添加日子", create)
                                         top != null && kind != null -> Group {
@@ -160,6 +166,7 @@ import java.time.YearMonth
                 nav.togglePin(day)
                 scope.launch { scroll.animateScrollToItem(0) }
             }
+            if (day.pinned) ActionRow(R.drawable.ic_house, "管理首页封面") { shortcuts = null; nav.push("covers") }
             ActionRow(R.drawable.ic_panels_top_left, "添加到桌面") { open("widgets") }
             ActionRow(R.drawable.ic_share_2, "分享日子") { open("share") }
         }

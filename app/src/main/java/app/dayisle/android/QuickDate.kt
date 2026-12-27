@@ -5,7 +5,7 @@ import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
 
 /** A local, opt-in shortcut. A suggestion never changes a date until explicitly tapped. */
-data class QuickDate(val title: String, val date: LocalDate) {
+data class QuickDate(val title: String, val date: LocalDate, val monthDayOnly: Boolean = false) {
     companion object {
         private val absolute = Regex("""(?:(\d{4})[年./-])?(\d{1,2})月(\d{1,2})[日号]""")
         private val numeric = Regex("""(\d{4})[./-](\d{1,2})[./-](\d{1,2})(?!\d)""")
@@ -26,7 +26,7 @@ data class QuickDate(val title: String, val date: LocalDate) {
                     val day = d.toInt()
                     if (y.isNotEmpty()) LocalDate.of(y.toInt(), month, day)
                     else {
-                        if (kind == Kind.BIRTHDAY) return null
+                        if (kind == Kind.BIRTHDAY) return QuickDate(title, birthdayReference(false, month, day), true)
                         val step = if (kind == Kind.ANNIVERSARY) -1 else 1
                         (0..8).firstNotNullOfOrNull { n ->
                             try { LocalDate.of(today.year + step * n, month, day) }

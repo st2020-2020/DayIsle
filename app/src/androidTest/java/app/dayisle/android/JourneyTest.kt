@@ -37,6 +37,7 @@ class JourneyTest {
 
     @After fun cleanup() {
         repo.load().days.filter { it.title.startsWith(testTitle) }.forEach { repo.delete(it.id) }
+        repo.load().removed.filter { it.day.title.startsWith(testTitle) }.forEach { repo.delete(it.day.id) }
         repo.preferences(Preferences())
     }
 
@@ -291,12 +292,12 @@ class JourneyTest {
         text("提前 2 天").performClick()
         val preview = "下次提醒  ${date.minusDays(2).longDate()}  09:00"
         text(preview).performScrollTo().assertIsDisplayed()
-        text("确定  09:00").performScrollTo().performClick()
+        text("确定  09:00").assertIsDisplayed().performClick()
         awaitText("提前 2 天  09:00")
         text("提醒").performScrollTo().performClick()
         awaitText("提醒时间")
         text("不提醒").performScrollTo().performClick()
-        text("确定").performScrollTo().performClick()
+        text("确定").assertIsDisplayed().performClick()
         text("保存").performClick()
         awaitText("日子详情")
         assertFalse(repo.load().days.single { it.title == testTitle }.hasReminder)

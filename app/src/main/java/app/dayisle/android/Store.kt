@@ -43,8 +43,14 @@ data class Preferences(
     val monday: Boolean = true
 )
 
-data class Library(val days: List<Day>, val prefs: Preferences) {
-    val visible get() = days.filter { !it.archived && (prefs.holidays || !it.preset) }
+data class RemovedDay(val day: Day, val removedAt: Long) {
+    val expiresAt get() = removedAt + 30L * 86_400_000
+    fun remaining(now: Long) = ((expiresAt - now + 86_399_999) / 86_400_000).toInt().coerceIn(0, 30)
+}
+
+data class Library(val days: List<Day>, val prefs: Preferences, val removed: List<RemovedDay> = emptyList()) {
+    val nextExpiry = removed.minOfOrNull { it.expiresAt } ?: Long.MAX_VALUE
+    val visible = days.filter { !it.archived && (prefs.holidays || !it.preset) }
     fun front(today: LocalDate) = featured(visibleCounts(days, today, prefs.order, prefs.holidays))
     operator fun get(id: String?): Day? = days.find { it.id == id }
 }
@@ -68,6 +74,9 @@ object Codec {
         }
         put("note", d.note)
         put("advance", d.advance)
+        if (d.otherAdvances.isNotEmpty()) put("otherAdvances", JSONArray(d.otherAdvances.sorted()))
+        if (d.monthDayOnly) put("monthDayOnly", true)
+        if (d.coverOrder != 0) put("coverOrder", d.coverOrder)
         put("minute", d.minute)
         put("pinned", d.pinned)
         put("archived", d.archived)
@@ -82,23 +91,30 @@ object Codec {
         sticker = Sticker.valueOf(o.getString("sticker")), cover = Cover.valueOf(o.getString("cover")),
         photo = if (o.isNull("photo")) null else o.getString("photo"), note = o.getString("note"),
         advance = o.getInt("advance"), minute = o.getInt("minute"),
+        otherAdvances = if (!o.has("otherAdvances")) emptySet() else o.getJSONArray("otherAdvances").let { array ->
+            require(array.length() <= offsets.size - 2)
+            List(array.length()) { array.getInt(it) }.toSet().also { require(it.size == array.length()) }
+        },
+        monthDayOnly = o.has("monthDayOnly") && o.getBoolean("monthDayOnly"),
+        coverOrder = if (o.has("coverOrder")) o.getInt("coverOrder") else 0,
         pinned = o.getBoolean("pinned"), archived = o.getBoolean("archived"),
         preset = o.getBoolean("preset"), created = o.getLong("created"),
         frame = PhotoFrame(o.optDouble("zoom", 1.0).toFloat(),
             o.optDouble("focusX", .5).toFloat(), o.optDouble("focusY", .5).toFloat())
     )
 
-    fun backup(days: List<Day>) = JSONObject().put("dayisle", 1)
+    fun backup(days: List<Day>) = JSONObject().put("dayisle", 2)
         .put("days", JSONArray().apply { days.forEach { put(encode(it)) } }).toString()
 
     fun restore(text: String): List<Day> {
         val root = JSONObject(text)
-        require(root.getInt("dayisle") == 1)
+        val version = root.getInt("dayisle")
+        require(version in 1..2)
         val days = root.getJSONArray("days")
         require(days.length() <= MAX_ENTRIES)
         val restored = List(days.length()) { decode(days.getJSONObject(it)).validate() }
         require(restored.distinctBy { it.id }.size == restored.size)
-        require(restored.count { it.pinned } <= 1)
+        if (version == 1) require(restored.count { it.pinned } <= 1)
         return restored
     }
 }
@@ -113,10 +129,10 @@ private class DayDb(ctx: Context) : SQLiteOpenHelper(ctx, "island.db", null, 1) 
     }
 }
 
-private fun SQLiteDatabase.write(day: Day) {
+private fun SQLiteDatabase.write(day: Day, removedAt: Long? = null) {
     val data = ContentValues().apply {
         put("id", day.id)
-        put("data", Codec.encode(day.validate()).toString())
+        put("data", Codec.encode(day.validate()).put("removedAt", removedAt).toString())
     }
     check(insertWithOnConflict("days", null, data, SQLiteDatabase.CONFLICT_REPLACE) != -1L)
 }
@@ -139,14 +155,34 @@ class Store(private val ctx: IsleApp) {
         settings.getBoolean("holidays", true), settings.getBoolean("monday", true)
     )
 
-    @Synchronized fun load(): Library = library.value ?: reload()
-    private fun reload(): Library {
-        val items = buildList {
-            db.readableDatabase.rawQuery("SELECT data FROM days ORDER BY rowid DESC", null).use { cursor ->
-                while (cursor.moveToNext()) add(Codec.decode(JSONObject(cursor.getString(0))))
+    @Synchronized fun load(): Library {
+        val now = System.currentTimeMillis()
+        return library.value?.takeIf { now < it.nextExpiry } ?: reload(now)
+    }
+
+    // The extra field lives only in the private SQLite envelope. Export, search,
+    // app links, reminders and widgets can never enumerate removed records.
+    private fun reload(now: Long = System.currentTimeMillis()): Library {
+        val active = mutableListOf<Day>()
+        val removed = mutableListOf<RemovedDay>()
+        val expired = mutableListOf<Day>()
+        db.readableDatabase.rawQuery("SELECT data FROM days ORDER BY rowid DESC", null).use { cursor ->
+            while (cursor.moveToNext()) {
+                val obj = JSONObject(cursor.getString(0))
+                val day = Codec.decode(obj)
+                if (obj.has("removedAt")) {
+                    val entry = RemovedDay(day, obj.getLong("removedAt"))
+                    if (entry.expiresAt <= now) expired.add(day) else removed.add(entry)
+                } else active.add(day)
             }
         }
-        return Library(items, prefs()).also { library.value = it }
+        if (expired.isNotEmpty()) db.writableDatabase.atomic {
+            expired.forEach { delete("days", "id=?", arrayOf(it.id)) }
+        }
+        val result = Library(active, prefs(), removed.sortedByDescending { it.removedAt })
+        library.value = result
+        expired.mapNotNull { it.photo }.distinct().forEach { discardIfUnused(it) }
+        return result
     }
 
     private fun changed() {
@@ -167,25 +203,88 @@ class Store(private val ctx: IsleApp) {
         changed()
     }
 
-    @Synchronized fun save(day: Day) {
+    @Synchronized fun save(day: Day, first: Boolean = false) {
         val old = load()
+        check(old.removed.none { it.day.id == day.id })
+        val before = old[day.id]
+        val pin = day.pinned && !day.archived
+        val promote = pin && (first || before?.pinned != true)
         db.writableDatabase.atomic {
-            if (day.pinned) old.days.filter { it.pinned && it.id != day.id }.forEach { write(it.copy(pinned = false)) }
-            write(day)
+            if (promote) old.days.filter { it.pinned && it.id != day.id }.sortedBy { it.coverOrder }
+                .forEachIndexed { index, other ->
+                    if (other.coverOrder != index + 1) write(other.copy(coverOrder = index + 1))
+                }
+            write(day.copy(pinned = pin, coverOrder = if (promote || !pin) 0 else before?.coverOrder ?: 0))
         }
         changed()
-        old[day.id]?.photo?.let { discardIfUnused(it) }
+        if (before?.hasReminder == true && (day.archived || !day.hasReminder)) cancelNotice(day.id)
+        before?.photo?.takeIf { it != day.photo }?.let { discardIfUnused(it) }
+    }
+
+    @Synchronized fun reorderCovers(ids: List<String>) {
+        val data = load()
+        val visible = data.visible.filter { it.pinned }.associateBy { it.id }
+        // Refuse a stale order after a pin change. Hidden holidays keep their relative order.
+        if (visible.size != ids.size || visible.keys != ids.toSet()) return
+        val hidden = data.days.filter { it.pinned && it.id !in visible }.sortedBy { it.coverOrder }
+        val ordered = ids.map { visible.getValue(it) } + hidden
+        db.writableDatabase.atomic {
+            ordered.forEachIndexed { index, day ->
+                if (day.coverOrder != index) write(day.copy(coverOrder = index))
+            }
+        }
+        changed()
+    }
+
+    @Synchronized fun changeReminders(id: String, offsets: Set<Int>, minute: Int, annual: Boolean = false) {
+        val day = checkNotNull(load()[id])
+        require(!annual || day.kind == Kind.ANNIVERSARY)
+        val updated = day.withReminders(offsets, minute)
+        save(if (annual && offsets.isNotEmpty()) updated.copy(cycle = Cycle.YEARLY) else updated)
+    }
+
+    private fun cancelNotice(id: String) {
+        // A notification service failure must not turn an already committed edit into a failed save.
+        runCatching { ctx.getSystemService(android.app.NotificationManager::class.java).cancel(id, 1) }
+    }
+
+    @Synchronized fun moveToTrash(id: String, now: Long = System.currentTimeMillis()) {
+        val day = load()[id] ?: return
+        db.writableDatabase.write(day, now)
+        changed()
+        cancelNotice(id)
+    }
+
+    @Synchronized fun restoreDay(id: String): Boolean {
+        val old = load()
+        val removed = old.removed.firstOrNull { it.day.id == id } ?: return false
+        // Keep the user's currently selected first cover in front on restore.
+        val last = old.days.filter { it.pinned }.maxOfOrNull { it.coverOrder }
+        val day = removed.day
+        db.writableDatabase.write(if (!day.pinned || last == null) day else
+            day.copy(coverOrder = (last.toLong() + 1).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()))
+        changed()
+        return true
+    }
+
+    @Synchronized fun purgeRemoved(id: String): Boolean {
+        if (load().removed.none { it.day.id == id }) return false
+        delete(id)
+        return true
     }
 
     @Synchronized fun delete(id: String) {
-        val old = load()[id] ?: return
+        val data = load()
+        val old = data[id] ?: data.removed.firstOrNull { it.day.id == id }?.day ?: return
         db.writableDatabase.delete("days", "id=?", arrayOf(id))
         changed()
+        cancelNotice(id)
         old.photo?.let { discardIfUnused(it) }
     }
 
     @Synchronized fun discardIfUnused(photo: String) {
-        if (load().days.none { it.photo == photo }) ctx.photoFile(photo).delete()
+        val data = load()
+        if (data.days.none { it.photo == photo } && data.removed.none { it.day.photo == photo }) ctx.photoFile(photo).delete()
     }
 
     @Synchronized fun exportTo(uri: Uri) {
@@ -211,13 +310,22 @@ class Store(private val ctx: IsleApp) {
     @Synchronized fun importFrom(uri: Uri): Int {
         val old = load()
         val existing = old.days.associateBy { it.id }
+        val removedIds = old.removed.mapTo(hashSetOf()) { it.day.id }
         val photos = mutableMapOf<String, String>()
         var committed = false
         try {
             val additions = ZipInputStream(BufferedInputStream(checkNotNull(ctx.contentResolver.openInputStream(uri)))).use { zip ->
                 require(zip.nextEntry?.name == "days.json")
                 val fresh = Codec.restore(zip.limited(MAX_METADATA).toString(Charsets.UTF_8))
-                    .filter { existing[it.id] == null || (existing[it.id]!!.preset && !it.preset) }
+                    .filter { candidate ->
+                        if (candidate.id in removedIds) return@filter false
+                        val local = existing[candidate.id] ?: return@filter true
+                        // A fresh install already has the built-in holidays. Bring back the
+                        // user's settings for them without overwriting a local customisation.
+                        local.preset && (!candidate.preset ||
+                            (!local.pinned && !local.archived && !local.hasReminder &&
+                                (candidate.pinned || candidate.archived || candidate.hasReminder)))
+                    }
                 val needed = fresh.mapNotNull { it.photo }.toSet()
                 var budget = MAX_PHOTO_TOTAL
                 var entries = 0
@@ -239,8 +347,12 @@ class Store(private val ctx: IsleApp) {
                     photos[key] = ctx.storePhoto { it.write(bytes) }
                 }
                 require(photos.keys == needed)
-                val canPin = old.days.none { it.pinned }
-                fresh.map { it.copy(photo = it.photo?.let(photos::get), pinned = it.pinned && canPin) }
+                val last = old.days.filter { it.pinned }.maxOfOrNull { it.coverOrder }
+                val ranks = fresh.filter { it.pinned }.sortedBy { it.coverOrder }.mapIndexed { index, day ->
+                    day.id to if (last == null) index else
+                        (last.toLong() + 1 + index).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+                }.toMap()
+                fresh.map { it.copy(photo = it.photo?.let(photos::get), coverOrder = ranks[it.id] ?: 0) }
             }
             db.writableDatabase.atomic { additions.forEach { write(it) } }
             committed = true

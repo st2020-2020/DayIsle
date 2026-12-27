@@ -57,10 +57,8 @@ private fun Kind.style() = when (this) {
         mutableStateOf(if (source?.preset == true) {
             source.copy(date = source.next(today) ?: source.date, preset = false, created = System.currentTimeMillis())
         } else if (milestone != null && chosen != null) {
-            val n = milestone.count(chosen).number
-            val suffix = if (milestone.inclusive) "第 ${n} 天" else "满 ${n} 天"
-            val name = milestone.title.take(32).trimEnd { it.isHighSurrogate() }
-            Day(date = chosen, title = "$name · $suffix", cover = milestone.cover, sticker = Sticker.FLAG)
+            Day(date = chosen, title = milestone.markTitle(chosen), cover = milestone.cover,
+                photo = milestone.photo, frame = milestone.frame, sticker = Sticker.FLAG)
         } else source ?: Day(date = chosen ?: if (kind == Kind.COUNTDOWN) today.plusDays(1) else today,
             kind = kind, sticker = icon, cover = art, pinned = lib.visible.none { !it.preset || it.pinned },
             cycle = if (kind == Kind.COUNTDOWN) Cycle.ONCE else Cycle.YEARLY))
@@ -112,7 +110,8 @@ private fun Kind.style() = when (this) {
             return
         }
         val oldReminder = source != null && source.hasReminder && item.date == source.date &&
-            item.cycle == source.cycle && item.advance == source.advance && item.minute == source.minute
+            item.cycle == source.cycle && item.reminderOffsets == source.reminderOffsets && item.minute == source.minute &&
+            item.lunar == source.lunar && item.monthDayOnly == source.monthDayOnly
         if (item.hasReminder && !item.archived && !oldReminder && item.nextAlarm(ZonedDateTime.now()) == null) {
             error = "这次提醒时间已过，请调整日期或选择不提醒"
             nav.message(error)
@@ -160,8 +159,12 @@ private fun Kind.style() = when (this) {
                                 cover = if (draft.cover == previous.second) art else draft.cover,
                                 cycle = if (next == Kind.COUNTDOWN) Cycle.ONCE else Cycle.YEARLY,
                                 inclusive = next == Kind.ANNIVERSARY && draft.inclusive,
-                                date = if (source == null && draft.date == initial.date && chosen == null && next != Kind.COUNTDOWN)
-                                    today else draft.date)
+                                monthDayOnly = false,
+                                date = when {
+                                    draft.monthDayOnly -> if (next == Kind.ANNIVERSARY) today else draft.next(today) ?: today
+                                    source == null && draft.date == initial.date && chosen == null && next != Kind.COUNTDOWN -> today
+                                    else -> draft.date
+                                })
                         }
                     }
                 }
@@ -197,13 +200,14 @@ private fun Kind.style() = when (this) {
                         .fillMaxWidth().clip(RoundedCornerShape(15.dp)).background(colors.primaryContainer)
                         .clickable {
                             focus.clearFocus()
-                            draft = draft.copy(title = hint.title, date = hint.date)
+                            draft = draft.copy(title = hint.title, date = hint.date, monthDayOnly = hint.monthDayOnly)
                             error = ""
                         }.heightIn(min = 50.dp).padding(horizontal = 13.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         Glyph(R.drawable.ic_calendar_check, 19.dp, colors.onPrimaryContainer)
                         Spacer(Modifier.width(8.dp))
-                        Text("使用 ${hint.date.longDate()}", Modifier.weight(1f), color = colors.onPrimaryContainer, fontSize = 14.sp)
+                        val label = if (hint.monthDayOnly) "每年" + hint.date.shortDate() else hint.date.longDate()
+                        Text("使用 $label", Modifier.weight(1f), color = colors.onPrimaryContainer, fontSize = 14.sp)
                         Glyph(R.drawable.ic_chevron_right, 16.dp, colors.onPrimaryContainer)
                     }
                 }
@@ -211,8 +215,17 @@ private fun Kind.style() = when (this) {
             Spacer(Modifier.height(15.dp))
             Group {
                 val lunarDate = if (!draft.lunar) null else LunarDates.of(draft.date)
-                val display = if (lunarDate == null) draft.date.longDate() else "农历 ${lunarDate.year}年${lunarDate.text}"
-                ActionRow(R.drawable.ic_calendar_days, if (draft.kind == Kind.BIRTHDAY) "出生日期" else "日期", display) { show("date") }
+                val display = when {
+                    draft.monthDayOnly -> "每年" + draft.birthdayMonthDay
+                    lunarDate == null -> draft.date.longDate()
+                    else -> "农历 ${lunarDate.year}年${lunarDate.text}"
+                }
+                val dateLabel = when {
+                    draft.monthDayOnly -> "生日日期"
+                    draft.kind == Kind.BIRTHDAY -> "出生日期"
+                    else -> "日期"
+                }
+                ActionRow(R.drawable.ic_calendar_days, dateLabel, display) { show("date") }
                 Rule()
                 if (draft.kind == Kind.ANNIVERSARY) {
                     ActionRow(R.drawable.ic_repeat_2, "每年纪念", checked = draft.cycle == Cycle.YEARLY) {
@@ -239,6 +252,9 @@ private fun Kind.style() = when (this) {
                 Spacer(Modifier.height(15.dp))
                 Group {
                     ActionRow(R.drawable.ic_pin, "设为首页封面", checked = draft.pinned) { draft = draft.copy(pinned = !draft.pinned) }
+                }
+                if (draft.pinned && source?.pinned != true && lib.visible.any { it.pinned }) {
+                    Caption("保存后排在首张，左右滑动可看其他封面。", Modifier.padding(top = 8.dp, start = 4.dp))
                 }
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -312,11 +328,12 @@ private fun Kind.style() = when (this) {
             draft = draft.copy(frame = frame)
             close()
         }
-        "date" -> ChooseDate(draft.date, draft.lunar, close) { date, lunar ->
-            draft = draft.copy(date = date, lunar = lunar,
+        "date" -> ChooseDate(draft.date, draft.lunar, close,
+            if (draft.kind == Kind.BIRTHDAY) draft.monthDayOnly else null) { date, lunar, only ->
+            draft = draft.copy(date = date, lunar = lunar, monthDayOnly = only,
                 cycle = if (lunar && draft.cycle in listOf(Cycle.WEEKLY, Cycle.MONTHLY)) Cycle.ONCE else draft.cycle)
         }
-        "reminder" -> ChooseReminder(draft, close) { advance, minute -> draft = draft.copy(advance = advance, minute = minute) }
+        "reminder" -> ChooseReminder(draft, close) { days, minute -> draft = draft.withReminders(days, minute) }
         "cycle" -> ChoiceSheet("重复方式",
             if (draft.lunar) listOf(Cycle.ONCE, Cycle.YEARLY) else Cycle.entries,
             draft.cycle, { if (draft.lunar && it == Cycle.YEARLY) "每年农历" else it.label }, close) {

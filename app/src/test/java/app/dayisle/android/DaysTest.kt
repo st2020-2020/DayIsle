@@ -163,6 +163,6 @@ class DaysTest {
             assertThrows(IllegalArgumentException::class.java) { Codec.restore(Codec.backup(listOf(it))) }
         }
         assertThrows(IllegalArgumentException::class.java) { Codec.restore(Codec.backup(listOf(base, base))) }
-        assertThrows(IllegalArgumentException::class.java) { Codec.restore("""{"dayisle":2,"days":[]}""") }
+        assertThrows(IllegalArgumentException::class.java) { Codec.restore("""{"dayisle":3,"days":[]}""") }
     }
 }

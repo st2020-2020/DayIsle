@@ -87,6 +87,7 @@ private val dark = darkColorScheme(
 val colors: ColorScheme @Composable get() = MaterialTheme.colorScheme
 val edge: Dp @Composable get() = if (LocalSmall.current) 14.dp else 20.dp
 val LocalSmall = staticCompositionLocalOf { false }
+val LocalShort = staticCompositionLocalOf { false }
 
 @Composable fun IsleTheme(appearance: Appearance, content: @Composable () -> Unit) {
     val night = when (appearance) {
@@ -210,14 +211,21 @@ val LocalSmall = staticCompositionLocalOf { false }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Sheet(title: String, onClose: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+@Composable fun Sheet(title: String, onClose: () -> Unit, footer: (@Composable () -> Unit)? = null,
+                      content: @Composable ColumnScope.() -> Unit) {
     ModalBottomSheet(onDismissRequest = onClose, containerColor = colors.surface,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         dragHandle = { BottomSheetDefaults.DragHandle(color = colors.outlineVariant) },
         shape = RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+        val body = if (footer == null) Modifier else Modifier.weight(1f, fill = false)
+        Column(body.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)
+            .padding(bottom = if (footer == null) 24.dp else 0.dp)) {
             Text(title, fontSize = 19.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 12.dp))
             content()
+        }
+        if (footer != null) {
+            Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp,
+                bottom = if (LocalShort.current) 12.dp else 24.dp)) { footer() }
         }
     }
 }
