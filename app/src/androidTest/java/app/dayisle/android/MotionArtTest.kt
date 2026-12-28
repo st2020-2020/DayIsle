@@ -1,0 +1,153 @@
+package app.dayisle.android
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.media.MediaMetadataRetriever
+import androidx.core.graphics.createBitmap
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.filters.LargeTest
+import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.time.LocalDate
+import kotlin.math.abs
+
+@RunWith(AndroidJUnit4::class)
+class MotionArtTest {
+    private val app get() = InstrumentationRegistry.getInstrumentation().targetContext
+    private val date = LocalDate.of(2026, 12, 27)
+    private val example = Day(title = "去看鲸", date = date.plusDays(12), cover = Cover.WHALE, sticker = Sticker.BOAT)
+
+    @Test fun eachSceneComesToRestAndItsMotionIsRepeatable() {
+        val frame = createBitmap(700, 448)
+        val first = createBitmap(700, 448)
+        val clear = createBitmap(700, 448)
+        val painter = ScenePainter()
+        fun draw(bitmap: Bitmap, cover: Cover?, time: Float) {
+            bitmap.eraseColor(Color.TRANSPARENT)
+            val canvas = Canvas(bitmap)
+            painter.draw(canvas, 700f, 448f, cover, time)
+            assertEquals(1, canvas.saveCount)
+        }
+        for (cover in Cover.entries) {
+            draw(frame, cover, 0f)
+            assertTrue(frame.sameAs(clear))
+            draw(first, cover, .34f)
+            assertFalse(cover.name, first.sameAs(clear))
+            draw(frame, cover, .67f)
+            assertFalse(cover.name, frame.sameAs(first))
+            draw(frame, cover, .34f)
+            assertTrue(cover.name, frame.sameAs(first))
+            draw(frame, cover, 1f)
+            assertTrue(frame.sameAs(clear))
+        }
+        draw(frame, null, .4f)
+        assertTrue(frame.sameAs(clear))
+        first.recycle()
+        frame.recycle()
+        clear.recycle()
+    }
+
+    @Test fun movingPostcardExcludesNotesAndRendersLongNames() = runBlocking {
+        val frame = createBitmap(540, 720)
+        val other = createBitmap(540, 720)
+        suspend fun render(target: Bitmap, d: Day, time: Float) {
+            MotionCard.create(app, d.count(date), date).draw(Canvas(target), 540f, 720f, time)
+        }
+        render(frame, example, 0f)
+        render(other, example, 1f)
+        assertTrue("The thumbnail must be the complete final card", frame.sameAs(other))
+        render(frame, example, .51f)
+        render(other, example.copy(note = "这段备注不能分享"), .51f)
+        assertTrue(frame.sameAs(other))
+        render(other, example.copy(title = "纪念".repeat(TITLE_LENGTH / 2)), .51f)
+        assertFalse(frame.sameAs(other))
+        render(other, example.copy(date = date), .51f)
+        assertFalse(frame.sameAs(other))
+        frame.recycle()
+        other.recycle()
+    }
+
+    @Test fun coverCacheUsesTheArtworkRatherThanTitleAndHandlesEviction() = runBlocking {
+        val cache = app.artworkCache
+        cache.clear()
+        val art = checkNotNull(cache.load(example))
+        assertTrue(art.width >= 1080)
+        Postcard.render(app, example.count(date), date).recycle()
+        assertFalse("A shared postcard must not recycle the visible cover", art.isRecycled)
+        assertSame(art, cache.load(example.copy(title = "新标题")))
+        cache.clear()
+        assertNull(cache.peek(example))
+        assertFalse(art.isRecycled)
+    }
+
+    @LargeTest
+    @Test fun movieHasVideoOnlyWithAnEvenTimelineAndTheSameColorsAsItsPreview() = runBlocking {
+        val file = File.createTempFile("dayisle-film-test", ".mp4", app.cacheDir)
+        try {
+            var progress = 0f
+            CardMovie.write(app, example, date, file) { progress = it }
+            assertEquals(1f, progress, .0001f)
+            val extractor = MediaExtractor()
+            try {
+                extractor.setDataSource(file.path)
+                assertEquals(1, extractor.trackCount)
+                val format = extractor.getTrackFormat(0)
+                assertEquals("video/avc", format.getString(MediaFormat.KEY_MIME))
+                val w = format.getInteger(MediaFormat.KEY_WIDTH)
+                val h = format.getInteger(MediaFormat.KEY_HEIGHT)
+                val expected = CardMovie.profiles.first { it.width == w && it.height == h &&
+                    it.fps == format.getInteger(MediaFormat.KEY_FRAME_RATE) }
+                extractor.selectTrack(0)
+                var n = 0
+                while (extractor.sampleTime >= 0) {
+                    assertTrue("timestamp $n", abs(extractor.sampleTime - expected.ptsNs(n) / 1000) <= 100)
+                    n++
+                    if (!extractor.advance()) break
+                }
+                assertEquals(expected.frames, n)
+            } finally { extractor.release() }
+            val check = MediaMetadataRetriever()
+            try {
+                check.setDataSource(file.path)
+                val ms = check.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong()
+                assertTrue(ms in 4960L..5040L)
+                val sample = checkNotNull(check.getFrameAtTime(2_000_000, MediaMetadataRetriever.OPTION_CLOSEST))
+                val reference = createBitmap(270, 360)
+                MotionCard.create(app, example.count(date), date).draw(Canvas(reference), 270f, 360f, .4f)
+                val mini = Bitmap.createScaledBitmap(sample, 270, 360, true)
+                var error = 0L
+                for (y in 0 until 360) for (x in 0 until 270) {
+                    val a = reference.getPixel(x, y)
+                    val b = mini.getPixel(x, y)
+                    error += abs(Color.red(a) - Color.red(b)) + abs(Color.green(a) - Color.green(b)) +
+                        abs(Color.blue(a) - Color.blue(b))
+                }
+                val mean = error.toDouble() / (270 * 360 * 3)
+                assertTrue("Mean preview deviation $mean", mean < 13.0)
+                mini.recycle()
+                reference.recycle()
+                sample.recycle()
+            } finally { check.release() }
+        } finally { file.delete() }
+    }
+
+    @Test fun cancellingAnEncodeRemovesTheIncompleteMovie() = runBlocking {
+        val target = File.createTempFile("dayisle-cancel", ".mp4", app.cacheDir)
+        try {
+            CardMovie.write(app, example, date, target) {
+                if (it > 0) throw CancellationException("Stop")
+            }
+            fail("Encoder ignored cancellation")
+        } catch (_: CancellationException) {
+            assertFalse(target.exists())
+        } finally { target.delete() }
+    }
+}

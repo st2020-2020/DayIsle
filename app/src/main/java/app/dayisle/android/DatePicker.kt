@@ -27,14 +27,18 @@ import java.time.YearMonth
 import kotlin.math.abs
 
 @Composable fun Segments(values: List<String>, selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
-    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant).padding(4.dp)) {
-        values.forEachIndexed { i, text ->
-            val active = i == selected
-            Box(Modifier.weight(1f).heightIn(min = 42.dp).clip(RoundedCornerShape(13.dp))
-                .background(if (active) colors.surface else androidx.compose.ui.graphics.Color.Transparent)
-                .selectable(active, role = Role.Tab) { onSelect(i) }, contentAlignment = Alignment.Center) {
-                Text(text, color = if (active) colors.primary else colors.onSurfaceVariant,
-                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, fontSize = 15.sp)
+    Box(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant).padding(4.dp)) {
+        SlidingSelection(selected, values.size)
+        Row(Modifier.fillMaxWidth()) {
+            values.forEachIndexed { i, text ->
+                val active = i == selected
+                val tint by androidx.compose.animation.animateColorAsState(
+                    if (active) colors.primary else colors.onSurfaceVariant,
+                    androidx.compose.animation.core.tween(LocalMotion.current.duration(175)), label = "选项颜色")
+                Box(Modifier.weight(1f).heightIn(min = 42.dp).clip(RoundedCornerShape(13.dp))
+                    .selectable(active, role = Role.Tab) { onSelect(i) }, contentAlignment = Alignment.Center) {
+                    Text(text, color = tint, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, fontSize = 15.sp)
+                }
             }
         }
     }

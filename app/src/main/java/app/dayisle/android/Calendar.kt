@@ -1,5 +1,8 @@
 package app.dayisle.android
 
+import androidx.compose.animation.*
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -15,7 +18,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
@@ -33,6 +38,7 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
     val nav = LocalNav.current
     val today = LocalToday.current
     val library = LocalLibrary.current
+    val motion = LocalMotion.current
     val all = remember(library) { library.visible }
     var picker by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -46,7 +52,10 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
     val monday = library.prefs.monday
     fun step(direction: Int) {
         val to = pager.currentPage + direction
-        if (to in 0 until pager.pageCount) scope.launch { pager.animateScrollToPage(to) }
+        if (to in 0 until pager.pageCount) scope.launch {
+            if (motion.scenes) pager.animateScrollToPage(to, animationSpec = tween(335, easing = Settle))
+            else pager.scrollToPage(to)
+        }
     }
     fun jump(date: LocalDate) {
         scope.launch {
@@ -71,7 +80,7 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
                         GlyphButton(R.drawable.ic_chevron_left, "上个月") { step(-1) }
                         Row(Modifier.weight(1f).clip(CircleShape).clickable { picker = true }.heightIn(min = 48.dp),
                             horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                            Text("${month.year}年${month.monthValue}月", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                            MonthLabel(month, motion)
                             Spacer(Modifier.width(4.dp))
                             Glyph(R.drawable.ic_chevron_down, 16.dp, colors.onSurfaceVariant)
                         }
@@ -84,7 +93,10 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
                             }
                         }
                     }
-                    HorizontalPager(pager, Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) { page ->
+                    // Let a fourth, fifth or sixth week move the agenda without a sudden jump.
+                    val resize = if (motion.scenes) Modifier.animateContentSize(tween(245, easing = Glide)) else Modifier
+                    HorizontalPager(pager, Modifier.fillMaxWidth().then(resize)
+                        .motionFrames(motion.scenes && pager.isScrollInProgress), verticalAlignment = Alignment.Top) { page ->
                         val m = monthAt(page)
                         val markers = remember(all, m, today) { entries(all, m, today).groupBy { it.target } }
                         val leading = (m.atDay(1).dayOfWeek.value - if (monday) 1 else 0) % 7
@@ -129,13 +141,34 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
     if (picker) ChooseDate(active ?: month.atDay(1), false, { picker = false }) { date, _, _ -> jump(date) }
 }
 
+@Composable private fun MonthLabel(month: YearMonth, motion: MotionStyle) {
+    AnimatedContent(month, modifier = Modifier.clipToBounds(), contentAlignment = Alignment.Center,
+        transitionSpec = {
+            val direction = if (targetState > initialState) 1 else -1
+            when (motion) {
+                MotionStyle.LIVE -> (fadeIn(tween(154, 38)) +
+                    slideInVertically(tween(243, easing = Glide)) { direction * it / 2 })
+                    .togetherWith(fadeOut(tween(106)) + slideOutVertically(tween(154)) { -direction * it / 3 })
+                MotionStyle.GENTLE -> fadeIn(tween(134)) togetherWith fadeOut(tween(104))
+                MotionStyle.STILL -> EnterTransition.None togetherWith ExitTransition.None
+            }.using(null)
+        }, label = "翻月") { date ->
+        Text("${date.year}年${date.monthValue}月", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+    }
+}
+
 @Composable private fun DayCell(date: LocalDate, today: Boolean, chosen: Boolean, events: List<Count>,
                                  modifier: Modifier, tap: () -> Unit) {
     val moon = remember(date) { LunarDates.of(date) }
     val subtitle = if (moon.day == 1) monthName(moon.month) else lunarDay(moon.day)
     val ink = when { chosen -> Color.White; today -> colors.primary; else -> colors.onSurface }
     val background = when { chosen -> Blue; today -> colors.primaryContainer; else -> Color.Transparent }
-    Column(modifier.padding(1.dp).clip(RoundedCornerShape(14.dp)).background(background)
+    val emphasis = if (chosen && LocalMotion.current.scenes) {
+        val stretch = remember(date) { Animatable(.84f) }
+        LaunchedEffect(date) { stretch.animateTo(1f, tween(228, easing = Glide)) }
+        Modifier.graphicsLayer { scaleX = stretch.value; scaleY = scaleX }
+    } else Modifier
+    Column(modifier.padding(1.dp).then(emphasis).clip(RoundedCornerShape(14.dp)).background(background)
         .semantics { contentDescription = "${date.longDate()}，农历${moon.text}，${events.size} 个日子" }
         .selectable(chosen, onClick = tap).height(53.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center) {

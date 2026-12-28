@@ -2,9 +2,20 @@
 
 日屿是一款原生 Android 纪念日应用。记下生日、旅行和相遇的日子，在首页、日历和桌面上查看还有几天，或已经一起走过多久。应用不需要账号，不申请网络权限。个人日子、备注和封面照片都保存在本机。
 
-版本为 1.1.0，versionCode 为 3，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+版本为 1.2.0，versionCode 为 4，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
 
-![日屿 1.1.0 首页、纪念日与提醒日程的 Android 实际界面](art/dayisle-1.1.jpg)
+![日屿 1.2.0 动态日签示例，樱花、鲸与月、午睡](art/dayisle-1.2.webp)
+
+## 1.2.0 更新
+
+- **25 张插画有了各自的动效**　春日的花瓣飘向湖面，鲸鱼上方有流星划过，猫咪头顶的“Z”慢慢飘散。打开封面后播放一小段，随后画面静止。点详情页右上角的星光可重播。使用自己的照片时不叠加插画动效。
+- **首页、详情与日历**　左右拖动封面时，画面、指示点和顶部的颜色随滑动变化。点开日子，封面移动到详情页。切换日历再回来，仍停在刚才那一张。翻月时，周数变化会平滑调整下方列表的位置。
+- **三种动效风格**　在“设置 → 动效”选择“灵动”“轻柔”或“静止”。可以滑动预览全部插画，不会改动个人记录。系统关闭动画时使用静止模式，开启省电时自动把灵动降为轻柔。桌面小组件保持静态。
+- **动态日签**　点“分享日子 → 动态日签”，可播放、暂停、拖动进度条和重播。支持保存或分享一段 5 秒、3∶4 的无声 H.264 MP4。程序按编码器能力依次尝试 1080 × 1440（60 帧/秒）、720 × 960（60 帧/秒）及 720 × 960（30 帧/秒）。预览与导出使用同一份绘制代码。制作过程在本机完成，个人备注不会进入画面。原有明信片和横版 PNG 仍可使用。
+
+动图由应用使用示例日子导出的三段视频并排制作。应用内动画会适应屏幕刷新率，保存的 MP4 使用独立的时间轴。
+
+![日屿首页、纪念日与提醒日程的 Android 实际界面](art/dayisle-1.1.jpg)
 
 ## 1.1.0 更新
 
@@ -29,7 +40,7 @@
 - 首页长按封面或列表日子，可以编辑、固定、添加到桌面或分享。新固定的日子排在首张。未指定封面时优先显示离今天最近的个人记录。
 - 日历支持左右翻月、点年月快速跳转，点选某天后再点加号会带入这一天。设置可切换周一和周日开头。
 - 支持公历 1901 年 1 月 1 日至 2100 年 12 月 31 日。每月或每年重复按原日期计算，短月取月末，下一期有对应日期时回到原日。农历按年重复，缺闰月时取同名普通月，小月取月末。
-- 选择相册照片后可拖动、缩放调整位置。明信片和横版图片都不会带出备注。用户主动选择的封面照片会出现在分享图和相应风景组件中。
+- 选择相册照片后可拖动、缩放调整位置。三种分享样式都不会带出备注。用户主动选择的封面照片会出现在分享图、动态日签和相应风景组件中。
 
 ## 桌面组件
 
@@ -52,7 +63,7 @@
 
 - 支持当天和提前 1、2、3、7、14、30 天，同一日子的多个提醒共用一个手机本地时刻。同一日子多条规则落在同一个时刻会合并。首次启用时可按系统提示授权，也可在“设置 → 系统通知”检查。提醒由系统的非精确闹钟调度，休眠、后台限制、强制停止或通知权限都会影响送达。归档后提醒暂停。
 - 备份通过系统文档选择器导出到用户选定位置。ZIP 第一项为 `days.json`，其后为 JPEG 封面副本。备份未加密，包含备注，不含最近删除的日子及其独占的照片。换机或卸载前先导出。卸载时本机私有目录会被系统删除。
-- 本版可读 1.0.x 的第 1 版备份和 1.1.0 的第 2 版备份。新导出的第 2 版备份不支持导入旧版应用。导入按 ID 合并缺失记录，保留本机已有个人记录，跳过最近删除中的记录。备份不迁移系统权限、桌面布局和应用显示偏好。上限为 20,000 条记录、32 MiB 元数据、单张照片 4 MiB、封面文件共 512 MiB。导入失败不会提交部分记录。
+- 本版可读 1.0.x 的第 1 版备份和 1.1.0 起使用的第 2 版备份。新导出的第 2 版备份不支持导入 1.0.x。导入按 ID 合并缺失记录，保留本机已有个人记录，跳过最近删除中的记录。备份不迁移系统权限、桌面布局和应用显示偏好。上限为 20,000 条记录、32 MiB 元数据、单张照片 4 MiB、封面文件共 512 MiB。导入失败不会提交部分记录。
 
 ## 构建
 
@@ -66,6 +77,12 @@
 调试包使用 `.debug` 后缀，可与正式包共存。输出位于 `app/build/outputs/apk` 和 `app/build/outputs/bundle`。正式构建启用 R8 和资源压缩。私有签名文件不随源码包提供。若要给现有用户分发兼容更新，请在原项目中保留原签名并递增 versionCode。自行创建的新密钥不能覆盖安装现有签名的 APK。
 
 构建时，根目录可放置本地的 `signing.properties`。四个配置项分别为 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`。缺少此文件时 Gradle 生成未签名发布产物。私钥和口令不能提交到仓库或打入公开下载包。
+
+## 动效与性能
+
+灵动模式下，正在移动的封面、日历和动态日签会在支持的系统上向 [Compose 请求高刷新率](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#preferredFrameRate(androidx.compose.ui.FrameRateCategory))，由系统决定实际帧率。插画按时间推进，离开前台暂停，结束后停止绘制动画层。封面原图在后台解码，按内存预算缓存。
+
+`app/src/main/baseline-prof.txt` 收录启动、翻页、详情、日历、编辑与分享等路径。使用 Android 16 专用模拟器和关闭代码压缩的非调试包，按 [Android Baseline Profile 采集步骤](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure) 单独采集启动，并对两次日常操作取交集，保留日屿及农历换算代码。正式构建会开启 R8，打包时可用 `profgen dumpProfile` 配合本次生成的 `mapping.txt` 核对优化规则。
 
 ## 复现验证
 
@@ -86,13 +103,16 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 | `MainActivity.kt`、`Design.kt` | 导航、界面状态、主题和通用组件 |
 | `Home.kt`、`Calendar.kt`、`Editor.kt`、`DatePicker.kt`、`Detail.kt`、`Library.kt` | 主要页面 |
 | `HomeCovers.kt`、`CoverOrder.kt` | 首页滑动、管理和拖动排序 |
+| `Motion.kt`、`MotionStyle.kt`、`MotionSettings.kt` | 动效偏好、系统状态和插画预览 |
+| `CoverMotion.kt`、`ScenePainter.kt`、`ArtworkCache.kt` | 封面过渡、插画动效、后台解码与缓存 |
 | `Milestones.kt`、`MilestonePanel.kt` | 纪念日与生日的天数计算、周年和独立倒数 |
 | `Reminders.kt`、`ReminderPage.kt` | 多次提醒的时间计算和提醒日程 |
 | `SystemLinks.kt`、`WidgetStudio.kt`、`WidgetArt.kt` | 通知、桌面组件配置和渲染 |
 | `WidgetAdd.kt`、`WidgetPlacement.kt` | 系统添加状态和手动添加时的一次性配置 |
 | `CoverCatalog.kt`、`CoverGallery.kt` | 封面索引、预览和分组选择 |
-| `Banner.kt`、`Share.kt` | 绘制风景卡片、明信片和导出 PNG |
+| `Banner.kt`、`Share.kt` | 风景卡片、明信片、分享与保存 |
+| `MotionCard.kt`、`MovieControls.kt`、`CardMovie.kt`、`MovieSurface.kt` | 动态日签绘制、播放控制、离线视频编码 |
 | `app/src/test`、`app/src/androidTest` | 本地单元测试和 Android 设备测试 |
 | `art`、`app/src/main/assets/licenses` | 图稿与来源说明、第三方许可文本 |
 
-源文件位于 `app/src/main/java/app/dayisle/android`。更多说明见 [美术与字体](art/README.md)。农历边界采用 [lunar-java](https://github.com/6tail/lunar-java) 的月份数据。桌面交互和闹钟调度参考 [AppWidgetManager](https://developer.android.com/reference/android/appwidget/AppWidgetManager)、[组件尺寸适配](https://developer.android.com/develop/ui/views/appwidgets/layouts)和 [Android 闹钟文档](https://developer.android.com/develop/background-work/services/alarms)。
+源文件位于 `app/src/main/java/app/dayisle/android`。更多说明见 [美术与字体](art/README.md)。农历边界采用 [lunar-java](https://github.com/6tail/lunar-java) 的月份数据。桌面交互和闹钟调度参考 [AppWidgetManager](https://developer.android.com/reference/android/appwidget/AppWidgetManager)、[组件尺寸适配](https://developer.android.com/develop/ui/views/appwidgets/layouts)和 [Android 闹钟文档](https://developer.android.com/develop/background-work/services/alarms)。动画和导出实现参考 [Compose 共享元素转场](https://developer.android.com/develop/ui/compose/animation/shared-elements)及 [MediaCodec](https://developer.android.com/reference/android/media/MediaCodec)。

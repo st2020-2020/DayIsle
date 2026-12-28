@@ -127,6 +127,8 @@ fun Navigator.notificationSettings() {
             Group {
                 ActionRow(R.drawable.ic_palette, "外观", prefs.appearance.label) { panel = "appearance" }
                 Rule()
+                ActionRow(R.drawable.ic_sparkles, "动效", prefs.motion.title) { nav.push("motion") }
+                Rule()
                 ActionRow(R.drawable.ic_calendar_days, "每周开始于", if (prefs.monday) "周一" else "周日") { panel = "week" }
                 Rule()
                 ActionRow(R.drawable.ic_gift, "显示内置节日", checked = prefs.holidays) {

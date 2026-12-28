@@ -43,10 +43,11 @@ val Count.coverTitleSize: Float get() {
     val length = (heading + suffix).sumOf { if (it.code < 128) 0.57 else 1.0 }.toFloat().coerceAtLeast(1f)
     return ((COVER_WIDTH * coverTitleWidth / length) - .55f).coerceIn(14f, 18f)
 }
-val Count.coverNumberSize: Float get() = when {
-    isToday -> min(43f, coverTitleWidth * COVER_WIDTH / 4f)
-    number >= 10000 -> 48f
-    number >= 1000 -> 59f
+val Count.coverNumberSize: Float get() = numberSizeFor(number)
+internal fun Count.numberSizeFor(value: Int): Float = when {
+    value == 0 -> min(43f, coverTitleWidth * COVER_WIDTH / 4f)
+    value >= 10000 -> 48f
+    value >= 1000 -> 59f
     else -> 74f
 }
 

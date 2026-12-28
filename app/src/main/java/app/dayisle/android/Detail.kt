@@ -29,6 +29,11 @@ fun Navigator.togglePin(day: Day) {
     val close = { menu = "" }
     fun edit() = nav.push("edit/${day.id}")
     fun pin() = nav.togglePin(day)
+    val style = LocalMotion.current
+    var replay by remember { mutableIntStateOf(0) }
+    val tone = androidx.compose.animation.animateColorAsState(
+        (if (day.photo == null) day.cover else Cover.WINTER).reflection,
+        androidx.compose.animation.core.tween(style.duration(390)), label = "详情映色")
     val date = count.target
     val lunar = LunarDates.of(date)
     val hint = when {
@@ -41,6 +46,7 @@ fun Navigator.togglePin(day: Day) {
         }
         else -> day.kind.label
     }
+    CoverLight(tone)
     Column(Modifier.fillMaxSize()) {
         Bar("日子详情", nav::pop) {
             TextButton(onClick = { edit() }, contentPadding = PaddingValues(0.dp), modifier = Modifier.width(50.dp)) {
@@ -49,7 +55,8 @@ fun Navigator.togglePin(day: Day) {
             GlyphButton(R.drawable.ic_ellipsis, "更多操作") { menu = "more" }
         }
         Column(Modifier.verticalScroll(rememberScrollState()).weight(1f).padding(horizontal = edge).padding(bottom = 26.dp)) {
-            CoverCard(count, Modifier.fillMaxWidth())
+            CoverCard(count, Modifier.fillMaxWidth(), linked = true, scene = true, replay = replay,
+                onReplay = if (style.scenes && day.photo == null) ({ replay++ }) else null)
             if (day.kind == Kind.ANNIVERSARY && !day.archived && day.date <= today) MilestonePanel(day)
             else Spacer(Modifier.height(16.dp))
             Group {

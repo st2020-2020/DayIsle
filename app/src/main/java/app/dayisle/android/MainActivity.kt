@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.animation.ExperimentalSharedTransitionApi::class)
+
 package app.dayisle.android
 
 import android.app.Activity
@@ -9,7 +11,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.*
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -95,6 +96,20 @@ val LocalLibrary = compositionLocalOf<Library> { error("尚未加载") }
 val LocalToday = compositionLocalOf { LocalDate.now() }
 val LocalNotifications = compositionLocalOf { true }
 
+@Composable private fun ScreenStack(stack: List<String>, content: @Composable (List<String>) -> Unit) {
+    val motion = LocalMotion.current
+    SharedTransitionLayout(Modifier.fillMaxSize()) {
+        val space = this
+        AnimatedContent(stack, Modifier.fillMaxSize(), contentKey = { it.last() },
+            transitionSpec = { screenMotion(motion) }, label = "切换页面") { target ->
+            val link = remember(space, this) { CoverTravel(space, this) }
+            CompositionLocalProvider(LocalCoverTravel provides link) {
+                Box(Modifier.fillMaxSize().background(colors.background)) { content(target) }
+            }
+        }
+    }
+}
+
 @Composable private fun Island(activity: MainActivity, pending: String?, consumed: () -> Unit) {
     val store = activity.repository
     val scope = rememberCoroutineScope()
@@ -155,7 +170,7 @@ val LocalNotifications = compositionLocalOf { true }
         }
     }
     val data = library
-    IsleTheme(data?.prefs?.appearance ?: Appearance.AUTO) {
+    IsleTheme(data?.prefs?.appearance ?: Appearance.AUTO, data?.prefs?.motion ?: MotionStyle.LIVE) {
         val view = LocalView.current
         val isLight = colors.background.luminance() > .5f
         SideEffect {
@@ -181,12 +196,7 @@ val LocalNotifications = compositionLocalOf { true }
                 CompositionLocalProvider(LocalNav provides nav, LocalLibrary provides data, LocalToday provides today,
                     LocalNotifications provides enabled, LocalSmall provides (maxWidth < 370.dp),
                     LocalShort provides (maxHeight < 710.dp)) {
-                    AnimatedContent(stack, Modifier.fillMaxSize(), contentKey = { it.last() }, transitionSpec = {
-                        val forward = targetState.size > initialState.size
-                        val offset = if (forward) 1 else -1
-                        (fadeIn(tween(175, 45)) + slideInHorizontally(tween(245)) { it / 9 * offset })
-                            .togetherWith(fadeOut(tween(120)) + slideOutHorizontally(tween(180)) { -it / 14 * offset })
-                    }, label = "切换页面") { target ->
+                    ScreenStack(stack) { target ->
                         val key = target.last()
                         val path = key.split("/")
                         val day = data[path.getOrNull(1)]
@@ -199,6 +209,7 @@ val LocalNotifications = compositionLocalOf { true }
                                     when (path.first()) {
                                         "main" -> Home()
                                         "settings" -> Settings()
+                                        "motion" -> MotionSettings()
                                         "widgets" -> WidgetStudio(WidgetSpec(WidgetStyle.SCENE, dayId = day?.id), nav::pop)
                                         "archive" -> Archive()
                                         "trash" -> RecentlyDeleted()
@@ -255,7 +266,7 @@ class WidgetSetup : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) { repository.load() }
         setContent {
             val data by repository.library.collectAsStateWithLifecycle()
-            IsleTheme(data?.prefs?.appearance ?: Appearance.AUTO) {
+            IsleTheme(data?.prefs?.appearance ?: Appearance.AUTO, data?.prefs?.motion ?: MotionStyle.LIVE) {
                 val view = LocalView.current
                 val light = colors.background.luminance() > .5f
                 SideEffect {

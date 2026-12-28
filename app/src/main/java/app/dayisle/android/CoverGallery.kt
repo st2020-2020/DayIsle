@@ -104,8 +104,8 @@ import androidx.compose.ui.unit.sp
 }
 
 @Composable private fun GalleryPreview(count: Count, modifier: Modifier) {
-    Crossfade(count, modifier.aspectRatio(COVER_ASPECT), animationSpec = tween(165), label = "切换图片") { current ->
-        CoverCard(current, Modifier.fillMaxWidth())
+    Crossfade(count, modifier.aspectRatio(COVER_ASPECT), animationSpec = tween(LocalMotion.current.duration(208)), label = "切换图片") { current ->
+        CoverCard(current, Modifier.fillMaxWidth(), scene = true)
     }
 }
 

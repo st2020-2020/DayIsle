@@ -13,6 +13,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -26,44 +29,67 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 /** Swiping is transient. Only an explicit change of the first card affects linked widgets. */
-@Composable internal fun HomeCoverPager(covers: List<Count>, hold: (String) -> Unit) {
+@Composable internal fun HomeCoverPager(covers: List<Count>, visible: Boolean, focus: (Day) -> Unit, hold: (String) -> Unit) {
     val nav = LocalNav.current
-    val card: @Composable (Count) -> Unit = { entry ->
+    val motion = LocalMotion.current
+    val card: @Composable (Count, Boolean, (() -> Float)?) -> Unit = { entry, active, offset ->
         val id = entry.day.id
         CoverCard(entry, Modifier.fillMaxWidth(), onClick = { nav.detail(id) },
-            hold = { hold(id) }, share = { nav.push("share/$id") })
+            hold = { hold(id) }, share = { nav.push("share/$id") }, offset = offset,
+            linked = active && visible, scene = active && visible)
     }
     if (covers.size == 1) {
-        card(covers.first())
+        val day = covers.first().day
+        LaunchedEffect(day, visible) { if (visible) focus(day) }
+        card(covers.first(), true, null)
         return
     }
     key(covers.first().day.id) {
         val pager = rememberPagerState { covers.size }
+        val total = covers.size
+        val current = pager.currentPage.coerceIn(0, total - 1)
+        val settled = pager.settledPage.coerceIn(0, total - 1)
+        val day = covers[current].day
+        LaunchedEffect(day, visible) { if (visible) focus(day) }
         Box(Modifier.fillMaxWidth()) {
-            HorizontalPager(pager, pageSpacing = 9.dp, key = { covers[it].day.id },
-                modifier = Modifier.fillMaxWidth().semantics {
+            HorizontalPager(pager, pageSpacing = 6.dp, key = { covers[it].day.id }, beyondViewportPageCount = 1,
+                modifier = Modifier.fillMaxWidth().motionFrames(motion.scenes && pager.isScrollInProgress).semantics {
                     contentDescription = "首页封面，左右滑动切换"
                 }) { page ->
-                Box(Modifier.fillMaxWidth().graphicsLayer {
-                    val delta = abs(pager.currentPage - page + pager.currentPageOffsetFraction).coerceAtMost(1f)
-                    scaleY = 1f - .055f * delta
-                }) { card(covers[page]) }
+                val offset = remember(page, pager) {
+                    { (pager.currentPage - page) + pager.currentPageOffsetFraction }
+                }
+                val semantics = if (page == current) Modifier else Modifier.clearAndSetSemantics { }
+                Box(semantics.fillMaxWidth().graphicsLayer {
+                    if (motion.scenes) {
+                        val delta = abs(offset()).coerceAtMost(1f)
+                        scaleX = 1f - .032f * delta
+                        scaleY = scaleX
+                    }
+                }) { card(covers[page], settled == page, offset) }
             }
-            val total = covers.size
-            val current = pager.currentPage.coerceAtMost(total - 1)
             Box(Modifier.align(Alignment.BottomCenter).clip(CircleShape)
                 .semantics { contentDescription = "管理首页封面"; stateDescription = "第 ${current + 1} 张，共 $total 张" }
                 .clickable(role = Role.Button) { nav.push("covers") }
                 .height(46.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                Row(Modifier.clip(CircleShape).background(Color(0x7809182C)).padding(horizontal = 9.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Box(Modifier.clip(CircleShape).background(Color(0x7609182C)).padding(horizontal = 8.dp, vertical = 6.dp)) {
                     if (total > 7) {
                         Text("${current + 1} / $total", color = Color.White, fontSize = artworkSp(12f),
                             fontWeight = FontWeight.SemiBold, lineHeight = artworkSp(14f))
-                    } else repeat(total) { n ->
-                        val strength = (1f - abs(pager.currentPage - n + pager.currentPageOffsetFraction)).coerceIn(0f, 1f)
-                        Box(Modifier.size((5 + 9 * strength).dp, 5.dp)
-                            .background(Color.White.copy(alpha = .57f + .43f * strength), CircleShape))
+                    } else {
+                        // Read the gesture in the draw phase. Dot changes must never remeasure the pager.
+                        Canvas(Modifier.size((total * 12).dp, 5.dp)) {
+                            val x = if (motion.scenes) pager.currentPage + pager.currentPageOffsetFraction else current.toFloat()
+                            val step = size.width / total
+                            val h = size.height
+                            repeat(total) { n ->
+                                drawCircle(Color.White.copy(alpha = .55f), h / 2, Offset(step * (n + .5f), h / 2))
+                            }
+                            val progress = x - kotlin.math.floor(x)
+                            val half = step * (.5f + .8f * progress * (1f - progress))
+                            drawRoundRect(Color.White, Offset(step * (x + .5f) - half, 0f),
+                                Size(2 * half, h), CornerRadius(h / 2))
+                        }
                     }
                 }
             }
@@ -80,6 +106,7 @@ import kotlin.math.abs
     val others = remember(visible) { visible.filterNot { it.pinned } }
     val first = remember(data, today) { data.front(today) }
     val scroll = rememberLazyListState()
+    val moves = LocalMotion.current.moves
     val order = remember(scroll, pinned) {
         CoverOrder(scroll, pinned) { ids -> nav.update({ nav.store.reorderCovers(ids) }) }
     }
@@ -87,7 +114,7 @@ import kotlin.math.abs
     var adding by rememberSaveable { mutableStateOf(false) }
     fun promote(day: Day) {
         nav.update({ nav.store.save(day.copy(pinned = true), first = true) }) {
-            scope.launch { scroll.animateScrollToItem(0) }
+            scope.launch { if (moves) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
             nav.message("已设为首张封面")
         }
     }
@@ -121,7 +148,7 @@ import kotlin.math.abs
                 }
             }
             itemsIndexed(order.cards, key = { _, item -> item.id }) { index, day ->
-                val motion = if (order.dragging == day.id) Modifier else Modifier.animateItem()
+                val motion = if (!moves || order.dragging == day.id) Modifier else Modifier.animateItem()
                 val row = with(order) { motion.coverRow(index, day.id) }
                 Row(row.fillMaxWidth().clip(cardShape).background(colors.surface)
                     .heightIn(min = 84.dp).padding(start = 12.dp, end = 2.dp, top = 9.dp, bottom = 9.dp),

@@ -1,6 +1,5 @@
 package app.dayisle.android
 
-import android.graphics.BitmapFactory
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -19,15 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -37,8 +33,6 @@ import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 val Sticker.art: Int get() = when (this) {
     Sticker.GULL -> R.drawable.sticker_gull
@@ -89,14 +83,14 @@ val edge: Dp @Composable get() = if (LocalSmall.current) 14.dp else 20.dp
 val LocalSmall = staticCompositionLocalOf { false }
 val LocalShort = staticCompositionLocalOf { false }
 
-@Composable fun IsleTheme(appearance: Appearance, content: @Composable () -> Unit) {
+@Composable fun IsleTheme(appearance: Appearance, motion: MotionStyle = MotionStyle.LIVE, content: @Composable () -> Unit) {
     val night = when (appearance) {
         Appearance.DARK -> true
         Appearance.LIGHT -> false
         Appearance.AUTO -> isSystemInDarkTheme()
     }
     MaterialTheme(colorScheme = if (night) dark else light) {
-        CompositionLocalProvider(LocalContentColor provides colors.onSurface) { content() }
+        MotionProvider(motion) { CompositionLocalProvider(LocalContentColor provides colors.onSurface, content = content) }
     }
 }
 
@@ -119,7 +113,8 @@ val LocalShort = staticCompositionLocalOf { false }
 @Composable fun Modifier.pressable(label: String? = null, hold: (() -> Unit)? = null, action: () -> Unit): Modifier {
     val source = remember { MutableInteractionSource() }
     val down by source.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (down) .976f else 1f, spring(stiffness = 690f), label = "轻按")
+    val scale by animateFloatAsState(if (down && LocalMotion.current.scenes) .976f else 1f,
+        spring(dampingRatio = .84f, stiffness = 905f), label = "轻按")
     return graphicsLayer { scaleX = scale; scaleY = scale }
         .combinedClickable(interactionSource = source, indication = ripple(), role = Role.Button, onClickLabel = label,
             onLongClick = hold, onLongClickLabel = if (hold != null) "快捷操作" else null, onClick = action)
@@ -256,17 +251,8 @@ val LocalShort = staticCompositionLocalOf { false }
 }
 
 @Composable fun PhotoOrArt(day: Day, modifier: Modifier, stretch: Boolean = true, adjust: ((PhotoFrame) -> Unit)? = null) {
-    val ctx = LocalContext.current
-    val photo = day.photo
-    val bitmap by key(photo) {
-        produceState<ImageBitmap?>(null) {
-            value = if (photo == null) null else withContext(Dispatchers.IO) {
-                BitmapFactory.decodeFile(ctx.photoFile(photo).path)?.asImageBitmap()
-            }
-        }
-    }
-    val image = bitmap
-    if (image != null) {
+    val image = rememberArtwork(day)
+    if (day.photo != null && image != null) {
         val paint = remember { android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG) }
         val current by rememberUpdatedState(day.frame)
         val action by rememberUpdatedState(adjust)
@@ -281,12 +267,18 @@ val LocalShort = staticCompositionLocalOf { false }
         }
         Box(modifier.then(gestures).clip(androidx.compose.ui.graphics.RectangleShape)) {
             Canvas(Modifier.fillMaxSize()) {
-                drawIntoCanvas { it.nativeCanvas.drawFramedPhoto(image.asAndroidBitmap(), day.frame, size.width, size.height, paint) }
+                drawIntoCanvas { it.nativeCanvas.drawFramedPhoto(image, day.frame, size.width, size.height, paint) }
             }
             Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xC9040D1A), Color(0x64061326), Color(0x25030D20)))))
         }
     } else {
-        Image(painterResource(day.cover.art), null, modifier, contentScale = if (stretch) ContentScale.FillBounds else ContentScale.Crop)
-        if (photo != null) Box(modifier.background(Color.Black.copy(alpha = .4f)))
+        val fit = if (stretch) ContentScale.FillBounds else ContentScale.Crop
+        if (image != null) {
+            Image(remember(image) { image.asImageBitmap() }, null, modifier, contentScale = fit)
+        } else if (day.photo != null) {
+            Box(modifier.background(Color(0xFF293B56)))
+        } else {
+            Image(painterResource(day.cover.thumb), null, modifier, contentScale = fit)
+        }
     }
 }

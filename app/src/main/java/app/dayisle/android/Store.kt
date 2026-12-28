@@ -32,6 +32,12 @@ class BackupTooLarge : IOException()
 class IsleApp : Application() {
     val store by lazy { Store(this) }
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    internal val artwork by lazy { ArtworkCache(this) }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= TRIM_MEMORY_UI_HIDDEN) artwork.clear()
+    }
 }
 
 val Context.repository get() = (applicationContext as IsleApp).store
@@ -40,7 +46,8 @@ data class Preferences(
     val order: Ordering = Ordering.NEAREST,
     val appearance: Appearance = Appearance.AUTO,
     val holidays: Boolean = true,
-    val monday: Boolean = true
+    val monday: Boolean = true,
+    val motion: MotionStyle = MotionStyle.LIVE
 )
 
 data class RemovedDay(val day: Day, val removedAt: Long) {
@@ -152,7 +159,8 @@ class Store(private val ctx: IsleApp) {
     fun prefs() = Preferences(
         Ordering.valueOf(settings.getString("order", Ordering.NEAREST.name)!!),
         Appearance.valueOf(settings.getString("appearance", Appearance.AUTO.name)!!),
-        settings.getBoolean("holidays", true), settings.getBoolean("monday", true)
+        settings.getBoolean("holidays", true), settings.getBoolean("monday", true),
+        MotionStyle.entries.firstOrNull { it.name == settings.getString("motion", null) } ?: MotionStyle.LIVE
     )
 
     @Synchronized fun load(): Library {
@@ -199,6 +207,7 @@ class Store(private val ctx: IsleApp) {
             putString("appearance", new.appearance.name)
             putBoolean("holidays", new.holidays)
             putBoolean("monday", new.monday)
+            putString("motion", new.motion.name)
         }
         changed()
     }
@@ -284,7 +293,10 @@ class Store(private val ctx: IsleApp) {
 
     @Synchronized fun discardIfUnused(photo: String) {
         val data = load()
-        if (data.days.none { it.photo == photo } && data.removed.none { it.day.photo == photo }) ctx.photoFile(photo).delete()
+        if (data.days.none { it.photo == photo } && data.removed.none { it.day.photo == photo }) {
+            ctx.photoFile(photo).delete()
+            ctx.artwork.removePhoto(photo)
+        }
     }
 
     @Synchronized fun exportTo(uri: Uri) {
