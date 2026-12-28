@@ -26,7 +26,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.*
 import java.time.LocalDate
 
@@ -117,11 +116,11 @@ val LocalNotifications = compositionLocalOf { true }
     val snackbar = remember { SnackbarHostState() }
     val nav = remember { Navigator(activity, scope, snackbar, history) }
     var deferredDay by rememberSaveable { mutableStateOf<String?>(null) }
-    var today by remember { mutableStateOf(LocalDate.now()) }
     var enabled by remember { mutableStateOf(activity.notificationsEnabled()) }
     val library by store.library.collectAsStateWithLifecycle()
     var failed by remember { mutableStateOf(false) }
     val app = activity.applicationContext as IsleApp
+    val today by app.dayClock.today.collectAsStateWithLifecycle()
     fun load() {
         failed = false
         scope.launch {
@@ -130,17 +129,9 @@ val LocalNotifications = compositionLocalOf { true }
             catch (_: Exception) { failed = true }
         }
     }
-    LaunchedEffect(Unit) {
-        load()
-        activity.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            while (isActive) {
-                today = LocalDate.now()
-                delay(15000)
-            }
-        }
-    }
+    LaunchedEffect(Unit) { load() }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        today = LocalDate.now()
+        app.dayClock.sync()
         enabled = activity.notificationsEnabled()
         app.scope.launch {
             runCatching { Alerts.schedule(activity.applicationContext) }
@@ -266,6 +257,11 @@ class WidgetSetup : ComponentActivity() {
         lifecycleScope.launch(Dispatchers.IO) { repository.load() }
         setContent {
             val data by repository.library.collectAsStateWithLifecycle()
+            val app = application as IsleApp
+            val today by app.dayClock.today.collectAsStateWithLifecycle()
+            LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+                if (app.dayClock.sync()) app.refreshWidgets()
+            }
             IsleTheme(data?.prefs?.appearance ?: Appearance.AUTO, data?.prefs?.motion ?: MotionStyle.LIVE) {
                 val view = LocalView.current
                 val light = colors.background.luminance() > .5f
@@ -278,7 +274,8 @@ class WidgetSetup : ComponentActivity() {
                 BoxWithConstraints(Modifier.fillMaxSize().background(colors.background).safeDrawingPadding(),
                     contentAlignment = Alignment.TopCenter) {
                     data?.let { db ->
-                        CompositionLocalProvider(LocalLibrary provides db, LocalSmall provides (maxWidth < 370.dp)) {
+                        CompositionLocalProvider(LocalLibrary provides db, LocalToday provides today,
+                            LocalSmall provides (maxWidth < 370.dp)) {
                             Box(Modifier.widthIn(max = 600.dp).fillMaxSize()) {
                                 WidgetStudio(initial, { finish() }, ::choose)
                             }

@@ -317,8 +317,11 @@ import java.time.YearMonth
                     fontSize = artworkSp(typeScale * titleSize), lineHeight = artworkSp(typeScale * 25f), maxLines = 1)
             }
             val number = if (count.isToday) 0 else count.number
-            if (scene || linked) {
-                AnimatedContent(number, modifier = Modifier.clipToBounds(),
+            if ((scene || linked) && motion.moves) {
+                AnimatedContent(number, modifier = Modifier.fillMaxWidth().clipToBounds(),
+                    // Only change the entire line for “就是今天” or a change
+                    // in digit count. Other live changes keep the unit still.
+                    contentKey = { if (motion.scenes && it > 0) -it.toString().length else it },
                     transitionSpec = {
                         val direction = if (targetState < initialState) -1 else 1
                         when (motion) {
@@ -328,7 +331,7 @@ import java.time.YearMonth
                             MotionStyle.STILL -> EnterTransition.None togetherWith ExitTransition.None
                         }.using(null)
                     }, label = "天数变化") { value ->
-                    CoverNumber(value, typeScale, count.numberSizeFor(value), ink)
+                    key(day.id) { CoverNumber(value, typeScale, count.numberSizeFor(value), ink, motion.scenes) }
                 }
             } else CoverNumber(number, typeScale, count.coverNumberSize, ink)
             Text(count.dateLine, color = ink.copy(alpha = .88f), fontWeight = FontWeight.Medium,
@@ -349,16 +352,20 @@ import java.time.YearMonth
     }
 }
 
-@Composable private fun CoverNumber(value: Int, typeScale: Float, numberSize: Float, ink: Color) {
+@Composable private fun CoverNumber(value: Int, typeScale: Float, numberSize: Float, ink: Color, roll: Boolean = false) {
     val size = typeScale * numberSize
     Row(Modifier.height((typeScale * 83).dp), verticalAlignment = Alignment.CenterVertically) {
         if (value == 0) {
             Text("就是今天", color = ink, fontSize = artworkSp(size), fontWeight = FontWeight.Bold)
         } else {
-            Text(value.toString(), Modifier.alignByBaseline().offset(x = (-2).dp), fontSize = artworkSp(size), color = ink,
-                fontWeight = FontWeight.SemiBold, fontFamily = digits, letterSpacing = artworkSp(-1.8f), maxLines = 1)
+            val layout = if (roll) remember(size, ink, LocalDensity.current) { NumberLayout() } else null
+            val turn = layout?.turnTo(value)
+            Text(value.toString(), Modifier.alignByBaseline().offset(x = (-2).dp).rollDigits(turn),
+                fontSize = artworkSp(size), color = ink, fontWeight = FontWeight.SemiBold,
+                fontFamily = digits, letterSpacing = artworkSp(-1.8f), maxLines = 1,
+                onTextLayout = if (layout != null) layout::record else null)
             Spacer(Modifier.width((typeScale * 5).dp))
-            Text("天", Modifier.alignByBaseline(), color = ink, fontSize = artworkSp(typeScale * 19f),
+            Text("天", Modifier.alignByBaseline().followDigits(turn), color = ink, fontSize = artworkSp(typeScale * 19f),
                 fontWeight = FontWeight.Medium)
         }
     }

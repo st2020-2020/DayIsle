@@ -15,7 +15,6 @@ import androidx.core.content.edit
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
@@ -42,7 +41,14 @@ private fun Context.alarm(action: String, instant: Long?) {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     when {
         instant == null -> alarms.cancel(broadcast)
-        action == MIDNIGHT -> alarms.set(AlarmManager.RTC, instant, broadcast)
+        action == MIDNIGHT -> {
+            // Keep the durable fallback non-waking. Bound long scheduling
+            // windows without widening a near-midnight alarm.
+            val window = if (Build.VERSION.SDK_INT >= 31) 600_000L else 60_000L
+            if (instant - System.currentTimeMillis() < window) {
+                alarms.set(AlarmManager.RTC, instant, broadcast)
+            } else alarms.setWindow(AlarmManager.RTC, instant, window, broadcast)
+        }
         else -> alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, instant, broadcast)
     }
 }
@@ -113,9 +119,12 @@ private fun BroadcastReceiver.dispatch(ctx: Context, task: () -> Unit) {
 
 class AlertReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
+        val changed = (ctx.applicationContext as IsleApp).dayClock.sync()
+        // The process timer sometimes wins the race with DATE_CHANGED.
+        if (intent.action == Intent.ACTION_DATE_CHANGED && !changed) return
         dispatch(ctx) {
             if (intent.action != MIDNIGHT) Alerts.schedule(ctx)
-            if (intent.action != REMINDER) DayWidget.updateAll(ctx)
+            if (intent.action != REMINDER || changed) DayWidget.updateAll(ctx)
         }
     }
 }
@@ -325,7 +334,8 @@ open class DayWidget : AppWidgetProvider() {
         @Synchronized fun updateAll(ctx: Context) {
             val manager = AppWidgetManager.getInstance(ctx)
             val landscape = ctx.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-            val today = LocalDate.now()
+            val now = ZonedDateTime.now()
+            val today = now.toLocalDate()
             var any = false
             val library by lazy { ctx.repository.load() }
             for (style in WidgetStyle.entries) {
@@ -342,10 +352,7 @@ open class DayWidget : AppWidgetProvider() {
                     }
                 }
             }
-            if (any) {
-                val next = today.plusDays(1).atStartOfDay(ZoneId.systemDefault())
-                ctx.alarm(MIDNIGHT, next.toInstant().toEpochMilli())
-            }
+            if (any) ctx.alarm(MIDNIGHT, now.nextDayMillis())
         }
     }
 }

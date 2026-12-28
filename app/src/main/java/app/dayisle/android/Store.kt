@@ -3,6 +3,8 @@ package app.dayisle.android
 import android.app.Application
 import android.content.ContentValues
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.graphics.Bitmap
@@ -11,6 +13,7 @@ import android.graphics.Matrix
 import androidx.exifinterface.media.ExifInterface
 import android.net.Uri
 import androidx.core.content.edit
+import androidx.core.content.ContextCompat
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.json.JSONArray
@@ -33,6 +36,20 @@ class IsleApp : Application() {
     val store by lazy { Store(this) }
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     internal val artwork by lazy { ArtworkCache(this) }
+    internal val dayClock = DayClock { refreshWidgets() }
+
+    override fun onCreate() {
+        super.onCreate()
+        // DATE_CHANGED isn't exempt from manifest broadcast restrictions.
+        // Use the application context for the lifetime of this process.
+        ContextCompat.registerReceiver(this, AlertReceiver(), IntentFilter(Intent.ACTION_DATE_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED)
+        dayClock.sync()
+    }
+
+    internal fun refreshWidgets() {
+        scope.launch { runCatching { DayWidget.updateAll(this@IsleApp) } }
+    }
 
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
