@@ -1,11 +1,13 @@
 package app.dayisle.android
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
+import android.provider.OpenableColumns
 import androidx.core.graphics.createBitmap
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
@@ -86,6 +88,30 @@ class MotionArtTest {
         cache.clear()
         assertNull(cache.peek(example))
         assertFalse(art.isRecycled)
+    }
+
+    @Test fun shareUsesTheSavedNameAndGrantsOnlyReadAccess() {
+        val folder = File(app.cacheDir, "cards").apply { mkdirs() }
+        val target = example.count(date).target
+        for ((extension, mime) in mapOf("mp4" to "video/mp4", "png" to "image/png")) {
+            val file = File.createTempFile("dayisle-", ".$extension", folder)
+            try {
+                file.writeText("fixture")
+                val intent = app.cardShareIntent(file, target)
+                val uri = checkNotNull(intent.clipData?.getItemAt(0)?.uri)
+                assertEquals("content", uri.scheme)
+                assertEquals(Intent.ACTION_SEND, intent.action)
+                assertEquals(mime, intent.type)
+                assertEquals(Intent.FLAG_GRANT_READ_URI_PERMISSION, intent.flags)
+                val title = "日屿-2027-01-08.$extension"
+                assertEquals(title, intent.getStringExtra(Intent.EXTRA_TITLE))
+                app.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null).use {
+                    assertTrue(checkNotNull(it).moveToFirst())
+                    assertEquals(title, it.getString(0))
+                }
+                assertEquals("fixture", app.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() })
+            } finally { file.delete() }
+        }
     }
 
     @LargeTest

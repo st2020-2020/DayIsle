@@ -125,15 +125,26 @@ private fun Context.cardFolder(): File {
     return folder
 }
 
-private fun Context.sendCard(file: File, mime: String) {
-    val content = FileProvider.getUriForFile(this, "$packageName.cards", file)
-    val intent = Intent(Intent.ACTION_SEND).apply {
+internal fun Context.cardShareIntent(file: File, target: LocalDate): Intent {
+    val mime = when (file.extension) {
+        "mp4" -> "video/mp4"
+        "png" -> "image/png"
+        else -> error("不支持的分享格式")
+    }
+    // Keep a unique internal URI for each share but show the same name as a saved copy.
+    val name = "日屿-$target.${file.extension}"
+    val content = FileProvider.getUriForFile(this, "$packageName.cards", file, name)
+    return Intent(Intent.ACTION_SEND).apply {
         type = mime
         putExtra(Intent.EXTRA_STREAM, content)
-        clipData = ClipData.newUri(contentResolver, "日屿", content)
+        putExtra(Intent.EXTRA_TITLE, name)
+        clipData = ClipData.newUri(contentResolver, name, content)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
-    startActivity(Intent.createChooser(intent, "分享日子"))
+}
+
+private fun Context.sendCard(file: File, target: LocalDate) {
+    startActivity(Intent.createChooser(cardShareIntent(file, target), "分享日子"))
 }
 
 private sealed interface CardPreview {
@@ -146,6 +157,7 @@ private sealed interface CardPreview {
     val nav = LocalNav.current
     val ctx = nav.activity
     val today = LocalToday.current
+    val targetDate = remember(day, today) { day.count(today).target }
     val scope = rememberCoroutineScope()
     var failed by remember { mutableStateOf(false) }
     var style by rememberSaveable { mutableIntStateOf(0) }
@@ -224,8 +236,8 @@ private sealed interface CardPreview {
                 }
                 if (save) {
                     pendingSave = result.name
-                    saveMovie.launch("日屿-${day.count(today).target}.mp4")
-                } else ctx.sendCard(result, "video/mp4")
+                    saveMovie.launch("日屿-$targetDate.mp4")
+                } else ctx.sendCard(result, targetDate)
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { nav.message("暂时无法生成视频，可先保存明信片") }
             finally {
@@ -243,7 +255,7 @@ private sealed interface CardPreview {
                     path.outputStream().use { check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)) }
                     path
                 }
-                ctx.sendCard(file, "image/png")
+                ctx.sendCard(file, targetDate)
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { nav.message("暂时无法分享，可以先保存到本机") }
         }
@@ -294,7 +306,7 @@ private sealed interface CardPreview {
                 Row(Modifier.fillMaxWidth().padding(horizontal = edge, vertical = if (LocalShort.current) 12.dp else 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     OutlinedButton({
-                        if (isMovie) movieAction(true) else export.launch("日屿-${day.count(today).target}.png")
+                        if (isMovie) movieAction(true) else export.launch("日屿-$targetDate.png")
                     }, Modifier.weight(1f).heightIn(min = 52.dp), shape = RoundedCornerShape(18.dp),
                         contentPadding = PaddingValues(horizontal = 6.dp), enabled = ready) {
                         Glyph(R.drawable.ic_download, 18.dp, colors.primary)
