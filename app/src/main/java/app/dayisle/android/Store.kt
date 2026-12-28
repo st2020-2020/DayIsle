@@ -37,6 +37,7 @@ class IsleApp : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     internal val artwork by lazy { ArtworkCache(this) }
     internal val dayClock = DayClock { refreshWidgets() }
+    internal val widgetPower by lazy { WidgetPower(this) }
 
     override fun onCreate() {
         super.onCreate()

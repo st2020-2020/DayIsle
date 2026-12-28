@@ -102,7 +102,7 @@ class WidgetArtTest {
             handoff.prepare(spec, intArrayOf(7, 9), now = 1000)
             assertNull(handoff.claim(11, style, 601001))
             assertEquals("SKY", prefs.getString("tone-67", null))
-            val scenic = WidgetSpec(WidgetStyle.SCENE, cover = Cover.ALPINE)
+            val scenic = WidgetSpec(WidgetStyle.SCENE, cover = Cover.ALPINE, motion = WidgetMotion.TAP)
             handoff.prepare(scenic, intArrayOf(20), now = 0, automatic = true)
             assertNull(handoff.claim(21, scenic.style, 30_001))
             handoff.prepare(scenic, intArrayOf(20), now = 10)

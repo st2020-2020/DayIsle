@@ -103,9 +103,9 @@ private val samples = listOf(Cover.SPRING, Cover.WHALE, Cover.WINTER, Cover.STRE
                                 Text(option.title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold,
                                     color = if (active) colors.primary else colors.onSurface)
                                 Caption(when (option) {
-                                    MotionStyle.LIVE -> "插画随手势移动，停下时播放短动画"
+                                    MotionStyle.LIVE -> "封面有视差，插画和风景小组件可播放短动画"
                                     MotionStyle.GENTLE -> "保留淡入淡出，关闭插画动画和视差"
-                                    MotionStyle.STILL -> "直接切换页面和封面"
+                                    MotionStyle.STILL -> "直接切换页面和封面，桌面小组件保持静止"
                                 }, Modifier.padding(top = 3.dp))
                             }
                             Spacer(Modifier.width(10.dp))

@@ -1,4 +1,7 @@
 <resources>
+    <style name="WidgetCaption">
+        <item name="android:scaleType">fitStart</item>
+    </style>
     <style name="WidgetContainer">
         <item name="android:background">@drawable/widget_surface</item>
         <item name="android:clipToOutline">true</item>

@@ -91,6 +91,26 @@ class MotionJourneyTest {
         assertEquals(old, repo.load().days)
     }
 
+    @Test fun widgetPlaybackIsLocalAndDoesNotModifyTheDayOrTheGlobalSetting() {
+        val before = repo.load()
+        tap("设置")
+        text("桌面小组件").performScrollTo().performClick()
+        text("回到桌面").assertIsSelected()
+        text("轻点星光").performScrollTo().performClick()
+        text("轻点星光").assertIsSelected()
+        waitFor(hasContentDescription("重播插画动效")).performScrollTo().performClick()
+        text("静止").performScrollTo().performClick()
+        text("静止").assertIsSelected()
+        ui.onNodeWithContentDescription("重播插画动效").assertDoesNotExist()
+        text("方卡").performScrollTo().performClick()
+        ui.onNodeWithText("桌面动效").assertDoesNotExist()
+        text("风景").performScrollTo().performClick()
+        text("静止").assertIsSelected()
+        text("回到桌面").performScrollTo().performClick()
+        waitFor(hasContentDescription("重播插画动效")).assertExists()
+        assertEquals(before, repo.load())
+    }
+
     @Test fun filmCanBeScrubbedAndDoesNotReplaceTheTwoStillFormats() {
         tap("分享日子")
         text("动态日签").performClick()

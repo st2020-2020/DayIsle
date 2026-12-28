@@ -1,4 +1,5 @@
 import java.util.Properties
+import dayisle.WidgetVectors
 
 plugins {
     id("com.android.application")
@@ -14,8 +15,8 @@ android {
         applicationId = "app.dayisle.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -49,6 +50,11 @@ android {
         }
     }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+}
+
+val widgetVectors = tasks.register<WidgetVectors>("generateWidgetVectors")
+androidComponents.onVariants { variant ->
+    variant.sources.res?.addGeneratedSourceDirectory(widgetVectors, WidgetVectors::getOutputDirectory)
 }
 
 dependencies {

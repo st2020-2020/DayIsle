@@ -2,7 +2,25 @@
 
 日屿是一款原生 Android 纪念日应用。记下生日、旅行和相遇的日子，在首页、日历和桌面上查看还有几天，或已经一起走过多久。应用不需要账号，不申请网络权限。个人日子、备注和封面照片都保存在本机。
 
-版本为 1.2.0，versionCode 为 4，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+版本为 1.3.0，versionCode 为 5，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+
+![在 Android 系统桌面轻点星光，樱花落向湖面](art/dayisle-1.3.webp)
+
+## 1.3.0 风景小组件
+
+花瓣在风里翻面，飘到湖边时水面泛起一圈涟漪。25 张内置封面各有一段短动画，换成“初雪”会下雪，“雨巷”会飘雨，“午睡”里的小猫会打呼噜。轻点卡片能打开日子，右上角的星光用来重播。上面的动图取自 Android 16 模拟器的系统桌面录屏，为演示循环显示。桌面每次只播一遍。
+
+在 **设置 → 桌面小组件** 选“风景”。已有卡片点右上角“管理”，选择卡片，调整后点“保存小组件”。同签名升级保留原来的日子和封面。每张卡可以单独设置。
+
+| 桌面动效 | 什么时候播放 |
+| --- | --- |
+| 回到桌面 | 默认选项。系统桌面重新获得窗口焦点时播放一次，也可以点星光 |
+| 轻点星光 | 只在按下并松开星光时播放，适合经常解锁、频繁切换应用的人 |
+| 静止 | 关闭动画并隐藏星光 |
+
+风景组件使用个人照片时保持静止。可以仅给组件单独换一张插画。方卡、横条、清单始终保持静止。全局“设置 → 动效”选“轻柔”或“静止”会一起暂停桌面插画，切回“灵动”会恢复每张卡原先的选择。
+
+不同桌面传递窗口焦点和按压状态的方式有差异。没有自动播放时可以试试星光。系统桌面不支持这些效果时仍能读日期、看天数和打开日子。
 
 ![日屿 1.2.0 动态日签示例，樱花、鲸与月、午睡](art/dayisle-1.2.webp)
 
@@ -11,7 +29,7 @@
 - **25 张插画有了各自的动效**　春日的花瓣飘向湖面，鲸鱼上方有流星划过，猫咪头顶的“Z”慢慢飘散。打开封面后播放一小段，随后画面静止。点详情页右上角的星光可重播。使用自己的照片时不叠加插画动效。
 - **首页、详情与日历**　左右拖动封面时，画面、指示点和顶部的颜色随滑动变化。点开日子，封面移动到详情页。切换日历再回来，仍停在刚才那一张。翻月时，周数变化会平滑调整下方列表的位置。
 - **跨过零点**　封面从 85 天变成 84 天时，十位留在原位，只有个位向下滚动。归零时换成“就是今天”。应用和桌面预览使用同一份本地日期，按当地下一天的起点更新，适应夏令时和时区切换。
-- **三种动效风格**　在“设置 → 动效”选择“灵动”“轻柔”或“静止”。可以滑动预览全部插画，不会改动个人记录。系统关闭动画时使用静止模式，开启省电时自动把灵动降为轻柔。桌面小组件保持静态。
+- **三种动效风格**　在“设置 → 动效”选择“灵动”“轻柔”或“静止”。可以滑动预览全部插画，不会改动个人记录。系统关闭动画时使用静止模式，开启省电时自动把灵动降为轻柔。
 - **动态日签**　点“分享日子 → 动态日签”，可播放、暂停、拖动进度条和重播。支持保存或分享一段 5 秒、3∶4 的无声 H.264 MP4。程序按编码器能力依次尝试 1080 × 1440（60 帧/秒）、720 × 960（60 帧/秒）及 720 × 960（30 帧/秒）。预览与导出使用同一份绘制代码。制作过程在本机完成，个人备注不会进入画面。原有明信片和横版 PNG 仍可使用。
 
 动图由应用使用示例日子导出的三段视频并排制作。应用内动画会适应屏幕刷新率，保存的 MP4 使用独立的时间轴。
@@ -83,6 +101,10 @@
 
 ## 动效与性能
 
+**桌面**　构建时由 `buildSrc` 生成 25 组原生矢量资源。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。桌面端的 [AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。在系统标准速度下，每段最长 3.6 秒，起止帧透明。动效仅覆盖右侧 60%，在文字附近淡出。重播无需启动日屿、逐帧发送图片、循环刷新组件或运行常驻服务。
+
+刷新组件时会检查系统动画与省电状态。日屿进程运行期间也监听设置变化，通过[局部更新](https://developer.android.com/develop/ui/views/appwidgets/advanced)移除或恢复动效层。若进程被冻结或回收，桌面可能暂存上一状态，下次刷新或打开日屿后同步。要始终避免自动播放，请选“轻点星光”或“静止”。
+
 灵动模式下，正在移动的封面、日历和动态日签会在支持的系统上向 [Compose 请求高刷新率](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#preferredFrameRate(androidx.compose.ui.FrameRateCategory))，由系统决定实际帧率。插画按时间推进，离开前台暂停，结束后停止绘制动画层。封面原图在后台解码，按内存预算缓存。
 
 `app/src/main/baseline-prof.txt` 收录启动、翻页、详情、日历、编辑与分享等路径。使用 Android 16 专用模拟器和关闭代码压缩的非调试包，按 [Android Baseline Profile 采集步骤](https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure) 单独采集启动，并对两次日常操作取交集，保留日屿及农历换算代码。正式构建会开启 R8，打包时可用 `profgen dumpProfile` 配合本次生成的 `mapping.txt` 核对优化规则。
@@ -99,6 +121,14 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
+在系统动画速度为 1×、省电模式关闭的模拟器上，`WidgetFramesTest` 通过屏幕像素比较验证樱花播放、文字保护、恢复静图和重播。要逐张验证全部插画并在调试包的 `cache/widget-frames` 目录保留静止和播放中各一帧，可运行以下命令。
+
+```sh
+./gradlew :app:connectedDebugAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.class=app.dayisle.android.WidgetFramesTest \
+  -Pandroid.testInstrumentationRunnerArguments.widgetGallery=true
+```
+
 | 位置 | 职责 |
 | --- | --- |
 | `Days.kt`、`QuickDate.kt`、`Birthday.kt` | 日期、重复、农历换算、只记月日和名称识别 |
@@ -113,6 +143,7 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 | `Reminders.kt`、`ReminderPage.kt` | 多次提醒的时间计算和提醒日程 |
 | `SystemLinks.kt`、`WidgetStudio.kt`、`WidgetArt.kt` | 通知、桌面组件配置和渲染 |
 | `WidgetAdd.kt`、`WidgetPlacement.kt` | 系统添加状态和手动添加时的一次性配置 |
+| `WidgetMotion.kt`、`buildSrc/src/main/java/dayisle` | 桌面动效模式、系统省电响应及构建时生成的插画轨迹 |
 | `CoverCatalog.kt`、`CoverGallery.kt` | 封面索引、预览和分组选择 |
 | `Banner.kt`、`Share.kt` | 风景卡片、明信片、分享与保存 |
 | `MotionCard.kt`、`MovieControls.kt`、`CardMovie.kt`、`MovieSurface.kt` | 动态日签绘制、播放控制、离线视频编码 |

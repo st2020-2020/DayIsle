@@ -29,6 +29,7 @@ internal class WidgetPlacement(private val prefs: SharedPreferences) {
             putString("$key-day", spec.dayId)
             putString("$key-tone", spec.tone.name)
             putString("$key-cover", spec.cover?.name)
+            putString("$key-motion", spec.motion.name)
             putStringSet("$key-existing", existing.map { it.toString() }.toSet())
         }
     }
@@ -42,6 +43,7 @@ internal class WidgetPlacement(private val prefs: SharedPreferences) {
             remove("$key-day")
             remove("$key-tone")
             remove("$key-cover")
+            remove("$key-motion")
             remove("$key-existing")
         }
     }
@@ -58,7 +60,8 @@ internal class WidgetPlacement(private val prefs: SharedPreferences) {
         if (prefs.contains("tone-$id") || prefs.contains(id.toString())) return null
         val tone = WidgetTone.entries.find { it.name == prefs.getString("$key-tone", null) } ?: WidgetTone.MILK
         val name = prefs.getString("$key-cover", null)
-        val spec = WidgetSpec(style, tone, prefs.getString("$key-day", null), Cover.entries.find { it.name == name })
+        val spec = WidgetSpec(style, tone, prefs.getString("$key-day", null), Cover.entries.find { it.name == name },
+            WidgetMotion.read(prefs.getString("$key-motion", null)))
         cancel(style)
         return spec
     }

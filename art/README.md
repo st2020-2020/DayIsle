@@ -1,6 +1,6 @@
 # 日屿美术资源
 
-25 张封面和 16 款日子贴纸均以内置 image_gen 工具生成。安装包只使用 app/src/main/res/drawable-nodpi 中的 WebP。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
+25 张封面和 16 款日子贴纸均以内置 image_gen 工具生成。安装包使用 app/src/main/res/drawable-nodpi 中的 WebP 作为静态图。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
 
 - 晴海主图为 [sea.png](sea.png)。其余四幅的原稿和提示词在 [covers](covers/prompts.md)。
 - 1.0.1 新增[光影](collection/lens/prompts.md)、[东方](collection/east/prompts.md)、[手作](collection/craft/prompts.md)、[画报](collection/print/prompts.md)，每组五幅。每个链接包含实际提示词，原稿在同一目录。光影组使用摄影风格的生成图。
@@ -9,6 +9,7 @@
 - 贴纸原稿、透明通道处理与生成提示词在 [stickers](stickers/README.md)。
 - 应用内数字采用 Outfit 的 620 字重，SIL OFL 1.1。界面符号来自 Lucide，转换为 VectorDrawable。授权文本在 app/src/main/assets/licenses。
 - 桌面小组件选择器的预览图由 WidgetArtTest 在 Android 系统内生成，再编码为 WebP。示例日期、名称不写入应用的个人记录。
+- 1.3.0 的桌面动效由 [Illustrations.java](../buildSrc/src/main/java/dayisle/Illustrations.java) 描绘花瓣、飞鸟、水波等局部物体，按 350 × 224 的设计尺寸编排运动。矢量与关键帧在构建时生成。仓库中的 [樱花小组件演示](dayisle-1.3.webp) 由 Android 模拟器系统桌面录屏裁切压缩，演示动图不打入应用。
 
 ## 晴海主图提示词
 

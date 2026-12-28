@@ -1,7 +1,8 @@
 <resources>
     <string name="app_name">日屿</string>
     <string name="widget_scene_title">日屿 · 风景</string>
-    <string name="widget_scene_description">以插画或照片为封面，查看一个日子的天数</string>
+    <string name="widget_scene_description">让插画在桌面轻轻动起来，也可以使用自己的照片</string>
+    <string name="widget_replay">重播插画动效</string>
     <string name="widget_mini_title">日屿 · 方卡</string>
     <string name="widget_mini_description">小尺寸日子卡片，突出天数和专属图标</string>
     <string name="widget_strip_title">日屿 · 横条</string>
@@ -11,6 +12,9 @@
     <color name="launch">#F5F8FC</color>
     <color name="sky">#86D4FF</color>
     <style name="WidgetContainer"/>
+    <style name="WidgetCaption">
+        <item name="android:scaleType">fitCenter</item>
+    </style>
     <style name="DayIsleTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/launch</item>
         <item name="android:windowLightStatusBar">true</item>

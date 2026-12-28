@@ -3,15 +3,18 @@ package app.dayisle.android
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Intent
+import android.graphics.drawable.AnimatedVectorDrawable
+import android.view.View
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -24,10 +27,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.*
 
 @Composable fun WidgetStudio(
@@ -40,13 +48,20 @@ import kotlinx.coroutines.*
     var chosen by rememberSaveable { mutableStateOf(initial.dayId) }
     var tone by rememberSaveable { mutableStateOf(initial.tone) }
     var cover by rememberSaveable { mutableStateOf(initial.cover) }
+    var motion by rememberSaveable { mutableStateOf(initial.motion) }
     var showCovers by rememberSaveable { mutableStateOf(false) }
     var selecting by rememberSaveable { mutableStateOf(false) }
     var managing by rememberSaveable { mutableStateOf(false) }
     var pinning by remember { mutableStateOf(false) }
     val id = if (kind == WidgetStyle.AGENDA) null else chosen
-    val spec = WidgetSpec(kind, tone, id, if (kind == WidgetStyle.SCENE) cover else null)
-    val counts = remember(spec, db, today) { spec.counts(db, today) }
+    // The still image is deliberately independent of playback preferences.
+    val paper = WidgetSpec(kind, tone, id, if (kind == WidgetStyle.SCENE) cover else null)
+    val spec = if (kind == WidgetStyle.SCENE) paper.copy(motion = motion) else paper
+    val counts = remember(paper, db, today) { paper.counts(db, today) }
+    val illustrated = counts.firstOrNull()?.day?.takeIf { kind == WidgetStyle.SCENE && it.photo == null }
+    val style = LocalMotion.current
+    val glow by animateColorAsState(illustrated?.cover?.reflection ?: Color(0xff82b7ff),
+        tween(style.duration(340)), label = "桌面底色")
     val current = if (id == null) "跟随首页封面" else db[id]?.title ?: "重新选择"
     Column(Modifier.fillMaxSize()) {
         Bar(if (configure == null) "桌面小组件" else "编辑小组件", back) {
@@ -56,8 +71,9 @@ import kotlinx.coroutines.*
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = edge).padding(bottom = 25.dp)) {
             Box(Modifier.fillMaxWidth().clip(coverShape).background(
-                Brush.linearGradient(if (colors.background.luminance() < .5f) listOf(Color(0xFF31455C), Color(0xFF4C6680))
-                    else listOf(Color(0xFFE0ECFF), Color(0xFFCDDDF3)))), contentAlignment = Alignment.Center) {
+                Brush.linearGradient(if (colors.background.luminance() < .5f)
+                    listOf(lerp(Color(0xFF253346), glow, .24f), Color(0xFF23354F))
+                else listOf(lerp(Color.White, glow, .28f), Color(0xFFDBE8FA)))), contentAlignment = Alignment.Center) {
                 Canvas(Modifier.matchParentSize()) {
                     val gap = 19.dp.toPx()
                     for (x in 0..(size.width / gap).toInt()) for (y in 0..(size.height / gap).toInt()) {
@@ -66,9 +82,9 @@ import kotlinx.coroutines.*
                 }
                 BoxWithConstraints(Modifier.fillMaxWidth().padding(18.dp), contentAlignment = Alignment.Center) {
                     val scale = (maxWidth.value / 344f).coerceAtMost(1.28f)
-                    Crossfade(spec to counts, Modifier.fillMaxWidth().height((224 * scale).dp),
-                        animationSpec = tween(220), label = "桌面预览") { (option, events) ->
-                        val style = option.style
+                    Crossfade(paper to counts, Modifier.fillMaxWidth().height((224 * scale).dp),
+                        animationSpec = tween(style.duration(220)), label = "桌面预览") { (option, events) ->
+                        val format = option.style
                         val bitmap by produceState<ImageBitmap?>(null, option, events) {
                             value = withContext(Dispatchers.Default) {
                                 WidgetArt.draw(ctx, option, events, preview = true).asImageBitmap()
@@ -76,11 +92,18 @@ import kotlinx.coroutines.*
                         }
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             bitmap?.let { art ->
-                                Image(art, style.title + "小组件预览",
-                                    Modifier.size((style.width * scale).dp, (style.height * scale).dp)
-                                        .shadow(7.dp, RoundedCornerShape((22 * scale).dp), clip = false,
-                                            ambientColor = Color(0x40133159), spotColor = Color(0x45133159)),
-                                    contentScale = ContentScale.Fit)
+                                Box(Modifier.size((format.width * scale).dp, (format.height * scale).dp)
+                                    .shadow(7.dp, RoundedCornerShape((22 * scale).dp), clip = true,
+                                        ambientColor = Color(0x40133159), spotColor = Color(0x45133159))) {
+                                    Image(art, format.title + "小组件预览", Modifier.matchParentSize(),
+                                        contentScale = ContentScale.Fit)
+                                    if (format == WidgetStyle.SCENE && style.scenes && motion != WidgetMotion.OFF) {
+                                        val day = events.firstOrNull()?.day
+                                        if (day != null && day.photo == null) {
+                                            PreviewBreeze(day.cover.widgetDrawing, motion)
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -116,8 +139,15 @@ import kotlinx.coroutines.*
                         ActionRow(R.drawable.ic_palette, "组件封面", cover?.label ?: "跟随日子") { showCovers = true }
                     }
                 }
-                Caption(if (kind == WidgetStyle.SCENE) "可为这张小组件单独换图，首页的封面会保留。"
-                    else "轻点小组件，打开这个日子的详情。", Modifier.padding(top = 9.dp, start = 4.dp))
+                if (illustrated != null) {
+                    WidgetMotionOptions(motion) { motion = it }
+                } else {
+                    Caption(when {
+                        kind != WidgetStyle.SCENE -> "轻点小组件，打开这个日子的详情。"
+                        counts.firstOrNull()?.day?.photo != null -> "照片保持静止。只为这张卡片换一幅插画，就能开启桌面动效。"
+                        else -> "可为这张小组件单独换图，首页的封面会保留。"
+                    }, Modifier.padding(top = 9.dp, start = 4.dp))
+                }
             } else {
                 Group { ActionRow(R.drawable.ic_calendar_days, "即将到来", "最近 3 个日子") }
                 Caption("按日期自动更新，轻点任一行查看详情。", Modifier.padding(start = 4.dp, top = 9.dp))
@@ -186,6 +216,61 @@ import kotlinx.coroutines.*
     }
 }
 
+/** The preview uses exactly the vector resource that the launcher will draw. */
+@Composable private fun BoxScope.PreviewBreeze(drawing: WidgetDrawing, mode: WidgetMotion) {
+    val ctx = LocalContext.current
+    val vector = remember(ctx, drawing.art) { ctx.getDrawable(drawing.art)?.mutate() as? AnimatedVectorDrawable }
+        ?: return
+    AndroidView(factory = { View(it) }, update = { it.background = vector },
+        modifier = Modifier.fillMaxWidth(.6f).fillMaxHeight().align(Alignment.CenterEnd))
+    LifecycleResumeEffect(vector, mode) {
+        if (mode == WidgetMotion.HOME) vector.start()
+        onPauseOrDispose { vector.stop(); vector.reset() }
+    }
+    IconButton(onClick = { vector.reset(); vector.start() },
+        modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 2.dp)) {
+        Image(painterResource(R.drawable.widget_spark), stringResource(R.string.widget_replay))
+    }
+}
+
+@Composable private fun WidgetMotionOptions(current: WidgetMotion, choose: (WidgetMotion) -> Unit) {
+    val limits = LocalMotionLimits.current
+    val modes = WidgetMotion.entries
+    val hint = when {
+        current == WidgetMotion.OFF -> "这张卡片保持静止，轻点卡片可打开日子。"
+        limits.saving -> "省电模式下暂停播放，退出后随组件刷新恢复。"
+        !limits.enabled -> "系统动画已关闭，组件暂时保持静止。"
+        !LocalMotion.current.scenes -> "在「设置 → 动效」选择「灵动」后生效。"
+        current == WidgetMotion.TAP -> "只在轻点右上角星光时播放一次，平时保持静止。"
+        else -> "回到桌面时播放约 3 秒，轻点右上角星光重播。"
+    }
+    Spacer(Modifier.height(14.dp))
+    Group {
+        Row(Modifier.padding(start = 17.dp, top = 14.dp, end = 17.dp), verticalAlignment = Alignment.CenterVertically) {
+            Glyph(R.drawable.ic_sparkles, 20.dp, colors.onSurfaceVariant)
+            Spacer(Modifier.width(12.dp))
+            Text("桌面动效", fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        }
+        Box(Modifier.fillMaxWidth().padding(horizontal = 13.dp, vertical = 11.dp)
+            .background(colors.surfaceVariant, RoundedCornerShape(16.dp)).padding(4.dp)) {
+            SlidingSelection(current.ordinal, modes.size)
+            Row(Modifier.fillMaxWidth().selectableGroup().height(IntrinsicSize.Min)) {
+                modes.forEach { option ->
+                    val active = option == current
+                    Box(Modifier.weight(1f).fillMaxHeight().heightIn(min = 42.dp).clip(RoundedCornerShape(13.dp))
+                        .selectable(active, role = Role.RadioButton) { choose(option) }.padding(vertical = 7.dp),
+                        contentAlignment = Alignment.Center) {
+                        Text(option.title, fontSize = 14.sp, lineHeight = 20.sp, textAlign = TextAlign.Center,
+                            color = if (active) colors.primary else colors.onSurfaceVariant,
+                            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
+                    }
+                }
+            }
+        }
+        Caption(hint, Modifier.padding(start = 17.dp, end = 17.dp, bottom = 15.dp))
+    }
+}
+
 // Some launchers do not offer the standard long-press edit affordance.
 @Composable private fun PlacedWidgets(close: () -> Unit, edit: (PlacedWidget) -> Unit) {
     val ctx = LocalContext.current
@@ -229,7 +314,11 @@ import kotlinx.coroutines.*
                             Column(Modifier.weight(1f)) {
                                 Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                                val color = if (style == WidgetStyle.SCENE) spec.cover?.let { "  ·  ${it.label}" }.orEmpty()
+                                val color = if (style == WidgetStyle.SCENE) {
+                                    val day = counts.firstOrNull()?.day
+                                    val art = spec.cover?.let { "  ·  ${it.label}" }.orEmpty()
+                                    if (day != null && day.photo == null) "$art  ·  ${spec.motion.title}" else art
+                                }
                                     else "  ·  ${spec.tone.label}"
                                 Caption("${style.title}  ${style.grid}$color")
                             }

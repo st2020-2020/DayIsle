@@ -1,0 +1,7 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:constantSize="true">
+    <item android:state_pressed="true">
+        <inset android:drawable="@drawable/widget_spark" android:inset="1.5dp"/>
+    </item>
+    <item android:drawable="@drawable/widget_spark"/>
+</selector>

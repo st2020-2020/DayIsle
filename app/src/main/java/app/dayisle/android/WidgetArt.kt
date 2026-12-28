@@ -35,6 +35,7 @@ data class WidgetSpec(
     val tone: WidgetTone = WidgetTone.MILK,
     val dayId: String? = null,
     val cover: Cover? = null,
+    val motion: WidgetMotion = WidgetMotion.HOME,
 ) {
     fun counts(library: Library, today: LocalDate): List<Count> {
         if (style == WidgetStyle.AGENDA) {
