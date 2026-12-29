@@ -86,7 +86,12 @@ internal object Banner {
         val ratio = widthDp.toFloat() / heightDp
         val illustrated = count.day.photo == null
         val art = if (illustrated) null else backdrop(ctx, count.day, ratio, width, compact)
-        return RemoteViews(ctx.packageName, if (illustrated) R.layout.widget_subject else R.layout.widget_scene).apply {
+        val layout = when {
+            !illustrated -> R.layout.widget_scene
+            square -> R.layout.widget_subject
+            else -> R.layout.widget_subject_scene
+        }
+        return RemoteViews(ctx.packageName, layout).apply {
             if (illustrated) {
                 // Set both states on every full update. A launcher may reuse the
                 // previous view, and power changes only toggle the parent layers.
@@ -126,10 +131,6 @@ internal object Banner {
                     (widthDp * scale).roundToInt(), (heightDp * scale).roundToInt(), paper, 44f * k * scale))
                 return@apply
             }
-            if (illustrated) {
-                if (count.day.cover == Cover.CRANE) setImageViewResource(R.id.widgetBleed, R.drawable.crane_sky)
-                else setImageViewBitmap(R.id.widgetBleed, edgeColors(ctx, count.day.cover, compact))
-            }
             // The original resource stays sharp on dense screens and costs no bitmap IPC.
             if (art == null) setImageViewResource(R.id.widgetCover, count.day.cover.art)
             else setImageViewBitmap(R.id.widgetCover, art)
@@ -138,47 +139,13 @@ internal object Banner {
         }
     }
 
-    // Blend the left and top border colors across the top-left diagonal so FIT_END
-    // matches seamlessly whether the launcher measures the slot wider or taller than 3:2.
-    internal fun blendEdgePixel(left: Int, top: Int, u: Float, v: Float): Int {
-        val sum = u + v
-        val s = if (sum > 0f) u / sum else .5f
-        val t = ((s - .35f) / .30f).coerceIn(0f, 1f)
-        val k = t * t * (3f - 2f * t)
-        val lr = (left ushr 16) and 0xFF
-        val lg = (left ushr 8) and 0xFF
-        val lb = left and 0xFF
-        val tr = (top ushr 16) and 0xFF
-        val tg = (top ushr 8) and 0xFF
-        val tb = top and 0xFF
-        val r = (lr + ((tr - lr) * k).roundToInt()).coerceIn(0, 255)
-        val g = (lg + ((tg - lg) * k).roundToInt()).coerceIn(0, 255)
-        val b = (lb + ((tb - lb) * k).roundToInt()).coerceIn(0, 255)
-        return (0xFF shl 24) or (r shl 16) or (g shl 8) or b
-    }
-
-    private fun edgeColors(ctx: Context, cover: Cover, compact: Boolean): Bitmap {
-        val opts = if (compact) BitmapFactory.Options().apply { inSampleSize = 2 } else null
-        val thumbnail = BitmapFactory.decodeResource(ctx.resources, cover.thumb, opts)
-        val tw = thumbnail.width
-        val th = thumbnail.height
-        val w = if (compact) 48 else 64
-        val h = th
-        val left = IntArray(h) { y -> thumbnail[0, y] }
-        val top = IntArray(w) { x -> thumbnail[x * (tw - 1) / (w - 1).coerceAtLeast(1), 0] }
-        thumbnail.recycle()
-        val pixels = IntArray(w * h)
-        val maxU = (w - 1).coerceAtLeast(1).toFloat()
-        val maxV = (h - 1).coerceAtLeast(1).toFloat()
-        for (y in 0 until h) {
-            val v = y / maxV
-            val ly = left[y]
-            val row = y * w
-            for (x in 0 until w) {
-                pixels[row + x] = blendEdgePixel(ly, top[x], x / maxU, v)
-            }
-        }
-        return createBitmap(w, h).apply { setPixels(pixels, 0, w, 0, 0, w, h) }
+    internal fun centerCropBounds(srcW: Float, srcH: Float, dstW: Float, dstH: Float): FloatArray {
+        val scale = max(dstW / srcW, dstH / srcH)
+        val dw = srcW * scale
+        val dh = srcH * scale
+        val left = (dstW - dw) * .5f
+        val top = (dstH - dh) * .5f
+        return floatArrayOf(left, top, left + dw, top + dh)
     }
 
     fun render(ctx: Context, count: Count, width: Int, height: Int, radius: Float = 0f,
@@ -194,16 +161,9 @@ internal object Banner {
         canvas.clipPath(Path().apply { addRoundRect(0f, 0f, w, h, radius, radius, Path.Direction.CW) })
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         if (day.photo == null) {
-            if (day.cover == Cover.CRANE) ctx.getDrawable(R.drawable.crane_sky)?.apply {
-                setBounds(0, 0, width, height)
-                draw(canvas)
-            } else {
-                val source = if (w / h >= art.width.toFloat() / art.height) Rect(0, 0, 1, art.height) else Rect(0, 0, art.width, 1)
-                canvas.drawBitmap(art, source, RectF(0f, 0f, w, h), paint)
-            }
-            // ImageView.ScaleType.FIT_END, as in widget_subject.xml.
-            val scale = min(w / art.width, h / art.height)
-            canvas.drawBitmap(art, null, RectF(w - art.width * scale, h - art.height * scale, w, h), paint)
+            // ImageView.ScaleType.CENTER_CROP, matching widget_subject_scene.xml.
+            val b = centerCropBounds(art.width.toFloat(), art.height.toFloat(), w, h)
+            canvas.drawBitmap(art, null, RectF(b[0], b[1], b[2], b[3]), paint)
         } else canvas.drawFramedPhoto(art, PhotoFrame(), w, h, paint)
         art.recycle()
         if (includeCaption) drawCaption(ctx, canvas, count, ink, min(w, h * COVER_ASPECT))

@@ -278,7 +278,7 @@ import kotlinx.coroutines.*
     val bounds = if (square) Modifier.align(Alignment.CenterEnd).fillMaxWidth(.94f).aspectRatio(1.5f)
         else Modifier.matchParentSize()
     AndroidView(factory = { ImageView(it) }, update = {
-        it.scaleType = ImageView.ScaleType.FIT_END
+        it.scaleType = if (square) ImageView.ScaleType.FIT_END else ImageView.ScaleType.CENTER_CROP
         it.setImageDrawable(vector)
     }, modifier = bounds)
     LifecycleResumeEffect(vector, mode) {
