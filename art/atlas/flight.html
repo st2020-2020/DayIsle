@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>云鹤流金 · 日屿</title>
+<link rel="stylesheet" href="flight.css">
+<script defer src="motions.js"></script>
+<script defer src="paintings.js"></script>
+<script defer src="crane-rig.js"></script>
+<script defer src="crane.js"></script>
+<script defer src="player.js"></script>
+<script defer src="flight.js"></script>
+</head>
+<body>
+<main>
+    <header>
+        <a href="index.html#crane"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>日屿百景</a>
+        <h1>云鹤流金</h1>
+        <a href="heritage/crane.png" target="_blank" rel="noopener">原画<svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </header>
+    <button id="stage" aria-label="播放动画" disabled>
+        <span id="art">
+            <img alt="一只金线勾勒的白鹤飞过青蓝色的海浪与祥云" id="still" width="1536" height="1024"
+                 src="../../app/src/main/res/drawable-nodpi/cover_crane.webp">
+            <canvas id="flight" width="1536" height="1024" aria-hidden="true"></canvas>
+        </span>
+    </button>
+    <div class="transport">
+        <button id="play" aria-label="播放" disabled>
+            <svg id="start" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg>
+            <svg id="pause" hidden viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+            <svg id="repeat" hidden viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/></svg>
+        </button>
+        <input type="range" id="track" min="0" max="3600" value="0" step="1" aria-label="动画进度" disabled>
+        <div id="time" aria-hidden="true"><span id="elapsed">0.00</span> / 3.60</div>
+        <button id="speed" aria-pressed="false" title="切换正常速度和半速">半速</button>
+        <button id="zoom" aria-pressed="false" title="放大羽毛细节">近看</button>
+    </div>
+    <div class="options">
+        <div class="mode" role="group" aria-label="绘制方式">
+            <button id="app" aria-pressed="true">原画</button>
+            <button id="widget" aria-pressed="false">桌面</button>
+        </div>
+        <div id="poses" role="group" aria-label="停在指定动作">
+            <button data-ms="655">展翅</button>
+            <button data-ms="1098">下拍</button>
+            <button data-ms="2772">滑翔</button>
+        </div>
+    </div>
+    <p id="error" role="status"></p>
+    <noscript>启用 JavaScript 后即可播放。</noscript>
+</main>
+</body>
+</html>

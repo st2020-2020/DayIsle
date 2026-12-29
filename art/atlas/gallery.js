@@ -18,46 +18,25 @@ let current = initial || paintings[0]
 let section = '全部'
 let results = browse
 let frame = 0
-let ready = false
-let layers = []
+let paint = null
 let pending = null
 const tiles = new Map()
 
-function clearFrame() {
-    ctx.setTransform(1, 0, 0, 1, 0, 0)
-    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
-}
-
 function stop() {
     cancelAnimationFrame(frame)
-    clearFrame()
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+    ctx.canvas.style.opacity = ''
     frame = 0
-}
-
-function paint(ms) {
-    clearFrame()
-    for (const q of layers) {
-        const t = (ms - q.start) / q.duration
-        if (t <= 0 || t >= 1) continue
-        const x = q.sx(t), y = q.sy(t)
-        const alpha = q.alpha(t) * clearance(x, y)
-        if (alpha <= 0.001) continue
-        ctx.setTransform(3, 0, 0, 3, x * 3, y * 3)
-        ctx.rotate(q.angle(t) * Math.PI / 180)
-        ctx.scale(q.w(t), q.h(t))
-        ctx.fillStyle = q.color
-        ctx.globalAlpha = Math.min(1, alpha)
-        ctx.fill(q.outline)
-    }
 }
 
 function play() {
     stop()
-    if (document.hidden || !ready) return
+    if (document.hidden || !paint) return
     const start = performance.now()
     function step(now) {
-        if (document.hidden || now - start >= 3600) return stop()
-        paint(now - start)
+        if (document.hidden || now - start >= sceneMs) return stop()
+        ctx.canvas.style.opacity = String(paint(Math.max(0, now - start)))
         frame = requestAnimationFrame(step)
     }
     frame = requestAnimationFrame(step)
@@ -94,8 +73,9 @@ function caption() {
 
 function show(item, scroll = false) {
     stop()
-    ready = false
+    paint = null
     current = item
+    $('flight').hidden = item.id !== 'crane'
     $('source').href = item.group + '/' + item.id + '.png'
     $('title').textContent = item.name
     $('position').textContent = item.collection + '  ·  ' + pad(paintings.indexOf(item) % 10 + 1) + ' / 10'
@@ -116,19 +96,17 @@ function show(item, scroll = false) {
     if (scroll && $('cover').getBoundingClientRect().bottom < 100) $('stage').scrollIntoView({block:'start'})
     if (pending) pending.onload = pending.onerror = null
     pending = new Image()
-    const finish = () => {
+    const finish = image => {
         pending = null
-        layers = choreography(item).map(q => ({...q, outline:new Path2D(q.shape),
-            color:'#' + q.rgb.toString(16).padStart(6,'0')}))
-        ready = true
+        paint = motionLayer(ctx, item, image)
         if (!reduced.matches) play()
     }
     pending.onload = () => {
         $('picture').src = pending.src
-        finish()
+        finish(pending)
     }
     // Even if a full-size file is unavailable, keep the tile and its motion.
-    pending.onerror = finish
+    pending.onerror = () => finish(null)
     pending.src = assetRoot + 'cover_' + item.id + '.webp'
 }
 
@@ -192,6 +170,16 @@ $('date').addEventListener('input', () => { toggleText(true); caption() })
 $('replay').addEventListener('click', play)
 $('cover').addEventListener('click', play)
 window.addEventListener('pagehide', stop)
+window.addEventListener('hashchange', () => {
+    const item = paintings.find(p => '#' + p.id === location.hash)
+    if (!item) return
+    if (!results.includes(item)) {
+        section = '全部'
+        $('search').value = ''
+        filter()
+    }
+    show(item, true)
+})
 reduced.addEventListener('change', () => { if (reduced.matches) stop() })
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
 document.addEventListener('keydown', e => {

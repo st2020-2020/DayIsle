@@ -31,6 +31,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp
 #position{letter-spacing:.095em;font-variant-numeric:tabular-nums}
 h2{font-size:clamp(25px,2.35vw,36px);line-height:1.4;letter-spacing:.02em;margin-top:4px}
 .arrows{gap:10px}
+#flight{font-size:14px;color:var(--active);padding:10px 4px}
 .round{display:grid;place-content:center;width:42px;height:42px;background:var(--white);border:1px solid var(--line);border-radius:50%}
 .round:hover,.tools a:hover,.tools #toggle:hover,.tile:hover{color:var(--active)}
 #cover{position:relative;isolation:isolate;display:block;overflow:hidden;width:100%;aspect-ratio:350/224;border-radius:clamp(20px,2.6vw,38px);background:var(--chip);text-align:left;container-type:inline-size;box-shadow:0 12px 32px #2435540d}

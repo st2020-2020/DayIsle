@@ -4,8 +4,8 @@ import dayisle.motion.Track;
 import java.util.function.DoubleUnaryOperator;
 
 /**
- * Author in the same 350 × 224 coordinates as the app. Only the rightmost
- * 60% of the widget is animated, so most of the caption is outside its bounds.
+ * Author accents in the same 350 × 224 coordinates as the app. Normally only
+ * the rightmost 60% is animated. A full-size subject can wrap these accents.
  * Android interpolates the curves at the launcher's own display cadence.
  */
 final class VectorScene {
@@ -70,7 +70,10 @@ final class VectorScene {
     // Sample smooth paths at build time, omitting constant properties and
     // collinear keys. The XML holds control points, never individual frames.
     private void property(StringBuilder changes, String name, DoubleUnaryOperator curve) {
-        int n = 24;
+        property(drawing, changes, name, curve, 24);
+    }
+
+    static void property(StringBuilder drawing, StringBuilder changes, String name, DoubleUnaryOperator curve, int n) {
         double[] values = new double[n + 1];
         boolean fixed = true;
         for (int i = 0; i <= n; i++) {
@@ -95,6 +98,10 @@ final class VectorScene {
     }
 
     private void animate(String target, int delay, int length, StringBuilder values) {
+        animate(animations, target, delay, length, values);
+    }
+
+    static void animate(StringBuilder animations, String target, int delay, int length, StringBuilder values) {
         if (values.length() == 0) return;
         animations.append("""
                 <target android:name="%s">
@@ -108,19 +115,24 @@ final class VectorScene {
                 """.formatted(target, length, delay, values));
     }
 
-    String xml() {
+    String xml(boolean crane) {
         if (sequence == 0) throw new IllegalStateException("Empty illustration");
+        if (crane) return CraneVector.xml(drawing, animations);
+        return document("android:width=\"210dp\" android:height=\"224dp\" " +
+                "android:viewportWidth=\"210\" android:viewportHeight=\"224\"", drawing, animations);
+    }
+
+    static String document(String attributes, CharSequence drawing, CharSequence animations) {
         return """
                 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
                     xmlns:aapt="http://schemas.android.com/aapt">
                     <aapt:attr name="android:drawable">
-                        <vector android:width="210dp" android:height="224dp"
-                            android:viewportWidth="210" android:viewportHeight="224">
+                        <vector %s>
                             %s
                         </vector>
                     </aapt:attr>
                     %s
                 </animated-vector>
-                """.formatted(drawing, animations);
+                """.formatted(attributes, drawing, animations);
     }
 }

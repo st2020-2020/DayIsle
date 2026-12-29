@@ -8,6 +8,9 @@
 <link rel="stylesheet" href="gallery.css">
 <script defer src="motions.js"></script>
 <script defer src="paintings.js"></script>
+<script defer src="crane-rig.js"></script>
+<script defer src="crane.js"></script>
+<script defer src="player.js"></script>
 <script defer src="gallery.js"></script>
 </head>
 <body>
@@ -27,6 +30,7 @@
         <div class="caption">
             <div><p id="position"></p><h2 id="title" aria-live="polite"></h2></div>
             <div class="arrows">
+                <a id="flight" href="flight.html" hidden>细看展翅</a>
                 <button id="prev" class="round" title="上一幅（←）" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
                 <button id="next" class="round" title="下一幅（→）" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
             </div>

@@ -49,23 +49,28 @@ internal fun Modifier.coverDepth(offset: (() -> Float)?): Modifier {
 }
 
 /** Finite animation. Only the transparent drawing layer is invalidated, never the text or image. */
-@Composable internal fun BoxScope.SceneLayer(count: Count, replay: Int = 0) {
+@Composable internal fun BoxScope.SceneLayer(count: Count, replay: Int = 0, depth: (() -> Float)? = null) {
     if (count.day.photo != null || !LocalMotion.current.scenes) return
     val cover = count.day.cover
-    val phase = remember { Animatable(0f) }
+    val texture = if (cover == Cover.CRANE) {
+        rememberArtwork(count.day) ?: return
+    } else null
+    val phase = remember(cover, count.day.id, count.isToday, replay) { Animatable(0f) }
     val life = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(cover, count.day.id, count.isToday, replay, life) {
-        phase.snapTo(0f)
+    LaunchedEffect(phase, life) {
         life.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (phase.value < 1f) {
                 phase.animateTo(1f, tween(((1f - phase.value) * 3950f).toInt(), easing = LinearEasing))
             }
         }
     }
-    val painter = remember { ScenePainter() }
     val finished by remember(phase) { derivedStateOf { phase.value >= 1f } }
     if (finished) return
-    Canvas(Modifier.matchParentSize().motionFrames(active = true, isolate = true)) {
+    val painter = remember(texture) { ScenePainter(texture) }
+    // The articulated bird and the underlying sky have to travel together
+    // even if the user swipes to the next card in the middle of a wingbeat.
+    val offset = if (cover == Cover.CRANE) depth else null
+    Canvas(Modifier.matchParentSize().coverDepth(offset).motionFrames(active = true, isolate = true)) {
         val t = phase.value
         if (t > 0f && t < 1f) drawIntoCanvas {
             painter.draw(it.nativeCanvas, size.width, size.height, cover, t, count.isToday)

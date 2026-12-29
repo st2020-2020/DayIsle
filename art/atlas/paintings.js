@@ -1,7 +1,7 @@
 // Art coordinates and colors follow motion/src/main/java/dayisle/motion/AtlasScene.java.
 const paintings = [
     {"id":"magpies","name":"喜上眉梢","group":"heritage","collection":"国韵","tags":"剪纸喜鹊梅花喜事新春婚礼节日","example":"春节回家","captionRight":196,"ink":"571729","accent":"E95648","effect":"PETAL","x":298,"y":56,"span":43,"light":15946312,"shade":16757068},
-    {"id":"crane","name":"云鹤流金","group":"heritage","collection":"国韵","tags":"珐琅仙鹤祥云金色","example":"去故宫","captionRight":176,"ink":"FFFAE4","accent":"5AD2C0","effect":"GLINT","x":267,"y":93,"span":51,"light":16776161,"shade":15583591},
+    {"id":"crane","name":"云鹤流金","group":"heritage","collection":"国韵","tags":"珐琅仙鹤祥云金色展翅飞翔","example":"去故宫","captionRight":158,"ink":"FFFAE4","accent":"5AD2C0","effect":"FLIGHT","x":267,"y":93,"span":51,"light":16776161,"shade":15583591},
     {"id":"puppet","name":"小马踏春","group":"heritage","collection":"国韵","tags":"皮影生肖马奔跑","example":"春游","captionRight":196,"ink":"432013","accent":"F68938","effect":"DUST","x":259,"y":162,"span":41,"light":16772511,"shade":13662769},
     {"id":"egrets","name":"雨过石桥","group":"heritage","collection":"国韵","tags":"石桥细雨江南水乡版画","example":"江南之行","captionRight":170,"ink":"173442","accent":"69B6C5","effect":"RAIN","x":265,"y":169,"span":27,"light":13954290,"shade":6526125},
     {"id":"jade","name":"玉兔捣药","group":"heritage","collection":"国韵","tags":"兔子月亮中秋生肖玉雕","example":"中秋团圆","captionRight":196,"ink":"FFFADE","accent":"E4BC71","effect":"STARS","x":282,"y":91,"span":56,"light":16772000,"shade":14745586},

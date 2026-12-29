@@ -60,7 +60,7 @@ enum class Cover(
     SPORT("蓝色球场", CoverGroup.PRINT, "网球运动比赛"),
 
     MAGPIES("喜上眉梢", CoverGroup.HERITAGE, "剪纸喜鹊梅花喜事新春婚礼节日", AtlasScene.MAGPIES),
-    CRANE("云鹤流金", CoverGroup.HERITAGE, "珐琅仙鹤祥云金色", AtlasScene.CRANE, captionRight = 176),
+    CRANE("云鹤流金", CoverGroup.HERITAGE, "珐琅仙鹤祥云金色展翅飞翔", AtlasScene.CRANE, captionRight = 158),
     PUPPET("小马踏春", CoverGroup.HERITAGE, "皮影生肖马奔跑", AtlasScene.PUPPET),
     EGRETS("雨过石桥", CoverGroup.HERITAGE, "石桥细雨江南水乡版画", AtlasScene.EGRETS, captionRight = 170),
     JADE("玉兔捣药", CoverGroup.HERITAGE, "兔子月亮中秋生肖玉雕", AtlasScene.JADE),

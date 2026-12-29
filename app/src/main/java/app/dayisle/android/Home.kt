@@ -402,7 +402,7 @@ import java.time.YearMonth
         val suffix = count.suffix
         val depth = if (motion.scenes && day.photo == null) offset else null
         PhotoOrArt(day, Modifier.fillMaxSize().coverDepth(depth), adjust = adjust)
-        if (scene) SceneLayer(count, replay)
+        if (scene) SceneLayer(count, replay, depth)
         Column(Modifier.padding(start = (w * COVER_INSET).dp, top = (w * .063f).dp).clearAndSetSemantics {
             contentDescription = "${day.title}，${count.spoken}，${count.target.longDate()}，${count.target.weekday()}"
         }) {

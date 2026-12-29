@@ -1,0 +1,11 @@
+<!-- Continue the open sky above the illustration and its lowest wave to
+     the left, only where a resized cell has space beyond the 3:2 artwork. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="240dp"
+    android:viewportWidth="1536" android:viewportHeight="1024">
+    <path android:fillColor="#001F2E" android:pathData="M0,0H1536V1024H0Z"/>
+    <path android:fillColor="#005367" android:strokeColor="#F1BD72" android:strokeWidth="3"
+        android:pathData="M-4,974 Q48,958 141,974 T338,974 T526,974 T714,974 T930,974 T1150,974 T1344,974 T1540,974 V1030 H-4Z"/>
+    <path android:fillColor="#003A56" android:strokeColor="#D4994A" android:strokeWidth="2"
+        android:pathData="M-4,1015 Q144,949 274,1007 T618,1000 T945,1006 T1280,999 T1540,1002 V1030 H-4Z"/>
+</vector>

@@ -48,7 +48,7 @@ internal class MotionCard private constructor(
     private val shade = LinearGradient(0f, 0f, 1030f, 0f,
         if (d.frame.light) intArrayOf(0xD8F7FAFF.toInt(), 0x8AF7FAFF.toInt(), 0x1CF7FAFF)
         else intArrayOf(0xCE061127.toInt(), 0x66061127, 0x20061127), null, Shader.TileMode.CLAMP)
-    private val painter = ScenePainter()
+    private val painter = ScenePainter(if (!photo && d.cover == Cover.CRANE) picture else null)
     private val titleInk = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
         typeface = bold
         color = navy

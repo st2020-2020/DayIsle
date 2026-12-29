@@ -9,7 +9,7 @@ import java.util.List;
 public enum AtlasScene {
     // 国韵
     MAGPIES(Effect.PETAL, 298, 56, 43, 0xF35248, 0xFFB14C),
-    CRANE(Effect.GLINT, 267, 93, 51, 0xFFFBE1, 0xEDC967),
+    CRANE(Effect.FLIGHT, 267, 93, 51, 0xFFFBE1, 0xEDC967),
     PUPPET(Effect.DUST, 259, 162, 41, 0xFFED9F, 0xD07A31),
     EGRETS(Effect.RAIN, 265, 169, 27, 0xD4ECF2, 0x6394AD),
     JADE(Effect.STARS, 282, 91, 56, 0xFFEBA0, 0xE0FFF2),
@@ -130,7 +130,7 @@ public enum AtlasScene {
     enum Effect {
         PETAL, LEAF, SNOW, SEED, CONFETTI, GLINT, STARS, PIXEL, FIREFLY,
         SPARKS, DUST, HEART, NOTES, DEW, BUBBLE, RAIN, BUTTERFLY, BIRDS,
-        RIPPLE, WATER, WAKE, STEAM, AURORA, METEOR, ORBIT, SPRAY, PAGES
+        RIPPLE, WATER, WAKE, STEAM, AURORA, METEOR, ORBIT, SPRAY, PAGES, FLIGHT
     }
 
     final Effect effect;

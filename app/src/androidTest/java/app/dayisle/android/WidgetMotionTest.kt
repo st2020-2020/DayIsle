@@ -2,8 +2,10 @@ package app.dayisle.android
 
 import android.graphics.drawable.AnimatedStateListDrawable
 import android.graphics.drawable.AnimatedVectorDrawable
+import android.graphics.RectF
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.RemoteViews
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -82,6 +84,47 @@ class WidgetMotionTest {
         }
         val request = DayWidget.render(ctx, scene, counts, 344, 220, null).apply(ctx, FrameLayout(ctx))
         assertNull(request.findViewById<View>(R.id.widgetReplay))
+    }
+
+    @Test fun craneFitsItsStillAtEveryAspectAndReleasesTheReplayAreaWhenPaused() = onMain {
+        val event = day.copy(cover = Cover.CRANE)
+        val spec = scene.copy(motion = WidgetMotion.TAP)
+        val widget = DayWidget.render(ctx, spec, listOf(event.count(today)), 344, 220, 9741)
+        val host = widget.apply(ctx, FrameLayout(ctx))
+        val still = host.findViewById<ImageView>(R.id.widgetCover)
+        val replay = host.findViewById<ImageView>(R.id.widgetReplay)
+        val layer = host.findViewById<View>(R.id.widgetMotion)
+        val banner = host.findViewById<View>(R.id.widgetBanner)
+        assertTrue(replay.isClickable && banner.hasOnClickListeners())
+        assertTrue(host.findViewById<View>(R.id.flightOpen).hasOnClickListeners())
+        assertTrue(host.findViewById<View>(R.id.flightBelow).hasOnClickListeners())
+        fun bounds(image: ImageView): RectF {
+            val rect = RectF(image.drawable.bounds)
+            image.imageMatrix.mapRect(rect)
+            return rect
+        }
+        for ((w, h) in listOf(1040 to 650, 540 to 690, 1120 to 276)) {
+            host.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+            host.layout(0, 0, w, h)
+            val a = bounds(still)
+            val b = bounds(replay)
+            assertEquals(a.left, b.left, 2f)
+            assertEquals(a.top, b.top, 2f)
+            assertEquals(a.right, b.right, 2f)
+            assertEquals(a.bottom, b.bottom, 2f)
+            assertEquals(1.5f, b.width() / b.height(), .005f)
+        }
+        val pause = RemoteViews(ctx.packageName, R.layout.widget_flight).apply {
+            setWidgetMotion(0, flight = true)
+        }
+        pause.reapply(ctx, host)
+        assertEquals(View.GONE, layer.visibility)
+        assertNull(replay.drawable)
+        assertTrue(banner.hasOnClickListeners())
+        widget.reapply(ctx, host)
+        assertEquals(View.VISIBLE, layer.visibility)
+        assertTrue(replay.drawable is AnimatedStateListDrawable)
     }
 
     @Test fun modeAndCoverBelongToOneWidgetThroughRestoreAndDeletion() {

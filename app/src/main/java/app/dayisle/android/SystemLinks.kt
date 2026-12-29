@@ -297,10 +297,11 @@ open class DayWidget : AppWidgetProvider() {
                             height: Int, id: Int?, compact: Boolean = false,
                             motion: Int = spec.selector(counts.firstOrNull()?.day)): RemoteViews {
             val scene = spec.style == WidgetStyle.SCENE && counts.isNotEmpty()
-            // Before Android 12 widget XML cannot clip a layered cover to the rounded
-            // outline. Use a single pre-rounded, proportionally fitted card there.
+            // Subject motion needs a common scale and anchor for both layers
+            // on every host. Other pre-12 cards can use a pre-rounded bitmap.
+            val flight = scene && id != null && counts.first().day.hasCraneFlight
             val layered = Build.VERSION.SDK_INT >= 31 && id != null
-            val views = if (scene && layered) {
+            val views = if (scene && (layered || flight)) {
                 Banner.views(ctx, counts.first(), width, height, compact)
             } else {
                 val layout = when {
@@ -317,7 +318,7 @@ open class DayWidget : AppWidgetProvider() {
             }
             val label = counts.joinToString("，") { "${it.day.title}，${it.spoken}，${it.dateLine}" }.ifEmpty { "打开日屿" }
             if (id == null) return views
-            if (scene) views.setWidgetMotion(if (compact) 0 else motion)
+            if (scene) views.setWidgetMotion(if (compact) 0 else motion, flight)
             val cells = listOf(R.id.widgetFirst, R.id.widgetSecond, R.id.widgetThird, R.id.widgetFourth, R.id.widgetFifth)
             if (!scene && counts.size > 1) {
                 views.setViewVisibility(R.id.widgetLinks, android.view.View.VISIBLE)
@@ -337,6 +338,10 @@ open class DayWidget : AppWidgetProvider() {
                 } else ctx.activityFor(counts.firstOrNull()?.day?.id, id * 8)
                 views.setContentDescription(R.id.widgetBanner, label)
                 views.setOnClickPendingIntent(R.id.widgetBanner, action)
+                if (flight) {
+                    views.setOnClickPendingIntent(R.id.flightOpen, action)
+                    views.setOnClickPendingIntent(R.id.flightBelow, action)
+                }
             }
             return views
         }

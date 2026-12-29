@@ -18,6 +18,8 @@
 
 克隆仓库后用浏览器直接打开 [百景画册](art/atlas/index.html)，无需安装应用就能翻看 100 幅新画、试填日期与重播动效。画册直接读取源码树里的图片，浏览器只播放当前一幅。手机端使用原生绘制，桌面端沿用系统的一次性矢量动画。
 
+**[云鹤流金](art/atlas/crane-flight.webp)**　白鹤抬起双翼，长羽稍晚转向，下拍时身体跟着升起。两次扇翅后，白鹤滑翔回到原画的位置。打开本地的[细看展翅](art/atlas/flight.html)，可以半速回放、拖动进度，或在同一姿态切换原画和桌面两种画法。
+
 ## 1.4.0 更新
 
 - **视觉与深色模式打磨**　统一主按钮、日历选中态与角标的语义配色，柔化夜间高亮度封面，调整底部导航浮钮描边与吸顶筛选分割线。首页多封面指示点移至画幅下方，避免遮挡插画。
@@ -124,7 +126,7 @@
 
 ## 动效与性能
 
-**桌面**　构建时由 `buildSrc` 生成 125 组原生矢量资源。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。桌面端的 [AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。在系统标准速度下，每段最长 3.6 秒，起止帧透明。动效仅覆盖右侧 60%，在文字附近淡出。重播无需启动日屿、逐帧发送图片、循环刷新组件或运行常驻服务。
+**桌面**　构建时由 `buildSrc` 生成 125 组原生矢量资源。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。桌面端的 [AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。在系统标准速度下，每段最长 3.6 秒，起止帧透明。花瓣、微光等动效覆盖右侧 60%，在文字附近淡出。「云鹤流金」的鹤与静态底画共用 3∶2 画幅，等比缩放并靠右下对齐。重播无需启动日屿、逐帧发送图片、循环刷新组件或运行常驻服务。
 
 刷新组件时会检查系统动画与省电状态。日屿进程运行期间也监听设置变化，通过[局部更新](https://developer.android.com/develop/ui/views/appwidgets/advanced)移除或恢复动效层。若进程被冻结或回收，桌面可能暂存上一状态，下次刷新或打开日屿后同步。要始终避免自动播放，请选“轻点星光”或“静止”。
 

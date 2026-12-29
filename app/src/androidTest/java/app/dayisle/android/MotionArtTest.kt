@@ -57,6 +57,37 @@ class MotionArtTest {
         clear.recycle()
     }
 
+    @Test fun craneMovesBothWingsWithoutLeavingASecondBirdOrMovingTheWaves() = runBlocking {
+        val original = checkNotNull(app.artworkCache.load(example.copy(cover = Cover.CRANE)))
+        val frame = createBitmap(original.width, original.height)
+        val canvas = Canvas(frame)
+        val painter = ScenePainter(original)
+        fun at(phase: Float) {
+            canvas.drawBitmap(original, 0f, 0f, null)
+            painter.draw(canvas, frame.width.toFloat(), frame.height.toFloat(), Cover.CRANE, phase)
+            assertEquals(1, canvas.saveCount)
+            assertEquals(original.getPixel(379, 445), frame.getPixel(379, 445))
+            assertEquals(original.getPixel(1090, 830), frame.getPixel(1090, 830))
+        }
+        fun white(x: Int, y: Int) = Color.red(frame.getPixel(x, y)) > 130
+        try {
+            at(0f)
+            assertTrue(frame.sameAs(original))
+            assertTrue(white(835, 543) && white(1374, 130))
+            at(.18f)
+            assertFalse(white(835, 543))
+            assertTrue(white(822, 412))
+            at(.308f)
+            assertFalse(white(822, 412) || white(1374, 130))
+            assertTrue(white(895, 623) && white(1410, 337))
+            at(1f)
+            assertTrue(frame.sameAs(original))
+        } finally {
+            frame.recycle()
+        }
+        assertFalse(original.isRecycled)
+    }
+
     @Test fun movingPostcardExcludesNotesAndRendersLongNames() = runBlocking {
         val frame = createBitmap(540, 720)
         val other = createBitmap(540, 720)

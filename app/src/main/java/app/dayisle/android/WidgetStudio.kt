@@ -4,7 +4,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.graphics.drawable.AnimatedVectorDrawable
-import android.view.View
+import android.widget.ImageView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
@@ -241,8 +241,11 @@ import kotlinx.coroutines.*
     val ctx = LocalContext.current
     val vector = remember(ctx, drawing.art) { ctx.getDrawable(drawing.art)?.mutate() as? AnimatedVectorDrawable }
         ?: return
-    AndroidView(factory = { View(it) }, update = { it.background = vector },
-        modifier = Modifier.fillMaxWidth(.6f).fillMaxHeight().align(Alignment.CenterEnd))
+    val flight = drawing.art == R.drawable.breeze_crane
+    AndroidView(factory = { ImageView(it) }, update = {
+        it.scaleType = if (flight) ImageView.ScaleType.FIT_END else ImageView.ScaleType.FIT_XY
+        it.setImageDrawable(vector)
+    }, modifier = Modifier.fillMaxWidth(if (flight) 1f else .6f).fillMaxHeight().align(Alignment.CenterEnd))
     LifecycleResumeEffect(vector, mode) {
         if (mode == WidgetMotion.HOME) vector.start()
         onPauseOrDispose { vector.stop(); vector.reset() }

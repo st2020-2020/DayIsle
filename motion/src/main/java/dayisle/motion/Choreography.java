@@ -64,6 +64,7 @@ final class Choreography {
         switch (scene.effect) {
             case PETAL, LEAF, SNOW, SEED, CONFETTI -> fall();
             case GLINT, STARS, PIXEL, FIREFLY -> sparkles();
+            case FLIGHT -> pearls();
             case SPARKS, DUST, HEART, NOTES -> lift();
             case DEW, BUBBLE -> bubbles();
             case RAIN -> rain();
@@ -167,6 +168,15 @@ final class Choreography {
                     at(size), veil(snow ? .81 : .93));
         }
         if (!snow && !seed) glint(x + .34 * span, y + 31, 1030, 1580, 5.6, light);
+    }
+
+    // The crane itself uses the articulated flight rig. Keep reflections on
+    // the four stationary pearls, out of the way of the moving feathers.
+    private void pearls() {
+        glint(328, 104, 400, 990, 3.25, light);
+        glint(325, 131, 950, 970, 4.1, shade);
+        glint(269, 149, 1970, 1100, 3.6, light);
+        glint(332, 122, 2280, 1130, 3.2, light);
     }
 
     private void sparkles() {

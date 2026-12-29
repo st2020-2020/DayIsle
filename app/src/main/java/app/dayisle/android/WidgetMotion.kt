@@ -38,6 +38,8 @@ internal fun Context.allowWidgetMotion(): Boolean =
     ValueAnimator.areAnimatorsEnabled() && !getSystemService(PowerManager::class.java).isPowerSaveMode &&
         Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
 
+internal val Day.hasCraneFlight: Boolean get() = photo == null && cover == Cover.CRANE
+
 @DrawableRes internal fun WidgetSpec.selector(day: Day?): Int {
     if (style != WidgetStyle.SCENE || day == null || day.photo != null || motion == WidgetMotion.OFF) return 0
     val drawing = day.cover.widgetDrawing
@@ -46,8 +48,9 @@ internal fun Context.allowWidgetMotion(): Boolean =
 
 // A resource ID goes across Binder once. No frame bitmaps, clock, network,
 // broadcast or app process are involved in the actual animation or replay.
-internal fun RemoteViews.setWidgetMotion(@DrawableRes resource: Int) {
-    setInt(R.id.widgetEffects, "setBackgroundResource", resource)
+internal fun RemoteViews.setWidgetMotion(@DrawableRes resource: Int, flight: Boolean = false) {
+    if (flight) setImageViewResource(R.id.widgetReplay, resource)
+    else setInt(R.id.widgetEffects, "setBackgroundResource", resource)
     setViewVisibility(R.id.widgetMotion, if (resource == 0) View.GONE else View.VISIBLE)
 }
 
@@ -88,8 +91,9 @@ internal class WidgetPower(private val app: IsleApp) {
         active = enabled
         val manager = AppWidgetManager.getInstance(app)
         for ((id, resource) in layers) {
-            val partial = RemoteViews(app.packageName, R.layout.widget_scene)
-            partial.setWidgetMotion(if (enabled) resource else 0)
+            val flight = resource == R.drawable.breeze_crane_home || resource == R.drawable.breeze_crane_tap
+            val partial = RemoteViews(app.packageName, if (flight) R.layout.widget_flight else R.layout.widget_scene)
+            partial.setWidgetMotion(if (enabled) resource else 0, flight)
             runCatching { manager.partiallyUpdateAppWidget(id, partial) }
         }
     }

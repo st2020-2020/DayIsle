@@ -74,8 +74,9 @@ internal object Banner {
         val screen = min(metrics.widthPixels, metrics.heightPixels)
         val width = if (compact) min(640, screen) else screen.coerceIn(480, 1600)
         val ratio = widthDp.toFloat() / heightDp
-        val art = backdrop(ctx, count.day, ratio, width, compact)
-        return RemoteViews(ctx.packageName, R.layout.widget_scene).apply {
+        val flight = count.day.hasCraneFlight
+        val art = if (flight) null else backdrop(ctx, count.day, ratio, width, compact)
+        return RemoteViews(ctx.packageName, if (flight) R.layout.widget_flight else R.layout.widget_scene).apply {
             // The original resource stays sharp on dense screens and costs no bitmap IPC.
             if (art == null) setImageViewResource(R.id.widgetCover, count.day.cover.art)
             else setImageViewBitmap(R.id.widgetCover, art)
@@ -86,7 +87,7 @@ internal object Banner {
 
     fun render(ctx: Context, count: Count, width: Int, height: Int, radius: Float = 0f): Bitmap {
         val day = count.day
-        val rendered = backdrop(ctx, day, width.toFloat() / height, max(width, height), false)
+        val rendered = if (day.hasCraneFlight) null else backdrop(ctx, day, width.toFloat() / height, max(width, height), false)
         val art = rendered ?: BitmapFactory.decodeResource(ctx.resources, day.cover.art)
         val ink = day.coverInkArgb()
         val out = createBitmap(width, height)
@@ -95,7 +96,15 @@ internal object Banner {
         val canvas = Canvas(out)
         canvas.clipPath(Path().apply { addRoundRect(0f, 0f, w, h, radius, radius, Path.Direction.CW) })
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        canvas.drawFramedPhoto(art, PhotoFrame(), w, h, paint)
+        if (day.hasCraneFlight) {
+            ctx.getDrawable(R.drawable.crane_sky)?.apply {
+                setBounds(0, 0, width, height)
+                draw(canvas)
+            }
+            // ImageView.ScaleType.FIT_END, as in widget_flight.xml.
+            val scale = min(w / art.width, h / art.height)
+            canvas.drawBitmap(art, null, RectF(w - art.width * scale, h - art.height * scale, w, h), paint)
+        } else canvas.drawFramedPhoto(art, PhotoFrame(), w, h, paint)
         art.recycle()
         drawCaption(ctx, canvas, count, ink, min(w, h * COVER_ASPECT))
         return out

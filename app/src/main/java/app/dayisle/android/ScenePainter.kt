@@ -4,6 +4,7 @@ import androidx.core.graphics.withClip
 import androidx.core.graphics.withRotation
 import androidx.core.graphics.withTranslation
 
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
@@ -16,7 +17,8 @@ import kotlin.math.*
  * painting stays still. The same paths and timing are used in the MP4 renderer.
  * One painter belongs to one drawing thread. Paths, paint and noise are reused.
  */
-internal class ScenePainter {
+internal class ScenePainter(private val craneTexture: Bitmap? = null) {
+    private var crane: CranePainter? = null
     private val atlas = AtlasPainter()
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
     private val petal = Path().apply {
@@ -158,7 +160,13 @@ internal class ScenePainter {
                 }
                 Cover.SPORT -> serve(c, t, alpha)
                 null -> Unit // Personal photos have no automatic decoration.
-                else -> atlas.draw(c, checkNotNull(cover.scene), t)
+                else -> {
+                    if (cover == Cover.CRANE) {
+                        val bird = crane ?: CranePainter(craneTexture).also { crane = it }
+                        bird.draw(c, t)
+                    }
+                    atlas.draw(c, checkNotNull(cover.scene), t)
+                }
             }
             if (today && cover != null) celebratory(c, t, alpha)
         }
