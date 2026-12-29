@@ -94,12 +94,11 @@ function layout() {
     // Advance of "345" in the semibold Outfit font, in em.
     const advance=1.699
     if (square) {
-        const bounded=!current.group.startsWith('..'), edge=current.captionRight/350
-        const right=bounded?Math.min(.61*160,9.6+150.4*edge):.61*160
+        const {bounded,right,wash,clear}=miniGeometry(current)
         const gap=bounded?2:4, unit=bounded?12:13
         const size=Math.min(41,(right-14-gap-unit-1)/advance)
-        stage.style.setProperty('--wash',100*(bounded?Math.min(.43,edge-.105):.43)+'%')
-        stage.style.setProperty('--clear',100*(bounded?Math.min(.74,edge+.14):.74)+'%')
+        stage.style.setProperty('--wash',100*wash+'%')
+        stage.style.setProperty('--clear',100*clear+'%')
         el('sampleName').textContent = fitTitle(current.example,7)
         place('sampleName',14,33,14)
         place('samplePrefix',14,89-size*.46,11)
@@ -199,7 +198,7 @@ function choose() {
     document.title = item.name + ' · 日屿'
     el('heading').textContent = item.name
     el('caption').textContent = info?.caption ?? unavailable
-    el('back').href = 'index.html' + hashFor(item,sequence === latest)
+    el('back').href = 'index.html' + hashFor(item,sequence)
     el('original').href = item.group + '/' + item.id + '.png'
     if (info) el('art').style.setProperty('--focus', focus(item))
     const poses = el('poses').children
@@ -231,7 +230,7 @@ function choose() {
 function step(delta) {
     const n = sequence.length
     const next = sequence[(sequence.indexOf(current)+n+delta)%n]
-    location.hash = hashFor(next,sequence === latest)
+    location.hash = hashFor(next,sequence)
 }
 el('prev').addEventListener('click', () => step(-1))
 el('next').addEventListener('click', () => step(1))

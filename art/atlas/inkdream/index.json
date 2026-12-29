@@ -1,0 +1,119 @@
+{
+  "label": "墨境",
+  "style": "水墨",
+  "template": "Use case: illustration-story.\n{scene}\nCreate one exquisite original fantasy artwork for a horizontal art album, Chinese ink painting, aspect 3:2, 1536 × 1024 pixels. Uncompromising asymmetry: absolutely EMPTY space on the entire LEFT 61 percent, same faintly textured ground uninterrupted. Place only ONE small, brilliant and very legible subject FAR TO THE RIGHT, centered near x 77 percent and y 51 percent, total width roughly 27 percent of picture, height about 54 percent of picture. Keep the subject and all its parts and accessories fully visible, with plenty of empty margins all around them. Open undisturbed ground behind the figure for a clean silhouette. Highly intentional elegant artistry and physically convincing ink details at viewing distance. Edge to edge paper. No letters, words, numbers, text, calligraphy, signature, stamp, red seal, frame, vignette border, logo, screens, cards or recognizable characters from existing media.",
+  "items": [
+    {
+      "id": "mowingtiger",
+      "name": "白虎逐珠",
+      "tags": "白虎飞虎星宿翅膀灵珠追梦守护",
+      "example": "乘风而上",
+      "ink": "FFF2CD",
+      "accent": "FBC074",
+      "captionRight": 159,
+      "prompt": "Against a rich very dark malachite green silk field, an original celestial WHITE TIGER with black stripes and ONE pair of immaculate, feathered white wings tipped in verdigris and gold flies in profile facing left. The tiger cub sails through empty air, one strong forepaw outstretched towards a small floating marigold-gold orb clearly separated from the paw on the left, hind legs trailing, striped tail curling up to the right. A strong compact arcing pose. Noble and tender expression, small golden eyes, fine paws, striated brushwork. Wings swept upward over back with a crisp silhouette. Song gongbi ink and mineral painting, expressive masterful black ink stripes flowing into soft shell-white fur, exquisite gilt feather lines, a single curling golden cloud accent well BELOW the paws. No landscape, no moon, no other objects.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "moroamingpeak",
+      "name": "青峰远行",
+      "tags": "山神拟人远足山水松林山峰徒步",
+      "example": "走过山河",
+      "ink": "282E2A",
+      "accent": "916137",
+      "captionRight": 172,
+      "prompt": "A surreal landscape painted as a creature with exactly TWO long, slender, expressive black ink legs and large black ink feet walking left in profile. The creature's entire head and body is a miniature floating island of craggy steep Chinese mountains, with a jagged blue-green highest peak, miniature emerald pine trees and one tiny ancient Chinese vermilion-roofed pavilion with a red banner on the summit. An animated purposeful stride, rear heel lifted and front leg stretched forward, broad daylight between the long legs. Only a small swish of brush shadow below the feet. Chinese blue-green shanshui painting, vivid blue and emerald mineral paint, a few fine gold contours, rich dry dark ink and minimal red on light ivory rice paper. Entirely empty background. No face, arms, people, animals or other objects.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "moseasilk",
+      "name": "沧海织绡",
+      "tags": "海女鲛人织绡水下丝绸纺织海洋传说",
+      "example": "相遇一周年",
+      "ink": "F6F3D8",
+      "accent": "F8C2A3",
+      "captionRight": 182,
+      "prompt": "A slender adult mermaid artisan in side view facing left, floating in deep midnight ultramarine water. An original ancient Chinese water spirit weaving sea-silk: a grown woman with flowing blue-black hair and pearls in a loose bun, wearing rich fully covering high-collared, long-sleeved coral vermilion hanfu robes from neck to waist, gold belt; her lower body is a long S-curved turquoise-scaled fish tail ending in two translucent pale jade fins, entire tail in view. Both hands raised spinning a single visibly glowing long white silk strand between fingers, the strand curving in a fine loop toward her left. A very small luminous coral silk spindle at the end. Quiet, graceful, compact full-length gesture. Exquisite traditional Chinese gongbi ink painting with minimal pale gold contours, shimmering pearly colours, a few air bubbles and absolutely plain dark blue ground. No scenery, no companions."
+    },
+    {
+      "id": "mostormdrum",
+      "name": "云鼓惊雷",
+      "tags": "雷公鼓雷声云雨打鼓山海经神话",
+      "example": "开场鼓响",
+      "ink": "2D2837",
+      "accent": "97292A",
+      "captionRight": 177,
+      "prompt": "A jovial ORIGINAL grown Chinese thunder spirit standing on a single curled dark grey storm cloud, his head and full body visible in front view, beating one bright vermilion Chinese barrel drum. Large brows, smiling eyes, magnificent black curling moustache and blue ink beard, bald pate and wild swept hair, blue-green skin, flowing auspicious golden long robes. Each hand raised independently, gripping one long red wooden drumstick with a mallet head, well clear of drum. A squat scarlet red and golden ceremonial drum with a taut cream top on a short bronze stand, directly in front of his belly, central to the visual action. Two tiny flashes of gold lightning emerging from the bottom of the cloud. Exuberant freehand Chinese ink on pale grey mulberry paper, powerful hooks of black ink, wet vermilion and splashing ochre. A humorous and elegant painting. Not scary, no lettering, no menacing weapons, only one drum.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "modewserpent",
+      "name": "青蛇饮露",
+      "tags": "青蛇藤蔓露水葫芦传说草木春雨",
+      "example": "游园初晴",
+      "ink": "233937",
+      "accent": "3B7252",
+      "captionRight": 175,
+      "prompt": "A jewel-green slender snake spirit with gold filigree stripes and a tiny crest of red feathers is wound once around a hanging honey-yellow bottle gourd. Its graceful sinuous long neck curves UP toward the left, lifting its delicate closed snout under a single plump crystal dewdrop dangling from the tip of a large dark ink leaf above, with a clear gap. Upright pale amber gourd hanging from just one narrow twisting calligraphic vine at the very top right of the paper. Little black glossy eye, charming facial expression and tapering tail. Crisp delicate ink lines, a few patches of very wet deep green wash, golden highlights on misty pale green-grey xuan paper. A miniature ink fantasy still life, traditional Chinese flower-and-bird painting. No people, other fruits or flowers.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "moglassfin",
+      "name": "琉璃吐彩",
+      "tags": "琉璃彩窗金鱼彩色气泡墨水游鱼",
+      "example": "去看艺术展",
+      "ink": "F7EBD8",
+      "accent": "FFBC78",
+      "captionRight": 155,
+      "prompt": "Cross-cultural mixed media. A round and playful fantasy tropical fish with an upturned mouth faces left, swimming in air while blowing exactly two individual iridescent soap bubbles. Created from miniature translucent Art Nouveau stained glass panels in intense tangerine, rose, pale amber and electric turquoise with fine, sweeping black Chinese dry-brush ink outlines instead of lead. A bold inky black eye with tiny highlights, a large clearly defined flowing fan tail in coloured glass opens to the right. A few little wet gold pigment bubbles of light inside the glass panels. Superb combination of Chinese ink painting with the physical materiality of glowing stained glass. A whisper of ink fins, intense glass highlights. Against a perfectly clear, very dark near-black plum silk field. No window, no frame or scenery, no other fish.",
+      "style": "跨界",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mohideplay",
+      "name": "灯影武生",
+      "tags": "皮影戏武生长枪戏曲民俗非遗国风",
+      "example": "好戏上场",
+      "ink": "4D281C",
+      "accent": "AB3125",
+      "captionRight": 155,
+      "prompt": "Cross-media miniature, an ORIGINAL intricately perforated painted Chinese leather shadow puppet of a young ADULT warrior performing in left-facing profile on warm butter-yellow washi, a single raised knee as in Chinese stage dance. Tall feather-sprouted helmet with two slim curving black ornamental plumes, elegant emerald and vermilion armour with clear round brass rivets at elbow and knee joints. One hand holds a very slender upright black practice spear tipped with a vermilion tassel, the other is raised open and empty. A few slim bamboo control rods below the arms extend down to the bottom edge. Hand-cut translucent oxhide with punched motifs, layered shadows from a warm lantern behind a paper screen, broad strokes of fluid black Chinese ink for fabric folds and bold silhouette. Full body including all plumes and the weapon stays well inside far right third. No scenery, no words, no extra people, no hands outside the puppet.",
+      "style": "跨界",
+      "actionBelowDate": true
+    },
+    {
+      "id": "moinkracer",
+      "name": "电墨疾驰",
+      "tags": "机车摩托车霓虹赛博竞速出发自由",
+      "example": "机车旅行",
+      "ink": "F1F5FC",
+      "accent": "5AF9E0",
+      "captionRight": 155,
+      "prompt": "Cross-media: an elegant synthesis of calligraphic Chinese ink action painting with 1980s neon retrofuturist synthwave cinema. A streamlined future racing MOTORCYCLE and one fully suited rider in a smooth black full face helmet, crouched riding leftwards in complete side profile; compact posture; two dark circular visible tires with radiant bright turquoise rim lines and luminous magenta spokes. A long fluorescent pink scarf streams behind toward the right with sharp broken black ink brush streaks. Racing fairing sculpted entirely from energetic dry vermilion, cyan and indigo ink strokes and white glints. Deep, very dark midnight aubergine ground. A few horizontal neon ink reflections running below the wheels and brilliant motion lines directly to the right only. Visually legible, vibrant, tactile rice paper, controlled brushwork and unadorned helmet. No text, decals or emblems; no highway, signs or city skyline.",
+      "style": "跨界"
+    },
+    {
+      "id": "mospintop",
+      "name": "金蕊流旋",
+      "tags": "陀螺机关莲花几何鎏金玩具童趣",
+      "example": "旋转的时光",
+      "ink": "202D39",
+      "accent": "876021",
+      "captionRight": 155,
+      "prompt": "Chinese mineral ink painting in conversation with Art Deco decorative design. One ornate spinning top turning in three-quarter view on its tiny tip, a joyous miniature mechanical toy. Opalescent teal enamel middle ring with bold decorative fan and scallop inlays in warm gilt bronze and midnight cobalt, above a tapered fluted cone of brushed copper. Its upper part opens into a crown of six distinct large upturned jade lotus petals holding a single bright coral sphere. The spinning top leans slightly left, with a short circular ink brush shadow and one broken arc of splashed black ink speed trail hovering low below its broad rim. Very light eggshell, completely clear paper. Occasional wet blue wash and tiny gold leaf glints, fine Art Deco geometry and strong calligraphic brushstrokes. Isolated object. Not a cup, no pedestal or table.",
+      "style": "跨界"
+    },
+    {
+      "id": "moclayfrog",
+      "name": "泥蛙喜雨",
+      "tags": "陶泥青蛙荷叶雨滴跳水童趣开心",
+      "example": "第一次下雨",
+      "ink": "203427",
+      "accent": "3F714A",
+      "captionRight": 173,
+      "prompt": "Cross-media Chinese ink picture book and hand-modelled miniature stop-motion clay. An irresistibly cheerful little jade GREEN CLAY FROG with two prominent round eyes and a wide smile, white cream belly, carrying an upturned circular dark green LOTUS LEAF as a tiny umbrella by its thin curved stem in one raised hand. Full body, slight three-quarter view looking left, standing with legs bent and springy feet splayed, free arm extended for joy. The frog is very tactile, miniature hand-shaped unglazed plasticine, subtle finger marks and two blush-red cheek dots, a whimsical original design. The leaf, three large pale blue falling raindrops and the little puddle right below its feet are painted in radically spontaneous Chinese ink wash, rich dark ink veins and dry calligraphic swirls. Very pale peach handmade xuan paper ground, one compact mixed-media vignette only. No other characters, no clothing, no writing.",
+      "style": "跨界",
+      "actionBelowDate": true
+    }
+  ]
+}

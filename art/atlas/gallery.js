@@ -14,12 +14,13 @@ $('date').value = dateValue(nextDate)
 for (const p of paintings) p.action = motionInfo(p)?.caption ?? ''
 const initial = linkedSelection(location.hash)
 let current = initial.item || browse[0]
-let section = initial.list === latest ? '新作' : '全部'
+let section = initial.name
 let results = browse
 let frame = 0
 let paint = null
 let pending = null
 const tiles = new Map()
+let selectedTile = null
 
 function stop() {
     cancelAnimationFrame(frame)
@@ -31,7 +32,7 @@ function stop() {
 
 function play() {
     stop()
-    if (document.hidden || !paint) return
+    if (document.hidden || $('topicDialog').open || !paint) return
     const start = performance.now()
     function step(now) {
         if (document.hidden || now - start >= sceneMs) return stop()
@@ -62,7 +63,7 @@ function caption() {
 }
 
 function updateLinks() {
-    const hash = hashFor(current,section === '新作')
+    const hash = hashFor(current,sections.get(section).list)
     $('flight').href = 'flight.html' + hash
     if (location.hash !== hash) {
         // A few local file viewers block the history API.
@@ -79,14 +80,18 @@ function show(item, scroll = false) {
     $('sceneCaption').textContent = item.action || unavailable
     $('source').href = item.group + '/' + item.id + '.png'
     $('title').textContent = item.name
-    $('position').textContent = item.collection + '  ·  ' + pad(position(item)+1) + ' / ' + pad(series.get(item.collection).length)
+    $('position').textContent = (item.style ? item.style+'  ·  ' : '') + item.collection + '  ·  ' + pad(position(item)+1) + ' / ' + pad(series.get(item.collection).length)
     $('cover').style.setProperty('--letter', '#' + item.ink)
     $('stage').style.setProperty('--accent', '#' + item.accent)
     $('event').placeholder = item.example
     $('picture').src = assetRoot + 'thumb_' + item.id + '.webp'
     $('picture').alt = item.name
     $('prev').disabled = $('next').disabled = results.length < 2
-    for (const [id, tile] of tiles) tile.setAttribute('aria-pressed', String(id === item.id))
+    if (selectedTile !== tiles.get(item.id)) {
+        selectedTile?.setAttribute('aria-pressed','false')
+        selectedTile = tiles.get(item.id)
+        selectedTile.setAttribute('aria-pressed','true')
+    }
     caption()
     if (scroll) {
         const tile = tiles.get(item.id)
@@ -118,16 +123,33 @@ function show(item, scroll = false) {
 
 function filter() {
     const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
-    results = browse.filter(p => (section === '全部' || p.collection === section ||
-        (section === '新作' && isNew(p))) &&
-        words.every(w => [p.name, p.id, p.collection, p.tags, p.action].some(s => s.includes(w))))
+    results = sections.get(section).list.filter(p =>
+        words.every(w => [p.name, p.id, p.collection, p.style || '', p.tags, p.action].some(s => s.includes(w))))
     $('total').textContent = results.length + ' 幅'
+    const topic = !quick.includes(section)
+    $('topics').classList.toggle('selected',topic)
+    $('topicName').textContent = topic ? section : '主题'
+    $('topics').setAttribute('aria-label', topic ? '切换主题，当前'+section : '浏览全部主题')
     $('grid').replaceChildren(...results.map(p => tiles.get(p.id)))
     $('empty').hidden = results.length > 0
     $('prev').disabled = $('next').disabled = results.length < 2
     if (results.length && !results.includes(current)) show(results[0])
     else updateLinks()
     for (const btn of $('filters').children) btn.setAttribute('aria-pressed', String(btn.textContent === section))
+    revealFilter()
+}
+
+// Move only the horizontal strip, keeping the illustration and search field
+// in place on narrow screens, including on first open via a direct link.
+function revealFilter() {
+    const bar = $('filters')
+    const active = bar.querySelector('[aria-pressed="true"]')
+    if (!active || bar.scrollWidth <= bar.clientWidth) return
+    const outer = bar.getBoundingClientRect()
+    const inner = active.getBoundingClientRect()
+    if (inner.left < outer.left || inner.right > outer.right) {
+        bar.scrollLeft += (inner.left + inner.right - outer.left - outer.right) / 2
+    }
 }
 
 function stepBy(d) {
@@ -140,21 +162,89 @@ function toggleText(visible) {
     $('toggle').querySelector('span').textContent = visible ? '隐藏文字' : '显示文字'
 }
 
-for (const value of ['全部', '新作', ...series.keys()]) {
+// Keep the four requested looks one tap away. All 45 themes remain
+// reachable in a labelled native dialog with a real painting per theme.
+const quick = ['全部','新作',...styleRoutes.keys()]
+function chooseSection(value) {
+    section=value
+    $('search').value=''
+    filter()
+    if (results.length && current !== results[0]) show(results[0])
+    if (matchMedia('(min-width:861px)').matches && $('grid').getBoundingClientRect().top < 125) {
+        $('grid').scrollIntoView({block:'start'})
+    }
+}
+for (const value of quick) {
     const button = document.createElement('button')
     button.textContent = value
-    button.addEventListener('click', () => {
-        section = value
-        $('search').value = ''
-        filter()
-        button.scrollIntoView({block:'nearest', inline:'nearest'})
-        if (results.length && current !== results[0]) show(results[0])
-    })
+    button.addEventListener('click', () => chooseSection(value))
     $('filters').appendChild(button)
 }
+if ('ResizeObserver' in window) new ResizeObserver(revealFilter).observe($('filters'))
+const dialog=$('topicDialog')
+const topicTiles = new Map()
+const byEdition = [
+    ['第三辑','新作',newCollections], ['第二辑','第二辑',previousCollections],
+    ['第一辑','第一辑',firstCollections], ['初始画集','初始画集',originals]
+]
+function chooseTopic(value) {
+    dialog.close()
+    chooseSection(value)
+}
+function buildTopics() {
+    const blocks=[]
+    for(const [title,value,themes] of byEdition) {
+        const block=document.createElement('section')
+        const heading=document.createElement('h3')
+        heading.textContent=title
+        const edition=document.createElement('button')
+        edition.textContent='全部 '+sections.get(value).list.length+' 幅'
+        edition.setAttribute('aria-label', title+' · '+edition.textContent)
+        edition.addEventListener('click',()=>chooseTopic(value))
+        heading.appendChild(edition)
+        block.appendChild(heading)
+        const items=document.createElement('div')
+        items.className='themes'
+        for(const name of themes) {
+            const list=sections.get(name)?.list
+            if(!list?.length) continue
+            const btn=document.createElement('button')
+            btn.className='tile'
+            topicTiles.set(name, btn)
+            const label=document.createElement('span')
+            label.textContent=name
+            const image=new Image()
+            image.alt=''
+            image.loading='lazy'
+            image.decoding='async'
+            image.src=assetRoot+'thumb_'+list[0].id+'.webp'
+            btn.append(image,label)
+            btn.addEventListener('click',()=>chooseTopic(name))
+            items.appendChild(btn)
+        }
+        block.appendChild(items)
+        blocks.push(block)
+    }
+    $('editions').replaceChildren(...blocks)
+}
+$('topics').addEventListener('click',()=>{
+    stop()
+    if (!topicTiles.size) buildTopics()
+    for (const [name,tile] of topicTiles) tile.setAttribute('aria-pressed',String(section===name))
+    dialog.showModal()
+    const active=topicTiles.get(section)
+    if (active) active.scrollIntoView({block:'center'})
+    else $('editions').scrollTop=0
+})
+$('closeTopics').addEventListener('click',()=>dialog.close())
+dialog.addEventListener('click',e=>{
+    if (e.target===dialog) dialog.close()
+})
+dialog.addEventListener('close',()=>$('topics').focus({preventScroll:true}))
 for (const item of paintings) {
     const el = document.createElement('button')
     el.className = 'tile'
+    el.setAttribute('aria-pressed','false')
     const img = new Image()
     img.alt = ''
     img.loading = 'lazy'
@@ -181,7 +271,7 @@ window.addEventListener('pagehide', stop)
 window.addEventListener('hashchange', () => {
     const link = linkedSelection(location.hash)
     if (!link.item) return
-    section = link.list === latest ? '新作' : '全部'
+    section = link.name
     $('search').value = ''
     current = link.item
     filter()
@@ -190,7 +280,7 @@ window.addEventListener('hashchange', () => {
 reduced.addEventListener('change', () => { if (reduced.matches) stop() })
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
 document.addEventListener('keydown', e => {
-    if (e.target instanceof HTMLInputElement || e.altKey || e.metaKey || e.ctrlKey) return
+    if ($('topicDialog').open || e.target instanceof HTMLInputElement || e.altKey || e.metaKey || e.ctrlKey) return
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault()
         stepBy(e.key === 'ArrowLeft' ? -1 : 1)

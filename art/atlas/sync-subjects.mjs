@@ -117,12 +117,14 @@ export function covers() {
             const captionRight=Number(suffix.match(/captionRight = (\d+)/)?.[1]??196)
             const titleRight=Number(suffix.match(/titleRight = (\d+)/)?.[1]??captionRight)
             const actionBelowDate=suffix.includes('actionBelowDate = true')
-            return {id:id.toLowerCase(),name,collection:collection.toLowerCase(),tags,captionRight,titleRight,actionBelowDate}
+            const style=suffix.match(/style = CoverStyle\.(\w+)/)?.[1]
+            return {id:id.toLowerCase(),name,collection:collection.toLowerCase(),tags,
+                captionRight,titleRight,actionBelowDate,style}
         })
 }
 async function generate() {
     const list=covers().filter(c=>c.id!=='crane')
-    assert.equal(list.length,224)
+    assert.equal(list.length,424)
     const modules=new Map()
     const data=[]
     let joints=0,shapes=0

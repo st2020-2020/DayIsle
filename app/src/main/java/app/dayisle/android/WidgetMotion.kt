@@ -56,6 +56,15 @@ internal fun RemoteViews.setWidgetMotion(@DrawableRes resource: Int) {
     setViewVisibility(R.id.widgetBadge, if (resource == 0) View.VISIBLE else View.GONE)
 }
 
+// Each placed widget retains just two IDs for power changes. In particular,
+// never retain the full RemoteViews or a bitmap after a successful update.
+internal class WidgetEffect(views: RemoteViews, @param:DrawableRes private val selector: Int) {
+    private val layout = views.layoutId
+    fun partial(packageName: String, enabled: Boolean) = RemoteViews(packageName, layout).apply {
+        setWidgetMotion(if (enabled) selector else 0)
+    }
+}
+
 /**
  * Only listen while this process exists and a scene needs the signal. A change
  * sends a small partial update, never another caption bitmap. When the process
@@ -72,7 +81,7 @@ internal class WidgetPower(private val app: IsleApp) {
     }
 
     private val signal = if (Build.VERSION.SDK_INT >= 33) ScaleSignal(::changed) else null
-    private var layers = emptyMap<Int, Int>()
+    private var layers = emptyMap<Int, WidgetEffect>()
     private val active = mutableSetOf<Int>()
     private val power = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = changed()
@@ -92,10 +101,9 @@ internal class WidgetPower(private val app: IsleApp) {
         val expectedCount = if (enabled) layers.size else 0
         if (active.size == expectedCount) return
         val manager = AppWidgetManager.getInstance(app)
-        for ((id, resource) in layers) {
+        for ((id, effect) in layers) {
             if ((id in active) == enabled) continue
-            val partial = RemoteViews(app.packageName, R.layout.widget_subject)
-            partial.setWidgetMotion(if (enabled) resource else 0)
+            val partial = effect.partial(app.packageName, enabled)
             runCatching { manager.partiallyUpdateAppWidget(id, partial) }
                 .onSuccess { if (enabled) active.add(id) else active.remove(id) }
         }
@@ -113,13 +121,13 @@ internal class WidgetPower(private val app: IsleApp) {
         }
     }
 
-    fun track(selectors: Map<Int, Int>, enabled: Boolean) {
+    fun track(selectors: Map<Int, WidgetEffect>, enabled: Boolean) {
         active.clear()
         if (enabled) active.addAll(selectors.keys)
         observe(selectors)
     }
 
-    private fun observe(selectors: Map<Int, Int>) {
+    private fun observe(selectors: Map<Int, WidgetEffect>) {
         if (layers.isEmpty() && selectors.isNotEmpty()) {
             ContextCompat.registerReceiver(app, power, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED),
                 ContextCompat.RECEIVER_NOT_EXPORTED)

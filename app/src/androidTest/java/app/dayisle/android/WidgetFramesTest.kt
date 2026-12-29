@@ -45,13 +45,27 @@ class WidgetFramesTest {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
         assumeTrue(ctx.allowWidgetMotion())
         assumeTrue(Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 1f)
-        val gallery = InstrumentationRegistry.getArguments().getString("widgetGallery")
+        // Narrow runs are useful on a physical launcher. Only the explicit
+        // screenshot run writes frames to disk, even for the full catalogue.
+        val gallery = InstrumentationRegistry.getArguments().getString("widgetGallery")?.lowercase()
         val covers = when (gallery) {
-            "true" -> Cover.entries
+            "true", "all" -> Cover.entries
             "new" -> recentPaintings
-            else -> if (square) listOf(Cover.CANDLES, Cover.KOI, Cover.TINBOT, Cover.TURTLE)
-                else listOf(Cover.SPRING, Cover.CRANE, Cover.KOI, Cover.LIONDANCE, Cover.LADYBUG)
+            "previous" -> galleryMatches(PREVIOUS_COVERS, "")
+            null, "false", "" -> if (square) {
+                listOf(Cover.CANDLES, Cover.KOI, Cover.TINBOT, Cover.TURTLE,
+                    Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STKINTSUGI, Cover.STSILKKITE)
+            } else {
+                listOf(Cover.SPRING, Cover.CRANE, Cover.KOI, Cover.LIONDANCE, Cover.LADYBUG,
+                    Cover.WMSAILFISH, Cover.STPEGASUS, Cover.STACROBAT)
+            }
+            else -> {
+                val styleFilter = CoverStyle.entries.firstOrNull { it.name.lowercase() == gallery }
+                requireNotNull(styleFilter) { "Unknown widgetGallery option $gallery" }
+                galleryMatches(styleFilter.label, "")
+            }
         }
+        assertTrue(covers.isNotEmpty())
         val today = LocalDate.of(2027, 3, 1)
         val style = if (square) WidgetStyle.MINI else WidgetStyle.SCENE
         val spec = WidgetSpec(style, scenic = square, motion = WidgetMotion.TAP)

@@ -10,13 +10,17 @@ import kotlin.math.abs
 class AtlasTest {
     @Test fun allEditionsHaveDistinctNamesAndSearchTerms() {
         val fresh = galleryMatches(NEW_COVERS, "")
-        assertEquals(100, fresh.size)
-        assertEquals(225, gallery.size)
-        assertEquals(25, gallery.map { it.group }.distinct().size)
+        assertEquals(200, fresh.size)
+        assertEquals(425, gallery.size)
+        assertEquals(45, gallery.map { it.group }.distinct().size)
         assertEquals(Cover.entries.toSet(), gallery.toSet())
-        assertEquals(CoverEdition.ATLAS_2, fresh.map { it.group.edition }.distinct().single())
-        assertEquals(10, fresh.map { it.group }.distinct().size)
-        assertEquals(10, fresh.take(10).map { it.group }.distinct().size)
+        assertEquals(CoverEdition.ATLAS_3, fresh.map { it.group.edition }.distinct().single())
+        assertEquals(20, fresh.map { it.group }.distinct().size)
+        assertEquals(20, fresh.take(20).map { it.group }.distinct().size)
+        val previous = galleryMatches(PREVIOUS_COVERS, "")
+        assertEquals(100, previous.size)
+        assertTrue(previous.all { it.group.edition == CoverEdition.ATLAS_2 })
+        assertTrue(previous.none { it in fresh })
         assertEquals(25, gallery.count { it.group.edition == CoverEdition.ORIGINAL })
         val firstVolume = gallery.filter { it.group.edition == CoverEdition.ATLAS_1 }
         assertEquals(AtlasScene.values().map { it.name }.toSet(), firstVolume.map { it.name }.toSet())
@@ -30,16 +34,17 @@ class AtlasTest {
         assertTrue(Cover.MAGPIES in galleryMatches(ALL_COVERS, "剪纸 喜鹊"))
         assertTrue(Cover.AURORA in galleryMatches(ALL_COVERS, "AuRoRa"))
         assertTrue(Cover.AURORA !in fresh)
-        assertTrue(Cover.LIONDANCE in galleryMatches(NEW_COVERS, "醒狮 春节"))
-        assertTrue(Cover.TINBOT in galleryMatches(NEW_COVERS, "造物 tInBoT"))
+        assertTrue(Cover.LIONDANCE in galleryMatches(PREVIOUS_COVERS, "醒狮 春节"))
+        assertTrue(Cover.TINBOT in galleryMatches(PREVIOUS_COVERS, "造物 tInBoT"))
         assertTrue(Cover.TURTLE in galleryMatches(CoverGroup.LAGOON.label, "海龟"))
         assertTrue(Cover.CAKE !in galleryMatches(NEW_COVERS, "生日"))
         assertTrue(Cover.CAKE in galleryMatches(ALL_COVERS, "生日"))
         assertTrue(galleryMatches(CoverGroup.WILD.label, "生日蜡烛").isEmpty())
-        assertEquals(setOf(Cover.CANDLES, Cover.WICKLING), galleryMatches(ALL_COVERS, "  生日　 蜡烛 ").toSet())
-        assertEquals(listOf(Cover.WICKLING), galleryMatches(NEW_COVERS, "生日 蜡烛"))
+        assertEquals(setOf(Cover.CANDLES, Cover.WICKLING),
+            galleryMatches(ALL_COVERS, "  生日　 蜡烛 ").toSet())
+        assertEquals(listOf(Cover.WICKLING), galleryMatches(PREVIOUS_COVERS, "生日 蜡烛"))
         assertEquals(CoverGroup.entries.size, galleryTopics.size)
-        assertEquals(gallery.take(25), galleryTopics.map { it.first() })
+        assertEquals(gallery.take(CoverGroup.entries.size), galleryTopics.map { it.first() })
         assertEquals(gallery.toSet(), galleryTopics.flatten().toSet())
         assertEquals(gallery, galleryMatches(ALL_COVERS, " "))
         assertTrue(galleryTabs.distinct().size == galleryTabs.size)
@@ -47,7 +52,35 @@ class AtlasTest {
             assertTrue(term, galleryMatches(ALL_COVERS, term).size >= 2)
         }
         assertTrue(Cover.LADYBUG in galleryMatches(ALL_COVERS, "羊毛毡 春天"))
-        assertTrue(Cover.MOONFOX in galleryMatches(NEW_COVERS, "刺绣 狐狸"))
+        assertTrue(Cover.MOONFOX in galleryMatches(PREVIOUS_COVERS, "刺绣 狐狸"))
+    }
+
+    @Test fun newStylesPartitionAllNewCoversWithoutRenamingSavedOnes() {
+        assertEquals(listOf("唯美", "水墨", "科幻", "星空", "跨界"), galleryStyles)
+        val seen = mutableSetOf<Cover>()
+        for (style in CoverStyle.entries) {
+            val covers = galleryMatches(style.label, "")
+            assertEquals(if (style == CoverStyle.FUSION) 20 else 45, covers.size)
+            assertEquals(recentPaintings.filter { it.style == style }, covers)
+            for (item in covers) {
+                assertTrue(seen.add(item))
+                assertTrue(item in galleryMatches(item.group.label, style.label))
+                assertTrue(item in galleryMatches(NEW_COVERS, style.label + " " + item.label))
+            }
+        }
+        assertEquals(recentPaintings.toSet(), seen)
+        assertEquals(listOf(20, 10, 10, 5), topicSections.map { it.second.size })
+        val indexed = topicSections.flatMap { it.second }.flatten()
+        assertEquals(gallery.size, indexed.size)
+        assertEquals(gallery.toSet(), indexed.toSet())
+        assertEquals(CoverStyle.entries.take(4), recentPaintings.take(4).map { it.style })
+        assertTrue(galleryTabs.all { galleryMatches(it, "").isNotEmpty() })
+        assertTrue(Cover.entries.take(225).all { it.style == null })
+        assertEquals(Cover.HELICOPTER, Cover.entries[224])
+        assertEquals(listOf(Cover.STSCOPE), galleryMatches("星空", "观星 STSCOPE"))
+        assertTrue(galleryMatches("水墨", "STSCOPE").isEmpty())
+        assertTrue(Cover.STKINTSUGI in galleryMatches("跨界", "天仪 金缮"))
+        assertTrue(Cover.STKINTSUGI !in galleryMatches("星空", "金缮"))
     }
 
     @Test fun titlesAndNumbersHaveSeparateMarginsAsTheSubjectMoves() {

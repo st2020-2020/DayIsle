@@ -10,7 +10,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
-import android.widget.RemoteViews
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.time.LocalDate
@@ -73,7 +72,11 @@ class WidgetMotionTest {
             val tap = base.copy(motion = WidgetMotion.TAP)
             fun widget(spec: WidgetSpec, compact: Boolean = false) =
                 DayWidget.render(ctx, spec, counts, spec.style.width, spec.style.height, 9740, compact)
-            val host = widget(tap).apply(ctx, FrameLayout(ctx))
+            val full = widget(tap)
+            val host = full.apply(ctx, FrameLayout(ctx))
+            val effect = WidgetEffect(full, day.cover.widgetDrawing.tap)
+            assertEquals(if (base.style == WidgetStyle.MINI) R.layout.widget_subject else R.layout.widget_subject_scene,
+                full.layoutId)
             val button = host.findViewById<ImageView>(R.id.widgetReplay)
             val still = host.findViewById<ImageView>(R.id.widgetCover)
             val caption = host.findViewById<View>(R.id.widgetBanner)
@@ -87,7 +90,8 @@ class WidgetMotionTest {
             assertTrue(button.drawable is AnimatedStateListDrawable)
             assertEquals(View.VISIBLE, spark.visibility)
             assertFalse(spark.isClickable)
-            val pause = RemoteViews(ctx.packageName, R.layout.widget_subject).apply { setWidgetMotion(0) }
+            val pause = effect.partial(ctx.packageName, false)
+            assertEquals(full.layoutId, pause.layoutId)
             for (update in listOf(pause, widget(base.copy(motion = WidgetMotion.OFF)), widget(tap, true))) {
                 update.reapply(ctx, host)
                 assertNull(button.drawable)
@@ -122,9 +126,6 @@ class WidgetMotionTest {
                 DayWidget.render(ctx, spec, listOf(day.copy(cover = cover).count(today)), width, height, 9742)
             val host = widget(Cover.TINBOT).apply(ctx, FrameLayout(ctx)) as ViewGroup
             val spark = host.findViewById<View>(R.id.widgetSpark)
-            fun partial(resource: Int) = RemoteViews(ctx.packageName, R.layout.widget_subject).apply {
-                setWidgetMotion(resource)
-            }.reapply(ctx, host)
 
             // Send a down and cancel, never a click that could open the app.
             val targets = listOf(R.id.widgetReplay, R.id.widgetCover, R.id.subjectOpen, R.id.subjectBelow,
@@ -151,9 +152,11 @@ class WidgetMotionTest {
                 }
                 return touched
             }
-            for (cover in listOf(Cover.DUNK, Cover.TINBOT, Cover.CRANE)) {
-                widget(cover).reapply(ctx, host)
-                val below = !square && cover != Cover.TINBOT
+            for (cover in listOf(Cover.DUNK, Cover.TINBOT, Cover.CRANE, Cover.SFSNOWSENTINEL, Cover.STPEGASUS)) {
+                val full = widget(cover)
+                val effect = WidgetEffect(full, cover.widgetDrawing.tap)
+                full.reapply(ctx, host)
+                val below = !square && cover != Cover.TINBOT && cover != Cover.SFSNOWSENTINEL
                 val icon = host.findViewById<ImageView>(if (below) R.id.sparkBelowDate else R.id.sparkUpper)
                 val hidden = host.findViewById<View>(if (below) R.id.sparkUpper else R.id.sparkLower)
                 assertEquals(View.GONE, hidden.visibility)
@@ -184,7 +187,7 @@ class WidgetMotionTest {
                     assertEquals(if (below) R.id.subjectAfter else R.id.subjectOpen, touch(w / 2f, h / 2f))
                     assertEquals(if (below) R.id.subjectAbove else R.id.subjectBelow,
                         touch(image.centerX(), h - image.centerY()))
-                    partial(0)
+                    effect.partial(ctx.packageName, false).reapply(ctx, host)
                     assertEquals(View.GONE, spark.visibility)
                     if (square) {
                         val badge = host.findViewById<ImageView>(R.id.widgetBadge)
@@ -194,7 +197,7 @@ class WidgetMotionTest {
                         assertEquals(icon.paddingRight, badge.paddingRight)
                     }
                     assertEquals(R.id.widgetCover, touch(image.centerX(), image.centerY()))
-                    partial(cover.widgetDrawing.tap)
+                    effect.partial(ctx.packageName, true).reapply(ctx, host)
                     assertEquals(View.VISIBLE, spark.visibility)
                     assertEquals(R.id.widgetReplay, touch(image.centerX(), image.centerY()))
                 }
@@ -204,7 +207,8 @@ class WidgetMotionTest {
 
     @Test fun eachSubjectFitsItsStillAtEveryAspectAndReleasesTheReplayAreaWhenPaused() {
         for (cover in listOf(Cover.CRANE, Cover.WHALE, Cover.SPRING, Cover.MAGPIES, Cover.CANDLES,
-            Cover.TINBOT, Cover.LIONDANCE, Cover.SQUEEZEBOX, Cover.TURTLE)) {
+            Cover.TINBOT, Cover.LIONDANCE, Cover.SQUEEZEBOX, Cover.TURTLE,
+            Cover.WMSAILFISH, Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STPEGASUS, Cover.STKINTSUGI)) {
             for (base in listOf(scene, WidgetSpec(WidgetStyle.MINI, scenic = true))) {
                 onMain { checkPlacement(cover, base.copy(motion = WidgetMotion.TAP)) }
             }
@@ -239,14 +243,23 @@ class WidgetMotionTest {
             val a = bounds(still)
             val b = bounds(replay)
             assertTrue(a.width() > 0f && a.height() > 0f)
-            assertTrue(a.left >= -1f && a.top >= -1f && a.right <= w + 1f && a.bottom <= h + 1f)
+            if (spec.style == WidgetStyle.SCENE) {
+                assertEquals(ImageView.ScaleType.CENTER_CROP, still.scaleType)
+                assertTrue(a.left <= 1f && a.top <= 1f && a.right >= w - 1f && a.bottom >= h - 1f)
+                assertEquals(w / 2f, a.centerX(), 1f)
+                assertEquals(h / 2f, a.centerY(), 1f)
+            } else {
+                assertEquals(ImageView.ScaleType.FIT_END, still.scaleType)
+                assertTrue(a.left >= -1f && a.top >= -1f && a.right <= w + 1f && a.bottom <= h + 1f)
+            }
+            assertEquals(still.scaleType, replay.scaleType)
             assertEquals(a.left, b.left, 2f)
             assertEquals(a.top, b.top, 2f)
             assertEquals(a.right, b.right, 2f)
             assertEquals(a.bottom, b.bottom, 2f)
             assertEquals(1.5f, b.width() / b.height(), .005f)
         }
-        val pause = RemoteViews(ctx.packageName, R.layout.widget_subject).apply { setWidgetMotion(0) }
+        val pause = WidgetEffect(widget, cover.widgetDrawing.tap).partial(ctx.packageName, false)
         pause.reapply(ctx, host)
         assertEquals(View.GONE, layer.visibility)
         assertNull(replay.drawable)

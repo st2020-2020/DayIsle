@@ -3,30 +3,65 @@
 // The canvas is a transparent layer over the original painting. Each player
 // owns its own parsed paths, but never retains another cover's image.
 const sceneMs = 3600
-// Keep both viewers in the same interleaved order as GalleryIndex.kt.
+// Stable ASCII routes let a reader step through one style or one theme
+// in either player, including when file:// cannot update browser history.
 // BEGIN ATLAS_2 COLLECTIONS
-const newCollections = ["岁时","潮汐","心愿","造物","城记","森语","跃动","灵境","物候","乘风"]
+const previousCollections = ["岁时","潮汐","心愿","造物","城记","森语","跃动","灵境","物候","乘风"]
 // END ATLAS_2 COLLECTIONS
-const collectionOrder = ['日屿',...newCollections,'国韵','生灵','星海','相伴','远行','花间','奇境','食光','趣玩','万象','光影','东方','手作','画报']
+// BEGIN ATLAS_3 COLLECTIONS
+const newCollections = ["浮梦","江山","明城","观星","花笺","墨趣","机巧","星轨","恋诗","清供","异生","星灵","汐光","行吟","远航","夜谣","琉彩","墨境","幻构","天仪"]
+// END ATLAS_3 COLLECTIONS
+const styleRoutes = new Map([
+    ['唯美','style-romantic'],['水墨','style-ink'],['科幻','style-scifi'],
+    ['星空','style-stars'],['跨界','style-fusion']
+])
+const originals = ['日屿','光影','东方','手作','画报']
+const firstCollections = ['国韵','生灵','星海','相伴','远行','花间','奇境','食光','趣玩','万象']
+const collectionOrder = ['日屿',...newCollections,...previousCollections,...firstCollections,...originals.slice(1)]
 const series = new Map(collectionOrder.map(key => [key,[]]))
 for (const item of paintings) {
     if (!series.has(item.collection)) series.set(item.collection, [])
     series.get(item.collection).push(item)
 }
 const position = item => series.get(item.collection).indexOf(item)
-const browse = [...series.values()].flat().sort((a,b) => position(a)-position(b))
+const groupsByTheme = [...series.values()]
+const browse = Array.from({length:Math.max(...groupsByTheme.map(g=>g.length))},
+    (_,i) => groupsByTheme.flatMap(g=>g[i] || [])).flat()
 const isNew = item => newCollections.includes(item.collection)
 const latest = browse.filter(isNew)
-// Keep the new collection selected when going into close-up and back.
-// Plain links like #crane still open in the full library.
-function linkedSelection(hash) {
-    const [tab, id] = hash.slice(1).split('/')
-    if (tab === 'new') {
-        return {item:latest.find(p=>p.id===id) || latest[0], list:latest}
-    }
-    return {item:browse.find(p=>p.id===tab), list:browse}
+const previous = browse.filter(item=>previousCollections.includes(item.collection))
+const sections = new Map(), routes = new Map(), names = new Map()
+function registerSection(name,code,list) {
+    const section = {name,code,list}
+    sections.set(name,section)
+    routes.set(code,section)
+    names.set(list,section)
 }
-const hashFor = (item, fresh) => (fresh ? '#new/' : '#') + item.id
+registerSection('全部','',browse)
+registerSection('新作','new',latest)
+for(const [style,code] of styleRoutes) registerSection(style,code,latest.filter(p=>p.style===style))
+registerSection('第二辑','v2',previous)
+registerSection('第一辑','v1',browse.filter(p=>firstCollections.includes(p.collection)))
+registerSection('初始画集','originals',browse.filter(p=>originals.includes(p.collection)))
+for(const [theme,list] of series) {
+    if (!list.length) continue
+    const group = list[0].group
+    const slug = group.startsWith('..') ? 'classic-'+originals.indexOf(theme) : group
+    registerSection(theme,'theme-'+slug,list)
+}
+
+function linkedSelection(hash) {
+    const [tab,id] = hash.slice(1).split('/')
+    // Pre-1.7 links to #new/tinbot and friends still identify the old work.
+    let view = routes.get(tab)
+    if (tab==='new' && id && previous.some(p=>p.id===id)) view=routes.get('v2')
+    if (!view || !tab) return {item:browse.find(p=>p.id===tab),list:browse,name:'全部'}
+    return {item:view.list.find(p=>p.id===id) ?? view.list[0],list:view.list,name:view.name}
+}
+function hashFor(item,sequence=browse) {
+    const scope = names.get(sequence)
+    return '#' + (scope?.code && scope.list.includes(item) ? scope.code+'/' : '') + item.id
+}
 // Banner.kt works in 350 design units. The desktop preview and the
 // editable day in the gallery must reserve the same width for every title.
 function captionMetrics(item, name, days, suffix) {
@@ -46,6 +81,18 @@ function captionMetrics(item, name, days, suffix) {
     const number = days ? classic || digits < 3 ? preferred : Math.min(preferred, limit) : Math.min(43, roomFor(item.captionRight)/4)
     return {heading,space,font,number}
 }
+// Match WidgetArt.miniBounds, miniNumberRight and miniWashStart in the
+// launcher. The still and the moving overlay share one inset rectangle.
+function miniGeometry(item,width=160,height=166) {
+    const bounded=!item.group.startsWith('..')
+    const art=Math.min(width,height)*.94, left=width-art, top=(height-art/1.5)/2
+    const edge=item.captionRight/350
+    const right=bounded?Math.min(.61*width,left+art*edge):.61*width
+    const wash=bounded?Math.max(Math.min(.43,edge-.105),(right-left)/art-.02):.43
+    const clear=bounded?Math.min(.74,edge+.14):.74
+    return {bounded,art,left,top,right,wash,clear}
+}
+
 const unavailable = '这幅画的动作数据暂不可用，仍可查看原画。'
 function motionInfo(item) {
     if (item.id === 'crane') return {

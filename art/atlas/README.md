@@ -1,8 +1,8 @@
 # 日屿百景
 
-[打开本地画册](index.html)　·　[只看新作](index.html#new)　·　[细看动画](flight.html#tinbot)　·　[逐幅索引](volume-two.md)　·　[动作源码](subjects/)
+[打开本地画册](index.html)　·　[只看新作](index.html#new)　·　[细看动画](flight.html#style-stars/stpegasus)　·　[逐幅索引](volume-three.md)　·　[动作源码](subjects/)
 
-画册收录 25 个主题的 225 幅横版原画。最早的 25 幅来自日屿、光影、东方、手作、画报。第一辑和第二辑各有 100 幅，每幅画都有自己的动作和停顿。
+画册收录 45 个主题的 425 幅横版原画。最早的 25 幅来自日屿、光影、东方、手作、画报。第一辑和第二辑各有 100 幅，第三辑有 200 幅。每幅画都有自己的动作和停顿。
 
 ## 看画与试播
 
@@ -16,9 +16,9 @@
 
 [醒狮跃桩](flight.html#liondance)　·　[琴箱开合](flight.html#squeezebox)　·　[瓢虫启翅](flight.html#ladybug)　·　[海龟长游](flight.html#turtle)　·　[金梭织星](flight.html#shuttle)　·　[雪橇疾驰](flight.html#dogsled)
 
-在[凌空灌篮](flight.html#new/dunk)里，切到「4×2 风景」，从「扣进篮圈」缓慢拖到篮球触地。星光在日期下方，能完整看见落球轨迹。换到「2×2 方卡」，缩小的星光位于篮圈上方。
+在[凌空灌篮](flight.html#v2/dunk)里，切到「4×2 风景」，从「扣进篮圈」缓慢拖到篮球触地。星光在日期下方，能完整看见落球轨迹。换到「2×2 方卡」，缩小的星光位于篮圈上方。
 
-[早期作品局部回放](subject-motion.webp)、[第二辑局部回放](volume-two.webp)和下面的仙鹤动图仅供画册展示。
+[早期作品局部回放](subject-motion.webp)、[第二辑局部回放](volume-two.webp)、[第三辑局部回放](volume-three.webp)和下面的仙鹤动图仅供画册展示。
 
 ### [云鹤流金 · 细看展翅](flight.html#crane)
 
@@ -28,9 +28,23 @@
 
 画册和应用沿用原画的珠母与金线纹理。桌面端用矢量路径勾勒羽片和釉色。[CraneArt](../../motion/src/main/java/dayisle/motion/CraneArt.java) 记录各层轮廓、转轴和底色，[CraneFlight](../../motion/src/main/java/dayisle/motion/CraneFlight.java) 计算身体、颈、足、尾羽和两翼的姿态。调整这两份源码后，在项目根目录运行 `node art/atlas/sync-crane.mjs` 更新画册，追加 `--check` 可检查两端是否同步。循环动图只用于展示，应用和小组件均不加载它。
 
+## 第三辑 · 1.7.0
+
+[第三辑画册](index.html#new)收录 20 个主题，每组十幅。点画风可直接进入相应的选集，在选集内翻页或试播。点主题可查看 PNG 原画、配色和逐幅提示词。[逐幅索引](volume-three.md)中每张图都有三个可停看的姿态。
+
+| 画风 | 主题 | 动作示例 |
+| --- | --- | --- |
+| [唯美 · 45 幅](index.html#style-romantic) | [浮梦](daydream/) · [花笺](petals/) · [恋诗](reverie/) · [汐光](coastlight/) · [琉彩](prismatic/) | [破浪鎏蓝](flight.html#style-romantic/wmsailfish) · 旗鱼甩尾，背鳍展开，金色水滴落回浪尖 |
+| [水墨 · 45 幅](index.html#style-ink) | [江山](rivers/) · [墨趣](brush/) · [清供](groves/) · [行吟](wandering/) · [墨境](inkdream/) | [飞红一剑](flight.html#style-ink/mosword) · 剑锋回转，红袖轻扬 |
+| [科幻 · 45 幅](index.html#style-scifi) | [明城](future/) · [机巧](mecha/) · [异生](xenolife/) · [远航](farflight/) · [幻构](synthesis/) | [瓷雪守望](flight.html#style-scifi/sfsnowsentinel) · 雪豹抬头追光，耳尖转向，长尾成弧 |
+| [星空 · 45 幅](index.html#style-stars) | [观星](stargaze/) · [星轨](orbits/) · [星灵](starfolk/) · [夜谣](nighttales/) · [天仪](sidereal/) | [天马行空](flight.html#style-stars/stpegasus) · 银翼舒展，鬃尾随风 |
+| [跨界 · 20 幅](index.html#style-fusion) | 琉彩、墨境、幻构、天仪各收录五幅跨界作品 | [盛满银河](flight.html#style-fusion/stkintsugi) · 碎瓷归位，裂隙生金，双星绕行 |
+
+主题和画风是两种选画方式。比如从[天仪](index.html#theme-sidereal)进入时能看到十幅画，在[星空](index.html#style-stars)和[跨界](index.html#style-fusion)中分别能看到其中五幅。复制单幅画的网址，会一并保留当前主题或画风。
+
 ## 第二辑 · 1.6.0
 
-[逐幅查看第二辑的原图、动作节点与创作指令](volume-two.md)。离线打开 `index.html#new` 后，标题旁的左右箭头仅在这 100 幅之间切换。用 `index.html#new/tinbot` 可以直接打开「发条伙伴」。
+[逐幅查看第二辑的原图、动作节点与创作指令](volume-two.md)。离线打开 `index.html#v2` 后，标题旁的左右箭头仅在这 100 幅之间切换。用 `index.html#v2/tinbot` 可以直接打开「发条伙伴」。原来的 `index.html#new/tinbot` 等单幅链接也会定位到第二辑。
 
 | 主题 | 看点 | 适合记录的日子 |
 | --- | --- | --- |
@@ -75,7 +89,7 @@
 - `cover_*.webp` 在原画分辨率编码，质量 90。`thumb_*.webp` 为 384 × 256，质量 84。两者位于 [drawable-nodpi](../../app/src/main/res/drawable-nodpi/)。原画和这个浏览页留在仓库中，应用只引用 Android 资源。
 - 仙鹤沿用独立的金线羽翼模型。其余作品在 [subjects](subjects/) 逐幅描述动作、关节、遮挡、笔触和桌面填色。用 [sync-subjects.mjs](sync-subjects.mjs) 生成 [动作表](subject-book.js)。[Subject.java](../../motion/src/main/java/dayisle/motion/Subject.java) 解析单幅数据，用保形三次插值算出局部位姿。
 - App 和动态日签用原画作为局部纹理，把被挡的部分画在下面，再依次绘制转动的关节。桌面使用 [SubjectVector.java](../../buildSrc/src/main/java/dayisle/SubjectVector.java) 转出的同一组父子关系和矢量细节，按视觉误差压缩关键帧。两端都在动作结束后隐藏整层，保留原始高清图。
-- 第二辑的每个主题都有一份 `index.json`。调整标签、名称、文字留白或配色后运行 `node art/atlas/sync-collection.mjs`，同步 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js` 和 `player.js` 中的标记区域，并更新逐幅索引。
+- 第二、三辑的每个主题都有一份 `index.json`。调整标签、名称、文字留白或配色后运行 `node art/atlas/sync-collection.mjs`，同步 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js` 和 `player.js` 中的标记区域，并更新逐幅索引。
 - `titleRight` 和 `captionRight` 分别为标题和数字的右边界，单位与风景卡的 350 单位画幅一致。动作经过右上角的画面可设置 `actionBelowDate` 为 `true`，横版封面和风景组件会将按钮与点击区一起放到日期下方。
 - 专用 Android 环境构建时，`WidgetVectors` 按资源表逐项核对每幅画的动作，生成原生数据和矢量动画。手机端不执行 JavaScript。
 
@@ -88,11 +102,14 @@ node art/atlas/sync-crane.mjs --check
 node art/atlas/check-subjects.mjs
 ```
 
-还可以做两项离线抽检。第一项需要本机已有的 `sharp`，串行检查第二辑全套 PNG、WebP 的尺寸和文字区对比度。第二项用 `@napi-rs/canvas` 按每批六幅的上限绘制 225 幅画，比较原画和桌面矢量模式的动作、回放一致性、留白和首尾复位。需要时可用 `NODE_PATH` 指向已有模块目录。两项均不向项目写入图片。
+还可以做两项离线抽检。第一项需要本机已有的 `sharp`，串行检查第二、三辑 300 套 PNG、WebP 的尺寸和文字区对比度。第二项用 `@napi-rs/canvas` 按每批六幅的上限绘制 425 幅画，比较原画和桌面矢量模式的动作、回放一致性、留白和首尾复位。需要时可用 `NODE_PATH` 指向已有模块目录。两项均不向项目写入图片。
 
 ```sh
 node --expose-gc art/atlas/encode-cover.mjs --check-all
 node art/atlas/check-frames.mjs
 ```
 
-只检查一幅时可运行 `node art/atlas/check-frames.mjs tinbot`。脚本会在默认尺寸下检查活动区域与标题、数字、分享和重播按钮的重叠。在专用 Android 环境中，`WidgetMotionTest` 还会检查组件缩放、换图和省电切换前后的触摸位置，`WidgetFramesTest` 检查实际播放与重播。
+只检查一幅时可运行 `node art/atlas/check-frames.mjs tinbot`，检查单个主题时可运行 `node art/atlas/check-frames.mjs --series sidereal`。脚本按 4×2 风景的居中裁切检查标题、数字、分享和重播按钮的避让，也把动效投影到三种 2×2 方卡尺寸，检查数字底色和主体可见性。在专用 Android 环境中，`WidgetMotionTest` 还会检查组件缩放、换图和省电切换前后的触摸位置，`WidgetFramesTest` 检查实际播放与重播。
+
+
+需要重新生成第三辑的局部回放时，准备好 `@napi-rs/canvas` 后从项目根目录执行 `node --expose-gc art/atlas/reel.mjs --write`。脚本按每秒 30 帧合成 [volume-three.webp](volume-three.webp)，每轮播放后停留 0.85 秒。动图留在画册中，应用和桌面组件不加载它。

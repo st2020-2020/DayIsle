@@ -1,0 +1,126 @@
+{
+  "label": "星灵",
+  "style": "星空",
+  "template": "Use case: illustration-story.\n{scene}\nOne original, beautifully composed 3:2 panoramic illustration, 1536 × 1024 horizontal full bleed. Asymmetric composition for a DayIsle anniversary cover. Fill the RIGHT 40% with the single main subject centered near x=77%, fully contained in the frame, large, legible silhouette at small size and exquisitely resolved details at full size. The LEFT 55% from top to 77% height is spacious uninterrupted deep night sky with subtly textured dark low contrast gradients, only sparse pinpoints of dim stars there. Compose a subtle glowing starfield around the subject on the RIGHT. Leave comfortable margins around every wing, paw or tail. A narrow dark foreground can cross the very bottom. The whole artwork flows as one scene. Absolutely no typography, diagrams, words, letters, numerals, brands, panels, labels, symbols for UI, borders, frames, stamps, signatures or watermarks.",
+  "items": [
+    {
+      "id": "stpegasus",
+      "name": "天马行空",
+      "tags": "星空飞马座星座翅膀马奔跑梦想生日升学考试银河白马西方神话",
+      "example": "梦想起航",
+      "ink": "FFF4DF",
+      "accent": "84CFEA",
+      "captionRight": 155,
+      "titleRight": 177,
+      "prompt": "The majestic constellation Pegasus comes alive as a single winged white horse with a fine opal coat rearing in left profile, sculpted neck arched, two forelegs held high and bent, mane and tail streaming to the right, a pair of large ivory wings raised over its back. Hooves trail pale-blue sparks. Thin gilded stellar geometry and a handful of individually set diamond stars embellish its flank and wing. The complete horse with wings and hooves fits the right two fifths of the painting. Exquisite hand-engraved mother of pearl on deep midnight lapis, subtle voluminous layers of sky dust, gold line detailing and the lightest reflected sapphire shadows, photorealistic inlay craftsmanship. Perfect horse anatomy.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stscorpio",
+      "name": "天蝎燃心",
+      "tags": "星空星座天蝎座蝎子生日秋天星象生肖星图节日宇宙",
+      "example": "天蝎座生日",
+      "ink": "FFF0DA",
+      "accent": "EC8657",
+      "captionRight": 155,
+      "titleRight": 186,
+      "prompt": "The Scorpius constellation imagined as a dramatic ruby-red scorpion viewed from above, angled down and left. With two large ornate articulated open claws below, four pairs of delicate jointed legs and a segmented stinger tail curled overhead towards the left. The warm red star Antares is set into its back. Exceptional art nouveau cloisonné and garnet cabochon engraving, brushed gold edges, delicate lines of stars tracing its tail and golden sparks caught in a web of burgundy nebula haze. Fine celestial jewelry on a very dark oxblood sky. Entire creature within rightmost 40 percent, complete pincers and recognisable silhouette.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stursa",
+      "name": "大熊巡夜",
+      "tags": "星空大熊座北斗七星星座北极熊童年宝宝成长北极极光亲子生日",
+      "example": "和你看北斗",
+      "ink": "F0FCFF",
+      "accent": "76B5D5",
+      "captionRight": 155,
+      "titleRight": 192,
+      "prompt": "Ursa Major, a giant polar bear with cub ambling left through the sky, illustrated in the manner of a beautifully textured Nordic gouache picture book. Large bear stands in left profile slightly lifting one forepaw, a small cub below its head looks up in wonder. The fur catches light with long expressive strokes in periwinkle and glacial white. A miniature seven-star dipper in fine gold sparkles across the large bear's shoulder and back. Both bears stand over a little raft of ice mist, above distant low snowy sea. Cobalt blue night with a soft turquoise veil of aurora and gold flecks only above the two bears to the far right. One original warm family portrait.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stcygnus",
+      "name": "天鹅入梦",
+      "tags": "星空天鹅座星座天鹅湖夜色爱情婚礼婚纱天鹅湖芭蕾纪念日心愿",
+      "example": "我们的婚礼",
+      "ink": "F8F2FF",
+      "accent": "C4AAF8",
+      "captionRight": 174,
+      "titleRight": 194,
+      "prompt": "Cygnus constellation comes to Earth as a single luminous ice-white swan on a black lake. In left-facing profile, her elegant long neck curves into a deep S, wings half spread upwards in expressive scalloped layers like the skirts of a ballet dancer. A black mask and coral bill; her wingtips are fine pale lilac, resting body gleams with a constellation picked out in five little white diamonds. Subtle broken silver-lilac concentric ripples on the lake, reflection of the galaxy in the water. Quiet ethereal low light photography with a dreamy bloom in deep bluish black, exceptionally fine feathers, extremely graceful, true anatomy.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stleo",
+      "name": "狮子之心",
+      "tags": "星空狮子座狮子生日太阳光芒勇气星座星盘黄道天文",
+      "example": "狮子座生日",
+      "ink": "FFEDC1",
+      "accent": "FB9F51",
+      "captionRight": 164,
+      "titleRight": 187,
+      "prompt": "Regal Leo constellation as a golden star lion. A close portrait of a large adult male lion's head in left profile. The nose and chin sit clear of the mane. The outer mane is fashioned into a fan of individual long amber flame-shaped locks, gilded edges streaming behind its head and forming a sun halo. A bright ruby star in the eye, tiny gold stars and precise astronomical connecting lines on the cheek and mane, handsome calm expression. Bold flat composition inspired by vintage gilded silk-screen astrology cards printed over deep violet-black linen. Crisp graphic silhouette, ochre and bronze gradations, sparse stars, very generous margin.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stpisces",
+      "name": "双鱼相逢",
+      "tags": "星空双鱼座星座生日双鱼相遇情侣爱情情人节海洋浪漫亲子",
+      "example": "双鱼座生日",
+      "ink": "FFFAEA",
+      "accent": "65DAC4",
+      "captionRight": 155,
+      "titleRight": 192,
+      "prompt": "Pisces imagined as two luminous flowing celestial betta fish orbiting a small pearl star in a loose vertical yin-yang circle. One exotic fish deep red-orange, the other turquoise and aquamarine, each with an extravagantly fine fan tail of translucent flowing fins, both in side profile. Heads opposite, little gap between bodies, facing one another. Thin tiny points of gold identify stars in the sky, surrounding bubbles resemble nebulae in deep blue water. Masterful transparent watercolor overlaid with real metallic gold, delicate gossamer fin lines and scale detail on very dark petrol blue velvet negative space. Fully self-contained compact circle on the right.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stcorvus",
+      "name": "乌鸦衔星",
+      "tags": "星空乌鸦座星座渡鸦信使鸟礼物生日秋季黑羽星光",
+      "example": "远方来信",
+      "ink": "FFF4E1",
+      "accent": "78AEE8",
+      "captionRight": 173,
+      "titleRight": 190,
+      "prompt": "A brilliant silver and blue celestial raven, Corvus. One anatomically beautiful raven in profile turned left, glossy navy and black feathers edged in iridescent cobalt, holding a single tiny warm five-pointed star suspended by a delicate thread from the end of its long beak. Wings folded, claws perched on a slanted crescent of pearly stone, tail feathers extending back towards the right edge. Above, four pinpoints connected with subtle silver lines suggest the constellation against the night. An intricate Victorian cyanotype over blue-black archival paper with hand gilded highlights. Majestic, clear shapes, no text or frame.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stlynx",
+      "name": "山猫逐光",
+      "tags": "星空天猫座星座猞猁山猫宠物领养猫咪雪夜珍惜生日冬季",
+      "example": "小猫来家里",
+      "ink": "F7F1DE",
+      "accent": "F5B481",
+      "captionRight": 155,
+      "titleRight": 167,
+      "prompt": "A little Eurasian lynx with pointed tufted ears, the celestial animal of the constellation Lynx. A single striking honey ochre, white-chested kitten with brown spots. Crouching low as if hunting, lifting a front paw and reaching towards a glowing star just above and to the left of its whiskers. A short curved tail, tufted round cheeks and intelligent gaze. Stars dot the kitten's fur like fireflies. It perches atop an arc of blue snow, under an intimate night sky with a handful of warm golden stars. Fluid hand-stitched felt art with tiny raised embroidery knots, coloured fibres on dark indigo wool, sculptural soft shadows, charming and refined."
+    },
+    {
+      "id": "stlyra",
+      "name": "织女的琴",
+      "tags": "星空天琴座星座里拉琴音乐竖琴七夕演奏会艺术学习织女星",
+      "example": "第一次独奏",
+      "ink": "FFEFD1",
+      "accent": "FEBF6A",
+      "captionRight": 176,
+      "titleRight": 175,
+      "prompt": "The constellation Lyra imagined as a magnificent ancient golden lyre suspended in a pool of lapis night. Frontal, almost symmetric, with two graceful upward swept horn arms, a rounded walnut-wood soundbox, ornate mosaics of pale mother of pearl, a straight horizontal top bridge and seven individual luminous strings running vertically. A tiny sapphire drop and a glowing white Vega star just above the lyre. Small flecks of starlight rising from the strings, teal nebular clouds in the lower right. Luxurious antique Byzantine tessera mosaic on a deep navy field, fine minute tiles, rich varnished highlights, strong silhouette and clear strings.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stcetus",
+      "name": "鲸落星河",
+      "tags": "星空鲸鱼座星座蓝鲸鲸鱼海边星云海洋旅行深海亲子生日",
+      "example": "海边的约定",
+      "ink": "F3FDFF",
+      "accent": "59CEDE",
+      "captionRight": 155,
+      "titleRight": 189,
+      "prompt": "A single majestic humpback whale, the sky spirit of Cetus, tail raised high at upper right, broad majestic head diving diagonally towards the lower left, one long flipper extends down towards the small shining crescent of a planet's limb. Voluminous midnight ultramarine and teal body, light silver rorqual throat pleats, a curving star chain on the flank, galaxies seen through its wet skin. A cascade of luminous star droplets falls from the flukes into blushing celestial mist. Seen as if from an impossible underwater camera beyond Earth's atmosphere, otherworldly cinematic volumetric light, natural whale anatomy, deep sapphire star field and quiet emotion. The tip of the nose and all of the tail are well within the rightmost forty percent.",
+      "actionBelowDate": true
+    }
+  ]
+}

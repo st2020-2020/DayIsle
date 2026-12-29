@@ -1,0 +1,122 @@
+{
+  "label": "观星",
+  "style": "星空",
+  "template": "Use case: illustration-story.\n{scene}\nOne original, beautifully composed 3:2 panoramic illustration, 1536 × 1024 horizontal full bleed. Asymmetric composition for a DayIsle anniversary cover. Fill the RIGHT 40% with the single main subject centered near x=77%, fully contained in the frame, large, legible silhouette at small size and exquisitely resolved details at full size. The LEFT 55% from top to 77% height is spacious uninterrupted deep night sky with subtly textured dark low contrast gradients, only sparse pinpoints of dim stars there. Compose the brighter celestial details and Milky Way over the subject on the RIGHT. A narrow dark foreground can cross the very bottom. The whole artwork flows as one scene. Absolutely no typography, diagrams, words, letters, numerals, brands, panels, labels, symbols for UI, borders, frames, stamps, signatures or watermarks.",
+  "items": [
+    {
+      "id": "stscope",
+      "name": "银河初见",
+      "tags": "星空天文望远镜流星银河夏夜露营星座科技爱好学习生日",
+      "example": "第一次观星",
+      "ink": "F7F4E7",
+      "accent": "6BD8E0",
+      "captionRight": 170,
+      "titleRight": 166,
+      "prompt": "Under the iridescent river of the Milky Way, an exquisite old astronomical refractor on a honey walnut tripod, no people. In near profile, its agate teal enameled barrel points diagonally up and LEFT to a brilliant golden star, glass glints, fine brass collars and small finder scope, silver altitude pivot. Three tripod legs rest on an inky grassy coastal bluff above a thin cobalt sea. The Milky Way is a soft vertical spray of aqua, starlit violet and shell pink nebulae in the far right sky. Hand-painted with the sophisticated, softly grainy blue gradients and restrained metallic inks of a vintage Japanese night travel poster. Very dark indigo field, silhouettes of grasses at the bottom."
+    },
+    {
+      "id": "stbeacon",
+      "name": "星海引航",
+      "tags": "星空灯塔大海守望星轨回家重逢夜航海边旅行星河",
+      "example": "等你回家",
+      "ink": "FFF3D4",
+      "accent": "F0AB6D",
+      "captionRight": 196,
+      "titleRight": 196,
+      "prompt": "A single tall white cylindrical lighthouse with a red lantern gallery, warm revolving Fresnel light and a steep copper roof, close to the right edge on rugged dark coastal rocks. A curl of white surf below catches light. Show a honey point of light inside the glass, no long beam. Behind it slow concentric star trails in contrasting ink navy and warm antique gold, the glowing center of the arcs above and to the right of the roof; the star trails fade before the middle. Hyper-detailed etching on midnight blue paper, occasional little cuts of teal and rich ochre. Intimate sense of waiting and return.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stkayak",
+      "name": "划进星河",
+      "tags": "星空皮划艇露营湖水星河银河流星户外旅行极光晚霞",
+      "example": "湖畔露营",
+      "ink": "FFF6DD",
+      "accent": "9F9DF6",
+      "captionRight": 182,
+      "titleRight": 192,
+      "prompt": "A quiet alpine lake at night. One adult kayaker in an ochre yellow waterproof parka seen from the back in a scarlet red single kayak, paddling towards the upper left. A clearly readable double-bladed paddle angled across their back, the lower left blade close to water. A rippling gold reflection under the boat, near right-facing diagonal of reflected stars in the foreground. A slim lavender glow at the low horizon and a painterly plume of magenta and violet stars above distant fir silhouettes clustered at far right. Wet watercolour blooms on cold press paper, ultramarine and soft plum, atmospheric depth, the left lake and sky a single unbroken deep indigo wash."
+    },
+    {
+      "id": "stglider",
+      "name": "夜空滑翔",
+      "tags": "星空滑翔伞飞行山峰夜空探险挑战梦想毕业银河",
+      "example": "第一次飞翔",
+      "ink": "F4F5FD",
+      "accent": "F1A97E",
+      "captionRight": 163,
+      "titleRight": 175,
+      "prompt": "A graceful red-orange paraglider with pale ivory tips, broadly arched ribbed silk airfoil, thin well defined taut suspension lines reaching down to one small silhouetted adult pilot in a dark teal cocoon harness, viewed in three quarter silhouette against a sky filled with the glowing Sagittarius star cloud. The complete canopy, lines and pilot form one strong shape, all on the far right. Tiny jagged snowy mountains catch the first trace of sunrise far below. Dreamlike nocturnal alpine sports photography with a deep blue black foreground, clear warm side lighting on the silk, pearl starlight and an ultramarine sky. No other flyers.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stswing",
+      "name": "风过松梢",
+      "tags": "星空秋千松树星河情侣夏夜浪漫相恋纪念日思念长发",
+      "example": "我们的夏夜",
+      "ink": "FBF0DB",
+      "accent": "ECB491",
+      "captionRight": 180,
+      "titleRight": 190,
+      "prompt": "An adult woman dressed in a billowing ivory sundress and long coral ribbon scarf, sitting on a wooden garden swing seen from behind. Two fine straight ropes hang from a large black pine bough entering the upper right edge. The back of her head has long chestnut hair, her arms hold both ropes lightly, her feet float over a field of small luminous white flowers. She gazes into a stream of turquoise and gold stars over a low hill. Elegant hand-painted cel illustration with very subtle rim light, velvety petrol blue, small dabs of glowing fireflies low on the grass, one clear strong silhouette against the quiet flowing night. Keep the sky spacious to the left."
+    },
+    {
+      "id": "steruption",
+      "name": "熔火与星尘",
+      "tags": "星空火山熔岩冰岛冰川夜景摄影旅行极光星轨冒险",
+      "example": "火山之行",
+      "ink": "FDF1D9",
+      "accent": "FF8658",
+      "captionRight": 190,
+      "titleRight": 190,
+      "prompt": "A magnificent Icelandic basalt volcano, close to the lower right, erupting a vivid arcing fan of glowing orange lava bombs into the night sky. Thin ember trails, dramatic flow of incandescent lava like veins down the mountain towards the bottom right. Teal northern lights form one graceful rippling curtain among the star field just to the right of the cone, behind the sparks. A few tiny stars stud the dark field to the left. Original cinematic travel illustration in impasto oils, black-violet landscape, sharp rim light on volcanic stones, narrow streaks of molten cadmium orange. Low smooth black foreground, no settlements.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stibex",
+      "name": "群星之巅",
+      "tags": "星空羱羊山羊野生动物星座夜晚雪山登山徒步旅行勇气",
+      "example": "山野初遇",
+      "ink": "F8F3DF",
+      "accent": "A1D8E8",
+      "captionRight": 182,
+      "titleRight": 184,
+      "prompt": "A majestic adult alpine ibex in left profile, poised on a narrow high granite outcrop. Curved ribbed horns sweep behind its alert head and capture a thin line of golden starlight. Defined dark umber body, silhouetted legs, one forehoof raised over a step in the rock. A large white star gleams above the tip of its nose, high above a distant ridge of inky and azure snowy summits and the translucent folds of the winter Milky Way. Dramatic wildlife painting on toned indigo paper with chalk and pastel, subtle flecks of gold. Focus on fur at the neck and eyes, quiet atmosphere.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stembers",
+      "name": "火边看星星",
+      "tags": "星空篝火朋友户外聚会海边露营星火夏日假期流星雨",
+      "example": "海边篝火夜",
+      "ink": "FFF1DC",
+      "accent": "F69960",
+      "captionRight": 189,
+      "titleRight": 190,
+      "prompt": "Glowing campfire on a night beach. A neat crisscross stack of real charred driftwood, three strong sculpted translucent tongues of flame, amber and crimson, flames twisting up into the sky and becoming sparks beside a ribbon of luminous white stars. Smooth round stones around the little fire catch orange light. Barely visible deep sapphire sea near the horizon and two low streaks of white surf only at bottom. No people or objects to clutter the beach. Stylish cinematic dark plein air painting, rich deep midnight petroleum blue, silky layered strokes, expressive brushwork at the orange flame tips, lovely reflections in the wet sand."
+    },
+    {
+      "id": "stviaduct",
+      "name": "银河夜班车",
+      "tags": "星空蒸汽火车高架桥回家火车站远行星轨夜车跨年",
+      "example": "归途的列车",
+      "ink": "FFF1CE",
+      "accent": "FF9B74",
+      "captionRight": 185,
+      "titleRight": 184,
+      "prompt": "A miniature crimson and black vintage steam train crossing a spindly iron viaduct high over forested mountains, facing LEFT in perfect side profile. Bright headlamp, four distinct large locomotive wheels linked by a polished brass connecting rod, one passenger carriage with amber window lights partially exiting the frame at right. Soft small luminous plume of steam rises from the chimney and disperses into a high curving river of densely painted silver stars just above the train. An elegant hand-pulled colour woodcut, carved texture, ink blue sky, pale turquoise mountains, incandescent peach highlights. Train is in the lower right, the bridge only cuts across the very bottom.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stdish",
+      "name": "星际回声",
+      "tags": "星空射电望远镜星际电台信号太空山谷科学天文彗星",
+      "example": "收到第一封信",
+      "ink": "F1F7FF",
+      "accent": "B4B2F3",
+      "captionRight": 163,
+      "titleRight": 159,
+      "prompt": "A giant ivory radio telescope dish in the Atacama desert. A few crisp steel trusses along the elliptical rim and a red pinpoint aviation light above the central receiver. Shown in profile tipped about 40 degrees towards the upper left on a fixed strong white pedestal. The altitude hinge is clear and cleanly separated. A shining comet with an icy blue tail streaks high above through delicate white pinprick stars, concentrated at right. A narrow strip of layered copper mountains and tiny amber lights near the base. Highly realistic cinematic astronomy photograph, midnight inky purple sky with subtle turquoise airglow and pale magenta nebular texture near the far right."
+    }
+  ]
+}

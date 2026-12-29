@@ -1,0 +1,112 @@
+{
+  "label": "浮梦",
+  "style": "唯美",
+  "template": "Use case: illustration-story.\n{scene}\nThe upper air is always a subtle uninterrupted gradient across the full width. A picture-poem of almost tangible delicacy. A single widescreen original cover illustration. LANDSCAPE horizontal 3:2 full bleed composition, 1536 x 1024 pixels. The entire left 58 percent of the canvas through the upper 77 percent height is ONE seamless, almost empty, quiet area of soft subtle color, completely free of objects and details. Set all the visual interest in the far right third. Main subject centered at 78% of canvas width, about 32% canvas width across, surrounded by clear space and completely inside the frame with an air gap to the edges. The very bottom 14 percent can have distant scenery. No words, no letters, no numbers, no logo, signature, watermark, decorative frame, panel, border, split-screen, grid or interface.",
+  "items": [
+    {
+      "id": "wmpegasus",
+      "name": "天马拂晓",
+      "tags": "天马飞马天使翅膀朝霞云海自由梦想飞翔",
+      "example": "朝着梦想出发",
+      "ink": "372953",
+      "accent": "A84B72",
+      "captionRight": 170,
+      "prompt": "Pegasus at dawn. A small but exquisitely detailed winged white horse floating above an ocean of sunlit clouds, in graceful left-facing profile in the far RIGHT third of the sky, forelegs raised at a canter, rear legs trailing free, flowing pale strawberry-pink mane and tail. One near and one far angel wing raised and fanned, ivory with subtle opal and glints of gold leaf on the individual feathers. Keep the horse compact, natural equine anatomy, four distinct legs, NO horn or rider. The entire horse and each wing is visible isolated against open clear pale periwinkle and rose dawn sky. Very low along the bottom a band of luminous shell-pink, melon and lilac clouds with warm apricot sunlight catching their upper ridges, distant soft focus. Lyrical contemporary fantasy oil painting with old-master glazing, tactile feathers, delicate precise form, luxurious early morning iridescence and rim light.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmdreamnet",
+      "name": "流羽织梦",
+      "tags": "捕梦网月光羽毛流苏编织手作美梦心愿睡眠",
+      "example": "愿你每晚好梦",
+      "ink": "FFF1CA",
+      "accent": "FCB895",
+      "captionRight": 179,
+      "prompt": "One elegant handmade dreamcatcher suspended by a fine rose-gold chain at x=78%, directly front-on. A single circular gold hoop, a taut woven web like an intricate flower in deep turquoise silk thread, a glowing opal bead at its center, a few micro pearls. Exactly THREE distinct long and wispy plumes hang on individual chains from the lower rim, two short blush plumes outside and one longer iridescent peacock-blue and gold plume in the middle. The three feathers are separated by empty space and completely in frame with generous space below. Loosely inspired by precious lace embroidery and repoussé gold, rich scumbled silk textures, a gentle luminous studio halo. An uninterrupted dark ink teal velvet night stretches from edge to edge. No other lights, stars, birds, dreamcatchers, scenery, cords or props."
+    },
+    {
+      "id": "wmdewcap",
+      "name": "滴答苔伞",
+      "tags": "蘑菇蜗牛雨伞苔藓雨滴春天森林散步",
+      "example": "雨天的散步",
+      "ink": "F0FDE6",
+      "accent": "FFBD67",
+      "captionRight": 176,
+      "prompt": "The little umbrella keeper. A single charming amber spiral snail, facing left in profile, stretches two long eye stalks upward. A small warm saffron mushroom grows out of the top of its polished cinnamon and amber spiral shell, a single broad curved white-speckled cap sheltering the snail like an umbrella. One plump clear raindrop hangs from the left edge of the red-orange cap, and there is clear air below it. The snail is exploring a mossy log on the far bottom right. Dark forest green teal background, soft midnight bioluminescent glow, no visible trees nor streaks of falling rain. Miniature woodland macro scene made of translucent blown glass, subtle caustics through the shell, realistic damp liverwort, a thin carpet of moss in the lowest strip, enchanting soft focus and cool side light. CRUCIAL: the entire background including the LEFT EDGE and the upper-left corner MUST be UNIFORMLY VERY DARK evergreen black-green (#022C2E) with NO beam of light, no haze, soft light illuminating only the snail and parasol. Keep the head and snail shell brightly visible on the right third and a single unmistakable blue droplet hanging off the left tip of the orange mushroom."
+    },
+    {
+      "id": "wmquill",
+      "name": "星墨成诗",
+      "tags": "羽毛笔钢笔星河书写墨水文字日记学习作文",
+      "example": "写下第一篇",
+      "ink": "FFEDBD",
+      "accent": "F2B750",
+      "captionRight": 166,
+      "prompt": "A gorgeous curved long white snowy owl quill with a delicately engraved gold nib is floating diagonally in the air above a small sumptuous faceted amethyst ink bottle. The nib is poised above and to the left of the uncapped bottle mouth, clear space surrounding the quill, a faint drop of golden glowing ink about to fall from the nib. Both bottle and feather occupy the far-right third; the delicately curved feather tip reaches up towards the far top right edge. A few flecks of tiny gold dust directly around the base of the bottle. A rich deep midnight violet field, no furniture or horizon line. Classical fantastical Dutch still life in velvet oil glaze, Rembrandt-like light brings out the plum crystal and silky, finely parted feather barbs, refined romantic chiaroscuro and a quiet golden reflection underneath. No scattered feathers, no writing.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmgateway",
+      "name": "云上花门",
+      "tags": "门扉云端花园城堡奇幻清晨毕业前程",
+      "example": "推开新世界",
+      "ink": "3A2949",
+      "accent": "AE5074",
+      "captionRight": 178,
+      "prompt": "A secret freestanding door in the clouds. A single exquisite pale turquoise CLOSED double door under an ivory stone semicircular arch, front-on, in the rightmost third of the pale pink sky. A perfectly straight center seam between two symmetrical vertical rectangular paneled doors, tiny gold knob each side, golden keyholes and delicate botanical motifs on the panels. Only the arch itself is curved, the two doors are rectangular. A high fanlight of stained glass above them. Small coral-pink climbing roses growing on the outer edges of the arch. Three white marble steps vanish into a low bed of clouds. Dreamy European storybook etching and watercolor on a warm porcelain paper ground, leafy shadows, late spring sunlight. Distant southern clouds and wispy rose garlands stay below the bottom sixth. The sky is smooth pale apricot."
+    },
+    {
+      "id": "wmairship",
+      "name": "梦游长空",
+      "tags": "飞艇蒸汽热气球天空云朵自由飞行旅行未来",
+      "example": "云端的旅行",
+      "ink": "153945",
+      "accent": "BD5027",
+      "captionRight": 163,
+      "prompt": "A single little storybook airship from a cloud kingdom in profile facing left. Graceful ovoid gas envelope striped in delicate pearl ivory and turquoise with polished brass ribs and a red pennant, a separate tiny but clearly visible wooden cabin suspended beneath by slender gold cables, rose-red fins at the right tail and a prominent three-bladed scarlet propeller clearly silhouetted on a brass shaft past the far right end of the cabin. All seen perfectly side-on against completely empty robin-egg blue sky. Refined gouache art with crisp highlights, gentle film grain, luminous atmospheric depth and tiny round portholes. A low golden setting sun lights the very tops of huge white clouds along the lowest edge. No balloons, text, passengers or birds.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmnymph",
+      "name": "蝶衣起舞",
+      "tags": "精灵童话公主仙女森林蝴蝶愿望舞蹈",
+      "example": "遇见小仙女",
+      "ink": "F9F8C9",
+      "accent": "FBA3BE",
+      "captionRight": 160,
+      "prompt": "A tiny elegant adult flower fairy in profile hovering above one unfurling blush pink bell-shaped foxglove blossom. Both feet entirely clear of the flower. She is fully dressed in a flowing golden-yellow tulip petal gown, with soft light auburn hair in a little crown braid, poised dainty arms reaching left, pointed toes, two clearly visible outstretched translucent luminous dragonfly wings on her right. A completely original Art Nouveau faerie depicted in delicate translucent watercolor, hairline sepia ink, etched gold accents and moonlit silk textures on deep dark forest green. All around her empty dark bottle green forest air. A few dewy clover leaves peek up from the lower right, tiny pearls on the petals. Keep only one person, one blossom, no birds, no wand, no flowers in the air, no glowing dots.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmhourglass",
+      "name": "时砂星河",
+      "tags": "沙漏时间流沙星空星河倒计时星尘约定",
+      "example": "时间有答案",
+      "ink": "FFF6DA",
+      "accent": "FBB063",
+      "captionRight": 163,
+      "prompt": "One floating antique hourglass filled with luminous peach-gold sand against dark sapphire blue. Its waist is slender, the upper and lower bowls are clear blown glass with curved silhouettes and matching ornate rose-gold circular end caps, no posts or frame obscuring the pinched center. Inside, the upper bulb contains a half-full inverted cone of glowing tiny stars and sand, a delicate stream is falling towards a low pyramid of sand in the lower bulb. The hourglass is upright and viewed exactly frontally, centered around 77% width with a generous empty space around it for rotation. A low skyline of distant indigo dunes in the bottommost tenth with the glint of a tiny pool, around them infinite indigo night. Delicate ornate Victorian astronomy lithograph, deep layers of Prussian blue hand coloring, shimmering reflections and intricate linework, wistful atmosphere. No numbers or stars outside the hourglass.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmvelvet",
+      "name": "掌上剧场",
+      "tags": "剧院舞台幕布演出童话城堡月亮相约表演",
+      "example": "去看一场戏",
+      "ink": "431F42",
+      "accent": "BF4F5A",
+      "captionRight": 184,
+      "prompt": "A miniature cream and gold European baroque toy theater sitting in a pool of warm sunlight on the right. Closed berry-red rich velvet curtains meet exactly down the middle, pleating in elaborate folds inside a rectangular gilded proscenium. A tiny row of opalescent footlights, sculpted golden cherubs and floral scrolls, a scalloped gilt crest and a small pink seashell emblem on its pediment. Tiny wood stage steps below. Straight-on, symmetrical center perspective, the curtains are clearly visible with the two panels fully CLOSED and NOTHING on stage. Intricate miniature 3D cut-paper diorama, delicate filigree, soft afternoon shadows and glowing pink ambient light on seamless pale powder pink background with no horizon. A few very small soft pink rose petals on the floor at the foot of the stage."
+    },
+    {
+      "id": "wmbat",
+      "name": "倒挂绵梦",
+      "tags": "蝙蝠白蝠睡觉倒挂夜晚花枝梦境月光童话",
+      "example": "第一次夜游",
+      "ink": "FFE3E5",
+      "accent": "D799B5",
+      "captionRight": 172,
+      "prompt": "A sleeping Honduran white bat, fluffy pure white fur and adorable soft golden ears and golden leaf nose, hanging upside down by two tiny gripping feet from a slender dark branch just inside the top-right corner. Its beautiful pale translucent blush wings are neatly folded, hugging its fluffy body like a cocoon but leaving its upside-down round white face and ears uncovered. The bat is sizable against a clear dark indigo twilight sky. No other bats or figures. A few translucent white orchid blooms cluster near the branch by the top-right corner, well away from the bat. Luminous, tender natural-history watercolor on deeply saturated ultramarine blue, lit by the moon, iridescent pearly edges, intricate fur and subtle paper texture; a dream of lavender mountains in the bottommost tenth."
+    }
+  ]
+}

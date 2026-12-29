@@ -374,7 +374,7 @@ open class DayWidget : AppWidgetProvider() {
             val today = now.toLocalDate()
             var any = false
             val library by lazy { ctx.repository.load() }
-            val effects = mutableMapOf<Int, Int>()
+            val effects = mutableMapOf<Int, WidgetEffect>()
             val enabled by lazy { ctx.allowWidgetMotion() }
             for (style in WidgetStyle.entries) {
                 for (id in manager.getAppWidgetIds(style.component(ctx))) {
@@ -385,9 +385,10 @@ open class DayWidget : AppWidgetProvider() {
                     val counts = spec.counts(library, today, limit)
                     val selector = if (library.prefs.motion.scenes) spec.selector(counts.firstOrNull()?.day) else 0
                     try {
-                        manager.updateAppWidget(id, render(ctx, spec, counts, width, height, id,
-                            motion = if (selector != 0 && enabled) selector else 0))
-                        if (selector != 0) effects[id] = selector
+                        val views = render(ctx, spec, counts, width, height, id,
+                            motion = if (selector != 0 && enabled) selector else 0)
+                        manager.updateAppWidget(id, views)
+                        if (selector != 0) effects[id] = WidgetEffect(views, selector)
                     } catch (_: IllegalArgumentException) {
                         // Hosts with a lower bitmap budget get the same layout at reduced resolution.
                         runCatching { manager.updateAppWidget(id, render(ctx, spec, counts, width, height, id, compact = true)) }

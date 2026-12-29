@@ -1,0 +1,114 @@
+{
+  "label": "远航",
+  "style": "科幻",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original horizontal artwork, landscape 3:2 full bleed at 1536×1024 pixels. Asymmetric, cinematic and finely finished. The complete feature occupies the RIGHT THIRD and has breathing room on all sides. Keep a large, nearly unbroken quiet field across the entire LEFT 57% and center up to the lower quarter. Important silhouettes stay entirely to the right of that empty field. This is ambitious original spacecraft design in a coherent inhabited world, thoughtful engineering, a clear memorable silhouette at small scale, cinematic lighting and polished material details. Keep the main vessel fully visible against open air or space with a clear gap behind all of its appendages. Vibrant colors, calm mood, no decorative vector graphics. No typography, subtitles, letters, numbers, people resembling famous characters, logos, borders, diagrams, signature, frames, collage or watermark.",
+  "items": [
+    {
+      "id": "sfheliokite",
+      "name": "金翼逐光",
+      "tags": "科幻太阳帆金色星际探测飞船宇宙旅行毕业启程",
+      "example": "太阳风启航日",
+      "ink": "F6F6E6",
+      "accent": "F9C459",
+      "captionRight": 164,
+      "prompt": "An extraordinary solar sail ship flying over the thin curve of a radiant turquoise ocean planet, atmospheric clouds and champagne dawn along the very bottom edge. Seen nearly straight on from above. This elegant spacecraft is shaped like a four pointed kite. Centered on a slim vertical pearl white fuselage with a lit sapphire cockpit and two golden hinge hubs are FOUR separate vast triangular sheets of luminous wrinkled METALLIC GOLD foil on fine telescoping spars. The two largest triangular sails sweep upward out diagonally left and right, and a smaller pair point diagonally down. Very distinct navy gaps between all four sails, like a brilliant star. Beautiful exposed bracing cables, jewel-like photovoltaics, tiny cobalt blue engine light at bottom. Full ship centered three quarters of the way across canvas and halfway down. Huge dark deep blue star field with only a few minute white stars. Cinematic space exploration concept painting, honey-colored rim light, crisp hard surface design.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sffrostlander",
+      "name": "雪原降落",
+      "tags": "科幻冰雪救援着陆器飞船远方回家见面",
+      "example": "极地小队归来",
+      "ink": "153350",
+      "accent": "CA4929",
+      "captionRight": 165,
+      "prompt": "A cheerful scarlet rescue lander lowers itself through the champagne dawn onto a snow moon, hovering just over a low icy plain. Almost front view. Compact conical red enameled body, wide rounded smoky black wraparound windshield, cylindrical side tanks, an amber light, THREE extended and clearly visible articulated silver landing struts with knee hinges and round dark foot pads below it, short faint blue jets underneath. A wisp of snowdust rising over pale blue ice in shallow foreground. A pale butter-yellow sky fading to almost white at the horizon with faraway blue icebergs and peach mountain tips very low on the right. Inviting vintage science-fiction gouache book cover, bright reflections, designed brush marks and paper tooth."
+    },
+    {
+      "id": "sfspindock",
+      "name": "环港相逢",
+      "tags": "科幻深空轨道空间站飞船太空探索重逢旅行团聚",
+      "example": "相约环形港",
+      "ink": "FCEEE3",
+      "accent": "48F3D3",
+      "captionRight": 167,
+      "prompt": "An orbital dock station with a single immense round open wheel, suspended high above the obsidian and copper crescent of a volcanic world along the bottom edge. View almost perpendicular to the great wheel so it reads as a full, nearly perfect circle. A white and gunmetal ring with segmented brass ribs and lines of tiny mint-lit windows, three thin evenly spaced structural spokes connect the ring to a small glass central hub. To the lower left of that station wheel on the same right side of the canvas one tiny but clear plump orange passenger shuttle approaching through space. The empty scenery behind it is extremely dark espresso aubergine full of depth. Smoky scumbled aquatint romanticism and precise luminous industrial architecture in orbit.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfcrystalwalk",
+      "name": "采星手记",
+      "tags": "科幻太空宇航员采样太空行走宇宙探险科研学习读书",
+      "example": "第一次独立研究",
+      "ink": "EEF1FF",
+      "accent": "FF9F5F",
+      "captionRight": 162,
+      "prompt": "An adult space explorer conducting a gentle geological survey in microgravity beside a tiny cluster of charcoal stones, in a crisp sculpted white pressure suit with ultramarine joints and small orange accents. One astronaut in 3/4 profile facing LEFT, feet floating behind softly bent, anonymous dark mirrored gold visor, compact backpack, a raised outstretched arm delicately reaching toward one small irregular floating luminous cyan mineral just beyond the open gloved fingertips, the other hand steadies a compact sampling box near the waist. No tether or visible logos. The fingertips and gem are also well within the right portion of the frame. Behind is soft inky blue-black space interrupted only at the bottom right by the low edge of a craggy silver asteroid. Meticulous textured colored-pencil and acrylic painting with gorgeously luminous surfaces and believable anatomy.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfpostpod",
+      "name": "橘子行邮",
+      "tags": "科幻星际邮差飞船快递信件礼物纪念日生日邮筒",
+      "example": "等你一封信",
+      "ink": "283445",
+      "accent": "BF503A",
+      "captionRight": 171,
+      "prompt": "An adorable, chunky orange and ivory mail capsule floating in cloudless pastel space above the softly colored lilac moon hills at the bottom. It looks like an orange fruit with two small teal solar paddles hinged like leaves on the top left and right and two round blue retro rocket nozzles underneath. Straight-on frontal elevation. A rounded open arch hatch on the front with one broad folded ramp like a tongue, one little cream letter with a circular red wax seal peeks out of the dark aperture, no lettering. A glorious, physically handmade stop-motion model in soft clay and colored anodized metal with tiny dimples and finger marks, tactile toy screws, bold warm tropical colors and beautiful soft studio shadows. Plain pale peach background.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sficecutter",
+      "name": "冰下灯塔",
+      "tags": "科幻异星冰海深潜潜水艇探险灯光宝藏海洋极地",
+      "example": "蓝冰探秘之旅",
+      "ink": "D6FEF7",
+      "accent": "58DAD7",
+      "captionRight": 166,
+      "prompt": "Exploring the submerged crystal caverns of a dark ocean moon. A sleek banana-yellow deep space submersible with a huge transparent bubble cockpit at its blunt left end, an exposed shielded turquoise screw propeller toward the right and two narrow robotic sampling arms with little pincers unfolded beneath its hull, facing a glowing green gemstone below. Seen in full side profile, facing left, fully suspended in open water. Knurled joints, round bolts, moody brass lights. Quiet blue-black abyss behind and on the left. Glowing blue broken ice teeth at the far upper right corner only. On the bottom right a tiny jagged cyan mineral nest in ultra deep ocean. A lavish dark soft-edged cinematic matte painting with strong rim light and reflected underwater caustics."
+    },
+    {
+      "id": "sfdeepmirror",
+      "name": "深空之镜",
+      "tags": "科幻深空望远镜镜片星云太空探索升学科研",
+      "example": "去看更远的星光",
+      "ink": "E9F6FF",
+      "accent": "FFBB63",
+      "captionRight": 166,
+      "prompt": "A jewel-like space telescope deploying in deep orbit. A flower-shaped assembly of SEVEN glossy hexagonal mirrors, all equal in size, with a central hexagon and six hinged hexagonal mirrors around it. The mirrors are faceted bismuth gold with hints of violet, blush and emerald, reflecting the nebula and stars. They face the viewer directly in a neat honeycomb pattern and form the dominant feature. A silver observatory instrument pod directly below with tiny radiators and two short symmetrical folding deep blue-black solar panels on the left and right, behind the mirror. No rods obstructing the mirrors. Great empty indigo space, lapis blue rim light, small flecks of stars, a hint of watercolor violet and emerald nebula along the very bottom edge. Beautiful museum-quality science art, prismatic gouache with delicate metallic wash.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfgasweaver",
+      "name": "云海采风",
+      "tags": "科幻木星气球采集器飞船气象行星旅行假日",
+      "example": "气象站实习第一天",
+      "ink": "3A2331",
+      "accent": "AE5331",
+      "captionRight": 162,
+      "prompt": "A whimsical atmospheric survey vessel floating through golden clouds of a distant gas giant, in side elevation. A streamlined long copper hull like a beautifully handcrafted ocarina, brushed walnut strips, nickel seams, spherical blue portholes and a glowing intake at the left-hand nose. Two large freely rotating open spoked rotor wheels of dark indigo alloy above the body on slender raised golden struts, one in front and one at the back. The craft dangles a precious little lavender sample bottle on a wire beneath. No propeller behind, no balloon. Keep the wheels clear against a pale apricot pastel sky and the bottle above the low creamy cloud deck. Vintage airbrush poster with spectacular sculptural cloud folds at the bottom and dramatic soft golden sunlight.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfpulsesled",
+      "name": "跃迁疾梭",
+      "tags": "科幻星际飞行赛车飞船跃迁机翼极速比赛征途",
+      "example": "向下一站冲刺",
+      "ink": "F3F2FF",
+      "accent": "FF6A76",
+      "captionRight": 165,
+      "prompt": "A dramatic experimental racing shuttle in deep emerald teal twilight, seen from nearly vertically overhead, a compact, immediately readable delta spaceplane with a long point nose aiming straight up, blood orange fuselage with pearly white and charcoal livery, very dark canopy, two huge widely extended swept variable geometry wings with clearly visible circular pivots, little white hinged forward canards, two round engines with translucent mint exhaust trailing down. The shuttle flies vertically upward in the RIGHT third of the picture. Underneath is a distant dark planet and faint angled streaks of luminous aqua cloud moving below the craft at bottom right. Powerful nostalgic 1980s Japanese science fiction cel animation background, bold ultrafine dark outlines, foil catches the light, glowing paint, rich hand-painted gradients, intentional grain.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfstreamark",
+      "name": "长夜方舟",
+      "tags": "科幻星际移民飞船方舟太空旅行家乡重逢家人",
+      "example": "带上家去远方",
+      "ink": "FFF0D9",
+      "accent": "DBC18D",
+      "captionRight": 166,
+      "prompt": "An immense long interstellar garden ark leaving a cold fjord planet, rising toward the upper left, fully visible in right third, side view. Sleek gravity-defying dark bronze and ivory ocean liner-like starship, three round transparent glass biodomes of descending size on its upper deck containing luminous miniature green trees and a tiny white skyline. A long line of little rows of warm cabin windows. A pair of extremely graceful curved gold filigree stabilizer fins stretching distinctly above and below its rear. Electric aqua reactor light at the right end. One small streamlined white embarkation tender below, separated in the dark. Far below it at the bottom of the frame the submerged reflection of a harbor beyond jagged black coastal peaks. Majestic very dark plum dusk sky with a thin cold blue halo near the horizon, a few tiny stars, Art Nouveau influence, lush romantic oil painting, grand cinematic scale."
+    }
+  ]
+}

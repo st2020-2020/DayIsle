@@ -1,0 +1,109 @@
+{
+  "label": "行吟",
+  "style": "水墨",
+  "template": "Use case: illustration-story.\n{scene}\nCreate a single beautiful original figure painting in Chinese ink on paper, horizontal landscape canvas 1536 × 1024, exactly 3:2. ALL action and props confined to a tiny gem of a vignette in the rightmost third of this large otherwise empty painting. The entire, fully visible person should be at x=77% y=50%, about 45% the height of the composition. Any props within the same 28% width. The LEFT TWO THIRDS of the entire paper must be completely empty of EVERYTHING except subtle texture of the same ground colour. Give the head, face, wrist, garment, feet and prop a strong distinct silhouette with plenty of clean air around each, graceful expressive gesture like master life drawing, delicate hands. Sophisticated Chinese ink brush technique, beautifully designed vivid accents. No side borders, no frames or vignetting, no writing or calligraphy, stamps, numbers, red seals, characters, letters, signature or watermark. No extra people. No reference to any famous character.",
+  "items": [
+    {
+      "id": "mosword",
+      "name": "飞红一剑",
+      "tags": "剑舞红袍侠客舞蹈江湖剑术",
+      "example": "晨练第一天",
+      "ink": "321B26",
+      "accent": "B82A20",
+      "captionRight": 165,
+      "prompt": "A beautiful anonymous adult woman performing a joyful classical Chinese sword dance, light as a petal. Chinese ink and brilliant vermilion on warm nearly white raw xuan paper. Three-quarter left-facing full-length view, one foot just touching a tiny charcoal dry brush mark, red robe and airy crimson silk sash trailing to her right, swinging hair tied in a high loose bun. Her leftward raised bare hand holds one thin, straight steel jian sword angled up to upper-left, sword tip fully visible within the right third of the canvas. A tiny red tassel from the pommel. Her other arm stretches behind her. A few scattered petals. The sword is a prop, a celebration of dancing. Movement in the swirling folds of her wide vermilion skirt and dramatic splashes of broken ink, very gestural and refined.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "moplumpath",
+      "name": "踏雪寻梅",
+      "tags": "诗人骑驴梅花踏雪冬天远行",
+      "example": "踏雪赏梅",
+      "ink": "233248",
+      "accent": "6F527C",
+      "captionRight": 174,
+      "prompt": "A tiny Chinese scholar in a charcoal conical hat and rich dark indigo cloak riding a small grey donkey toward the left in falling snow. A single elegant angular twig of flowering red plum in his raised right hand. Clear view of donkey's lively long ears, four legs in mid-stride with visible space between legs, hooves, tawny rope bridle and tail. A few pale indigo brush marks as snow underfoot, the rest a luminous nearly white field of icy pearl blue paper with no landscape whatsoever. Playful, exquisite, intimate Chinese literati ink painting with dry winter brushwork, luminous highlights and a few warm red accents."
+    },
+    {
+      "id": "moseine",
+      "name": "星河撒网",
+      "tags": "渔夫撒网水乡江河星夜晚归",
+      "example": "满载而归",
+      "ink": "FFF0CC",
+      "accent": "FBC77E",
+      "captionRight": 155,
+      "prompt": "An anonymous Chinese fisherman casting a traditional round throw-net from the end of a tiny narrow dark skiff at night. He stands barefoot, facing left with a straw cape, a wide conical bamboo hat and turquoise rolled trousers, legs apart, both arms reaching forward to send off a delicate very fine golden fishing net which has just unfurled into a small curved bell of golden threads in the air to his left. A few shimmering broken golden and pale blue horizontal strokes in the water immediately under the boat. A lyrical Chinese ink painting on EMPTY extremely dark blue-black silk. Extremely dramatic contrast, luminous moonlight edge strokes on his clothes and the net, tendrils of white spray. No moon, fish, mountains, stars, horizon or other objects."
+    },
+    {
+      "id": "molutist",
+      "name": "琵琶清音",
+      "tags": "琵琶拨弦唐风乐师古琴登台",
+      "example": "琴声初试",
+      "ink": "42283D",
+      "accent": "AB4859",
+      "captionRight": 179,
+      "prompt": "Tang dynasty Chinese pipa player. A seated anonymous adult Chinese musician in a serene ivory and deep rose-pink silk dress with a mossy turquoise shawl, black hair in a flowered double loop bun, facing slightly to the left, body turned toward viewer. Her golden pear-shaped Chinese pipa lute is held nearly upright in front of her, tilted slightly to the right, with four strings, carved frets and a small bit of red silk hanging from the head. One visible hand fretting the instrument neck, her other visible hand almost plucking strings over the soundboard. She sits on a tiny low round wooden stool with the folds of her dress pooling beneath her. Warm pale peach-ivory rice paper. Incredibly delicate Chinese gongbi ink painting with layered mineral colour, expressive flowing linework and poetic restraint."
+    },
+    {
+      "id": "modiabolo",
+      "name": "双线飞轮",
+      "tags": "空竹民俗杂技游戏非遗表演",
+      "example": "一技之长",
+      "ink": "25362D",
+      "accent": "387359",
+      "captionRight": 176,
+      "prompt": "A lively young Chinese acrobat in a golden ochre tunic with black trousers and green sash, playing a Chinese diabolo, full figure slightly turned toward the left. The acrobat is holding two separate short plain wooden handsticks, one in each hand out at his sides, joined at tips by one loose string in a shallow U. A SINGLE scarlet lacquered spool-shaped diabolo (a pair of little red flared bowls joined back to back) is tossed just above the slack line to his left at head height. Beautiful drawing of motion, easy to understand, lightly humorous. Chinese urban genre painting in bold black-ink strokes and bright mineral yellow, cinnabar on clean pale warm white handmade paper with very pale green edges. No audience or street."
+    },
+    {
+      "id": "mofaces",
+      "name": "粉墨变脸",
+      "tags": "川剧变脸戏曲梨园脸谱舞台绝活",
+      "example": "粉墨登场",
+      "ink": "FFEABB",
+      "accent": "FCB67C",
+      "captionRight": 178,
+      "prompt": "An astonishing full-length Sichuan opera face-changing artist on stage. One original anonymous performer in a deep blue and emerald ceremonial embroidered cape flaring out, a small golden winged crown with vibrant red pom-poms, and a striking front-facing symmetrical red black and white Chinese opera painted mask covering their entire face. One hand at the side lifting a big open folding fan of gold paper by its handle, the other hand directing the cape to the right. Compact standing pose with black fabric boots in a low lunge. Bold theatrical line, highly detailed glowing highlights and touches of finely brushed gold, layered wet blue Chinese ink washes, on pure deep dark aubergine silk. An isolated subject with very dark negative space all around. No stage decor or scenery."
+    },
+    {
+      "id": "moporter",
+      "name": "双担春色",
+      "tags": "挑担鲜花赶集春景花市步行",
+      "example": "春日花市",
+      "ink": "263938",
+      "accent": "376B60",
+      "captionRight": 170,
+      "prompt": "An itinerant flower seller in the Song dynasty. A cheerful Chinese adult flower vendor walking left in side view, loose pale blue top, dark blue loose trousers tied at the ankles, straw sandals, hair tied in a small bun. A slightly curved light bamboo shoulder pole balanced on one shoulder, its two ends suspended by natural tan cords carry two little round woven wicker baskets brimming with spring flowers, one on each side of the walking figure. Splashes of pink and yellow in the well-separated baskets. Clean crisp view of pole, cords, baskets, forward hand raised to guide one cord, bare ankles in mid-stride. Bright unbroken ivory silk ground. A poetic Chinese ink market-life painting, witty, fresh and relaxed brushwork, patches of malachite, soft pale blue and carmine."
+    },
+    {
+      "id": "mokick",
+      "name": "毽羽迎风",
+      "tags": "踢毽子游戏童趣运动春风",
+      "example": "课间时光",
+      "ink": "26342F",
+      "accent": "AC4530",
+      "captionRight": 173,
+      "prompt": "A charming Chinese girl fully dressed in traditional quilted red jacket, jade green bloomers and tiny black embroidered shoes, black hair tied up with festive red silk ribbons, happily kicking a shuttlecock in profile facing left on a beautiful spring morning. One knee raised, one foot extended to the left, other shoe touching down on just a tiny dry brush stroke. Both arms stretch out for balance. Only one brightly multicoloured traditional feathered shuttlecock clearly visible in the open air, slightly above her extended toe. Chinese children's genre scene, spontaneous xieyi ink painting on very light creamy lemon paper. Inky black dry calligraphic flourishes on the shoes, rich vermilion, sparse details, pure joy. No other children, no scenery.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "modistaff",
+      "name": "一线纺春",
+      "tags": "手工纺车织布劳作棉纱母亲",
+      "example": "手作纪念日",
+      "ink": "412D24",
+      "accent": "875128",
+      "captionRight": 179,
+      "prompt": "An elegant middle-aged Chinese woman with a simple silver hairpin in a low bun and plain dark turquoise dress seated on a little stool beside an antique Chinese hand-spinning wheel. Her right arm stretches towards a black crank on the single large vertical light wood wheel in profile, her other hand raises a small fluffy tuft of white cotton and a long white thread. Three-quarter view of full figure looking down toward the left at her work, simple wheel in the foreground to the left of worker with clear separated dark wooden spokes, curved rocker, antique made of bamboo. Beautiful understated rhythms of thread and spokes in muted tea-brown Chinese ink, umber washes, dusk blue and white highlights on very pale apricot xuan paper. A spare masterly Chinese craft painting. No other furniture or scenery."
+    },
+    {
+      "id": "moflutist",
+      "name": "青崖晚笛",
+      "tags": "竹笛牧童吹笛松树月夜晚风",
+      "example": "晚风音乐会",
+      "ink": "EAF8EE",
+      "accent": "A4DFC5",
+      "captionRight": 172,
+      "prompt": "A solitary young adult Chinese musician in loose moonlit ivory jade robes perched quietly at the end of a rising black pine bough, dangling his feet. He plays a small slender horizontal Chinese dizi bamboo flute, extending to the left with a single thin yellow silk tassel hanging from its end. The figure is in profile facing left with black hair bound up in a topknot and a long pale flowing silk headband trailing to the right. A short curving pine branch with a compact dark teal mass of needles enters from the bottom right edge only. Deep midnight cobalt blue ground with a single small round pale pale yellow moon above and to the left of his head but still well inside the right third. A meditative Chinese ink painting, vivid moonlight outlines and cascading fabric folds painted with white mineral wash and expressive, wet, splashed azure ink."
+    }
+  ]
+}

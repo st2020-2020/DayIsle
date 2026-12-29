@@ -120,7 +120,9 @@ object WidgetArt {
     // The square keeps the entire subject, including wingtips and tall stems.
     // Use exactly the same FIT_END insets for the still, animation and preview.
     internal fun miniBounds(w: Float, h: Float): RectF {
-        val width = min(w * .94f, h * 1.24f)
+        // Some launchers make the 2 × 2 slot wider than tall. Keep the
+        // replay disc and date in the soft upper and lower margins.
+        val width = min(w, h) * .94f
         val top = (h - width / 1.5f) * .5f
         return RectF(w - width, top, w, h - top)
     }
@@ -131,6 +133,16 @@ object WidgetArt {
         val limit = width * .61f
         if (!cover.hasCaptionBounds) return limit
         return min(limit, art.left + art.width() * cover.captionRight / COVER_WIDTH)
+    }
+
+    // The lower edge of a long streamer can cross the unit on a square
+    // even when it clears the landscape digits. Hold the paper to within
+    // 2% of the last glyph, then soften it into the original artwork.
+    internal fun miniWashStart(cover: Cover, right: Float, art: RectF): Float {
+        if (!cover.hasCaptionBounds) return .43f
+        val edge = cover.captionRight / COVER_WIDTH
+        val textEnd = (right - art.left) / art.width()
+        return maxOf(min(.43f, edge - .105f), textEnd - .02f)
     }
 
     internal fun miniPaper(ctx: Context, cover: Cover): Int {
@@ -202,7 +214,7 @@ object WidgetArt {
             // Finish the paper wash earlier on a tight composition so that
             // a hand, a fin or an instrument does not disappear beneath it.
             val edge = day.cover.captionRight / COVER_WIDTH
-            val start = if (bounded) min(.43f, edge - .105f) else .43f
+            val start = miniWashStart(day.cover, right, art)
             val stop = if (bounded) min(.74f, edge + .14f) else .74f
             paint.shader = LinearGradient(art.left, 0f, w, 0f,
                 intArrayOf(paper, paper, clear), floatArrayOf(0f, start, stop), Shader.TileMode.CLAMP)

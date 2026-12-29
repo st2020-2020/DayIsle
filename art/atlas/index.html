@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>日屿百景 · 225 幅会动的封面</title>
+<title>日屿百景 · 425 幅会动的封面</title>
 <link rel="stylesheet" href="gallery.css">
 <script defer src="motions.js"></script>
 <script defer src="paintings.js"></script>
@@ -25,7 +25,7 @@
         </svg>
         <h1>日屿百景</h1>
     </div>
-    <span class="edition">DayIsle &nbsp; / &nbsp; 225 幅动态封面</span>
+    <span class="edition">DayIsle &nbsp; / &nbsp; 425 幅动态封面</span>
 </header>
 <main>
     <section id="stage" aria-label="选中的画作">
@@ -62,14 +62,22 @@
         </details>
     </section>
     <section class="collection" aria-label="画作目录">
-        <div class="findrow">
-            <div class="search">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-                <input id="search" type="search" aria-label="搜索画作" placeholder="搜名称、场合或画风" autocomplete="off">
+        <div class="directoryTools">
+            <div class="findrow">
+                <div class="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+                    <input id="search" type="search" aria-label="搜索画作名称、场合或画风" placeholder="搜名称或画风" autocomplete="off">
+                </div>
+                <span id="total" aria-live="polite"></span>
             </div>
-            <span id="total" aria-live="polite"></span>
+            <div class="navigation">
+                <nav aria-label="按画风挑选" id="filters"></nav>
+                <button id="topics" aria-haspopup="dialog" aria-controls="topicDialog">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+                    <span id="topicName">主题</span>
+                </button>
+            </div>
         </div>
-        <nav aria-label="主题" id="filters"></nav>
         <div id="grid"></div>
         <div id="empty" hidden>
             <p>没有找到匹配的封面</p>
@@ -77,6 +85,17 @@
         </div>
     </section>
 </main>
+<dialog id="topicDialog" aria-labelledby="topicTitle">
+    <div class="directory">
+        <div class="dialogHeading">
+            <h2 id="topicTitle">按主题挑选</h2>
+            <button id="closeTopics" class="round" aria-label="关闭主题目录" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+        <div id="editions"></div>
+    </div>
+</dialog>
 <noscript>浏览动态画册需要启用 JavaScript。也可以直接打开各主题文件夹查看 PNG 原画。</noscript>
 </body>
 </html>

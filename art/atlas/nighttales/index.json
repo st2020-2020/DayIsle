@@ -1,0 +1,127 @@
+{
+  "label": "夜谣",
+  "style": "星空",
+  "template": "Use case: illustration-story.\n{scene}\nOne original, beautifully composed 3:2 panoramic illustration, 1536 × 1024 horizontal full bleed. Asymmetric composition for a DayIsle anniversary cover. Fill the RIGHT 40% with the single main subject centered near x=77%, fully contained in the frame, large, legible silhouette at small size and exquisitely resolved details at full size. The LEFT 55% from top to 77% height is spacious uninterrupted deep night sky with subtly textured dark low contrast gradients, only sparse pinpoints of dim stars there. Compose the brighter celestial details and Milky Way over the subject on the RIGHT. A narrow dark foreground can cross the very bottom. The whole artwork flows as one scene. Absolutely no typography, diagrams, words, letters, numerals, brands, panels, labels, symbols for UI, borders, frames, stamps, signatures or watermarks.",
+  "items": [
+    {
+      "id": "stfisher",
+      "name": "星河垂钓",
+      "tags": "星空星星垂钓星河夜空云朵童话钓鱼愿望银河长大",
+      "example": "与你相遇",
+      "ink": "F8F4E4",
+      "accent": "F1BB7C",
+      "captionRight": 155,
+      "titleRight": 167,
+      "prompt": "An adult dreamer with a little golden straw hat in a midnight blue coat and a long scarlet scarf sits facing left at the edge of a plump white cumulus cloud. The figure holds one slender bamboo fishing pole extending up and left. A thin curved fishing line hangs to a glowing golden star, much bigger than the background stars, reeled up from the cosmic deep. Two legs hang over the edge. The cloud sits high on the right with plenty of room below the hanging star. Storybook watercolour on a richly painted ink-blue night sky, luminous powdery cloud highlights, bright points and distant galaxies behind the fisherman. The rod, line and star need to stay on the right half.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stflute",
+      "name": "月牙小夜曲",
+      "tags": "星空弯月月牙星星长笛吹奏音乐睡前晚安童话神话女神爱情中秋",
+      "example": "晚安纪念日",
+      "ink": "FFF1DC",
+      "accent": "FFB38C",
+      "captionRight": 170,
+      "titleRight": 193,
+      "prompt": "Dreamy moon serenade. A young adult woman with long auburn hair wearing a graceful pale rose and silver dress sits in profile on the lower tip of an enormous glowing gold crescent moon. Facing left, she plays a very slender transverse flute held horizontally to her lips. Long folds of fabric cascade to the right and bare feet hang below the moon. Moon curves up behind her forming a crescent opening towards her left. Tiny warm shooting stars and a faint scattering of heliotrope nebula behind. Elegant original European fairytale art, rose gold line work, subtly textured gouache over a deep night-purple sky. The crescent should fit entirely at right.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stbonsai",
+      "name": "晚星树",
+      "tags": "星空愿望星树生长许愿银河梦幻夜市岛屿童话生日希望",
+      "example": "种下心愿",
+      "ink": "FBF5CD",
+      "accent": "79E5BC",
+      "captionRight": 159,
+      "titleRight": 181,
+      "prompt": "A charming tiny fantasy world suspended on the right of the composition. A single beautifully branched olive tree grows from a tiny flying stone island with grass, wildflowers, roots below and no buildings. Instead of fruit, five warm yellow five-pointed star lanterns hang on short strings at distinct heights from its spreading boughs, visibly glowing through minute translucent leaves. Moth-sized stars in the night sky just above the canopy and a faintly mint green Milky Way descending behind. Painterly miniature oil on dark blue-black ground, tactile foliage and luminous amber highlights, dramatic little silhouette and sculptural depth.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stcatnap",
+      "name": "尾巴上的星星",
+      "tags": "星空黑猫猫咪猫猫宠物睡觉领养星星童话读书学习生日家人",
+      "example": "领养纪念日",
+      "ink": "FFF1E2",
+      "accent": "B4A0E7",
+      "captionRight": 155,
+      "titleRight": 175,
+      "prompt": "One fluffy charcoal black kitten fast asleep atop two closed antique books, plush head resting on a cream paw facing left. Intelligent little ears, fine pale whiskers and fur pick out lilac starlight. Its long tail curves up on the right with a small glowing five-pointed gold star delicately balanced at its tip. A cascade of tiny stars in the air above, a filament of the Milky Way, wisps of periwinkle mist at the very bottom. Enchanting tactile coloured pencil on grainy ink-violet paper. Velvet shadows, magical intimate scale, quiet celestial warmth and blissful expression. Absolutely plain book spines, no letters or marks.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stteapot",
+      "name": "斟一盏星河",
+      "tags": "星空茶壶星河茶杯星尘夜晚茶会情侣约会朋友童话露营",
+      "example": "与你喝茶",
+      "ink": "FFF3DA",
+      "accent": "DFB474",
+      "captionRight": 184,
+      "titleRight": 188,
+      "prompt": "A cobalt and gilt porcelain teapot suspended in midair tilting down on the right, gracefully curved spout on the left pouring a stream of gold stars into a deep sky-blue cup and saucer floating well below it. A fine celestial pattern delineates the pot's surface, rounded belly and a tiny gold finial on the closed lid. Calm star field behind with a soft aureole around the cup. The handle is on the right, clear and round. Dreamlike Dutch still life painted on indigo-black velvet, glistening highlights, exquisite ceramic and flowing shower of firefly-sized stars. No table, no other objects.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stpopup",
+      "name": "翻开第七夜",
+      "tags": "星空读书阅读剪纸童话故事书毕业开学城堡梦想诗集流星雨",
+      "example": "新书出版日",
+      "ink": "FFF6DB",
+      "accent": "85BBDE",
+      "captionRight": 173,
+      "titleRight": 187,
+      "prompt": "An open miniature pop-up book floating in the dark cobalt night, pages creamy ivory and entirely blank. A fantastical little castle with three turrets and red pennants, lit golden windows and navy and sapphire paper spires, springs up from the book's central fold. Sculptural white clouds are cut from paper around its base. A group of luminous little yellow stars connected by a thin arcing band of silver is suspended overhead. Exquisite hand-cut paper diorama, dimensional layers and paper fibers caught by a warm point source of light from the spine. Deep spacious star field with the lightest suggestion of spiralling nebulae only behind the castle, magical and serene.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stgalleon",
+      "name": "星风满帆",
+      "tags": "星空帆船星辰大海探险云朵环球旅行出发乘风生日愿望星河",
+      "example": "新的航程",
+      "ink": "FFF2D6",
+      "accent": "74CEC9",
+      "captionRight": 155,
+      "titleRight": 184,
+      "prompt": "A splendid two-masted wooden sailing ship with billowing pale gold square sails glides left over a sea of midnight clouds. Show in perfect side profile above a low bank of deep turquoise clouds touched with silver, three tall windows in the stern glow amber, a long red pennant flies behind the ship. A clear backdrop of glittering stars, two brightly defined starbursts with points like a compass in the high sky. A luxurious vintage nautical fantasy engraving in fine metallic copper lines and sheer glazes of sea-green over a very dark teal sky, like a magical antique lacquer painting. Complete masts, bowsprit and sails visible, no text or compass diagram.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stgateway",
+      "name": "通往明天的门",
+      "tags": "星空门新世界搬家楼梯星河流星未来毕业入学愿望生日纪念",
+      "example": "奔赴新生活",
+      "ink": "F9EEFD",
+      "accent": "D19ADF",
+      "captionRight": 190,
+      "titleRight": 196,
+      "prompt": "On the far right, a solitary antique arched doorway standing on a short curved white staircase suspended in space, with a single embossed teal door slightly ajar, hinged on its right side in three-quarter view. Warm golden light spills through the narrow crack on the left and down the top step; through the doorway we glimpse a pink Milky Way. An extraordinary field of tiny stars in a midnight violet sky behind, fluffy rose-lilac cloud at the staircase foot only on the right. Surrealist oil painting, exquisite luminous highlights, rich texture in the stone arch and brass knob. An invitation to enter the cosmos. No people.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stmidnight",
+      "name": "星夜昙花",
+      "tags": "星空花卉昙花仙人掌花蕊夜间星尘花期浪漫相遇夏天银河",
+      "example": "昙花初开",
+      "ink": "F3FAF1",
+      "accent": "A2DAD0",
+      "captionRight": 155,
+      "titleRight": 176,
+      "prompt": "A single extraordinary night-blooming epiphyllum against the Milky Way. A three-quarter view of a huge cream blossom opening diagonally towards upper left, overlapping layers of pointed, slightly translucent pearly petals with outer peach sepals; the heart contains a scintillating miniature galaxy of amber stars instead of pollen. One dark sculptural green leaf extending from the lower right edge. A tiny luminous teal moth hovering above. A finely painted late Victorian botanical illustration on very dark blue green velvet with embroidered starlight and pinpoint silver stars. Extraordinary clarity and magic, complete blossom in the right third, no other flowers.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stacrobat",
+      "name": "星光秋千",
+      "tags": "星空杂技星星星月马戏团演出舞台舞蹈空中吊环生日童话",
+      "example": "生日演出",
+      "ink": "FEF2DB",
+      "accent": "E59084",
+      "captionRight": 181,
+      "titleRight": 188,
+      "prompt": "A graceful adult aerial artist wearing a lustrous red silk jumpsuit holds a large thin golden aerial hoop suspended by a single line from the stars. She is seated sideways on its bottom curve, knees and toes pointed towards the lower left, one hand gripping the upper rim, the other reaches towards a bright star. Long sash trails down and to the right. The hoop is completely visible high above a few small wispy clouds. Fine art deco pochoir print with oxblood and vermilion, deep Prussian blue, gold leaf accents; clusters of celestial stars concentrating just behind her in a spiral. Refined adult human proportions, soft expression, intimate theatre of the sky.",
+      "actionBelowDate": true
+    }
+  ]
+}

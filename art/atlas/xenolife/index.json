@@ -1,0 +1,115 @@
+{
+  "label": "异生",
+  "style": "科幻",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original horizontal artwork, landscape 3:2 full bleed at 1536×1024 pixels. Asymmetric, cinematic and finely finished. The complete feature occupies the RIGHT THIRD and has breathing room on all sides. Keep a large, nearly unbroken quiet field across the entire LEFT 57% and center up to the lower quarter. Important silhouettes stay entirely to the right of that empty field. Invent one wholly original extraterrestrial life form with an attractive coherent silhouette. Its organic anatomy and moving parts must read clearly, with room for action and a quiet sky or water behind it. Small luminous details and atmospheric depth for a sense of discovery, restrained and elegant. Only naturally evolved living forms, no machines. No typography, subtitles, letters, numbers, people resembling famous characters, logos, borders, diagrams, signature, frames, collage or watermark.",
+  "items": [
+    {
+      "id": "sfsilkgill",
+      "name": "绯绒探叶",
+      "tags": "科幻外星生物树栖粉红小兽花瓣鳃森林萌宠生日",
+      "example": "遇见你的那一天",
+      "ink": "FFF3E2",
+      "accent": "FF977C",
+      "captionRight": 159,
+      "prompt": "An arresting little alien tree-dweller perched on a slanted moss-covered branch at the right edge. Its pearlescent cream amphibian body and rounded paws grip the branch, luminous pink feather-shaped external gills on both sides of a wide smiling face, a crown of fine filament tips like an optical fiber bouquet, a pair of large glossy dark eyes with tiny warm reflections. Three quarter front view facing LEFT. Its long translucent orchid-petal tail curls down and round underneath. A single golden floating pollen seed hovers in front of its nose. Deep midnight teal rainforest, a few tiny gold orchids and silvery dew on the branch. Breathtaking macro wildlife portrait of a scientifically plausible creature known only from another planet. Fine fuzz, opalescent skin and luminous blush highlights, cinematic shallow focus, no plants on the left.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfdunefin",
+      "name": "沙海风帆",
+      "tags": "科幻荒漠异星沙丘风帆旅行自由逐风",
+      "example": "沙漠徒步出发",
+      "ink": "452628",
+      "accent": "AC392E",
+      "captionRight": 173,
+      "prompt": "A graceful living sand-sailing creature skimming over the top of a low apricot dune. Entirely on the right in side view facing LEFT. Long narrow ivory chitinous hull-like torso with two visible dark slender skate feet that skim the sand, a tiny round eye on its tapered nose, and one enormous translucent coral-red dorsal sail extending up in a triangular fan of four clearly outlined ribs. A ribbon-like striped tail extends to the right. Simple blush ivory sky, two tiny faded moons far to the right, curving sand spray around its feet. Warm science-fiction travel lithograph, halftone texture and elegantly spare composition inspired by vintage expedition posters, vermilion, cinnabar, dusty peach and cream.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfvioletfleet",
+      "name": "紫电巡游",
+      "tags": "科幻异生紫色云海气态行星深空漂浮旅行探险",
+      "example": "下一次出发",
+      "ink": "F3E9FF",
+      "accent": "DBA9FF",
+      "captionRight": 155,
+      "prompt": "In the high atmosphere of a gas giant, a glowing violet sky-swimming creature unlike any earthly animal sails against dark ultramarine space. Three-quarter side view, head left, body arched down to the right. A broad transparent trilobite-like shield with two opalescent lavender eye organs, six distinct overlapping curved luminous armor segments leading to a small two-lobed tail, one row of delicate broad cyan leaf-shaped swimming paddles under its body. Below at the lower right an aubergine storm front in a distant sea of cloud. Elsewhere quiet navy. Delicate stained-glass scientific natural history illustration, intricate cross-hatching and iridescent ink highlights, deep saturated color, exquisite biological detail."
+    },
+    {
+      "id": "sfwindseed",
+      "name": "旋子初绽",
+      "tags": "科幻外星植物种子羽翼发芽成长新年毕业希望",
+      "example": "种子的第一天",
+      "ink": "26392D",
+      "accent": "8B4A26",
+      "captionRight": 165,
+      "prompt": "One marvelous alien seed plant rises from a pale green sandstone island at the lower right. A slender curving moss-green stem supports an open spherical seed capsule made of five broad glossy golden overlapping scales arranged like a peeled fruit. Small pearly white seeds hover just above the slit at the top, each fitted with a long pair of delicate translucent wing blades like a maple seed. One thick curled fern leaf. Soft celadon green sky, a few tiny moss cushions below. Whimsical art nouveau gouache botanical plate on velvety matte paper, luminous warm amber, celadon and chalk, every curling edge delicately painted. No text or diagrams.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfrainstride",
+      "name": "云菌漫步",
+      "tags": "科幻异星蘑菇云海高脚小动物旅行徒步雨天",
+      "example": "一起走过雨季",
+      "ink": "193954",
+      "accent": "B64240",
+      "captionRight": 167,
+      "prompt": "A delightful stranger of the rain planet. A single tall mushroom-like animal with two extra long bent stilt legs and blue three-toed feet wading through a shallow reflective pool. It wears an enormous lavender spotted jelly cap like a flexible umbrella. A dark plum bell-shaped body peeks beneath the rim, with two intelligent turquoise eyes on short flexible stalks projecting to the left. Dew beads suspended from its fringe. Clean side profile on far right, ample space between legs. Tiny red aquatic clovers on the water at the lower right, a soft icy pale blue-white sky behind. A contemporary children's-book painting with ink, wet watercolor, flowing blooms of ultramarine and violet on white cotton paper, supple serene motion.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfburrowsun",
+      "name": "地脉听风",
+      "tags": "科幻沙虫地底生命岩石机械感矿石日出探索",
+      "example": "考察队归来",
+      "ink": "FBEAD6",
+      "accent": "FBA75B",
+      "captionRight": 155,
+      "prompt": "A gentle titan of the ground. From a dark broken ridge on the right emerges the raised upper body of one great ringed alien burrowing worm, like a prehistoric annelid. Broad curved hook-like posture looking left into the wind, six large separate obsidian-black overlapping basalt armor rings edged in molten gold. Its head has NO mouth or teeth. Instead a luminous fan of six thin orange sensory fronds with glowing yellow pearls at each tip unfurl from the front like an underwater flower. Falling grit over rocks at the very bottom, deep cordovan-red sky. Dramatic painterly concept art, volcanic orange backlight, monolithic scale and carved dark textures, striking iconic silhouette.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfthermalbell",
+      "name": "熔海浮囊",
+      "tags": "科幻热气球熔岩火山气囊生物旅途放飞",
+      "example": "飞往火山之岛",
+      "ink": "F1E6FF",
+      "accent": "FFA676",
+      "captionRight": 166,
+      "prompt": "Suspended over faint glowing volcanic lakes at the lower right, a strange buoyant lifeform evolved to ride thermal updrafts. Its round bright orange transparent gas bladder is pear shaped, ribbed like a Chinese gooseberry, with a suspended glowing golden seed core. A tiny dark face and two broad, soft fan-like lateral fins extend to each side, each with visible supple fingers, the fins angled downwards like a parachute. Little curled rudder underneath and an expression of calm wonder. A quiet charcoal-purple night sky behind. Premium handmade diorama photographed in cinematic backlight, tissue-paper membrane, tiny natural wood ribs, amber resin, soft bokeh over the lava.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfglaciermoss",
+      "name": "冰川驮园",
+      "tags": "科幻冰川雪地异星动物苔藓水晶背甲远征家园",
+      "example": "北境之旅",
+      "ink": "263950",
+      "accent": "187E84",
+      "captionRight": 155,
+      "prompt": "A stocky gentle alien grazer, like a furry armored mountain tapir with very short legs, stands on a pale crystalline tundra on the right, facing LEFT in side view. Its long flexible trunk curls toward a tiny group of red moss flowers growing from the snow directly below. On its back five enormous translucent hexagonal turquoise crystal plates form a miniature landscape with small patches of lemon moss between. Thick white shag fur, dark blue feet and a soft dark eye. A warm pink-white winter sky and distant lilac ridges low on the horizon. Soft, vivid hand-painted fantasy gouache with dry-brush fur, translucent blue ice and tiny snow specks."
+    },
+    {
+      "id": "sflanternbat",
+      "name": "垂星萤翼",
+      "tags": "科幻异星飞行动物倒挂蝙蝠星夜夜光睡眠晚安",
+      "example": "给自己的晚安",
+      "ink": "F6EDDA",
+      "accent": "F585E1",
+      "captionRight": 168,
+      "prompt": "An adorable nocturnal alien hangs upside down from a narrow black branch that enters from the top right. Its feet grip above, head near the bottom, long pointed pink ears dangling toward the floor and two limpid pale-yellow eyes. Soft black fur. Its two elegant broad bat-like wings are partly open either side and curve inward like the petals of a lantern, with translucent thin cobalt membranes stretched between luminous magenta finger bones. A short tail ending in one bioluminescent yellow teardrop hangs beside its cheek. Rich dark wine-purple air, faint fragments of glowing leaves restricted to top right. Dreamy high contrast colored aquatint with saturated jewel tones and gentle etched texture.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfpoolsong",
+      "name": "潮池和鸣",
+      "tags": "科幻潮汐外星珊瑚发光水晶乐器声音音乐朋友",
+      "example": "和朋友听海",
+      "ink": "1B3752",
+      "accent": "00778B",
+      "captionRight": 169,
+      "prompt": "A little community of three singing marine organisms rooted together in a shallow blue tidal pool. Three different heights of curving tubular, organically ringed turquoise stems. Each stem is topped by its own flared trumpet-shaped bell, open on top with the luminous yellow inner folds visible. Small friendly eyes and delicate scalloped rims of pink coral. A few perfectly clear round bubbles floating above the bells. The central tallest one is about twice the height of the others. All three occupy a single small rocky base on the RIGHT. The water glints along the bottom. Enormous soft sky in very pale sky blue. A sumptuous layered paper-sculpture illustration, sharply cut delicate scales and felt-like details, playful shadows, lemon, coral and lagoon.",
+      "actionBelowDate": true
+    }
+  ]
+}

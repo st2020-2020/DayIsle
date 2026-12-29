@@ -1,0 +1,111 @@
+{
+  "label": "清供",
+  "style": "水墨",
+  "template": "Use case: illustration-story.\n{scene}\nOne edge-to-edge original Chinese still life painted in brush and ink for an art album; quiet sophisticated asymmetry and legible subject action. Wide empty space dominates the landscape composition 1536 by 1024 px (3:2). Reserve the whole LEFT TWO THIRDS as flawless, LOW CONTRAST, open negative space of the same background, all the way down. The one compact vignette placed far to the RIGHT in miniature, centre near x 77%, y 52%, occupies approximately 27% of the canvas width and half its height. The subject plus any utensils, leaves and stems are fully visible in this area, separated from each other with clear air around and behind. Every brush mark has intent, visual variety and character. No lettering, text, seals, marks of inscription, words, letters, calligraphy, numbers, characters, borders, logo, watermarks, frames, room interiors or typography. No people or hands.",
+  "items": [
+    {
+      "id": "momagnolia",
+      "name": "玉兰照月",
+      "tags": "白玉兰花瓶国风春风月光纯洁",
+      "example": "春天来了",
+      "ink": "F8F5DD",
+      "accent": "F9D2A1",
+      "captionRight": 181,
+      "prompt": "On a rich, very dark petrol-blue silk ground at night, an exquisite Song-dynasty celadon vase, petite with a luminous crackled jade glaze, narrow neck and graceful pear-shaped body. From its mouth a short slender black branch of white yulan magnolia rises on the RIGHT with one large luminous ivory flower just starting to open upward, cup-shaped and clearly separated long overlapping petals, a warm saffron heart and a single satiny furled pearl bud on a side twig. One small russet leaf. A single fallen petal lies by the vase. Sublime still life in Chinese gongbi, hand inked with restrained shell-white gouache, gold-powder filament line and layers of translucent blue wash. Very dark midnight blue negative space. No moon.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mocenser",
+      "name": "博山浮云",
+      "tags": "博山香炉青铜香烟白云仙山静心",
+      "example": "静坐百日",
+      "ink": "363732",
+      "accent": "96652B",
+      "captionRight": 185,
+      "prompt": "An exquisite little antique Han Chinese boshanlu bronze incense burner in the right-hand third. The tripod vessel is round like a seed pod, aged in rich peacock green verdigris and gold. Its sculpted lid is a miniature jagged mountain landscape rising to a little peak, with a clearly visible rim and a few openwork vents. A long thin expressive pale indigo-grey ribbon of incense smoke curls up in the shape of an elegant S in empty light air above the lid. The vessel stands on three feet and a soft tiny umber brush shadow only. Chinese ink and muted mineral pigment on very pale cool grey silk, sensitive variations of tone and texture, aged richness, a little warmth in the brass edge highlights. No extra objects.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "moseeds",
+      "name": "石榴开笑",
+      "tags": "红石榴秋天籽粒丰收庭院团圆",
+      "example": "硕果累累",
+      "ink": "422820",
+      "accent": "C93328",
+      "captionRight": 173,
+      "prompt": "A single ripe red pomegranate hanging down on a slim gracefully knotted orchard twig at the upper right, only two or three jade green leaves. Round pomegranate with one irregular open split running vertically through the lower half, exposing many glowing crimson jewel-like seeds in golden cream pith. Down-pointing calyx. Two glistening individual pomegranate seeds already fallen beneath, in the lower right. Rest of picture empty cream. Bold Chinese freehand bird-and-flower painting in wet shimmering vermilion, gamboge yellow and malachite green, fine ink edge strokes for the leaf veins, high-end xuan paper sensibility against warm ivory rice paper. No sliced fruit, no other fruits.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mopoem",
+      "name": "展开云岚",
+      "tags": "挂画立轴卷轴山水江南书房青绿",
+      "example": "画展开幕",
+      "ink": "F9EBD8",
+      "accent": "A2E3C8",
+      "captionRight": 182,
+      "prompt": "A little antique Chinese hanging scroll suspended by a short slender golden cord in midair on the RIGHT. Front view almost orthographic, fully visible. An elegant vertical narrow cream paper roll, the top and bottom mounted on slender dark polished wooden rods with small gold endcaps. It bears a tiny painted vertical world of brilliant blue-green mountains, fine gold cliffs, wisps of white cloud, river and a very small copper-red sun in the sky. Narrow faded silk mount in pale green. Isolated on completely empty deep dark black-walnut brown paper. Luminous precious miniature painted in traditional Chinese mineral ink, restrained deep umber and azurite highlights. No text, no red seals, no writing anywhere on the blank margins. No framing architecture."
+    },
+    {
+      "id": "moscoop",
+      "name": "竹筒听泉",
+      "tags": "竹筒流水添水石钵庭院清凉禅意",
+      "example": "清凉夏日",
+      "ink": "25382B",
+      "accent": "517D47",
+      "captionRight": 174,
+      "prompt": "A tiny moss garden in the bottom right, painted in Chinese wash. A simple traditional shishi-odoshi bamboo water clacker. Fully visible long hollow olive-green bamboo tube pivots about its centre between two short vertical wooden posts. Its open slanted mouth points to upper LEFT and its blunt weighted end points down to the RIGHT. A very small fine stream from a short fixed spout higher up on the right arcs into the open mouth. Below this poised tube, a shallow dark stone basin of still water with fine white glints, a small tuft of moss and one fern. The background is a very pale pearl green wash on fibrous paper with no other features. Delicate ink lines, traces of ochre, fresh translucent viridian, wet soft edges and mist. No people or architecture."
+    },
+    {
+      "id": "moinkbrush",
+      "name": "竹叶初成",
+      "tags": "毛笔宣纸砚台书法墨竹学习国画",
+      "example": "开笔第一课",
+      "ink": "26282B",
+      "accent": "7E3323",
+      "captionRight": 173,
+      "prompt": "In the right third a single elegant Chinese writing brush with honey-brown bamboo handle and thick pointed glossy black ink tip floats freely suspended, angled downwards LEFT, against bright warm white xuan paper. Beneath its tip the first few black leaves of a tiny Chinese bamboo sprig have just been painted in three or four vigorous brushstrokes, pure image with no writing. A small dark grey wet oval inkstone at bottom right. Bamboo handle fully visible from the little silk loop at its top to the point of the bristle, three small brass rings. Spare masterful literati brushwork, dry black flashes and wet granulating dark grey wash, entirely white empty space. Still life without a hand. No words, no symbol, no seal.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mogaiwan",
+      "name": "盖碗茶香",
+      "tags": "盖碗茶叶青花瓷乌龙品茗清茶",
+      "example": "午后茶会",
+      "ink": "F7E7D5",
+      "accent": "DBAC7D",
+      "captionRight": 179,
+      "prompt": "A beautifully painted porcelain gaiwan, a small Chinese lidded tea bowl with its OWN saucer, seated slightly below centre in the right third. Single pale ivory bowl with very finely brushed cobalt-blue plum flowers and little branches around its flared sides, an ivory domed lid with a round porcelain knob and very fine rim lifted a little to one side revealing a sliver of golden tea within. High three-quarter view. One winding little wisp of pale warm steam. A few fresh jade green tea leaves fallen next to the bowl at right. Rich and dignified antique Chinese white-pigment and ink painting on very dark plum-red handmade paper, gleaming highlights, fine gongbi strokes, restrained porcelain blue, quiet atmosphere. No other cups."
+    },
+    {
+      "id": "molamp",
+      "name": "一灯如豆",
+      "tags": "油灯古铜冬夜夜读灯火温暖陪伴",
+      "example": "夜读计划",
+      "ink": "FFE8BB",
+      "accent": "FFBE48",
+      "captionRight": 181,
+      "prompt": "An intimate nocturne. On the far right a slender antique brass Chinese oil lamp. A low round shallow bronze dish perched on a graceful narrow antique pedestal with a round foot, a curved pointed spout pointing left holding a dark braided cotton wick. A single elegant teardrop of golden flame, clear warm white core and orange halo rising from the wick. One tiny pale blue moth hovering in the dark a little above and to the right of the lit flame. Lots of room between them. An intimate still life in expressive brush ink with shining gold touches and watercolor blooms on a very dark smooth indigo paper field. An irregular broken reflection just beneath the pedestal. No other objects, no lampshade, no modern lighting."
+    },
+    {
+      "id": "mobaduk",
+      "name": "松下落子",
+      "tags": "围棋棋盘棋子对弈书房策略闲趣",
+      "example": "棋逢知己",
+      "ink": "283329",
+      "accent": "88623B",
+      "captionRight": 165,
+      "prompt": "A single small go board in honey-gold wood, seen from above at a slight angle like a diamond, thin neat dark grid lines and a small intriguing cluster of six black and white round convex weiqi stones. The scale is deliberately small and the whole board, its corners and the feet are within the far right third. A little rounded black walnut bowl with its lid propped against it, full of polished white pieces, just behind the board on the right. One loose black go stone caught mid-fall over the empty area of the board. A few expressive pale pine needles just below. Soft, very light celadon-silver silk background, Chinese ink outlines and luminous coloured mineral wash, a tiny touch of ochre. No players or hands, no characters on stones, no chess pieces."
+    },
+    {
+      "id": "moruyi",
+      "name": "双鱼佩玉",
+      "tags": "玉佩双鱼如意流苏同心结祝福爱情",
+      "example": "如意良缘",
+      "ink": "F4EFD4",
+      "accent": "FBD8A1",
+      "captionRight": 184,
+      "prompt": "A very small antique Chinese jade ornament hanging on a vermilion silk cord in the rightmost 25 percent of a deeply saturated dark forest green silk ground. Short decorative red knot above, below hangs a round openwork double-fish pendant carved of translucent pale jade with two fish swimming in a circle nose to tail, a central open space, little gold accents at the eyes and scaled fins. From the bottom a single red Chinese silk tassel, jade bead and loose flowing strands. Entire pendant and tassel tips visible, the single slender cord comes from the very top edge. Front view. Fine luminous Chinese ink painting of a precious heirloom, delicate shell-white highlights and cinnabar wash, intricate but clean. Chiaroscuro against the incredibly deep dark bottle green background. No humans, text or writing."
+    }
+  ]
+}

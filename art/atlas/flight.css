@@ -28,8 +28,8 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;str
 /* The two layouts keep the original and moving layer in one aligned box.
    Use a small area of the thumbnail for paper. No pixel readback is needed
    when previewing the gallery from the local filesystem. */
-#stage[data-view=wide]{aspect-ratio:344/220;border-radius:6.4% / 10%;background:var(--tile) left center / 10000% 100% no-repeat}
-#stage[data-view=wide] #art{left:auto;width:95.93%}
+#stage[data-view=wide]{aspect-ratio:344/220;border-radius:6.4% / 10%}
+#stage[data-view=wide] #art{top:50%;bottom:auto;width:100%;height:auto;aspect-ratio:3/2;translate:0 -50%}
 #stage[data-view=square]{width:64.257%;aspect-ratio:160/166;border-radius:13.75% / 13.253%;background:var(--tile) 20% 33.33% / 4800% 4800% no-repeat}
 #stage[data-view=square] #art{
     inset:19.8% 0 auto auto;width:94%;height:60.4%;

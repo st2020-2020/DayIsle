@@ -1,0 +1,119 @@
+{
+  "label": "琉彩",
+  "style": "唯美",
+  "template": "Use case: illustration-story.\n{scene}\nAn exquisite contemporary fantasy illustration. Iridescence like mother-of-pearl belongs to the subject itself. Intimate lighting, refined silhouettes and precise painterly detail on the hero at the right, softly diffused surroundings. Everything else is still, giving the image a sense of expectancy. A single widescreen original cover illustration. LANDSCAPE horizontal 3:2 full bleed composition, 1536 x 1024 pixels. The entire left 58 percent of the canvas through the upper 77 percent height is ONE seamless, almost empty, quiet area of soft subtle color, completely free of objects and details. Set all the visual interest in the far right third. Main subject centered at 78% of canvas width, about 32% canvas width across, surrounded by clear space and completely inside the frame with an air gap to the edges. The very bottom 14 percent can have distant scenery. No words, no letters, no numbers, no logo, signature, watermark, decorative frame, panel, border, split-screen, grid or interface.",
+  "items": [
+    {
+      "id": "wmhairpin",
+      "name": "蝶钗流苏",
+      "tags": "蝴蝶发簪古典珠宝流苏嫁衣礼物婚礼",
+      "example": "佩上嫁妆那天",
+      "ink": "FFF5E9",
+      "accent": "F5C074",
+      "captionRight": 183,
+      "prompt": "A breathtaking traditional East Asian golden hairpin with an exquisite articulated jeweled butterfly. A single oversized butterfly seen from the front, two pairs of open wings like glowing thin sheets of opal in turquoise, cobalt, lavender and peach, inlaid with tiny enamel cells, gold filigree tracery, luminous warm pearl body. Its body is fixed to one long slender polished gold needle pointing diagonally down toward the right. Two very delicate golden chains of different lengths tipped by teardrop crystals hang vertically from beneath the wings. The whole ornament floats against deep wine-plum velvet darkness, softly lit with bokeh near the very bottom right. Sumptuous, delicate, meticulous hand-rendered champlevé enamel and guohua mineral painting. No human.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmkaleidoscope",
+      "name": "万花流转",
+      "tags": "万花筒彩窗拼花几何玻璃旅行幸运彩虹",
+      "example": "新旅程开启",
+      "ink": "2C365D",
+      "accent": "8F5696",
+      "captionRight": 176,
+      "prompt": "Perfect frontal view of one luminous circular kaleidoscope. A luxurious hand-cut stained glass mosaic roundel suspended in pale morning mist on the right. The composition inside the circle is a single jewel mandala with three precise concentric interlocking rings: a ruby central cabochon with eight pale petals, a second ring of pointed turquoise and rose lozenges and an outer band of small emerald and amber triangular tiles. Slender gold leadwork, rich transmitted light, crisp geometric simplicity, glistening facets. Wholly round silhouette, no stand. A soft, short rainbow caustic cast below it on luminous pale powder-blue plaster with a slight lavender tint. Meticulously painted in luminous tempera.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmopalizard",
+      "name": "欧泊小蜥",
+      "tags": "变色龙蜥蜴昆虫爬宠动物雨林奇妙生日",
+      "example": "迎接新伙伴",
+      "ink": "22472F",
+      "accent": "358967",
+      "captionRight": 158,
+      "prompt": "An adorable opalescent panther chameleon in clean side profile facing left, perched on a thin rosewood twig. Beautifully defined independently bulging spiral eye, mouth closed, four little gripping feet, long tail curled inward into a perfect large spiral at the far right. Tiny textured scales pick up iridescent greens, lemon yellow, jade and flashes of blossom pink, each scale catching slanting light. One tiny contrasting scarlet flying gnat hovering a short distance to the left of its mouth. Bright pale yellow-green background, extremely shallow depth of field. Dewy rainforest leaves seen only along the base. Expressive naturalist gouache and colored-pencil illustration, vivid, whimsical yet anatomically true."
+    },
+    {
+      "id": "wmrotary",
+      "name": "来电如梦",
+      "tags": "电话铃声来电联系想念见面约会复古",
+      "example": "和你初次通话",
+      "ink": "173E49",
+      "accent": "C45142",
+      "captionRight": 168,
+      "prompt": "A single adorable vintage 1960s rotary dial telephone facing the viewer directly. Its pearl-white and pale seafoam plastic has a subtle rainbow sheen. Completely legible iconic silhouette: heavy watermelon-pink curved handset resting horizontally on two small cradle prongs, dark coiled turquoise cord hanging loosely to one side, round warm brass rotary dial with ten cut-out finger holes and a blank ivory center on the front panel. No numbers or symbols whatsoever. It sits on a smooth surface against a seamless pale mint background. Dreamy mid-century editorial illustration with soft airbrushed shadows, opaque gouache touches, round glossy highlights and a touch of nostalgic printed grain.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmglockenspiel",
+      "name": "虹糖木琴",
+      "tags": "木琴敲击乐音乐彩虹启蒙演出儿童节成长",
+      "example": "第一次合奏",
+      "ink": "503651",
+      "accent": "C74850",
+      "captionRight": 171,
+      "prompt": "A childhood memory in prismatic color. A single toy xylophone, viewed exactly from above. Eight parallel iridescent frosted glass bars in graduated rainbow colors aligned horizontally and stacked one above the other, from the shortest at the top to the longest at the bottom, on a warm maple frame. Two loose slim golden-wood beaters with round pom-pom heads, one resting to the right and the other to the left of the instrument. Tiny pearlescent confetti cutouts near the feet only. Warm pastel pink seamless background, long gentle sunlit contact shadows. Delightful three-dimensional cut-paper and textile diorama, velvet, felt, vellum and translucent resin, cheerful and tactile.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wminkwing",
+      "name": "墨塘蜓梦",
+      "tags": "水墨蜻蜓荷塘夏夜晨光自然写生夏至",
+      "example": "夏天的第一天",
+      "ink": "233548",
+      "accent": "128986",
+      "captionRight": 160,
+      "prompt": "A fusion of luminous opal sculpture and Chinese ink painting. One dragonfly with a long slender turquoise segmented abdomen and FOUR exquisite transparent iridescent wings sharply traced with delicate gold veins, body hovering diagonally above a dark ink ripple. Side view, head towards the left, tail to the right. Its reflection is just a loose gray brushstroke in the water. Far below, wet black ink bleeds into pale handmade xuan paper in the shapes of lotus stems and distant mist hills. A few cinnabar specks. The visual contrast between the porcelain-jewel dragonfly and spontaneous black brushwork is the magic. No seals or calligraphic marks.",
+      "style": "跨界",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmphaseblade",
+      "name": "晶剑觉醒",
+      "tags": "未来科幻水晶光剑勇气挑战比赛毕业胜利",
+      "example": "突破自己的日子",
+      "ink": "EFF4FF",
+      "accent": "81DEFF",
+      "captionRight": 192,
+      "prompt": "A celestial sci-fi ceremonial sword held perfectly upright in a tiny black obsidian magnetic docking pedestal. Full slender iridescent prism blade with a sharp taper pointing DOWN into the pedestal, ornate silver hilt at top, two small symmetrical folded mechanical winglets forming the crossguard. Two elegant thin magnetic stabilizer hoops seen as horizontal ellipses encircle the lower blade. The colors of the blade are opalescent cyan, violet, rose and warm gold, contrasting with a very dark indigo background. A reflective dark glass plane below, no scenery. Stylish retrofuturist concept painting rendered with art nouveau enamels, radiant edge light, fine etching detail and poetic calm. No people or emblems.",
+      "style": "跨界",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmstaregg",
+      "name": "破壳星辰",
+      "tags": "星空小鸟蛋壳小雏鸟新生满月生日宝宝纪念",
+      "example": "宝宝破壳日",
+      "ink": "FCEFFE",
+      "accent": "FFC575",
+      "captionRight": 190,
+      "prompt": "A storybook jewel from the nursery of the stars. A single oversized, closed upright bird egg with a pale pearlescent shell, hairline golden branching cracks forming a clearly visible zigzag all the way across its middle. Its delicate surface mirrors a sky of violets, moonlit pink and luminous sea green, with tiny golden five-pointed stars painted into the shell. The egg nestles among a small woven nest of silver and gold star-thread at the very bottom right on a low cloud. Very dark sapphire night sky, a faint airy lilac nebula in the far right corner, a few tiny stars around the egg only. Precious fairy-tale gouache with delicate luminous highlights. No characters yet.",
+      "style": "跨界",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmabacus",
+      "name": "玉珠轻响",
+      "tags": "算盘珠子水墨东方玉石数学理财目标存钱学习",
+      "example": "攒下第一万元",
+      "ink": "39323E",
+      "accent": "A24544",
+      "captionRight": 192,
+      "prompt": "Chinese brush ink meets luminous jade jewelry. A traditional rectangular ebony abacus lying horizontally on pale warm handmade paper, seen perfectly straight-on from above, entirely inside the rightmost third. Crisp rectangular wooden frame with seven thin vertical rods, each bearing smooth oval iridescent jade beads, two above and five below a single horizontal bar. Semi-transparent green, turquoise, ivory and honey-amber polish, restrained golden corner joints. A small tied cinnabar red silk tassel dangles below one corner. At the very bottom of the paper, a loose dry-brush mountain range dissolves into mist, pale graphite ink washes, no scenery behind the abacus. An exceptionally elegant literati still life. No calligraphy, seals, digits or lettering.",
+      "style": "跨界"
+    },
+    {
+      "id": "wmstarcassette",
+      "name": "星河磁带",
+      "tags": "星空未来磁带音乐收藏怀旧青春同学纪念",
+      "example": "听见那首歌",
+      "ink": "FBE9FF",
+      "accent": "E38DFF",
+      "captionRight": 183,
+      "prompt": "A romance between retro technology and the stars. A single exquisite transparent vintage compact audio cassette, held perfectly level and facing the viewer, suspended over a small low dreamy bank of mauve and copper nebula clouds in deep black-purple space. Two exposed circular glowing star-shaped spools inside its holographic shell, a fine dark strip of magnetic tape traveling between them, blank clear central window, precious silver screws. The plastic refracts cyan, rose-magenta and warm gold like a cut opal. Tiny pinprick stars restricted to the right. Elegant fantasy science-fiction airbrush on dark art board, hyper-detailed illuminated product silhouette and soft dreamy halation. No printed label or markings at all.",
+      "style": "跨界"
+    }
+  ]
+}

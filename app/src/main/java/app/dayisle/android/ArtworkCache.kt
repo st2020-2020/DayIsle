@@ -18,7 +18,7 @@ internal val Context.artworkCache get() = (applicationContext as IsleApp).artwor
 internal class ArtworkCache(private val app: IsleApp) {
     private val limit = (Runtime.getRuntime().maxMemory() / 9).coerceIn(12L shl 20, 36L shl 20)
     // Reserve space for the selector inside the same memory budget. A fling
-    // through 225 thumbnails must not evict the full-size active painting.
+    // through hundreds of thumbnails must not evict the full-size active painting.
     private val thumbLimit = (limit / 6).toInt()
     private val thumbnails = object : LruCache<Cover, Bitmap>(thumbLimit) {
         override fun sizeOf(key: Cover, value: Bitmap) = value.allocationByteCount

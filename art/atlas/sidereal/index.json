@@ -1,0 +1,128 @@
+{
+  "label": "天仪",
+  "style": "星空",
+  "template": "Use case: illustration-story.\n{scene}\nOne original, beautifully composed 3:2 panoramic illustration, 1536 × 1024 horizontal full bleed. Asymmetric composition for a DayIsle anniversary cover. Fill the RIGHT 40% with the single main subject centered near x=77%, fully contained in the frame, large, legible silhouette at small size and exquisitely resolved details at full size. The LEFT 55% from top to 77% height is spacious uninterrupted deep night sky with subtly textured dark low contrast gradients, only sparse pinpoints of dim stars there. Keep all celestial highlights and the intricate instrument or object entirely on the RIGHT. The rest is clean night sky. A narrow dark foreground can cross the very bottom. The whole artwork flows as one scene. Absolutely no typography, diagrams, words, letters, numerals, brands, panels, labels, symbols for UI, borders, frames, stamps, signatures or watermarks.",
+  "items": [
+    {
+      "id": "starmilla",
+      "name": "浑天星仪",
+      "tags": "星空浑天仪天球仪科学青铜星象宇宙银河博物馆科技日",
+      "example": "天文馆之夜",
+      "ink": "FFF2D5",
+      "accent": "6FC9B7",
+      "captionRight": 169,
+      "titleRight": 191,
+      "prompt": "A precision ancient Chinese armillary sphere in aged golden bronze on a small carved plinth. Near-frontal view of exactly three distinct graduated interlocking gimbal bands at different angles crossing each other around a small floating jade orb. The broad vertical band is sturdily mounted between two stylised bronze dragon supports, a thin spindle extends through the central blue globe. One tiny golden sun on the tilted ring. Grand glittering Milky Way arcs behind the apparatus, starlight glints on the edges. Editorial still life in cinematic chiaroscuro, subtle jade patina, dark petroleum blue sky. No letters, numbers or inscriptions, just the simplest small hash marks on the bands."
+    },
+    {
+      "id": "stclock",
+      "name": "群星报时",
+      "tags": "星空天文钟星月时钟新年跨年时间倒计时星系星座复古旅行捷克",
+      "example": "新年倒数",
+      "ink": "FFF2D6",
+      "accent": "EFB36F",
+      "captionRight": 166,
+      "titleRight": 189,
+      "prompt": "A striking round astronomical clock dial suspended in a star field, filling nearly the height of the right third. Frontal view showing an intricate blue face with golden brass hand and a little sculpted radiant sun on the end, a dark and gold moon at the end of a second golden hand pointing the other way, two beautiful layered offset circles and a ring of engraved star marks instead of numerals. Small ruby pivot, jewel-like patina, delicate carved outer frame. A rich early modern European painted astronomical instrument fantasy set against a dark brown-black cosmic sky with the faintest glow of golden nebula dust near the dial. No writing, no numerals and no zodiac symbols."
+    },
+    {
+      "id": "stpendulum",
+      "name": "星辰之摆",
+      "tags": "星空时间福科摆物理科普星光愿望仪式感宇宙星云金色",
+      "example": "地球再转一圈",
+      "ink": "F8F6FF",
+      "accent": "C5A4FA",
+      "captionRight": 185,
+      "titleRight": 196,
+      "prompt": "A monumental Foucault pendulum suspended in the center of an ancient open air observatory on the RIGHT, just a single burnished rose gold sphere with a fine little pointed tip and an antique filigree cap, hanging freely on one thin long taut gold wire from the top edge of the painting. The highly polished ball, diameter 14% of full canvas width, catches a violet galaxy reflection and appears just above the center of a horizontal circular scale made of small upright fluted brass pegs, rendered in convincing elliptical perspective on a dark marble pavement. Very gentle purple Milky Way at right rises from a dark rolling nocturnal mountainous horizon and extends into the starry sky high behind the ball. Deep wine-dark violet sky, jewel tones. Elegant romantic realism, accurate geometry, museum quality brushwork with delicate golden accents. No arches or ceiling visible. No clock hands or letters of any kind. Let the focus be on the elegant hanging ball and its long vertical wire."
+    },
+    {
+      "id": "stsextant",
+      "name": "寻星六分仪",
+      "tags": "星空六分仪航海旅行星星观测古董仪器星空科学探险导航大海",
+      "example": "首航纪念日",
+      "ink": "FFF8E8",
+      "accent": "CFA26D",
+      "captionRight": 185,
+      "titleRight": 194,
+      "prompt": "An ornate antique maritime brass sextant in the foreground, exactly side-on. The elegant open triangular sector frame, polished pivot at the top, curved 60 degree arc along the bottom and long diagonal golden index arm are distinct, a small telescope with a teal lens mounted horizontally on the right side. A faint double image of Polaris in the two mirrors. It hangs against a deep indigo ocean of astronomical stars, subtle compass-rose rays in the far distance, turquoise and ochre. A tiny silhouetted ship is just barely visible at the bottom right horizon. Carefully engraved nautical illustration, hatching and burnished golden foil, clean silhouette on the right. Short ticks only, no numbers or characters."
+    },
+    {
+      "id": "stdome",
+      "name": "山顶天文台",
+      "tags": "星空观测站天文台夜空星轨银河科学研究旅行山顶摄影宇宙",
+      "example": "星空摄影之旅",
+      "ink": "F5F5FF",
+      "accent": "86A6DC",
+      "captionRight": 182,
+      "titleRight": 190,
+      "prompt": "A single white astronomical observatory hemisphere on its charcoal cylindrical base, large close-up on a rocky hilltop at lower right. Its shutter is partly open, a big telescope visible inside pointing diagonally up left, a golden sliver of interior light and a warm red door at its base. A tight whirlpool of delicate white, ice blue and lavender spiraling star trails circles the pole high in the sky on the right behind the observatory, with crisp individual pinpoints as well. Powerful linocut landscape on midnight blue fibrous paper, white hatch marks on the silver dome, small pools of rich ochre window light. A thin line of jagged blue mountain peaks hugs the very bottom.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stbrushriver",
+      "name": "落笔成星河",
+      "tags": "星空水墨书法国风文房毛笔银河山水中国风艺术国画毕业祈愿",
+      "example": "提笔写下心愿",
+      "ink": "FFF5D9",
+      "accent": "DEB872",
+      "captionRight": 190,
+      "titleRight": 190,
+      "style": "跨界",
+      "prompt": "Chinese ink wash meets astrophotography. A huge elegant bamboo calligraphy brush, with its lacquer red end near the upper right and its tapered bristles touching down towards the lower left of the RIGHT HALF, is painting a single curling luminous river of golden stars into a miniature blue-green mountain landscape along the lower right corner. A few droplets of luminous white ink suspended just beside its tip. Liquid gold, dissolved ink edges and a wisp of Milky Way curling behind it, on a vast indigo silk night sky dotted gently with stars. Contemporary Chinese xieyi on deep midnight, intricate line detailing on the brush, poetic quietness. Do not form any characters or words anywhere.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stcathedral",
+      "name": "星光花窗",
+      "tags": "星空彩绘玻璃花窗玫瑰花窗教堂艺术建筑万花筒星辰誓言结婚纪念日",
+      "example": "许下誓言",
+      "ink": "FFF3F5",
+      "accent": "9BB1F6",
+      "captionRight": 178,
+      "titleRight": 196,
+      "style": "跨界",
+      "prompt": "A lone luminous circular rose window floats against a velvety midnight sky as though the universe were viewed through the glass. A masterpiece of French medieval stained glass and celestial fantasy: a rich dark lead framework with eight petal lobes of brilliant sapphire blue, red garnet and amethyst around a single glowing golden eight-point morning star at the center. A narrow broken ring of small outer amber panes. Bright filaments of hot pink and blue Milky Way continue from the glass to the right into real space with delicate sparkling stars. Complete isolated circle at right, no wall or buildings, highly legible radial geometry, crisp beautiful caustic detail. No religious figures or writing.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stdandelion",
+      "name": "宇宙的种子",
+      "tags": "星空蒲公英微距花种子毕业成长告别童年祝福流星旅行",
+      "example": "毕业旅行",
+      "ink": "F8F9E6",
+      "accent": "8EE2C5",
+      "captionRight": 159,
+      "titleRight": 158,
+      "style": "跨界",
+      "prompt": "A dreamlike scientific cyanotype macro photograph. A single large dandelion clock stands on a slender curved stem on the far right. Each little parachute is a delicate telescope starburst of silver filaments, handful of translucent separate flying seeds drifting upwards to the left but still on the right side of the canvas. The fluffy globe contains a vivid miniature aurora of viridian and blue with brilliant white scattered stars in its filaments. Around it a rich hazy star field fades into a deep dark pine-green sky. A little halo of golden pollen, realistic soft optical depth, no other plants. A poetic fusion of botany and a view into the cosmos.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stsilkkite",
+      "name": "流光风筝",
+      "tags": "星空纸鸢蝴蝶风筝春游民艺星图民俗纸艺传统中国童年节日",
+      "example": "放风筝的日子",
+      "ink": "FFEFCE",
+      "accent": "EE8D81",
+      "captionRight": 155,
+      "titleRight": 166,
+      "style": "跨界",
+      "prompt": "A traditional Chinese butterfly kite soaring against the stars at night, turned slightly to one side so its right wingtip is higher. The delicate painted crimson silk and translucent teal rice paper wings carry a golden constellation pattern, individual fine bamboo ribs and symmetrical lobes with amber eyespots. A pair of contrasting long coral ribbons trail in gentle S curves below into a soft cloud of glowing stellar dust at lower right. One fine tether line descends towards bottom right, diffuse stars scattered around like fireflies. Immaculately hand-crafted paper relief with gilded filigree set against a midnight blue sky, warm illumination from behind. Keep the whole kite and both ribbons in frame.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stkintsugi",
+      "name": "盛满银河",
+      "tags": "星空金缮陶瓷日式修复手工茶碗星河浪漫治愈纪念日重逢许愿",
+      "example": "珍惜每一天",
+      "ink": "FFF0CF",
+      "accent": "DFA978",
+      "captionRight": 164,
+      "titleRight": 195,
+      "style": "跨界",
+      "prompt": "A broad dark cobalt Japanese kintsugi tea bowl with luminous gold repairs floats in a midnight sky, viewed from slightly above. A small triangular blue porcelain fragment has separated gently from the right rim and hovers a small distance above its matching notch. Superbly sculptural ceramic glints, hand-thrown glaze, golden veins like lightning. The bowl contains a breathtaking horizontal whirlpool of nebulae and pinpoint stars, with two small amber spheres circling above the glowing sea. Flecks of gold rise in a short plume at right, sparse stars. Zen craft photography fused with a luminous cosmic fantasy, meditative and elegant, plain deep warm charcoal expanse.",
+      "actionBelowDate": true
+    }
+  ]
+}

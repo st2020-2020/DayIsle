@@ -1,0 +1,116 @@
+{
+  "label": "花笺",
+  "style": "唯美",
+  "template": "Use case: illustration-story.\n{scene}\nA luminous, lyrical botanical picture. Tender, graceful and fresh. Rich natural textures and immaculate silhouettes in the main subject. Noticeable depth of field. The background behind the upper part of the subject is equally open and serene. A single widescreen original cover illustration. LANDSCAPE horizontal 3:2 full bleed composition, 1536 x 1024 pixels. The entire left 58 percent of the canvas through the upper 77 percent height is ONE seamless, almost empty, quiet area of soft subtle color, completely free of objects and details. Set all the visual interest in the far right third. Main subject centered at 78% of canvas width, about 32% canvas width across, surrounded by clear space and completely inside the frame with an air gap to the edges. The very bottom 14 percent can have distant scenery. No words, no letters, no numbers, no logo, signature, watermark, decorative frame, panel, border, split-screen, grid or interface.",
+  "items": [
+    {
+      "id": "wmmagnolia",
+      "name": "玉兰初醒",
+      "tags": "春天玉兰花苞盛开粉白山雾晨光金粉",
+      "example": "春游那天",
+      "ink": "57263D",
+      "accent": "B55560",
+      "captionRight": 159,
+      "prompt": "An enormous sculptural blush-pink magnolia, just unfurling, on a dark slender gnarled branch sweeping in from lower right. One magnificent HALF-OPEN chalice of only seven substantial individually separated pointed petals, each tipped with deep rose pink, cradling a visible crown of golden stamens. Angled a little left. The cup alone spans a third of the picture width. A small furry unopened bud and two curled leaves below. The flower catches golden morning sunlight and glows within. Entire background very pale, softly luminous warm peach ivory sky. Far below, faint misty dusky peaks and indistinct pink blossom branches in the right foreground. Refined Chinese gongbi watercolor on natural silk with impossibly fine scarlet veins, dew and stray flecks of gold foil.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmpoppy",
+      "name": "雪域蓝焰",
+      "tags": "蓝罂粟高山雪峰花粉蜜蜂授粉松蓝初夏",
+      "example": "去看花海",
+      "ink": "143453",
+      "accent": "226F99",
+      "captionRight": 158,
+      "prompt": "In front of a vast pale luminous mint sky, one large azure Himalayan blue poppy in side view rises on an arched stem, with luminous ultramarine petals like crumpled tissue and a circle of bright golden pollen. Looking left and up, it waits for one tiny but perfectly resolved fluffy honeybee approaching in flight from upper right, clearly silhouetted just above the stamens, profile, plump striped abdomen, iridescent glassy wings. Beneath at the very bottom edge a misty alpine valley and distant snowy lavender mountain peaks daubed in light. Fresh vibrant springtime plein air oil painting on linen, impasto knife highlights, soft cinematic bokeh, sun caught in the delicate curls of the flower.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmwisteria",
+      "name": "藤间琉翼",
+      "tags": "紫藤花雨豆娘蜻蜓青绿翅膀初夏夏天",
+      "example": "夏日初遇",
+      "ink": "37264B",
+      "accent": "815695",
+      "captionRight": 174,
+      "prompt": "A breathtaking close view of a long jewel-green damselfly hovering ALONE, facing lower left, with four fully extended and clearly separated shimmering stained-glass wings, fine amber and lavender mosaic veins, dark glass eyes, a tiny turquoise segmented tail arching down. It floats in the pale cream open air in the right half, its wings do not overlap any blossoms. Drape a single slender raceme of lavender-purple wisteria with a sage twist of vine down ONLY the extreme right edge, separated from the insect by a narrow air gap. A low lavender haze of faraway wisteria at the very bottom. French Art Nouveau lithograph meets sumptuous hand-colored naturalist plate on ivory vellum. Soft light, intricate gold filaments, seductive S curves.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmheartdrops",
+      "name": "荷包滴翠",
+      "tags": "荷包牡丹爱心小花粉色滴水露珠森林雨天",
+      "example": "怦然心动",
+      "ink": "FBF4D7",
+      "accent": "FFD3AB",
+      "captionRight": 169,
+      "prompt": "Against a deep uniform dark malachite green mist, a delicately curving stem arches in from top right, supporting exactly THREE distinct pink bleeding heart flowers (dicentra) in a diagonal row. Each is shaped like a pink heart with elegantly curled-back spurs, an elongated white pendant and a glistening globule of water just ready to drip off the tip. All three pink flowers fully visible, with generous spacing. Beneath them in the far lower right is one small jade green leaf shaped like a little bowl, resting in a still dark forest pool reflecting pink, sparkles and a single ripple. Enchanted macro cinematic oil painting on glass, evocative of a quiet secret garden. Sharply focused glossy pink lanterns with transparent crystalline water. Blackish forest-green velvet background covering whole upper canvas, rare dim circles of bokeh confined to right.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmcotton",
+      "name": "棉朵晴窗",
+      "tags": "棉花白色棉桃干花秋日暖冬晴天飞絮",
+      "example": "晒太阳的日子",
+      "ink": "573824",
+      "accent": "A0592B",
+      "captionRight": 168,
+      "prompt": "One warm snowy cotton boll bursting open into FOUR round plush pillows at the end of a forked walnut-colored angular twig, with four sharp papery caramel brown sepals curling away from the fluffy white cushions. Place this single giant puff against a quiet soft pale apricot-tan sky. The angled twig enters from the very bottom right, and below the main cotton boll sits one smaller russet tightly closed papery seed pod. One tiny separate tuft of white cotton fiber drifts off above and to the left of the boll in the right third. Sunlit homespun textile artwork, impossibly detailed tactile hand needle felting and raised wool embroidery on warm camel linen. Soft slanted shadows, intricate fibers, tender afternoon warmth.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmflytrap",
+      "name": "捕风游戏",
+      "tags": "捕蝇草苍蝇食虫植物绿叶珊瑚红童话奇遇",
+      "example": "养成新习惯",
+      "ink": "2B4458",
+      "accent": "4A837A",
+      "captionRight": 180,
+      "prompt": "A glorious single Venus flytrap with two symmetrical bright coral red, green-rimmed lobes wide open V like a book, serrated with elegant pale fine comb teeth. On a curved wide green stem growing from a small fluted glazed cyan pot with a carved sunflower motif. One tiny blue hoverfly with reflective wings is flying above the trap. Other low leaves at the base of the pot, no other flower or trap. Pastel whimsical modern gouache with colored pencil, joyfully fresh mint and watermelon hues, beautifully soft edges and clean expressive silhouettes. Late morning sun. Plain pale sky-blue backdrop, slight gradient, meets a simple blush tabletop at the bottom.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmhydrangea",
+      "name": "绣球寻蓝",
+      "tags": "绣球花壁虎蜥蜴蓝色紫色花瓣初夏夏日",
+      "example": "遇见小美好",
+      "ink": "202453",
+      "accent": "555DB3",
+      "captionRight": 184,
+      "prompt": "One adorable tiny spring-green day gecko, with round copper eyes, four fine splayed climbing feet, glossy light mint scales and coral freckles, in clear SIDE PROFILE facing LEFT. Standing on top of a great rounded cluster of blue hydrangea, his head raised high in the clear air. His long tapering tail curls upward like a question mark on the right, his slim arched body silhouetted against a pale uniform lemon-yellow sky. Gecko spans about a quarter of the canvas width. Below it, the fully open blue hydrangea ball fills the lower right corner with layers of delicate four-petaled cornflower-blue florets and a few serrated emerald leaves. Hand-cut dyed paper sculpture, strong sense of 3D relief, delicate layered cast shadows and raking sunlight."
+    },
+    {
+      "id": "wmflorist",
+      "name": "剪下一束",
+      "tags": "花艺剪刀丝带花束雏菊玫瑰店铺粉紫纪念",
+      "example": "花店开业",
+      "ink": "4A2443",
+      "accent": "A34059",
+      "captionRight": 169,
+      "prompt": "A florist still life viewed straight down on a softly sunlit very pale lavender work surface. A single exquisite authentic pair of open gold embroidery scissors with two separate round rococo finger loops upper right, central pin and two sharp tapering blades pointing lower left, about one third of the canvas width. The V gap between the parted blades straddles the loose end of a ribbon of coral silk falling from a little hand-tied bouquet of pink ranunculus with some white daisies in the extreme bottom right. Scissors clearly alone on the lilac ground with no flower overlap. A few pink petals on the table below. Restrained fine 19th century gouache with soft luminous translucent watercolor washes, raking sun makes sharp little gilt reflections, exquisite detail, cast shadows falling close.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmnasturtium",
+      "name": "金莲听雨",
+      "tags": "旱金莲金橙花叶脉雨滴毛毛雨盛夏童年",
+      "example": "第一场夏雨",
+      "ink": "FBF9E8",
+      "accent": "FFDD7B",
+      "captionRight": 162,
+      "prompt": "A single large jewel-bright raindrop poised to roll off one huge softly cupped ROUND nasturtium leaf, tilted down towards the left. Its intricate radial champagne-green veins and ruffled edges glow like stained glass in the sun. A single richly orange-red five-petaled nasturtium blossom droops from its own sinuous stem just below the low edge of the droplet leaf, facing up like it will catch the water. Thin arching green stems extend to the bottom and softly blurred droplets sparkle at the very bottom right. Magical meticulous close-up hand-painted luminous inks on glass. Uniform very dark petrol blue-black background, uninterrupted cool night surrounding these two bright shapes, modest contrast gradient only.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmsweetpea",
+      "name": "豌豆茶会",
+      "tags": "甜豌豆藤蔓茶壶骨瓷蓝色春天花卉舒展",
+      "example": "下午茶约定",
+      "ink": "322E59",
+      "accent": "77539E",
+      "captionRight": 190,
+      "prompt": "A magical miniature garden: one graceful winding vine of sweet pea with a single enormous lavender and shell-pink ruffled butterfly-shaped sweet pea blossom grows from the mouth of a round antique porcelain blue-and-white TEAPOT standing on a pale aqua silk tabletop. The flower floats high in serene ivory open space above. Its tender spring-green stem sends out a few oval paired leaves and two long slender tendrils curled in loose spirals, isolated, easy to read. Painted blue cobalt garden scenes on white porcelain, a curled handle on right, long curved spout on left, no lid, no other objects. Storybook watercolor and watercolor pencil on ivory cotton paper with luxurious metallic foil edge gilding. Translucent washes and baroque flourishes, tender early spring light. Pale uniform pearl cream background.",
+      "actionBelowDate": true
+    }
+  ]
+}

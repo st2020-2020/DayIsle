@@ -1,0 +1,115 @@
+{
+  "label": "机巧",
+  "style": "科幻",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original horizontal artwork, landscape 3:2 full bleed at 1536×1024 pixels. Asymmetric, cinematic and finely finished. The complete feature occupies the RIGHT THIRD and has breathing room on all sides. Keep a large, nearly unbroken quiet field across the entire LEFT 57% and center up to the lower quarter. Important silhouettes stay entirely to the right of that empty field. Design a new and convincing mechanism, functional articulated joints with readable silhouettes and beautiful tactile materials. Intentionally art directed, a premium illustration for a collection. Distinct parts separated by air, easy to see against the background. Keep the character or machine comfortably inside the canvas. No typography, subtitles, letters, numbers, people resembling famous characters, logos, borders, diagrams, signature, frames, collage or watermark.",
+  "items": [
+    {
+      "id": "sfsnowsentinel",
+      "name": "瓷雪守望",
+      "tags": "科幻机械守护雪豹伙伴雪山白金宠物陪伴",
+      "example": "和你相伴的日子",
+      "ink": "E2F8FF",
+      "accent": "72E5EE",
+      "captionRight": 170,
+      "prompt": "At the far right a stunning porcelain-white robotic snow leopard sits upright on an obsidian shelf looking up and LEFT. In profile like an elegant living cat, front paws neatly side by side, angular pointed ears, delicate electrum hinges, chrome neck vertebrae, aqua jewel eyes, a handful of black rosettes on the satin ivory armor. Its long graceful articulated white tail curves upward in a tall loose hook BEHIND it on the right, segments outlined in copper. A single tiny cyan winged firefly hovers 2 inches above its nose. Against a smooth deep petrol blue sky, minute turquoise ice crystals at its feet and distant lower-left arctic peaks only at the very bottom edge. Breathtaking ultra-realistic crystalline digital illustration, moonlit rim, translucent jade, sumptuous microtexture. Leave space above the head, show the whole animal."
+    },
+    {
+      "id": "sfamberwing",
+      "name": "琥珀轻翼",
+      "tags": "科幻机械蜻蜓琥珀薄翼自然探索蜕变毕业",
+      "example": "夏天的第一次旅行",
+      "ink": "432520",
+      "accent": "B35119",
+      "captionRight": 155,
+      "prompt": "One single beautifully intricate clockwork dragonfly suspended in flight, side elevation facing LEFT, hovering in bright buttery yellow haze. The segmented slender tail curls slightly down to the right. Large faceted malachite eyes, four clearly separated long insect wings in different poses like thin translucent panels of amber glass held by gold wire veins on tiny ball bearings, exposed brass flywheel in the thorax. A delicate white cotton grass bloom far down beneath. Imagined as an expensive art nouveau cabinet specimen in warm champagne gold and peacock green. An exquisite colored pencil drawing with many immaculate pin-thin engraving strokes on light ivory parchment, warm tone, a touch of gold leaf.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfeverheart",
+      "name": "掌心恒星",
+      "tags": "科幻仿生机械手掌心星星水晶温柔礼物生日",
+      "example": "送你一颗星",
+      "ink": "FCEBED",
+      "accent": "FFA79F",
+      "captionRight": 156,
+      "prompt": "On the RIGHT a sleek graphite and mirror-titanium cybernetic hand reaches in from the bottom right, palm upturned to the night sky, long precisely jointed metal fingers gently open toward the LEFT. The thumb is clearly separated. An intense warm apricot luminous five-point three-dimensional star of cut crystal floats weightlessly just above its fingertips. The only light is from the star gently reflecting on the knuckles, metal cables and the palm. A quiet deep midnight plum background, no stars, no buildings, no other objects. Museum-quality surreal oil painting in cinematic chiaroscuro with glinting hard metal and broad textured violet glazes."
+    },
+    {
+      "id": "sfdockworker",
+      "name": "黄甲力士",
+      "tags": "科幻重型机甲工程仓库码头工人开工奋斗",
+      "example": "新项目开工",
+      "ink": "203956",
+      "accent": "D05623",
+      "captionRight": 168,
+      "prompt": "A heavy industrial biped cargo-loader mech in saffron yellow stands anchored at the far right of a futuristic dry dock. In side view facing LEFT it raises its ONE visible huge articulated excavator arm, bending at the elbow. A two-prong hydraulic claw at its end grips one small rust-red cuboid shipping container suspended above the ground and separated from its chunky legs. Its head is a compact black box camera with one shining round blue lens. Scuffed construction enamel, rails and hoses, a small charcoal exhaust stack. Tiny orange traffic cones below show huge scale. Clean powder-blue sky and a sliver of ocean far beneath. High-energy hand-painted industrial comic panel, drybrush shadows, razor ink contours and subtle Ben-Day dot tone, brilliant afternoon sun.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfhandpan",
+      "name": "银碗小调",
+      "tags": "科幻音乐机器人手碟打击乐节拍演出治愈",
+      "example": "小乐队首演",
+      "ink": "1D364A",
+      "accent": "E66547",
+      "captionRight": 166,
+      "prompt": "A charming tiny futuristic acoustic robot like a stubby peach-red bean, turquoise LED eyes glancing down in a smiling black visor, oversized teal earphones, a short antenna with a lemon-yellow pompom. Sitting cross-legged on the right side, playing a single dark iridescent steel handpan drum on its lap. Two clearly visible jointed candy red arms curve around either side holding ivory mallets with round white padded heads poised at different heights over the domed drum. Soft contact shadows on mint green floor, seamless mint green backdrop. A cheerful tactile stop-motion puppet still life made of molded matte vinyl, wool felt, tiny seams and brushed metal. No musical notes in the air.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sforchard",
+      "name": "春雨园丁",
+      "tags": "科幻机器人植物春天浇水花园园艺成长打卡",
+      "example": "种下一盆薄荷",
+      "ink": "223825",
+      "accent": "B34E1B",
+      "captionRight": 159,
+      "prompt": "Tender solarpunk botany. A one-wheel gardening robot, round sage-green enameled tank for a body, two dark round camera eyes on a stalk and a pair of fairy-scale solar-panel leaves. Seen in profile it leans left to tip a little terracotta watering can that it carries in a clamp at the end of one folded mechanical arm. Under its spout one delicate broad-leaf seedling in a red flowerpot. Keep both on the RIGHT. Morning light on a limestone sill with moss, tiny clover accents along the bottom only. Peacefully empty warm pale-green wall behind. Gouache and soft pastel on toothy off-white paper, richly painted reflected light, friendly gentle proportions.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfechoeye",
+      "name": "回声探针",
+      "tags": "科幻机械蜘蛛雷达镜头调查探险工作科研",
+      "example": "实验室第一天",
+      "ink": "E5F7FF",
+      "accent": "62FEE8",
+      "captionRight": 157,
+      "prompt": "A compact deep-space survey machine, an insectile six-legged spider walker crouched on dark crystalline ground. Three quarter view. Body like a brushed blue-black steel acorn helmet with a huge single convex emerald glass camera lens facing the viewer, bright concentric silver aperture blades surrounding the luminous eye. Three splayed, folded high knee legs on either side, joints with small orange rings and thin white struts. A pair of slender bent antennae. Quiet very dark navy-blue backdrop, cyan-green laser glints and a pool of emerald illumination on the ground. Dramatic collectible sci-fi concept art rendered as a photoreal luxury product shot with a hint of mystery.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfairmedic",
+      "name": "云端急递",
+      "tags": "科幻救援无人机飞行医疗救护送达平安",
+      "example": "等你平安归来",
+      "ink": "343353",
+      "accent": "D52A3C",
+      "captionRight": 175,
+      "prompt": "A compact crimson mountain rescue drone hovering above a modest glacial ledge in soft lavender mist. Two large clearly separated open white ducted-fan rotors, one left and one right, tilted slightly toward the viewer with visible dark propeller blades inside round shrouds. The drone has a cockeyed black camera gimbal under a friendly wedge-shaped scarlet shell. A short winch line lowers one orange insulated medicine kit with a navy buckle directly beneath, already off the ground. All on far right. Breath on a frosty morning with cliff edge at the very bottom. Contemporary airbrushed travel illustration, softened poster colors, tiny blossom-pink reflections on warm gray snow, peach and lilac gradients, misty negative space, no symbols.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfsweeper",
+      "name": "蘑菇管家",
+      "tags": "科幻家务扫地机器人卡通宠物整理搬家周末",
+      "example": "周日大扫除",
+      "ink": "34162B",
+      "accent": "C53425",
+      "captionRight": 166,
+      "prompt": "Playful domestic science fiction. A squat little mushroom-shaped housekeeper robot on two dark teal caster wheels. Glossy vermilion mushroom cap with cream dots over a rounded white barrel body, two dark blinking oval eyes, two flexible black tube arms holding one long slim wooden broom on its LEFT. Straw bristles resting on the floor, a small pile of curled orange maple leaves just in front to sweep up. A folded apron with a little embroidered leaf. Pale candy pink wall and a cherry wood floor close to the bottom, direct afternoon sunlight on the right only. Retro 1960s storybook illustration, chunky wax pastels, stippled screenprint texture, warm humorous shapes.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sffanbird",
+      "name": "翡翠开屏",
+      "tags": "科幻机械孔雀羽毛宫廷珠宝展示惊喜节日",
+      "example": "新作发布日",
+      "ink": "FFF0D4",
+      "accent": "FBD47C",
+      "captionRight": 171,
+      "prompt": "A jewel-like mechanical peacock automaton in a dark imperial green palace, standing upright at the right on a low brass pedestal in a narrow pool of golden light. Elegant cobalt neck turning left in profile with a tiny crown of three wires. Behind it a PARTLY OPEN FAN of seven large separate elliptical emerald and teal tail feathers, each feather on its own gilt mechanical spoke, with one sapphire eye jewel and engraved filigree, articulated at a single common pivot behind its hips. Leave space around the edges of the fan. Slim brass legs, layered blue metal wing plate on its side. Obsidian ground reflection. Black-green negative space. Luxurious lacquer and cloisonné enamel illustration with dimensional gem reflections and precise high jewelry craftsmanship.",
+      "actionBelowDate": true
+    }
+  ]
+}

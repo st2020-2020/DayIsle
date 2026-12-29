@@ -87,7 +87,7 @@ if(args[0]==='--check-all') {
         }
         console.log(group,items.length,'covers, minimum text pass rate',floor)
     }
-    if(args.length===1)assert.equal(total,100)
+    if(args.length===1)assert.equal(total,300)
     console.log(total+' covers, originals, thumbnails and contrast verified')
 } else {
     const [group,id,option]=args

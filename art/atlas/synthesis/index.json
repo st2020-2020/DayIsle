@@ -1,0 +1,121 @@
+{
+  "label": "幻构",
+  "style": "科幻",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original horizontal artwork, landscape 3:2 full bleed at 1536×1024 pixels. Asymmetric, cinematic and finely finished. The complete feature occupies the RIGHT THIRD and has breathing room on all sides. Keep a large, nearly unbroken quiet field across the entire LEFT 57% and center up to the lower quarter. Important silhouettes stay entirely to the right of that empty field. A memorable single image from an unseen world. Varied scale, precise silhouette, gorgeous luminous materials, thoughtful craft, captivating elegance when reduced to a small card. The dark or light air on the left is an essential part of the composition. Do not put any detail over that quiet area. No typography, subtitles, letters, numbers, people resembling famous characters, logos, borders, diagrams, signature, frames, collage or watermark.",
+  "items": [
+    {
+      "id": "sfprismfire",
+      "name": "棱光之羽",
+      "tags": "科幻棱镜火鸟凤凰虹彩几何星光新生毕业重生",
+      "example": "向光而生",
+      "ink": "F1F4FF",
+      "accent": "F9B76F",
+      "captionRight": 162,
+      "prompt": "A glorious crystalline phoenix made entirely of origami-like faceted optical glass, suspended in a dark void above a low obsidian ridge at lower right. Front view with a tiny angular crested head turned to the left. A warm amber-white heart shines through its elegant central breast. Two grand symmetric upward arcing wings composed of clearly separate long tapered prismatic glass flight feathers in brilliant cyan, lapis blue, violet and ruby, dramatic dark negative gaps between tips. Three ribbon-like gold and raspberry tail plumes sweep down. Both wings fully visible, no connecting halo. Wide cinematic scale and exquisitely designed refracted light scattered on the rock immediately beneath the bird. The vast sky is a very dark petrol blue fading to deep indigo. Impeccable high-end science fiction sculpture photography with rich jewel colors.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sffoldspace",
+      "name": "折叠方城",
+      "tags": "科幻解谜奇幻立方体机关精密城市建筑魔方玩具生日",
+      "example": "解锁新的关卡",
+      "ink": "192B3D",
+      "accent": "BD5328",
+      "captionRight": 169,
+      "prompt": "An impossible city that folds like a mechanical puzzle cube. On a quiet pale creamy lemon background at the RIGHT hangs one intricate large floating 3 by 3 by 3 puzzle cube, seen in clean isometric view with exactly three visible faces. Its left face has nine terracotta mini city blocks with exterior stairways and arches, the right face has nine turquoise and teal windowed mechanical city blocks, and the top is nine square blocks of white limestone with little rooftop gardens. Tiny lights and portholes. Distinct deep dark grooves and polished brass edging at the seams dividing it into 27 little cubes. A soft solitary shadow beneath it. The aesthetic is a meticulously made painted wood and brass physical miniature, very tactile craftsmanship, sunlit, colorful, thoughtful, distant haze.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sforbitclaw",
+      "name": "抓颗行星",
+      "tags": "科幻星球玩具夹娃娃机糖果礼物童年游戏生日纪念日",
+      "example": "快乐不限量",
+      "ink": "36294A",
+      "accent": "B35184",
+      "captionRight": 168,
+      "prompt": "A pastel mint and cherry Japanese arcade claw machine full of miniature planets, like a toy of a future star colony. Straight-on front view. Inside the large clear square glass prize box a silver robotic three finger claw hangs OPEN from a VERY visible coiled cord high over a single striped apricot miniature planet with lavender Saturn rings. A handful of other colorful glassy globe toys lie below on a bed of fluffy cotton, tiny round mint joystick, sapphire button and rounded prize hatch beneath. Absolutely NO writing, no price or instructions; just a sculptural five point star crown decoration on the roof. Playfully tactile 3D toy design, enamel, transparent acrylic and clay, soft studio daylight on an empty pale lavender background.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sftapeocean",
+      "name": "磁带潮音",
+      "tags": "科幻音乐海浪浪漫磁带复古随身听未来日落歌单纪念",
+      "example": "一起听海的傍晚",
+      "ink": "F9ECE0",
+      "accent": "FF946B",
+      "captionRight": 167,
+      "prompt": "A magical futurist analogue cassette player with two large clearly visible tape reels inside a transparent window, rounded purple enamel body and a few salmon-pink physical rectangular keys. The box rests towards the bottom right in front view, almost straight-on. A single elegantly curving holographic cyan dolphin leaps upward and left from a small spray of holographic neon ocean waves emerging out of the top of the cassette. Its silhouette is separated from the waves. Its ethereal turquoise body is translucent, beautifully defined by a delicate luminous wireframe mesh, fins and curved tail. Rich ink navy background with subtle purple at lower edge, turquoise reflections on dark glass floor. A spectacular dreamy retrofuturistic airbrush illustration with a deep late-night music mood."
+    },
+    {
+      "id": "sfupstream",
+      "name": "逆流花房",
+      "tags": "科幻花朵逆重力未来生长花房植物水滴新家梦想",
+      "example": "小花园第一次开花",
+      "ink": "2B3427",
+      "accent": "337562",
+      "captionRight": 170,
+      "prompt": "A gorgeous futuristic gravity-defying botanical sculpture. A broad gleaming white porcelain half-bowl with a narrow arch of chrome metal on a small foot stands at bottom right. Inside it is a mirror pool of liquid silver. A chain of clearly separated iridescent elliptical water droplets ascends vertically up from the bowl against gravity into a floating, completely upside-down pink fuchsia flower, its fluted coral petals opening downwards, long violet stamen dangling down. A few thick glossy green leaves grow UP from the suspended inverted flower at the top. The flower itself is a large object of translucent sculpted glass, with tiny chrome hinges at the petal roots. Crystal-clear luminous seafoam green background, an intimate surrealist studio still life against a pastel gradient with exquisite caustics and stylish photographic detail.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfcircuitcarp",
+      "name": "浮世机鲤",
+      "tags": "跨界科幻东方木版画浮世绘锦鲤浪花机械鲤鱼好运考试",
+      "example": "祝你金榜题名",
+      "ink": "17334C",
+      "accent": "C63929",
+      "captionRight": 165,
+      "prompt": "In an alternate Edo of clockwork ocean machines a magnificent koi automaton leaps upward and left, arched, fully visible, black whiskers and a white, rich vermilion and indigo armored body with visible brass gears, overlapping segmented scale plates, delicate broad articulated fan fins, a large sweeping forked metal tail. A small amount of stylized dark blue surf along the very bottom RIGHT. Misty muted peach and warm parchment sky across the rest. A beautiful original Japanese woodblock print in the style of traditional hand-cut ukiyo-e, subtle wood grain and indigo ink, flat elegant organic wave motifs, fine bold carving, angular offset registration, restrained red-orange accents, wonderfully graceful and dynamic.",
+      "actionBelowDate": true,
+      "style": "跨界"
+    },
+    {
+      "id": "sfsilkrelay",
+      "name": "飞天织光",
+      "tags": "跨界科幻敦煌壁画丝路飞天舞蹈丝带古典国风演出",
+      "example": "敦煌之旅",
+      "ink": "FBEDC9",
+      "accent": "FFAA66",
+      "captionRight": 158,
+      "prompt": "Silk Road far future. An original full-body adult celestial dancer in flight at the right side of a beautiful ancient silk mural. A serene face in profile facing left, high dark bun with a golden mechanical crown, long jade and cinnabar layered full dress, high neckline, long sleeves, ornate golden cybernetic elbow ornaments. Her two arms curve in graceful opposing gestures. A long translucent vermilion silk sash of light curves through the air in elegant arcs above and below her, ending behind her. A thin segmented luminous golden orbit ring hovers just behind her head. Her feet trail up behind as if floating horizontally among clouds. Exquisite mineral pigment cave mural inspired by Dunhuang, timeworn matte midnight turquoise plaster, delicate iron-red lines, glowing gold leaf circuitry, stylized clouds along the bottom RIGHT only. Warmly human and lyrical.",
+      "actionBelowDate": true,
+      "style": "跨界"
+    },
+    {
+      "id": "sfbrassblue",
+      "name": "午夜铜管",
+      "tags": "跨界艺术装饰科幻爵士机器人萨克斯音乐乐队夜晚约会",
+      "example": "双人爵士夜",
+      "ink": "F9E8C9",
+      "accent": "FFBE62",
+      "captionRight": 164,
+      "prompt": "An atmospheric 1930s Art Deco jazz night in a robot metropolis. A charming tall thin brass robot saxophonist, original design with a rounded dark head, two closed crescent eyes, little black bowler hat, ivory formal dinner jacket with black lapels and a burgundy bow tie, poised in left-facing profile. A large polished golden tenor saxophone with an unmistakable outward flared bell raised to the LEFT, mouthpiece at the face. Two mechanical hands on the keys, bent expressive elbows, curved brass knees and pointed shoes. Full body from hat to shoes. A single warm cone of amber spotlight stays only on the musician and small elliptical stage. The remaining vast dark midnight navy background stays plain. Masterful original cut-paper Art Deco poster illustration with subtle paper tooth, stepped geometric facets, foil gold highlights and elegant dark silhouettes.",
+      "actionBelowDate": true,
+      "style": "跨界"
+    },
+    {
+      "id": "sforbittea",
+      "name": "星瓷茶会",
+      "tags": "跨界科幻洛可可瓷器茶壶太空宇航员下午茶生日聚会",
+      "example": "和闺蜜喝下午茶",
+      "ink": "3B2949",
+      "accent": "BB5278",
+      "captionRight": 167,
+      "prompt": "A porcelain space explorer hosting afternoon tea at a rose mesa on the moon. A delightful Rococo figurine of a small chubby astronaut in a glossy ivory and cobalt blue porcelain spacesuit decorated with tiny delicate pink rose decals and elaborate gilded edges, round opaque gold visor, full boots and little backpack. Standing on the far right in a left-facing profile, the astronaut raises a tiny rococo pink teapot, curved spout pointing LEFT, poised above a delicate white and gold teacup on a separate short round three legged side table. A tiny bubble of floating tea between cup and spout. The tea service and astronaut all in the right half against a soft pale dusty pink sky. A few moon rocks at foot level in the lower right corner. Museum-quality miniature porcelain still life photograph, creamy opalescent glaze, tactile gold paint, gentle balanced studio light.",
+      "actionBelowDate": true,
+      "style": "跨界"
+    },
+    {
+      "id": "sfsunsignet",
+      "name": "法老金轮",
+      "tags": "跨界科幻古埃及圣甲虫珠宝金色宝石展翅太阳幸运纪念",
+      "example": "幸运降临的日子",
+      "ink": "FEF1D5",
+      "accent": "FDC665",
+      "captionRight": 167,
+      "prompt": "A breathtaking winged Egyptian scarab solar machine displayed like a floating royal amulet at the far right. Frontally viewed, bilaterally symmetrical. A large articulated insect with a glossy deep lapis beetle body inlaid with miniature azure clock gears, six dark filigree legs bent, two raised golden arms above hold a brilliant round smooth orb of orange carved sunstone. Its immense symmetrical wings are extended toward the upper left and upper right, each made of three distinct tiers of individually jointed slim rectangular and tapered long Egyptian cloisonne feather plates in turquoise, coral, lapis and gold, with thin dark gaps. A number of elegant golden segmented pendants dangle below. Entire object fully visible. Almost black emerald velvet background, subtle texture, very quiet, isolated cinematic jewelry lighting. Astoundingly fine enamel, brilliant hard highlights, old-world gold, royal Egyptian craftsmanship fused with future robotics. No hieroglyphs or writing of any kind.",
+      "actionBelowDate": true,
+      "style": "跨界"
+    }
+  ]
+}

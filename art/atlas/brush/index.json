@@ -1,0 +1,109 @@
+{
+  "label": "墨趣",
+  "style": "水墨",
+  "template": "Use case: illustration-story.\n{scene}\nA single original Chinese ink animal painting. Wide horizontal 1536 × 1024 illustration, aspect 3:2. Very asymmetrical, a jewel of a small spontaneous subject placed far to the RIGHT. Keep the LEFT TWO THIRDS of this artwork absolutely EMPTY except for barely visible paper fibres. The one compact vignette must be wholly visible in the right third, centre near (77%, 51%); aim only 26% canvas width, approximately HALF picture height. Lots of breathing room all around. Confident, expressive, sensitive, physically real ink marks on mulberry or xuan paper. Keep a completely unbroken background behind the moving subject. Keep incidental marks scarce and within the rightmost lower corner. No text, calligraphy, numbers, letters, stamps, red seals, logo, watermarks, frames, signature, panels, UI or western cartoon effects.",
+  "items": [
+    {
+      "id": "motuft",
+      "name": "团子掬球",
+      "tags": "熊猫幼崽绣球嬉戏团圆国宝墨趣",
+      "example": "宝宝生日",
+      "ink": "1F2C30",
+      "accent": "CA382C",
+      "captionRight": 185,
+      "prompt": "Against warm ivory rice paper, a joyous plump giant panda cub sits slightly reclined on its round rump, both short black forepaws raised to catch ONE vivid vermilion Chinese silk brocade ball floating in the air just above its nose. The ball is red with subtle gold floral stitching, three little scarlet tassels, a clear gap of paper underneath. The small sitting bear is turned a little to the left in three quarter view, looking up, two round black ears, white face with black eye patches, pink tongue, little feet sticking out. Few juicy strokes, black ink feathers bleeding softly into the paper, touched with tender precision at the eyes and paws. A little dry-brush shadow immediately beneath. Chinese freehand animal painting at its most endearing, authentic panda anatomy. No writing."
+    },
+    {
+      "id": "morooster",
+      "name": "锦羽报晓",
+      "tags": "公鸡清晨红冠鸣叫锦绣金鸡",
+      "example": "起床计划",
+      "ink": "3B2622",
+      "accent": "BB2927",
+      "captionRight": 191,
+      "prompt": "A brilliant single small rooster standing proud in side view FACING LEFT, opening its golden beak as it crows, red comb and wattle, a rich saffron cape, a flame-coloured wing and three long elegant scimitar tail feathers in iridescent blue-black. One claw raised, one planted. Striking vertical silhouette at the far right. Bold spirited contemporary xieyi Chinese ink with sweeps of the broad dry brush and resinous pigments on a peach-ivory handmade xuan paper field. No ground except a tiny wisp of straw underfoot, no sun."
+    },
+    {
+      "id": "moshrimp",
+      "name": "一尾清涟",
+      "tags": "水墨虾河虾水草江南涟漪灵动",
+      "example": "春水初暖",
+      "ink": "24343B",
+      "accent": "447680",
+      "captionRight": 176,
+      "prompt": "Classic Chinese literati painting, lively silver river prawn depicted in just a handful of transparent diluted ink strokes. One small translucent shrimp floating diagonally in the right quarter only, facing up and left, the abdomen made of five juicy separated joints curving down toward a three-part fan tail; elegant lines for walking legs and two jointed foreclaws. Two black ink-dot eyes and two long fine feelers curving upward and BACK over its back in the upper RIGHT corner. A pale fine curved ripple near the feet. Vast blank pearl grey xuan paper background. Beautiful wash, elegant refined naturalism, delicate controlled hairy brush lines, expressive monochrome with only a trace of smoky violet pigment, no other subjects.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "moinkhorse",
+      "name": "奔墨如风",
+      "tags": "骏马奔跑马年成功如意奔腾",
+      "example": "马到成功",
+      "ink": "2E2722",
+      "accent": "A13E20",
+      "captionRight": 183,
+      "prompt": "A magnificent solitary small wild stallion galloping towards the left in complete side profile, all four hooves off the ground in mid-stride, head slightly turned toward us. Entire body including loose mane and tail fully visible as a distant dynamic silhouette in the rightmost third. Bare horse with beautiful anatomically natural proportions. Powerful spontaneous ink painting in layered raven-black shades and a few copper-colored dry sweeping brush strokes, flying white dry gaps in the motion of the tail. A very faint soft brush of dust just below the hooves. The entire ground and sky merge into a luminous warm ochre paper void. No rider, no harness."
+    },
+    {
+      "id": "motelescope",
+      "name": "墨眼摇红",
+      "tags": "金鱼龙睛墨眼鱼尾红运游鱼",
+      "example": "红运当头",
+      "ink": "422029",
+      "accent": "C52220",
+      "captionRight": 177,
+      "prompt": "A single little Chinese telescope fancy goldfish seen from above. Round and jewel-red, dramatic paired black globe eyes, heart-shaped translucent coral pectoral fins, a magnificent four-lobed gauzy vermilion butterfly tail spreading upward into soft wisps of ink. Tilt its body only slightly so the face points DOWN left, the long tail to the upper right. Bright scarlet cinnabar bleeding into clear water, a few black fine lines as silk gossamer veins. A small ripple beneath the nose and one tiny pale round speck of duckweed near the lower right corner. Deceptively simple, exquisitely finished Chinese ink painting on luminous pearl white silk ground.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mocalico",
+      "name": "狸花扑蝶",
+      "tags": "花猫蝴蝶小猫玩耍陪伴春日",
+      "example": "接猫回家",
+      "ink": "232A33",
+      "accent": "AC5E28",
+      "captionRight": 191,
+      "prompt": "A curious little Chinese calico kitten balanced upright on its hind feet in a beguiling pose, one forepaw arched up toward a single tiny lemon yellow butterfly fluttering a few inches above its head, other paw folded at its chest. Kitten faces left almost in profile, round white cheeks, ginger and black ear, green eye, long curved tail held upright behind. Gold rim light under a luminous overcast blue grey sky suggested by an entirely smooth pale eggshell blue paper ground. Chinese gongbi hair-thin brush strokes in wiry fur that softens into loose splashes of ink at the paws. The ground is a small soft ink smudge; no plants or landscape."
+    },
+    {
+      "id": "mosparrows",
+      "name": "柿枝双雀",
+      "tags": "麻雀柿树双喜相伴柿子枝头",
+      "example": "好事成双",
+      "ink": "2C2D32",
+      "accent": "BB4C25",
+      "captionRight": 175,
+      "prompt": "A pair of tiny puffed chestnut tree sparrows, one perched on a crooked dark twig leaning out from the far right edge, its companion just above about to land with wings fully open in a steep narrow V-shape, toes extended. They face each other. ONE brilliant red orange ripe persimmon hangs beneath them, on the extreme right. Birds and fruit all visible surrounded by paper in the rightmost quarter. Lush traditional Chinese xieyi on creamy caramel pale silk, Chinese brush gestures of dark sepia ink and dry feathers, tiny shining eyes, smudged winter twigs, vibrant red pigment. Left expanse entirely plain. No snow, no other foliage."
+    },
+    {
+      "id": "momantis",
+      "name": "螳影问秋",
+      "tags": "螳螂秋草小虫露珠青绿微观",
+      "example": "秋日出游",
+      "ink": "203D32",
+      "accent": "54934D",
+      "captionRight": 184,
+      "prompt": "Miniature elegant jade green praying mantis balanced up on one bent golden foxtail grass stem at the LOWER RIGHT. A single insect in clear side view looking up to the left, triangular head, two curious pale round eyes, two long threadlike antennae raised above its head, long green torso, finely veiled emerald wings folded down the abdomen, both raptorial elbows lifted in its familiar distinctive pose. Tiny dew pearl on the tip of the stem. Highly refined Chinese flower-and-insect ink painting on translucent pale chartreuse silk, hairline ink drawing overlaid with layers of lime pigment and subtle gilding, perfectly still open space, quiet delicacy. No prey, no other plants."
+    },
+    {
+      "id": "mobuffalo",
+      "name": "水牛听笛",
+      "tags": "水牛白鹭池塘牧歌乡村田园",
+      "example": "回家看看",
+      "ink": "E2F1E4",
+      "accent": "B4DCC6",
+      "captionRight": 181,
+      "prompt": "On a sheet of solid DEEP DARK TEAL handmade mulberry paper, paint one small water buffalo knee-deep in water facing left, its placid head lowered to drink, great crescent horns, little ears, curved tail visible to the right. A single pure white tiny cattle egret stands upright on its back. Buffalo has a monumental rounded body painted in serene tonal sweeps of thick lighter moonlit silver-blue and slate ink with a few inky dark strokes for the eyes, folded skin and horn. A broken glint of reflected moonlight, fine white ripple marks low around the feet. Poetic moonlight, restrained blue-black Chinese ink and silver powder, near monochrome dark art. Left and sky are simply deeply saturated dark teal, no sun or moon disk."
+    },
+    {
+      "id": "mosnail",
+      "name": "蜗行芋叶",
+      "tags": "蜗牛雨露绿叶慢生活自然清新",
+      "example": "慢慢长大",
+      "ink": "173939",
+      "accent": "507C39",
+      "captionRight": 180,
+      "prompt": "A tiny amber garden snail climbing up the bowed lip of a single blue-green taro leaf. A small clear side profile facing LEFT. Warm luminous spiral shell with a few ultrafine sepia grooves, muscular pale umber body, both long fine eye stalks stretched forward, investigating a round glistening raindrop on a fine grass tip just in front. Leaf appears only at the very bottom right. Preserve clean sky behind the snail. Chinese bird-and-flower painting as a vibrant intimate miniature, loose malachite and turquoise ink wash, moist embossed-looking white highlights, on clear pale mint-green ground."
+    }
+  ]
+}

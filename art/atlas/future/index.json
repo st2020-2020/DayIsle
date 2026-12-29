@@ -1,0 +1,115 @@
+{
+  "label": "明城",
+  "style": "科幻",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original horizontal artwork, landscape 3:2 full bleed at 1536×1024 pixels. Asymmetric, cinematic and finely finished. The complete feature occupies the RIGHT THIRD and has breathing room on all sides. Keep a large, nearly unbroken quiet field across the entire LEFT 57% and center up to the lower quarter. Important silhouettes stay entirely to the right of that empty field. Design an intriguing glimpse of everyday life in a future city. Give the main architectural or human gesture a gorgeous readable silhouette, precise craftsmanship, scale cues, atmospheric depth and clear colors. Secondary buildings are tiny, distant and confined to the bottom edge. Keep the upper sky smooth, uninterrupted and low contrast to the left. No typography, subtitles, letters, numbers, people resembling famous characters, logos, borders, diagrams, signature, frames, collage or watermark.",
+  "items": [
+    {
+      "id": "sflotusarch",
+      "name": "珠光天阙",
+      "tags": "科幻珍珠白建筑未来花瓣城市开业乔迁",
+      "example": "欢迎来到新家",
+      "ink": "203A54",
+      "accent": "008DB0",
+      "captionRight": 168,
+      "prompt": "An exquisite solar-powered city tower on a small rocky island in a turquoise bay at sunrise. Its tall tapering pearlescent ceramic spire cradles a HUGE partly opened architectural lotus crown of five individual white porcelain petal fins on golden pivots, their inner surfaces lined with delicate teal photovoltaic strips, pointing diagonally upward. A slender golden antenna emerges between petals. The crown spans one third of canvas width, entirely toward the right. Tiny hanging gardens and glass observation balconies circle the lower needle. Magnificent light on the petals and soft caustics at its foot. A pale luminous powder-blue sky warming to apricot, a barely visible miniature skyline on the very low horizon. Polished and imaginative solarpunk architectural gouache with tactile brushed pigments and opalescent highlights.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfnightstall",
+      "name": "云厨夜市",
+      "tags": "科幻赛博霓虹夜市拉面旅行美食约饭",
+      "example": "第一次约饭",
+      "ink": "FFEFD1",
+      "accent": "FF9161",
+      "captionRight": 171,
+      "prompt": "An elaborate tiny floating ramen stall at night, three-quarter front view. A compact scarlet enamel cooking kiosk with one broad upswept canopy at the right, isolated against a uniform deep plum-indigo night sky. A visible two-segment mechanical brass arm on its counter holds a pair of silver chopsticks high above a steaming porcelain bowl, lifting a neat curtain of golden noodles. One small crimson round lantern hangs from the eave, jade neon strips light the awning. Small levitation jets glow under the cart, and there are faint reflections on a distant wet rooftop at the bottom. No shopkeepers. Dreamy and cozy cyberpunk, dark glazed ceramic miniature diorama lit from within, realistic glass steam droplets, crimson and teal, sharp shallow-focus product photography."
+    },
+    {
+      "id": "sfcosmolift",
+      "name": "天梯之上",
+      "tags": "科幻太空电梯城市交通发射日升职梦想",
+      "example": "新工作的第一天",
+      "ink": "FFF3DE",
+      "accent": "FFC664",
+      "captionRight": 169,
+      "prompt": "A vast futuristic orbital elevator anchored to a coastal city at blue hour. One almost-vertical continuous pair of taut glimmering cables rises from a tiny star-shaped anchor station at the lower right into the upper edge. At the right third, a single graceful streamlined gold-and-ivory elevator carriage grips the tether, with a round blue panoramic glass viewport and intricate exposed silver guide wheels on the side, swept braking fins and warm passenger lights. The climber is about a third of the canvas height, clean side elevation. A tiny coral crescent moon at the far right, separated from the cables. Very distant port lights at the very bottom, with smooth very dark petroleum-blue sky and no clouds. 1970s speculative travel art in airbrushed lacquer gradients, copperplate precision, vivid golden reflections.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfchannel",
+      "name": "潮汐水闸",
+      "tags": "科幻滨海水闸航道大海夏天旅行启航",
+      "example": "去海边度假",
+      "ink": "24335E",
+      "accent": "DB5B21",
+      "captionRight": 170,
+      "prompt": "A future delta city behind a tide barrier. Looking straight down a canal toward a pair of thick rounded cobalt ceramic water gates on the right. Their two vertical flood doors slide horizontally into white cylindrical bastions on either side. The gates are slightly apart, bright turquoise water rushing through their narrow opening as a frothy wave rolls toward the viewer. Giant yellow toggle levers and visible steel piston rods on top of each bastion. A single tiny orange maintenance skiff under one of the towers. Soft light pale vanilla sky, airy salt haze, sea green and ultramarine shadows. Gorgeous architectural linocut and hand-printed ink with carefully cut ripples, a crisp Mediterranean sensation of summer.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfrooftop",
+      "name": "霓虹飞跃",
+      "tags": "科幻跑酷霓虹夜跑运动跨越突破训练",
+      "example": "完成越野挑战",
+      "ink": "FFE9F8",
+      "accent": "C972FC",
+      "captionRight": 156,
+      "prompt": "A dynamic full-body side silhouette of an adult female parkour courier in an original violet waterproof jumpsuit and sleek dark lightweight exoskeleton boots, leaping LEFT over a gap between two rooftops, arms and bent legs clearly separated, one red-orange scarf streaming behind her. Her upright body occupies about 55% canvas height in the upper right. A tiny round delivery capsule clipped to her back. Low layered rooftops in burgundy, magenta neon window edges at the bottom right, huge expanse of even deep midnight blue sky, no detail behind the courier. A hand-animated science-fiction city still with beautiful clean contour work, dramatic rim lighting and flat cel shadows in pink and luminous cyan. No motion trails.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfskyweave",
+      "name": "雾谷织水",
+      "tags": "科幻沙漠未来建筑帆雾气环保清晨新生",
+      "example": "开始新的生活",
+      "ink": "4B2E36",
+      "accent": "116B70",
+      "captionRight": 171,
+      "prompt": "A biomimetic water harvesting structure on the outskirts of a future desert settlement at dawn. A slender mast with a wide, half-open fan of seven long pale translucent dew-catching mesh sails, each rib hinged at a brilliant turquoise joint at the base of the fan. The silhouette resembles a spreading paper fan seen front-on, no spin. Individual beadlike drops collect on copper ribs and feed into a clear round glass reservoir below them. A low ring of ochre sandstone houses and tiny succulent plants at the bottom right. Endless warm pale sand-colored morning haze, morning light gleaming through fine gauze, desert turquoise and paprika accents. Delicate chalk and colored-pencil architectural drawing on rough cotton stock, intricate crosshatching only in the subject.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfglassway",
+      "name": "荧海通勤",
+      "tags": "科幻海底城市潜水通勤列车气泡海洋打卡",
+      "example": "海洋馆一日游",
+      "ink": "F0F8EE",
+      "accent": "48F4E1",
+      "captionRight": 168,
+      "prompt": "Inside a future underwater metropolis, looking from open water toward a transparent elevated tube and a single egg-shaped public transit pod traveling through it. Tube seen in clean side elevation, rising gently toward the right, only on the right side. The transparent spherical pod has an enamel vermilion lower half, a tiny seated passenger silhouette, a glowing pale-mint ceramic ring at each end and small paired stabilizer fins. A thin low transit platform and luminous sea-garden domes along bottom right. Tiny coral fish in the bottom corner. Enormous quiet dark ocean all around, gently graded deep teal without bright rays. Spectacular marine gouache, wet granulation and fine gouache pen lines, glints like polished emerald and glowing coral."
+    },
+    {
+      "id": "sfplaza",
+      "name": "光庭回旋",
+      "tags": "科幻光影动能雕塑未来艺术广场展览约会",
+      "example": "一起看设计展",
+      "ink": "243331",
+      "accent": "AE402D",
+      "captionRight": 167,
+      "prompt": "A bold monumental kinetic sculpture on an elevated plaza in a far future city. At the RIGHT a freestanding black stone pedestal supports a polished crimson ball joint and three suspended, concentric but independently angled elliptical chrome hoops like a gimbal. A large luminous yellow faceted octahedron floats at the exact center of the tilted rings. The edges reflect cool cyan and hot tangerine. One tiny person in a dark coat far below gazes up. Bright white overcast sky, pale concrete terrace, a few miniature distant towers. Bauhaus avant-garde composition rendered as an immaculate midcentury serigraph with geometric hard shadows and tactile chrome reflections, clean and calm.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfhouse",
+      "name": "浮岛之家",
+      "tags": "科幻家园悬浮岛花园未来住宅温馨搬家",
+      "example": "搬进我们的家",
+      "ink": "1B3848",
+      "accent": "BF6B23",
+      "captionRight": 180,
+      "prompt": "A small floating basalt island with tangled green vines, hovering in a pale mint morning sky over distant clouds. On the right, a warm inhabited futuristic wooden treehouse with a rounded glass sunroom and an oversized hinged semicircular ribbed copper roof propped halfway open like a clamshell, visible gold pneumatic struts. A single hanging woven egg swing suspended on long ropes underneath one overhanging balcony. Little rooftop fruit trees and potted plants. Miniature white finch perched on the swing. The levitation coils beneath the rock glow a subdued orange. Fine contemporary picture-book illustration in layered cut-paper relief and realistic miniature woodgrain, sunlit and fresh.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sfmemory",
+      "name": "明日邮局",
+      "tags": "科幻复古邮局寄信远方约定重逢生日时光",
+      "example": "写给未来的信",
+      "ink": "F0F0F7",
+      "accent": "FFA76F",
+      "captionRight": 169,
+      "prompt": "A wistful adult visitor in a belted amber raincoat and soft teal cloche hat seen in profile facing RIGHT, lifting one cream envelope with a red wax seal to a freestanding futuristic pneumatic mailbox. Their bent elbow and hand should be clearly visible in the gap. The mailbox is a handsome jade enamel column with brass edges and one bright horizontal mail slot at chest height, surmounted by a sculpted brass wing and a clear glass tube curving upward out of frame. A tiny pearl capsule poised in the tube. Quiet indigo backdrop and a few distant lit windows at the low bottom right, honey reflections on wet cobblestones. Classic 1930s streamlined art deco in layered lithographic ink, restrained drama.",
+      "actionBelowDate": true
+    }
+  ]
+}

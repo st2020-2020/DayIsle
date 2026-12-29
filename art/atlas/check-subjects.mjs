@@ -14,11 +14,11 @@ const kotlin = android+'java/app/dayisle/android/'
 const catalog = read(kotlin+'CoverCatalog.kt')
 const assets = android+'res/drawable-nodpi/'
 const list = covers()
-const {paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,linkedSelection,hashFor} = runInNewContext(
+const {paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,previousCollections,previous,styleRoutes,sections,routes,linkedSelection,hashFor} = runInNewContext(
     ['paintings.js','subject-book.js','player.js'].map(read).join('\n') +
-    '\n;({paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,linkedSelection,hashFor})', {SubjectMotion}
+    '\n;({paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,previousCollections,previous,styleRoutes,sections,routes,linkedSelection,hashFor})', {SubjectMotion}
 )
-assert.equal(list.length,225)
+assert.equal(list.length,425)
 assert.equal(browse.length, list.length)
 assert.equal(new Set(paintings.map(item=>item.id)).size,list.length)
 assert.equal(new Set(paintings.map(item=>item.name)).size,list.length)
@@ -26,21 +26,49 @@ assert.equal(Object.keys(subjectBook).length,list.length-1)
 const entries = Array.from(read(kotlin+'Covers.kt').matchAll(/^    (\w+)\("([^"]+)", CoverEdition\.(\w+)\),/gm),
     ([,key,label,edition])=>[key.toLowerCase(),{label,edition}])
 const themes = new Map(entries)
-assert.equal(themes.size,25)
+assert.equal(themes.size,45)
 assert.equal(new Set(entries.map(([,t])=>t.label)).size,themes.size)
 const groups = Array.from(read(kotlin+'GalleryIndex.kt').matchAll(/CoverGroup\.(\w+)/g), m => m[1].toLowerCase())
 assert.deepEqual(groups.slice().sort(),[...themes.keys()].sort(),'theme order')
 const second = groups.map(k=>themes.get(k)).filter(t=>t.edition==='ATLAS_2')
 assert.equal(second.length,10)
-assert.deepEqual(Array.from(newCollections),second.map(t=>t.label),'new filter')
-assert.equal(latest.length,100)
+const third = groups.map(k=>themes.get(k)).filter(t=>t.edition==='ATLAS_3')
+assert.equal(third.length,20)
+assert.deepEqual(Array.from(previousCollections),second.map(t=>t.label),'volume two')
+assert.deepEqual(Array.from(newCollections),third.map(t=>t.label),'new filter')
+assert.equal(previous.length,100)
+assert.equal(latest.length,200)
 assert.deepEqual(latest,browse.filter(p=>newCollections.includes(p.collection)))
 assert.equal(linkedSelection('#new').item,latest[0])
 assert.equal(linkedSelection('#new/crane').item,latest[0])
-for (const sequence of [browse,latest]) for(const item of sequence) {
-    const selection=linkedSelection(hashFor(item,sequence===latest))
-    assert.equal(selection.item,item,item.id+' direct link')
-    assert.equal(selection.list,sequence,item.id+' return link')
+const definitions = read(kotlin+'Covers.kt')
+const styles = new Map(Array.from(definitions.matchAll(/\b([A-Z]+)\("([^"]+)"\)/g),m=>[m[1],m[2]]))
+assert.deepEqual([...styles.values()],['唯美','水墨','科幻','星空','跨界'])
+const indexedStyles = new Map(Array.from(definitions.matchAll(/^    (\w+)\("[^\n]*style = CoverStyle\.(\w+)/gm),
+    m=>[m[1].toLowerCase(),styles.get(m[2])]))
+assert.equal(indexedStyles.size,200)
+for(const item of paintings) assert.equal(indexedStyles.get(item.id),item.style,item.id+' style')
+assert.deepEqual(Array.from(styleRoutes.keys()),[...styles.values()])
+for(const [style,code] of styleRoutes){
+    const items = linkedSelection('#'+code).list
+    assert.deepEqual(items,latest.filter(p=>p.style===style),style)
+    assert.equal(items.length,style==='跨界'?20:45,style)
+}
+assert.equal(routes.size,themes.size+styleRoutes.size+5,'unique hashes')
+assert.equal(sections.size,routes.size,'unique sections')
+for (const {name,list:sequence} of sections.values()) {
+    assert.ok(sequence.length,name+' empty section')
+    for (const item of sequence) {
+        const selection=linkedSelection(hashFor(item,sequence))
+        assert.equal(selection.item,item,item.id+' direct link')
+        assert.equal(selection.list,sequence,item.id+' return link')
+        assert.equal(selection.name,name,item.id+' section')
+    }
+}
+for (const item of previous) {
+    const legacy=linkedSelection('#new/'+item.id)
+    assert.equal(legacy.item,item,item.id+' old link')
+    assert.equal(legacy.list,previous)
 }
 const expected = groups.map(k=>list.filter(c=>c.collection===k))
 for (const [i,group] of groups.entries())

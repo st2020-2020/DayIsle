@@ -1,0 +1,127 @@
+{
+  "label": "星轨",
+  "style": "星空",
+  "template": "Use case: illustration-story.\n{scene}\nOne original, beautifully composed 3:2 panoramic illustration, 1536 × 1024 horizontal full bleed. Asymmetric composition for a DayIsle anniversary cover. Fill the RIGHT 40% with the single main subject centered near x=77%, fully contained in the frame, large, legible silhouette at small size and exquisitely resolved details at full size. The LEFT 55% from top to 77% height is spacious uninterrupted deep night sky with subtly textured dark low contrast gradients, only sparse pinpoints of dim stars there. Keep all nebulae, stellar light, planets, and detailed effects on the RIGHT. A narrow dark foreground can cross the very bottom. The whole artwork flows as one scene. Absolutely no typography, diagrams, words, letters, numerals, brands, panels, labels, symbols for UI, borders, frames, stamps, signatures or watermarks.",
+  "items": [
+    {
+      "id": "strings",
+      "name": "蓝冰之环",
+      "tags": "星空蓝色冰行星土星宇宙夜景星环天文太空星系银河科普假期",
+      "example": "约好看土星",
+      "ink": "ECF9FE",
+      "accent": "6DD8EC",
+      "captionRight": 183,
+      "titleRight": 194,
+      "prompt": "Inky interstellar space, a stunning single large luminous ice giant on the RIGHT, the round sphere spans about 22% of the whole canvas width. Turquoise mist veils across blue oceanic cloud bands, icy white north pole and cobalt south pole in shadow towards the lower right, small peach volcanic moon outside its rim. Wide fine rings layered like silver filigree tilted diagonally from bottom left to top right, clearly passing in front of and behind the sphere. One distinct bright white shepherd moon sits along the front ring. Stars glint on crystalline particles. Exquisite macro astronomical matte painting with cinematic shadows, midnight blue empty expanse, a quiet feeling of floating in space.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stflare",
+      "name": "日冕焰舞",
+      "tags": "星空太阳日珥耀斑日冕恒星金色火焰天文光芒科普宇宙",
+      "example": "追逐日出",
+      "ink": "FFF0D8",
+      "accent": "FF925F",
+      "captionRight": 158,
+      "titleRight": 178,
+      "prompt": "One massive orange star in macro closeup rises over the right edge of the frame. Its curved burning disc occupies only the far right 30%, with THREE distinct coronal magnetic plasma arcs rising above the left limb against starless near-black warm brown space. Layered wisps of suspended bright plasma, tangled lines like spun glass, very fine filaments of golden flame pooling between darker sunspots on a subtly granulated surface. Warm soft aureole around the rim only. High resolution solar astrophotography aesthetic, intense incandescent gold and apricot over deep black. No lens flare.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stsingularity",
+      "name": "引力之眼",
+      "tags": "星空黑洞光环吸积盘广义相对论星际天文科学科幻宇宙引力",
+      "example": "我们相遇那天",
+      "ink": "F8EAD9",
+      "accent": "F9A267",
+      "captionRight": 158,
+      "titleRight": 181,
+      "prompt": "An asymmetrical black hole floating in deep, near-black indigo space, surrounded by a very thin intensely bright yellow and amber accretion disc seen edge-on at a diagonal, with the characteristic bright lensed halo wrapping around the hollow black sphere like a golden eyelid. Threaded streams of spiral gas thin out into exquisite filaments and torn streamers on the right. The entire black hole silhouette, including the plasma streams and glow, is on the RIGHT 40%, a graceful shape, darkest void in the center. Cinematic scientific space visualization rendered in warm molten gold and muted ivory light, deep shadow at the far side, tight rim, a few scintillating stars, no massive flares.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stbinary",
+      "name": "双星共舞",
+      "tags": "星空双子双星引力爱情牵手周年纪念日情侣恋爱太空银河星座",
+      "example": "在一起的日子",
+      "ink": "FEF0FF",
+      "accent": "C79FF9",
+      "captionRight": 185,
+      "titleRight": 184,
+      "prompt": "Two unequal luminous stars in a close binary system near the right edge, a larger pearl blue giant above-left and a smaller intense red dwarf lower-right separated by a narrow dark gap, each a sharply defined textured sphere. A single delicate violet stream of stardust spirals between them, like a silver thread making a delicate figure of eight. Soft nebulous backlight with misty mauve diffraction, star fields in the distance and realistic swirling stellar surfaces. Poetic astronomy in layered airbrushed acrylic painted on charcoal purple paper. Restrained scale: both stars and the full halo fit together within the right third. No extra planets.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "starms",
+      "name": "螺旋来信",
+      "tags": "星空旋涡星系银河宇宙深空天文夜色流星银河系毕业远方",
+      "example": "第一次拍到银河",
+      "ink": "FDF2EA",
+      "accent": "ABAEF2",
+      "captionRight": 171,
+      "titleRight": 180,
+      "prompt": "A magnificent face-on spiral galaxy like an opalescent tidal pool in the expansive blackness of the cosmos, clear swirling dust lanes and TWO well separated luminous arms of cloud. Pale apricot core, airy clusters of young icy sapphire stars scattered along soft lavender filaments, dark dense veins, one small companion cluster beside it. The whole spiral is distinctly visible from edge to edge and framed in the rightmost 42 percent of the canvas only. The spiral turns slightly in perspective so the long axis rises 24 degrees to the right. High dynamic range deep-sky photography look with natural delicate bokeh and extremely fine detail. No foreground planets or flare rings.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stwings",
+      "name": "蝶状星云",
+      "tags": "星空蝴蝶星云深空星尘生日天体摄影宇宙天文夜色星系",
+      "example": "破茧成蝶",
+      "ink": "ECF8FC",
+      "accent": "CA96A2",
+      "captionRight": 182,
+      "titleRight": 193,
+      "prompt": "A spectacular bipolar planetary nebula, long opposing hollow cones of turquoise, coral and warm apricot gas separated by a dark narrow dust waist. Shape suggests butterfly wings opening diagonally from bottom left to top right, almost vertical. Anchor point a minuscule white dwarf star in a dark central knot. Rich filamentary curling textures, lacy scalloped ridges and dust clouds, wisps of blown gas like smoke, a few points of starlight shining through. Entire nebula framed within the rightmost 38% of the image. Deep-space telescope colour composite, exquisite precision and depth, velvety midnight blue negative space. Entirely cosmic gas, no literal insects and no objects.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stbasalt",
+      "name": "漂流岩带",
+      "tags": "星空小行星陨石星际旅行太空星系轨道深空探险科学",
+      "example": "山野探险",
+      "ink": "FCF1DD",
+      "accent": "CF926A",
+      "captionRight": 161,
+      "titleRight": 188,
+      "prompt": "We are floating alongside an asteroid belt above a very faint horizon. A large single weathered charcoal asteroid, roughly angular and shaped like a potato, floats in the right foreground. One side is rimmed with strong tangerine sunlight, intricately cratered grey rock, and the shaded underside reflects sapphire light. Three well-separated smaller tumbling rocks recede in size along a sweeping arc behind. The rocks are all separate, near the right edge. Just a sliver of a planet with a cobalt blue halo along the very lower right. Sparse star field, cinematic macro depth, wide calm negative space. A highly detailed astronomical concept painting.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stpulsar",
+      "name": "深蓝脉冲",
+      "tags": "星空脉冲星中子星深空宇宙银河天文电磁旋转光束科技科学",
+      "example": "我们的暗号",
+      "ink": "EFFBFF",
+      "accent": "699EFA",
+      "captionRight": 168,
+      "titleRight": 184,
+      "prompt": "A single glowing pearly white neutron star floating on the far right, small bright dense orb with an aqua rim, suspended at the center of delicate arcing magnetic field lines like elaborate cyan leaf veins. Two ultra-narrow jets of brilliant violet-blue light shoot from opposite magnetic poles into space, one towards top right and the other diagonally down left. A subtle swirling rose-violet disk of gas around its equator. Jets and fields together form a clear vertical composition at right. Graphic luminous astrophysics visualization on rich velvety ink blue, crisp drawn textures, subtle halftone and highlights like iridescent metallic engraving. No labels or mechanical parts.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "stcyclone",
+      "name": "风暴之心",
+      "tags": "星空木星风暴云层天文星际鲸云彩太空探索星球",
+      "example": "追风的夏天",
+      "ink": "FFF0DF",
+      "accent": "F18D63",
+      "captionRight": 173,
+      "titleRight": 188,
+      "prompt": "Extreme planetary closeup: a giant banded apricot gas planet emerges from beyond the right edge; a single great coral-red oval storm in its swirling cloud bands placed prominently near x=81%, y=52%. Caramel and ivory cloud bands wrap horizontally, thin powder-blue wisps spin into the vivid storm vortex, innumerable tiny pearl whirlpools, delicate inner veining. Hard curved planet limb with an almost invisible sky-blue layer of atmosphere. A small grey moon casts a circular shadow. The curved globe occupies ONLY the far right third, leaving an enormous dark cosmic void on the left. Highly resolved painted scientific plate with marbling and handmade pigments on midnight brown-black.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "sttide",
+      "name": "月海上的地球",
+      "tags": "星空卫星地球蓝色月球月海月相地出太空晨曦月亮中秋团圆星球",
+      "example": "相隔万里的团圆",
+      "ink": "FFF6ED",
+      "accent": "7EC0EC",
+      "captionRight": 181,
+      "titleRight": 185,
+      "prompt": "Blue Earth rising above the moon, viewed from a low crater on the lunar surface. The Earth hangs as a crisp three-quarter sphere at far upper right, translucent turquoise oceans and layered lacy ivory cloud spirals bright on the sunlit left limb and deep dark blue night with tiny city lights to the right. One clear bluish atmospheric rim. Moon surface is a thin band of silvery sharp mountains and craters at the bottom with long dark shadows, silhouetted against black space. No buildings, ships or people. Lyrical space photography inspired by analogue film, cool shadows and tiny delicate gauzy stars, monumental serenity. Place the globe near x=78%, y=43% with clear breathing room above.",
+      "actionBelowDate": true
+    }
+  ]
+}

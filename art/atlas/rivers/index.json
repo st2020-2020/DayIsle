@@ -1,0 +1,110 @@
+{
+  "label": "江山",
+  "style": "水墨",
+  "template": "Use case: illustration-story.\n{scene}\nOne original edge-to-edge Chinese brush painting, 1536 × 1024 landscape, 3:2 horizontal. Lyrical perspective and a dramatic composition weighted to the RIGHT. Very generous negative space. Leave the entire left 59% from top to 78% height pure open mist, plain, calm and practically uniform with faint paper texture only. Main subject centred at 77% width, 52% height, fully contained on the right, occupying about a third of the picture width and 55% of its height. Provide a little breathing space around its silhouette for movement. Depth, vivid pigments and confident brushwork, a masterfully designed painting of a single moment. No lettering, calligraphy, Chinese characters, red seal, signature, border, decorative frame, panels, captions, logo, watermark, buttons or graphic elements.",
+  "items": [
+    {
+      "id": "mojunk",
+      "name": "青峡扬帆",
+      "tags": "青绿山水峡谷古帆船江河远行启程乘风",
+      "example": "扬帆启程",
+      "ink": "162F37",
+      "accent": "C64024",
+      "captionRight": 155,
+      "prompt": "A single majestic wooden Chinese junk with three crisp translucent cinnabar batten sails, tall center mast with a little red pennant swept to the right. A hero silhouette in full broadside profile, bow left, afloat on still celadon water on the lower RIGHT, luminous white glints in a broken reflection. The boat is large and fully visible in open pale jade haze, never overlapping the distant land. At the extreme right edge only, layer steep malachite peaks, pale blue cliffs and a few jewel-like pines. A jade river of dawn fog occupies most of the image. Intense blue-green shan shui in the gongbi tradition, a few spun gold accents, fine ruled timber details against bleeds of mineral wash on luminous ivory silk."
+    },
+    {
+      "id": "mofalls",
+      "name": "飞泉入雾",
+      "tags": "瀑布飞泉彩虹水雾山崖松树夏日瀑雨",
+      "example": "山水之约",
+      "ink": "1A3342",
+      "accent": "137D81",
+      "captionRight": 185,
+      "prompt": "Captivating Song dynasty hanging-valley landscape in silver-grey diluted ink on cool pale pearl rice paper. On the RIGHT a prominent vertical white waterfall arches out of a cluster of rough black cliffs on a high ledge and separates into two long graceful streams before both plunge into a turquoise pool in a burst of mist. Faint tiny rainbow suspended above the cloud of spray, a few expressive black pine trees at the crown of the prominent outcrop; lighter echoes of far misty mountains behind it only on the right. Dry ax strokes, granulation, airy reserve. Left entirely cool mist, no birds, no architecture."
+    },
+    {
+      "id": "momill",
+      "name": "竹轮听水",
+      "tags": "水车竹轮山涧溪谷村庄夏雨江南水磨",
+      "example": "故乡小聚",
+      "ink": "22392E",
+      "accent": "B85D29",
+      "captionRight": 168,
+      "prompt": "A fine old bamboo waterwheel in exact side elevation, its ONE large open round wheel with straight spokes and evenly spaced little water scoops turning by a tranquil jade stream. Its wooden hub at x 76% y 54%, pale mist behind the upper rim against clean sky. A few drops sparkle beneath the paddles. A small low mossy mill roof and warm lantern nestle in soft green woods far behind at the farthest right. Sparkling shallow stream stones along bottom edge. On airy pale warm-white paper, Chinese ink painting with delicately drawn sepia technical lines and juicy splashes of sap green, tender recollection of a summer afternoon, light horizontal ochre ripples. No people."
+    },
+    {
+      "id": "motalons",
+      "name": "雪岭鱼鹰",
+      "tags": "鱼鹰飞鸟雪岭冬日山谷雪山猛禽滑翔",
+      "example": "奔向远方",
+      "ink": "273040",
+      "accent": "784738",
+      "captionRight": 173,
+      "prompt": "Very wide snowy landscape with one small osprey in flight at DISTANCE, soaring alone over the distant peaks. The bird occupies only one quarter of the canvas width next to the extreme RIGHT, a lively accent within a vast expanse of open pale silver blue winter fog. Full side profile heading left, BOTH WINGS ARCHED UPWARDS IN A TALL V like an angel, hooked amber beak, white mask and a sharp golden eye; long dark tail slanting down, curved golden talons. The sky around the bird is empty pale silver-blue rice paper. Keep the wing tips intact with clear empty sky above and around them, huge expanse of empty sky to the left. Jagged distant snowy peaks touched by the last glow of day along the very bottom, done with energetic strokes of dry Chinese brush and fine sepia ink, restrained hints of tarnished gold, indigo and rose. One bird only. No clouds obscuring the distant silhouette.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mobeacon",
+      "name": "塞上烽烟",
+      "tags": "长城边塞烽火台星夜明月沙漠北方山川",
+      "example": "长城之旅",
+      "ink": "FFF2D4",
+      "accent": "FFD992",
+      "captionRight": 176,
+      "prompt": "Moonless midnight watch over a remote ridge of the ancient Great Wall of China. On the RIGHT a square crenellated weathered stone beacon tower in three-quarter view, a ceremonial iron brazier at its very top from which rises a long luminous plume of swept-up vermilion and gold fire against the uninterrupted sky, with one curl of dark smoke and sparks. An ink ribbon of smaller battlements winding back from its foot below 82% height. Deep rich Prussian-blue night saturating the entire left and upper sky, tiny constellations confined to the tower side. A precious nocturne hand painted in translucent indigo, fine gold powder lines and dry inkstone stippling on deep navy paper. No people, no writing.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mocliffpine",
+      "name": "绝壁松涛",
+      "tags": "黄山奇松山峰风雨松针云雾青山长青",
+      "example": "岁岁长青",
+      "ink": "2F2A28",
+      "accent": "855E35",
+      "captionRight": 186,
+      "prompt": "Very wide panoramic Chinese ink landscape on golden honey rice paper. Nearly the entire painting is empty luminous pale gold mist. A single isolated pillar of rock rises up from the bottom on the extreme RIGHT of the frame, weathered granite texture, heavy ink, miniature hints of rust-orange moss. On the tip of this little pillar grows one stoic wind-shaped old Chinese mountain pine with a uniquely twisted thin crooked upright trunk, an elegant bonsai silhouette fully visible against the unbroken mist. Three small yet intricately detailed dark green clumps of finely painted needle foliage like islands with space between, reaching up, in the rightmost quarter. The pine and its peak are small accents in a landscape of reserved space, only about a quarter of the picture width. A few ghostly pale echoes of the distant peaks of Huangshan barely visible BELOW the cliff at the very bottom edge, subtle mineral pigment glimmers, bold spontaneous dry-brush and wet olive lozenges of pigment. No sun, buildings or birds."
+    },
+    {
+      "id": "mobore",
+      "name": "银潮卷雪",
+      "tags": "钱塘潮江海波浪青蓝峭壁潮水中秋",
+      "example": "观潮日",
+      "ink": "142F42",
+      "accent": "087178",
+      "captionRight": 155,
+      "prompt": "Birth of a wave in the Qiantang tidal bore. A single huge curling wave with richly modelled thunder-blue and peacock teal face swells up from the RIGHT bottom, tumbles to the left in fresh white curving foam and watery beads, leaving an exquisite open hollow. The foaming tip is isolated against pale silvery very light sea mist. A black hairline of distant hills is visible very low through white spray; on the lower RIGHT a dark triangular rock holds strong. Left 60% empty luminous light blue fog. Chinese water painting using layered, very fine lampblack undulating lines, mineral inks, fluid wet-on-wet blooms, sprinkled salt and broken white. No boats, sun, or people."
+    },
+    {
+      "id": "mogibbon",
+      "name": "涧上猿声",
+      "tags": "长臂猿山谷江山森林墨色松林灵猿",
+      "example": "自然探秘",
+      "ink": "303429",
+      "accent": "96713E",
+      "captionRight": 155,
+      "prompt": "A small golden-faced black gibbon swinging from a single delicate overhanging vine at the RIGHT of a subtropical misty blue-green gorge. Its near arm reaches up to hold the vine, far arm extends out to the left, long slender legs folded up, fully seen in side view, dark soft wiry fur punctuated by a ring of warm ivory around the tiny knowing eyes. No tail. Perfect isolated silhouette against light celadon mist. A little tuft of mossy vines with translucent emerald leaves curls in from top right corner. Tiny mountain ledges and a winding river far below at the very bottom. Dynamic Song-style Chinese animal ink painting on pale oyster green silk, lively fine fur and cloudy brush dabs.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "mowillowmist",
+      "name": "烟柳石桥",
+      "tags": "柳树杨柳石桥雨巷江南春雨小镇拱桥",
+      "example": "江南小住",
+      "ink": "193939",
+      "accent": "408853",
+      "captionRight": 168,
+      "prompt": "A very wide panorama of a Jiangnan canal after spring rain. Fully three-quarters of the frame is luminous pure open pale pearl mist. In the FAR RIGHT quarter one solitary drooping Chinese willow with elegant curving dark trunk rooted on the right bank, its new leaves in the yellowest greens on 3 long and distinct thin hanging branches with clear air between, separated from everything around by plenty of empty paper, entire tree as a small upright silhouette on the right of the landscape. Slightly below it a distant stone humpback bridge reflected in still blue white water with a small traditional white house nestled among the tree roots on the extreme lower right. Bridge, tree and homestead form a single compact island occupying a quarter of the width of the picture. A tiny line of reeds in the foreground at the bottom. Jiangnan in translucent Chinese wet ink and broken tangles of calligraphic strokes on pearl white rice paper. Soft sunlight. No people or boats, no branches intruding from outside the frame."
+    },
+    {
+      "id": "momandarins",
+      "name": "枫湾鸳鸯",
+      "tags": "鸳鸯秋水枫叶秋天湖泊情侣相伴爱情",
+      "example": "相伴周年",
+      "ink": "3C2430",
+      "accent": "AE4327",
+      "captionRight": 165,
+      "prompt": "The rightmost quarter of an enormous apricot lake contains a loving pair of small, vividly coloured mandarin ducks. At a distance. One floats behind the other with beaks turned towards each other and their long elegant necks curving to make a heartlike space between them. Both fully visible in open water, beautifully detailed in Ming-style fine line gongbi. The male has a red bill and copper orange sail feathers, white eyebrow, emerald cheeks, plum breast; the female pearl grey, warm buff spotted feathers and white eye ring. A quiet reflection beneath them. A single red maple leaf floating below. Distant misty autumnal mountains barely visible at extreme right edge. Chinese ink and mineral pigment painting on silk. Very wide panorama, the lake is warm pale peach almost ivory negative space extending everywhere. Enormous open, uninterrupted water, ducks clustered entirely near the far right edge, the pair together only occupy 24% of the canvas width."
+    }
+  ]
+}

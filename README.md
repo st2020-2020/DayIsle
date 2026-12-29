@@ -2,27 +2,35 @@
 
 日屿是一款原生 Android 纪念日应用。记下生日、旅行和相遇的日子，在首页、日历和桌面上查看还有几天，或已经一起走过多久。应用不需要账号，不申请网络权限。个人日子、备注和封面照片都保存在本机。
 
-源码版本为 1.6.0，versionCode 为 8，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+源码版本为 1.7.0，versionCode 为 10，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
 
 ## 会动的日屿百景
 
-[翻阅 225 幅画](art/atlas/index.html)　·　[100 幅新作](art/atlas/volume-two.md)　·　[细看醒狮](art/atlas/flight.html#liondance)　·　[桌面动效](art/atlas/README.md)
+[翻阅 425 幅画](art/atlas/index.html)　·　[200 幅新作](art/atlas/volume-three.md)　·　[细看天马](art/atlas/flight.html#style-stars/stpegasus)　·　[桌面动效](art/atlas/README.md)
 
-### 1.6.0 新作
+### 1.7.0 第三辑
+
+![飞红一剑、瓷雪守望、天马行空、破浪鎏蓝的局部回放](art/atlas/volume-three.webp)
+
+[飞红一剑](art/atlas/flight.html#style-ink/mosword)里，剑锋先回转，双袖和发带慢半拍追上。[瓷雪守望](art/atlas/flight.html#style-scifi/sfsnowsentinel)里的雪豹抬头追着萤火看，长尾从根部卷向尾尖。[天马行空](art/atlas/flight.html#style-stars/stpegasus)里，白马蹬离山脊，银翼从肩到翼尖依次下拍。[破浪鎏蓝](art/atlas/flight.html#style-romantic/wmsailfish)里的旗鱼甩尾跃出水面，背上的蓝帆一片片张开。
+
+在「封面图库 → 新作」里可以翻到这 200 幅画。按画风挑选时，[唯美](art/atlas/index.html#style-romantic)、[水墨](art/atlas/index.html#style-ink)、[科幻](art/atlas/index.html#style-scifi)、[星空](art/atlas/index.html#style-stars)各有 45 幅，[跨界](art/atlas/index.html#style-fusion)收录 20 幅。点右侧网格图标，按画集浏览全部 45 个主题。已经保存的日子和小组件沿用原来的封面。
+
+### 1.6.0 第二辑
 
 ![醒狮跃桩、铁皮机器人招手、瓢虫展翅和海龟划水的局部回放](art/atlas/volume-two.webp)
 
 醒狮先蹲下蓄力，腾空后四只脚依次落桩。发条小人醒来挥手，眨了眨眼，头顶的天线还在轻颤。绒毡瓢虫打开鞘翅，亮出半透明的薄翼。玻璃镶嵌的海龟舒展前鳍，掠过海底的珊瑚。
 
-本次新增岁时、潮汐、心愿、造物、城记、森语、跃动、灵境、物候、乘风，每组十幅。打开「封面图库 → 新作」浏览这 100 幅，或点主题栏右侧的网格图标，从 25 个主题的代表图中挑选。个人照片和之前选好的封面会保留。
+「封面图库 → 二辑」收录[第二辑 100 幅](art/atlas/volume-two.md)，分为岁时、潮汐、心愿、造物、城记、森语、跃动、灵境、物候、乘风，每组十幅。
 
 | 岁时 · 莲灯渡水 | 森语 · 蜂鸟吻花 | 乘风 · 云端领航 |
 | --- | --- | --- |
 | [![湖上莲灯](app/src/main/res/drawable-nodpi/thumb_lotuslight.webp)](art/atlas/festival/lotuslight.png) | [![蜂鸟](app/src/main/res/drawable-nodpi/thumb_hummingbird.webp)](art/atlas/forest/hummingbird.png) | [![双翼飞机](app/src/main/res/drawable-nodpi/thumb_biplane.webp)](art/atlas/transit/biplane.png) |
 
-App、动态日签和桌面共用动作时间轴。上面是四幅画的局部循环演示。手机上每次播放当前封面的一段 3.6 秒动画，结束后停回高清原画。风景组件和开启「封面背景」的方卡使用分层矢量动画，可以选「回到桌面」「轻点星光」或「静止」。回到桌面能否触发取决于启动器。
+App、动态日签和桌面共用动作时间轴。这里的局部演示循环播放。手机每次只播放当前封面的一段 3.6 秒动画，结束后停回高清原画。风景组件和开启「封面背景」的方卡使用分层矢量动画，可以选「回到桌面」「轻点星光」或「静止」。回到桌面能否触发取决于启动器。
 
-在[凌空灌篮](art/atlas/flight.html#new/dunk)、[银剑出鞘](art/atlas/flight.html#new/fencing)、[云鹤流金](art/atlas/flight.html#crane)等画面里，分享或重播按钮放在日期下方，给篮球、剑手和鹤翼让出空间。2×2 方卡的星光仍在右上角，图标随卡片缩小，点击区保持 50 × 50 dp。
+在[凌空灌篮](art/atlas/flight.html#v2/dunk)、[银剑出鞘](art/atlas/flight.html#v2/fencing)、[云鹤流金](art/atlas/flight.html#crane)等画面里，分享或重播按钮放在日期下方，给篮球、剑手和鹤翼让出空间。2×2 方卡的星光仍在右上角，图标随卡片缩小，点击区保持 50 × 50 dp。
 
 选择器按需解码缩略图，复用已有的图片内存预算。缩略图和大图分开缓存，快速翻画时仍可保留正在预览的原图。
 
@@ -95,7 +103,7 @@ App、动态日签和桌面共用动作时间轴。上面是四幅画的局部�
 
 ## 封面与桌面
 
-- 新建或编辑日子时，点「封面」旁的「全部 225 张」即可预览。用「按主题挑选」跳转到任意一组。搜索框下可以点选「生日」「水彩」「羊毛毡」等关键词，或组合搜索「刺绣 狐狸」「羊毛毡 春天」。
+- 新建或编辑日子时，点「封面」旁的「全部 425 张」即可预览。用「按主题挑选」跳转到任意一组。搜索框下可以点选「生日」「水彩」「羊毛毡」等关键词，或组合搜索「刺绣 狐狸」「羊毛毡 春天」。
 - 插画小组件将画面、动效和文字分开绘制，底图与动画等比缩放，共用对齐方式。标题和天数分别预留空间，长标题会先省去可选的「距离」。方卡也按原画中主体的位置调整数字宽度和底色渐变。
 - 每张风景组件可单独选择封面。同签名覆盖安装后已有的日子、卡片和配色继续有效。应用或系统桌面重新加载后会刷新组件。
 
@@ -152,6 +160,8 @@ App、动态日签和桌面共用动作时间轴。上面是四幅画的局部�
 
 **桌面**　构建时由 `buildSrc` 为每幅原画生成独立的原生矢量和两种播放选择器。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。[AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。标准速度下每段 3.6 秒，起止帧透明，随后回到原画。重播无需唤醒日屿、逐帧传图、循环刷新或运行常驻服务。
 
+4×2 风景把原画和动画一起居中裁切，铺满桌面分配的空间。2×2 方卡按卡片的短边计算插画大小，上下留给标题、星光和日期，数字及「天」字下方保留接近不透明的底色。日屿为每个正在使用动效的组件保存[布局编号](https://developer.android.com/reference/android/widget/RemoteViews#getLayoutId())和动画资源编号，以便将省电状态变化应用到对应布局。
+
 刷新组件时会检查系统动画与省电状态。日屿进程运行期间也监听设置变化，通过[局部更新](https://developer.android.com/develop/ui/views/appwidgets/advanced)移除或恢复动效层。若进程被冻结或回收，桌面可能暂存上一状态，下次刷新或打开日屿后同步。要始终避免自动播放，请选“轻点星光”或“静止”。
 
 灵动模式下，正在移动的封面、日历和动态日签会在支持的系统上向 [Compose 请求高刷新率](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#preferredFrameRate(androidx.compose.ui.FrameRateCategory))，由系统决定实际帧率。插画按时间推进，离开前台暂停，结束后停止绘制动画层。封面原图在后台解码，按内存预算缓存。
@@ -170,12 +180,21 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-在专用 Android 环境中关闭省电模式，设置系统动画为 1×。`WidgetFramesTest` 检查风景与插画方卡的实际文字像素、播放、复位和重播。常规测试覆盖两种尺寸和新旧作品，将下面的参数设为 `widgetGallery=new` 可只测 100 幅新作，两个模式都不保存截图。设为 `widgetGallery=true` 的完整测试会将每幅的静止帧和播放帧写进调试包的 `cache/widget-frames` 与 `cache/square-frames`，请为这些可选测试截图预留空间。
+在专用 Android 环境中关闭省电模式，设置系统动画为 1×。`WidgetFramesTest` 检查风景与插画方卡的实际文字像素、播放、复位和重播。常规测试在两种尺寸上抽取新旧作品。下面的 `widgetGallery` 参数支持按范围测试。
+
+| 参数值 | 测试范围 | 保存截图 |
+| --- | --- | --- |
+| `new` / `previous` | 第三辑 200 幅 / 第二辑 100 幅 | 否 |
+| `romantic` / `ink` / `scifi` / `stars` / `fusion` | 唯美、水墨、科幻、星空或跨界 | 否 |
+| `all` | 全部 425 幅 | 否 |
+| `true` | 全部 425 幅 | 是 |
+
+仅在需要导出时选 `true`，静止帧和播放帧会写入调试包的 `cache/widget-frames` 与 `cache/square-frames`。
 
 ```sh
 ./gradlew :app:connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.class=app.dayisle.android.WidgetFramesTest \
-  -Pandroid.testInstrumentationRunnerArguments.widgetGallery=true
+  -Pandroid.testInstrumentationRunnerArguments.widgetGallery=new
 ```
 
 | 位置 | 职责 |

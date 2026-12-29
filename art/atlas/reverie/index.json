@@ -1,0 +1,112 @@
+{
+  "label": "恋诗",
+  "style": "唯美",
+  "template": "Use case: illustration-story.\n{scene}\nRomance with emotional warmth. Elegant editorial illustration crafted with precise, readable silhouettes bathed in luminous light. A memorable original visual metaphor for a day to remember. Distinct subject, clean air behind the main forms. A single widescreen original cover illustration. LANDSCAPE horizontal 3:2 full bleed composition, 1536 x 1024 pixels. The entire left 58 percent of the canvas through the upper 77 percent height is ONE seamless, almost empty, quiet area of soft subtle color, completely free of objects and details. Set all the visual interest in the far right third. Main subject centered at 78% of canvas width, about 32% canvas width across, surrounded by clear space and completely inside the frame with an air gap to the edges. The very bottom 14 percent can have distant scenery. No words, no letters, no numbers, no logo, signature, watermark, decorative frame, panel, border, split-screen, grid or interface.",
+  "items": [
+    {
+      "id": "wmtwilight",
+      "name": "吻在暮色",
+      "tags": "恋人恋爱约会相拥初吻剪影夕阳海边粉色浪漫",
+      "example": "初吻纪念日",
+      "ink": "5A2648",
+      "accent": "BA4A67",
+      "captionRight": 155,
+      "prompt": "An intimate close-up SIDE PROFILE of an original young adult couple in their late twenties, a woman on the LEFT and a man on the RIGHT, their faces almost touching as if about to kiss. Just the two heads, necks, shoulders, rising from bottom edge in right third. Visible strip of clear glowing peach sky between their faces. Her soft dark long hair and a small rose behind her ear glow in coral rim light, his softly curled short hair against the empty sky. Beautiful dark plum and violet painterly silhouettes with fine gold edges, glints along their eyelashes and noses, warm narrative tenderness, no celebrity. Layered dreamy romantic animation background inspired by traditional gouache and backlit cut paper. Uniform pale apricot pink dusk sky throughout with reflections of distant sun on a glittering quiet sea at the very bottom.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmflamingos",
+      "name": "绯羽心湖",
+      "tags": "火烈鸟粉红色湖面相爱心形对望水鸟恋人",
+      "example": "我们在一起",
+      "ink": "4B1C42",
+      "accent": "C44252",
+      "captionRight": 174,
+      "prompt": "Two elegant pink flamingos standing close in the right third of a pale opalescent turquoise salt lake. Entire bodies in side profile facing one another, long graceful necks bending inward so that the two black-tipped beaks almost meet at center, making the two separate curved necks suggest a heart. One is balancing with one leg bent, the other standing on two slender rosy legs. No other birds. Their bright coral and vermilion plumage with flaming pink layered feathers catches the morning light. Clear sparkling concentric ripples and broken reflections below their feet. Cream and pale aqua horizonless backdrop, soft light gradient. Sensuous French impressionist pastel with tiny broken brushstrokes of guava and cerise, pearly highlights, a few out-of-focus reeds only at bottom right."
+    },
+    {
+      "id": "wmlocket",
+      "name": "心藏旧影",
+      "tags": "吊坠爱心相片项链珍藏礼物初恋纪念金色",
+      "example": "收到第一件礼物",
+      "ink": "F9EEDA",
+      "accent": "F8CD82",
+      "captionRight": 157,
+      "prompt": "An exquisitely ornate CLOSED heart-shaped rose gold locket, front elevation, on a delicate twisted gold chain curving up out of the top right of the composition. The heart takes up a third of the entire canvas width. A tiny gold hinge at its left side, tiny latch at its right, a small bail at the notch. The domed front cover decorated with a beautifully painted oval vignette of hand-enamelled wild pink roses and pale blue forget-me-nots and a seed pearl border. Antique keepsake. On very deep dark midnight plum silk velvet ground with subtle draping only at very bottom right. Sumptuous fine jewelry illustration with intense chiaroscuro highlights, deep berry reds, delicate filigree, tiny flaws in the burnished gold. No other objects.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmredthread",
+      "name": "牵一根线",
+      "tags": "拉钩红线勾手约定粉蓝手指浪漫爱情",
+      "example": "拉钩的约定",
+      "ink": "4C2250",
+      "accent": "B0385B",
+      "captionRight": 174,
+      "prompt": "Two graceful adult hands reaching toward each other in the right third of the picture, close-up side view, only the hands and part of each forearm. The first emerges from the bottom at 65 percent width with a pearl white blouse cuff and raised extended little finger, the other hand reaches down from the upper right in a pale blue sweater with extended little finger. Other fingers folded naturally into loose fists. One vivid delicate scarlet silk thread is loosely tied around their TWO little fingers, linking them together in a wide floating loop. A clear gap between the two fingers. Carefully anatomically correct. Pale warm peach cream background with no objects. Tender Korean-style watercolor romance illustration on warm paper, rosy soft detailed fingertips, expressive visible brush marks, translucently luminous skin, late sun.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmserenade",
+      "name": "弦上告白",
+      "tags": "小提琴琴弓琴弦音乐演奏会舞台告白夜曲",
+      "example": "第一次合奏",
+      "ink": "F5EFFD",
+      "accent": "F4D391",
+      "captionRight": 155,
+      "prompt": "A graceful full length amber wooden violin at a slight tilt, neck leaning towards upper right, body towards lower left. A slender dark straight violin bow with a distinct pale horsehair line rests ACROSS its strings just above the bridge, running diagonally from upper left towards the center right, fully inside frame. No people or hands. Intense rich golden varnish, curling ebony f holes and fine maple stripes glow in directional light from top right. The violin is alone above a small spray of deep red rose petals on lower right. All else a very dark, empty, deep sapphire night, shifting gently to indigo with a faint low line of amber city lights in the lowest part of the image. Lyrical cinematic oil painting, luminous glazes, elegant chiaroscuro.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmperfume",
+      "name": "香雾如初",
+      "tags": "香水玫瑰喷雾复古玻璃气囊礼物约会纪念日",
+      "example": "第一次约会",
+      "ink": "492F5D",
+      "accent": "A94567",
+      "captionRight": 157,
+      "prompt": "A luxurious vintage Parisian PERFUME ATOMIZER bottle, tall sculpted pink cut crystal with fan-shaped faceted stripes, fluted golden pedestal, burnished gold cap and small slender nozzle pointing left, centered on the far right. From the right side of the nozzle a single arched gold braided hose connects to a large plump oval raspberry silk squeeze bulb with a long elaborate tassel dangling freely at far right, clearly distinct from the bottle. No spray coming out yet. Bottle alone on a pale lilac reflective dresser. A few loose blush rose petals on the table by its base. Art Deco illustration in translucent jewel-like watercolor with geometric golden accents, clean crisp beveled details and refracted rose light. Quiet uniform pale pastel lilac gray air, with tiny diamond rainbow caustics restricted to the lower right.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmroofcats",
+      "name": "屋脊耳语",
+      "tags": "两只小猫猫咪屋顶月夜尾巴相伴恋爱夜空",
+      "example": "接猫回家",
+      "ink": "FFF7D8",
+      "accent": "F6BF7B",
+      "captionRight": 177,
+      "prompt": "A pair of cats sitting side by side on a narrow red-tile ridge of a Parisian rooftop, seen from behind. A larger blue-black shorthair cat with a little copper collar and a smaller fluffy snow white cat with a peach ribbon, pointy expressive ears touching, both turned a little toward each other. Their two long tails hang down separately AT THE FRONT of the roof, curling toward one another but not touching. Their distinct silhouettes together fit in the right third, from near top down to 85 percent of height. A small crescent moon just above them. All else deep ultramarine starless twilight, with a tiny distant dream city of golden windows and chimney pots only along the very bottom edge. Romantic French children’s book gouache and oil pastels, luminous soft sky, painterly fur, amber rim light on whiskers."
+    },
+    {
+      "id": "wmairletters",
+      "name": "纸翼来信",
+      "tags": "纸飞机书信蓝色红色晴空异地恋旅行重逢天空",
+      "example": "异地见面日",
+      "ink": "173C6A",
+      "accent": "456DAA",
+      "captionRight": 167,
+      "prompt": "Two folded PAPER AIRPLANES handmade from richly textured deckled stationery; one blush vermilion, the other vanilla ivory with dusty blue folds. Each plane clearly folded, sculptural, with a sharp nose and angular symmetric wings. They fly toward each other across two different heights in the right third of a vast empty powder blue sky. The red one slightly higher up, flying left with its nose dipping a little, and the cream one on the lower right heading slightly upward to the right. Substantial air between their full silhouettes. No motion trails or marks. Dreamy sunlit sky with enormous cottony gold-rimmed clouds swelling from the bottom edge and a tiny grid of fields far below. A lovely original combination of tactile folded paper and luminous oil landscape painting, strong depth and warm reflected light."
+    },
+    {
+      "id": "wmpressed",
+      "name": "书页余香",
+      "tags": "日记手帐书本干花压花三色堇思念书签回忆",
+      "example": "写满第一本日记",
+      "ink": "493E20",
+      "accent": "85633A",
+      "captionRight": 175,
+      "prompt": "Close-up still life looking directly down at a little open diary on a seamless pale warm butter-yellow surface. Diary fully within the right third, wide spread horizontally, spine perfectly vertical, thick cream pages with natural torn edges, dark cinnamon leather cover visible around edges. A single elaborate pressed deep purple and pale yellow pansy flower on a fine stem is lying flat in the middle of the right page with white flower petals and tiny leaves, its left page absolutely blank. One crimson silk bookmark ribbon trails from the bottom of the spine. Bottom right corner of right page has just begun to curl up. No writing, no symbols, unlined blank pages. Sandy warm light washes it. Detailed soft colored pencil on cotton paper, delicate paper shadows and subtle handmade texture."
+    },
+    {
+      "id": "wmduet",
+      "name": "双杯甜梦",
+      "tags": "咖啡热饮双人情侣陶瓷茶杯下午茶热气",
+      "example": "一起喝咖啡",
+      "ink": "FAE8D7",
+      "accent": "FFC4A0",
+      "captionRight": 175,
+      "prompt": "Two charming little ceramic espresso cups with embossed miniature flowers and gold rims. Floating close together like a toast in the right third, distinct and fully visible. Each tilts lightly toward the other, with an air gap between their lips, one pale seafoam turquoise cup on the left, the other a warm pale coral blush on the right. Handles on their outer sides. Filled with dark coffee with a tiny cream heart on each surface. No saucers or hands. Two small curls of ivory steam just above them. Deep chocolate-brown midnight café background with only a low glow of tiny defocused amber lights at the very bottom, a few scattered coffee beans on a polished dark counter down there. Nostalgic painterly tempera with warm reflected lights, expressive glazing and delicate burnished gold rims."
+    }
+  ]
+}

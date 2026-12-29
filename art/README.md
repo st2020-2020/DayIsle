@@ -1,13 +1,14 @@
 # 日屿美术资源
 
-225 张封面和 16 款日子贴纸均以内置 image_gen 工具生成。安装包使用 app/src/main/res/drawable-nodpi 中的 WebP 作为静态图。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
+425 张封面和 16 款日子贴纸均以内置 image_gen 工具生成。安装包使用 app/src/main/res/drawable-nodpi 中的 WebP 作为静态图。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
 
-- 1.6.0 的[第二辑 100 幅](atlas/volume-two.md)每幅都有自己的 PNG、制作提示词、三处关键姿态和分层动作。打开[离线画册的新作页](atlas/index.html#new)可逐幅切换原画和桌面画法。各主题的 `index.json` 保存了提示词、搜索标签、文字色和留白范围。
+- 1.7.0 的[第三辑 200 幅](atlas/volume-three.md)包括唯美、水墨、科幻、星空各 45 幅，跨界 20 幅。打开[新作画册](atlas/index.html#new)按画风挑选，或查看[四幅局部回放](atlas/volume-three.webp)。在「细看动作」中可以切换原画和桌面画法。
+- 1.6.0 的[第二辑 100 幅](atlas/volume-two.md)可以在[第二辑画册](atlas/index.html#v2)中逐幅查看。第二、三辑每个主题的 `index.json` 都保存了制作提示词、搜索标签、文字色和留白范围。每幅的动作编排和三处关键姿态见[动作源码](atlas/subjects/)。
 - 1.5.0 新增的 100 幅画收在 [日屿百景](atlas/README.md)。同一目录有[创作指令](atlas/prompts.md)和[离线画册](atlas/index.html)，可以对照原画查看文字与矢量动效。
 - 晴海主图为 [sea.png](sea.png)。其余四幅的原稿和提示词在 [covers](covers/prompts.md)。
 - 1.0.1 新增[光影](collection/lens/prompts.md)、[东方](collection/east/prompts.md)、[手作](collection/craft/prompts.md)、[画报](collection/print/prompts.md)，每组五幅。每个链接包含实际提示词，原稿在同一目录。光影组使用摄影风格的生成图。
-- 新增封面保留 1536 × 1024 分辨率，选择器使用单独的 384 × 256 缩略图。1.0.1 的 WebP 主图和缩略图编码质量分别为 92、85，百景两辑分别为 90、84。运行时通过 `CoverCatalog.kt` 选择图稿、缩略图和文字色。构建时无需重复压缩。
-- `CoverCatalogTest` 检查资源、缩略图尺寸和文字区的抽样对比度。默认只在内存中检查 225 张卡片。需要留图时可添加 `-Pandroid.testInstrumentationRunnerArguments.coverGallery=true`，示例将写入测试应用的 `cache/previews/covers`。`WidgetLayoutTest` 对比真实 Compose 首页和 Android RemoteViews 在不同宽高比下的数字形状。
+- 新增封面保留 1536 × 1024 分辨率，选择器使用单独的 384 × 256 缩略图。1.0.1 的 WebP 主图和缩略图编码质量分别为 92、85，百景三辑分别为 90、84。运行时通过 `CoverCatalog.kt` 选择图稿、缩略图和文字色。构建时无需重复压缩。
+- `CoverCatalogTest` 检查资源、缩略图尺寸和文字区的抽样对比度。默认只在内存中检查 425 张卡片。需要留图时可添加 `-Pandroid.testInstrumentationRunnerArguments.coverGallery=true`，示例将写入测试应用的 `cache/previews/covers`。`WidgetLayoutTest` 对比真实 Compose 首页和 Android RemoteViews 在不同宽高比下的数字形状。
 - 贴纸原稿、透明通道处理与生成提示词在 [stickers](stickers/README.md)。
 - 应用内数字采用 Outfit 的 620 字重，SIL OFL 1.1。界面符号来自 Lucide，转换为 VectorDrawable。授权文本在 app/src/main/assets/licenses。
 - 桌面小组件选择器的预览图由 WidgetArtTest 在 Android 系统内生成，再编码为 WebP。示例日期、名称不写入应用的个人记录。

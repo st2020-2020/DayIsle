@@ -1,0 +1,114 @@
+{
+  "label": "汐光",
+  "style": "唯美",
+  "template": "Use case: illustration-story.\n{scene}\nA poem about falling in love with the tide. Premium art-book craftsmanship, atmospheric depth and sumptuous but delicate color, unambiguous graceful silhouettes and luminous details that reward close viewing. Keep a clear, nearly uniform background immediately behind the moving subject. A single widescreen original cover illustration. LANDSCAPE horizontal 3:2 full bleed composition, 1536 x 1024 pixels. The entire left 58 percent of the canvas through the upper 77 percent height is ONE seamless, almost empty, quiet area of soft subtle color, completely free of objects and details. Set all the visual interest in the far right third. Main subject centered at 78% of canvas width, about 32% canvas width across, surrounded by clear space and completely inside the frame with an air gap to the edges. The very bottom 14 percent can have distant scenery. No words, no letters, no numbers, no logo, signature, watermark, decorative frame, panel, border, split-screen, grid or interface.",
+  "items": [
+    {
+      "id": "wmclione",
+      "name": "冰海天使",
+      "tags": "冰海精灵海天使透明小翼北冰洋潜水治愈",
+      "example": "第一次潜水",
+      "ink": "E2F9FE",
+      "accent": "61E9FF",
+      "captionRight": 169,
+      "prompt": "A breathtaking, tender scientific fantasy painting of a single tiny sea angel Clione limacina, enlarged like a jewel. Nearly vertical front view in open polar midnight-blue water, its two translucent wing-like swimming fins stretched wide in a lyrical upstroke. Inside the clear, rounded tapering spindle body are two brilliant persimmon-red orange lobes and a glowing heart of amber. Tiny rounded red rhinophores on its glassy head. Anatomy of a real sea butterfly mollusc, no human face, no feathers. Silvery blue caustic highlights trace its contours and fine veins. Faint bokeh specks on the far right, a barely visible submerged ice shelf far below. Evenly deep Prussian blue all the way across the left side.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmpuffin",
+      "name": "崖边早安",
+      "tags": "海鹦鹉北欧海鸟鱼虾海崖暑假亲子回家",
+      "example": "小岛旅行日",
+      "ink": "263754",
+      "accent": "DE6348",
+      "captionRight": 184,
+      "prompt": "A plump Atlantic puffin in full side view facing left, standing proudly on a little emerald cliff edge with a single gleaming small, slender blue sand eel curved down from its large tangerine and yellow beak. One inky black wing folded against the back, immaculate white cheek, orange webbed feet, cheeky vivid black eye. Botanical pink thrift flowers and lichen only at the base of the cliff, a low glimmering sea with a hint of a distant Nordic island at the very bottom. Misty pale ivory and pearl-blue empty sky. Hand-painted fine watercolor on hot-pressed paper, meticulous dry-brush feather texture, fresh dawn air full of love."
+    },
+    {
+      "id": "wmcabana",
+      "name": "午后躲阳",
+      "tags": "沙滩遮阳伞草帽椅子蓝天白云度假避暑海边",
+      "example": "海边的假期",
+      "ink": "153651",
+      "accent": "E85533",
+      "captionRight": 173,
+      "prompt": "A sunlit Italian Riviera bathing spot. Hand-pulled 1950s summer screenprint with crisp cut shapes, flat ink grain, subtle pastel chalk hatching and diffuse golden light. A huge open beach parasol with alternating tomato-red and warm white radial stripes, scalloped hem and thin golden wooden pole tilting a little to the left stands on creamy sand. A small folding striped ultramarine-and-white deck chair beneath it with a wide straw sunhat, navy ribbon, resting loosely on top of the backrest. A turquoise strip of Mediterranean sea and tiny peach cliffs low on the horizon. Clear pale powder-blue sky. No person. Flat side view, one cohesive poetic idyll.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmseastar",
+      "name": "掌心潮汐",
+      "tags": "海星小虾海滨赶海浪花金色沙滩亲子度假",
+      "example": "和你去赶海",
+      "ink": "5D3328",
+      "accent": "CC5B3C",
+      "captionRight": 170,
+      "prompt": "Top-down close-up in a shallow sun-dappled tidal pool on pale warm sand. One exquisite vermilion starfish with FIVE beautifully curved, widely spaced tapered arms and pearly raised cream beads in rows down its arms lies entirely to the right. Nestled close to it is a tiny, slender translucent cherry shrimp curled up, striped red and ivory, with long feelers. Subtle aquatic refracted light glints, soft contact shadows, scattered miniature spiral seashells and the frilly edge of an incoming turquoise wave barely touching the very bottom of the frame. Soft apricot empty sand to the left. Dreamy high-end gouache still life, naturalistic tactile detail and shimmering sunlight.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmsailfish",
+      "name": "破浪鎏蓝",
+      "tags": "旗鱼海钓海洋跃起冲刺比赛跃迁远航",
+      "example": "出海的日子",
+      "ink": "122E55",
+      "accent": "1684A1",
+      "captionRight": 156,
+      "prompt": "A glorious cobalt blue sailfish leaps up out of the sea towards the upper left, seen in elegant profile. Long narrow pointy bill, pearlescent flanks, immense azure fan-shaped dorsal sail fin fully displayed with individually outlined rays, crescent tail still flicking above the spray. Sweeping graceful curved body, like a bow of deep ultramarine and turquoise scattered with gold. A low tidal line of curled waves confined to the bottom. Entire fish outlined against a bright peach dawn sky with pearl-pink gradient, very open sea. Japanese Rinpa painting reimagined in exquisite mineral pigment and hand-painted gold leaf, an optimistic, luminous visual celebration of speed.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmshutters",
+      "name": "推窗见海",
+      "tags": "岛屿小镇窗子木百叶窗阳光窗帘远航新家",
+      "example": "搬来这里那天",
+      "ink": "223857",
+      "accent": "227BB3",
+      "captionRight": 185,
+      "prompt": "A straight-on close-up of a single small rectangular Mediterranean sea-blue wooden shuttered window set into a broad blank whitewashed cream plaster wall in morning sun. Two clearly defined blue louvered wooden shutters CLOSED side by side in the rectangular opening. One tiny antique brass latch at the central meeting of the shutters. An ivory limestone windowsill with a little terracotta pot of red geraniums at the far right corner, a little trailing greenery there. Glorious sunlight and warm lavender shadows. Calm empty off-white wall everywhere to its left, tiny glimpse of painted tile at bottom. Delicate Mediterranean impressionist impasto oil, exquisitely varied palette-knife strokes and authentic age.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmclownfish",
+      "name": "珊瑚躲猫",
+      "tags": "小丑鱼小鱼珊瑚海葵深海游泳水族馆陪伴宝宝",
+      "example": "去看小鱼",
+      "ink": "FFECCC",
+      "accent": "FFB24A",
+      "captionRight": 158,
+      "prompt": "One bright mandarin-orange ocellaris clownfish with three ivory bars trimmed in obsidian, elegant fluttering fins, side profile swimming LEFT. It floats with clear dark space around its silhouette above the softly curling pink-tipped tentacles of a fantastical rose anemone on a colorful tuft of reef at bottom right. Deep petrol-green open water, unobtrusively dark all the way across the left. Art Nouveau cloisonné enamel illustration on polished dark lacquer, very thin golden outlines, opalescent gradients, flashes of iridescence in the curling sea plants. A small trail of bubbles, distant cyan reefs in shadow near the bottom edge. Richly elegant, crafted with love."
+    },
+    {
+      "id": "wmwindsurf",
+      "name": "乘风起跳",
+      "tags": "帆板冲浪运动冲刺海风出发比赛生日夏日",
+      "example": "扬帆挑战日",
+      "ink": "173951",
+      "accent": "DF593D",
+      "captionRight": 172,
+      "prompt": "A graceful human windsurfer just launching their board over a small foaming crest of mint-blue water. Clear side view profile of a single slim adult athlete wearing a navy-blue wetsuit, legs flexed and hands on the boom leaning back against the wind. A towering translucent triangular windsurf sail with broad diagonal panels of pink grapefruit, golden yellow, tangerine and luminous white, a thin black mast, and a neat aqua surfboard above the sea spray. Low sea at the bottom. Empty pale icy-mint sky. Sun-bleached color, contemporary editorial gouache, elegant graphic silhouettes, translucent shadow and glorious halftone mist. All of the sail, board and surfer comfortably inside the right third.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmfreedive",
+      "name": "蓝境屏息",
+      "tags": "潜海自由潜水蓝鲸潜泳训练深海旅行海底",
+      "example": "自由潜第一天",
+      "ink": "E0FAF8",
+      "accent": "5ED3E8",
+      "captionRight": 164,
+      "prompt": "An adult woman freediver in an elegant streamlined full-length dark indigo wetsuit with slim aqua stripes and a black diving mask, descending head down diagonally towards the lower left, LONG coral-red flexible swim fins high to the right and both arms softly extended in a narrow dive below her head. Seen from the side, long dark hair flowing behind her. Two or three tiny exhaled bubbles. Cinematic romantic hand-painted marine illustration, luminous rim light with exquisite mint caustic details, soft opening in a reef in the bottom right. Clear very dark deep-ocean teal everywhere else, a few rays of light only on the far right. Athletic, tranquil, meditative.",
+      "actionBelowDate": true
+    },
+    {
+      "id": "wmtidemail",
+      "name": "漂流秘笺",
+      "tags": "漂流瓶心愿大海信笺漂泊远方相遇收信日",
+      "example": "收到你的来信",
+      "ink": "263452",
+      "accent": "B34158",
+      "captionRight": 158,
+      "prompt": "A single dreamy translucent aquamarine glass message bottle floats in a slanted position in the calm shallows, full silhouette visible in three-quarter profile, neck pointing diagonally upwards to the LEFT. A wine cork in its mouth and a tiny seal of vermilion wax. Inside is a short roll of creamy ivory parchment tied with a narrow bright red ribbon, no markings. A few shimmering rings of ripples. Pastel shell-pink and lavender dawn reflecting on the still sea fills the entire background, pale and plain to the left. Romantic luminous colored-pencil painting with layered translucent washes, sparkling glints and tactile soft grain. No boats. A hint of distant hills at the bottom."
+    }
+  ]
+}

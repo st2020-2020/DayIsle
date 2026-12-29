@@ -60,12 +60,21 @@ class CoverCatalogTest {
 
     @Test fun squareWidgetKeepsTheCountInsideEachPaintingsInsetCaptionArea() {
         for (cover in gallery.filter { it.hasCaptionBounds }) {
-            for ((w, h) in listOf(160f to 166f, 132f to 174f, 220f to 148f)) {
+            for ((w, h) in listOf(160f to 166f, 132f to 174f, 220f to 148f, 105f to 90f, 148f to 148f)) {
                 val art = WidgetArt.miniBounds(w, h)
                 val right = WidgetArt.miniNumberRight(cover, w, art)
                 assertTrue(cover.name, right <= w * .61f)
                 assertTrue(cover.name, (right - art.left) * COVER_WIDTH / art.width() <= cover.captionRight + .01f)
                 assertTrue(cover.name, right >= w * .47f)
+                assertTrue(cover.name, art.top >= h * .18f)
+                assertEquals(art.top, h - art.bottom, .001f)
+                val wash = WidgetArt.miniWashStart(cover, right, art)
+                val end = minOf(.74f, cover.captionRight / COVER_WIDTH + .14f)
+                val lastGlyph = (right - art.left) / art.width()
+                assertTrue(cover.name, wash in 0f..end && end <= 1f)
+                // At most 1/8 of the moving background shows at the
+                // extreme end of the unit. The digits sit on opaque paper.
+                assertTrue(cover.name, lastGlyph - wash <= .1251f * (end - wash))
             }
         }
     }
@@ -74,7 +83,9 @@ class CoverCatalogTest {
         val today = LocalDate.of(2026, 12, 27)
         val spec = WidgetSpec(WidgetStyle.MINI, scenic = true)
         for (cover in listOf(Cover.CAMERA, Cover.CANDLES, Cover.MAGPIES, Cover.PORCH,
-            Cover.TINBOT, Cover.LIONDANCE, Cover.TURTLE, Cover.SQUEEZEBOX)) {
+            Cover.TINBOT, Cover.LIONDANCE, Cover.TURTLE, Cover.SQUEEZEBOX,
+            Cover.WMSAILFISH, Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STPEGASUS,
+            Cover.STKINTSUGI, Cover.STMIDNIGHT, Cover.STSILKKITE, Cover.STACROBAT)) {
             for (days in listOf(0L, 12L, 345L, -40000L)) {
                 val day = Day(title = "我们一起看过的海", date = today.plusDays(days), cover = cover)
                 val frame = WidgetArt.draw(ctx, spec, listOf(day.count(today)))
@@ -93,7 +104,7 @@ class CoverCatalogTest {
     @Test fun renderAllCoversWithRealDatesAndCounts() {
         val today = LocalDate.of(2026, 12, 27)
         // Render and verify the whole library on every run. Only save the
-        // 225 PNGs when someone explicitly asks for a visual review.
+        // 425 PNGs when someone explicitly asks for a visual review.
         val export = InstrumentationRegistry.getArguments().getString("coverGallery") == "true"
         val directory = File(ctx.cacheDir, "previews/covers")
         if (export) directory.mkdirs()
@@ -108,6 +119,9 @@ class CoverCatalogTest {
             Cover.WOOL to ("小猫到家" to -365L), Cover.ORBIT to ("流星雨" to 17L),
             Cover.PIXEL to ("见面" to 3L), Cover.CANYON to ("自驾游" to 21L), Cover.VINYL to ("演唱会" to 99L),
             Cover.CITRUS to ("暑假" to 188L), Cover.SPORT to ("决赛" to 16L),
+            Cover.WMSAILFISH to ("去海边" to 16L), Cover.MOSWORD to ("舞台初演" to 0L),
+            Cover.SFSNOWSENTINEL to ("第一次遇见你" to -1314L),
+            Cover.STPEGASUS to ("逐梦之旅" to 345L), Cover.STKINTSUGI to ("再见面的日子" to 728L),
         )
         for (cover in gallery) {
             val (title, delta) = examples[cover] ?: (cover.label to 345L)

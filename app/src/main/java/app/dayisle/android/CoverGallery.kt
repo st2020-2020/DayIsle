@@ -2,11 +2,12 @@ package app.dayisle.android
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -36,6 +37,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -213,7 +215,7 @@ import androidx.compose.ui.unit.sp
     }
 }
 
-/** A visual shortcut for the 25 themes, sharing thumbnails with the picker. */
+/** The style shortcuts and edition index reuse the same thumbnail cache. */
 @Composable private fun TopicIndex(
     active: String,
     done: () -> Unit,
@@ -228,12 +230,59 @@ import androidx.compose.ui.unit.sp
             Spacer(Modifier.weight(1f))
             Caption("${galleryTopics.size} 组")
         }
-        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(cellWidth), modifier = Modifier.weight(1f).fillMaxWidth()
+                .semantics { contentDescription = "封面主题网格" },
+            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            // Keep the back action reachable while allowing the shortcuts
+            // to scroll away, even in landscape and split-screen windows.
+            item(key = "shortcuts", span = { GridItemSpan(maxLineSpan) }) {
+                TopicShortcuts(active, choose)
+            }
+            for ((heading, topics) in topicSections) {
+                item(key = heading, span = { GridItemSpan(maxLineSpan) }) {
+                    Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(heading, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
+                        Spacer(Modifier.width(8.dp))
+                        Caption("${topics.size} 组")
+                    }
+                }
+                items(topics, key = { it.first().group.name }) { covers ->
+                    val first = covers.first()
+                    val title = first.group.label
+                    val selected = title == active
+                    Column(Modifier.clip(RoundedCornerShape(14.dp))
+                        .selectable(selected, role = Role.Tab) { choose(title) },
+                        horizontalAlignment = Alignment.CenterHorizontally) {
+                        CoverThumbnail(first, selected, Modifier.fillMaxWidth().aspectRatio(1.5f))
+                        Row(Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(title, Modifier.weight(1f, false), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                                color = if (selected) colors.primary else colors.onSurface)
+                            Spacer(Modifier.width(4.dp))
+                            Caption(covers.size.toString(), maxLines = 1)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable private fun TopicShortcuts(active: String, choose: (String) -> Unit) {
+    val density = LocalDensity.current
+    val styleWidth = maxOf(48.dp, with(density) { 14.sp.toDp() * 2 + 14.dp })
+    Column {
+        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             for ((name, total) in listOf(ALL_COVERS to gallery.size, NEW_COVERS to recentPaintings.size)) {
                 val selected = name == active
                 Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(16.dp))
                     .background(if (selected) colors.primaryContainer else colors.surfaceVariant)
-                    .selectable(selected, role = Role.Tab) { choose(name) }.padding(horizontal = 14.dp),
+                    .selectable(selected, role = Role.Tab) { choose(name) }.padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -243,26 +292,22 @@ import androidx.compose.ui.unit.sp
                 }
             }
         }
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(cellWidth), modifier = Modifier.weight(1f).fillMaxWidth(),
-            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            items(galleryTopics, key = { it.first().group.name }) { covers ->
-                val first = covers.first()
-                val title = first.group.label
-                val selected = title == active
-                Column(Modifier.clip(RoundedCornerShape(14.dp))
-                    .selectable(selected, role = Role.Tab) { choose(title) },
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    CoverThumbnail(first, selected, Modifier.fillMaxWidth().aspectRatio(1.5f))
-                    Row(Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(title, Modifier.weight(1f, false), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+        BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+            .background(colors.surfaceVariant).padding(4.dp)) {
+            val compact = maxWidth < styleWidth * galleryStyles.size
+            val row = if (compact) Modifier.horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth()
+            Row(row.selectableGroup()) {
+                for (style in galleryStyles) {
+                    val selected = style == active
+                    val cell = if (compact) Modifier.width(styleWidth) else Modifier.weight(1f)
+                    Column(cell.clip(RoundedCornerShape(12.dp))
+                        .then(if (selected) Modifier.background(colors.surface) else Modifier)
+                        .selectable(selected, role = Role.Tab) { choose(style) }.heightIn(min = 52.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                        Text(style, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
                             color = if (selected) colors.primary else colors.onSurface)
-                        Spacer(Modifier.width(4.dp))
-                        Caption(covers.size.toString(), maxLines = 1)
+                        Text("${galleryMatches(style, "").size} 张", fontSize = 11.sp, maxLines = 1,
+                            color = colors.onSurfaceVariant)
                     }
                 }
             }
@@ -273,34 +318,44 @@ import androidx.compose.ui.unit.sp
 @Composable private fun GalleryTabs(selected: String, openTopics: () -> Unit, choose: (String) -> Unit) {
     val density = LocalDensity.current
     val textSize = if (density.fontScale > 1.2f) 13.sp else 15.sp
-    val tabWidth = maxOf(54.dp, with(density) { textSize.toDp() * 2 + 22.dp })
+    val tabWidth = maxOf(48.dp, with(density) { textSize.toDp() * 2 + 16.dp })
     val step = with(density) { tabWidth.roundToPx() }
     val scroll = rememberScrollState()
     val motion = LocalMotion.current
     var viewport by remember { mutableIntStateOf(0) }
+    var positioned by remember { mutableStateOf(false) }
     LaunchedEffect(selected, viewport, step) {
         if (viewport > 0) {
             val index = galleryTabs.indexOf(selected).coerceAtLeast(0)
             val x = (index * step - (viewport - step) / 2).coerceAtLeast(0)
-            if (motion.moves) scroll.animateScrollTo(x, tween(motion.duration(242))) else scroll.scrollTo(x)
+            if (positioned && motion.moves) scroll.animateScrollTo(x, tween(motion.duration(242))) else scroll.scrollTo(x)
+            positioned = true
         }
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.weight(1f).onSizeChanged { viewport = it.width }.horizontalScroll(scroll).selectableGroup()) {
-            for (item in galleryTabs) {
-                val active = selected == item
-                val line by animateDpAsState(if (active) 21.dp else 0.dp, tween(motion.duration(168)), label = "主题选择")
-                Column(Modifier.width(tabWidth).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-                    .selectable(active, role = Role.Tab) { choose(item) }.padding(top = 10.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(item, Modifier.padding(horizontal = 4.dp), fontSize = textSize,
-                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                        color = if (active) colors.primary else colors.onSurfaceVariant,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Spacer(Modifier.height(6.dp))
-                    Box(Modifier.size(line, 3.dp).background(colors.primary, CircleShape))
+        Box(Modifier.weight(1f).onSizeChanged { viewport = it.width }.horizontalScroll(scroll)) {
+            Row(Modifier.selectableGroup()) {
+                for (item in galleryTabs) {
+                    val active = selected == item
+                    Box(Modifier.width(tabWidth).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                        .selectable(active, role = Role.Tab) { choose(item) }.padding(bottom = 6.dp),
+                        contentAlignment = Alignment.Center) {
+                        Text(item, Modifier.padding(horizontal = 4.dp), fontSize = textSize,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                            color = if (active) colors.primary else colors.onSurfaceVariant,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                 }
             }
+            // Animate one indicator without allocating an animation per theme.
+            val index = galleryTabs.indexOf(selected).coerceAtLeast(0)
+            // Each tab is rounded to pixels independently by Row. Use the
+            // same step so fractional densities cannot accumulate drift.
+            val indicator = 21.dp
+            val start = index * step + (step - with(density) { indicator.roundToPx() }) / 2
+            val marker by animateIntAsState(start, tween(motion.duration(210)), label = "主题选择")
+            Box(Modifier.align(Alignment.BottomStart).offset { IntOffset(marker, 0) }
+                .padding(bottom = 5.dp).size(indicator, 3.dp).background(colors.primary, CircleShape))
         }
         GlyphButton(R.drawable.ic_layout_grid, "查看所有封面主题", tint = colors.onSurfaceVariant,
             size = 20.dp, action = openTopics)
