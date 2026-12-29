@@ -163,4 +163,17 @@ class Release14Test {
         val miniPlain = mini.copy(scenic = false)
         assertEquals(p1.cover, miniPlain.counts(lib, today).single().day.cover)
     }
+
+    @Test fun blendEdgePixelPreservesLeftAndTopBleedZones() {
+        val lake = 0xFFA2BFCE.toInt()
+        val sky = 0xFFFCBED3.toInt()
+        // Wide widget left bleed below top-left corner stays pure left-edge color (lake)
+        assertEquals(lake, Banner.blendEdgePixel(lake, sky, 0.0f, 0.8f))
+        assertEquals(lake, Banner.blendEdgePixel(lake, sky, 0.10f, 0.80f))
+        // Tall widget top bleed right of top-left corner stays pure top-edge color (sky)
+        assertEquals(sky, Banner.blendEdgePixel(lake, sky, 0.8f, 0.0f))
+        assertEquals(sky, Banner.blendEdgePixel(lake, sky, 0.80f, 0.10f))
+        // Corner pixel with identical left & top stays identical
+        assertEquals(sky, Banner.blendEdgePixel(sky, sky, 0.0f, 0.0f))
+    }
 }

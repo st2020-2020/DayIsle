@@ -128,7 +128,7 @@ internal object Banner {
             }
             if (illustrated) {
                 if (count.day.cover == Cover.CRANE) setImageViewResource(R.id.widgetBleed, R.drawable.crane_sky)
-                else setImageViewBitmap(R.id.widgetBleed, edgeColors(ctx, count.day.cover, ratio))
+                else setImageViewBitmap(R.id.widgetBleed, edgeColors(ctx, count.day.cover, compact))
             }
             // The original resource stays sharp on dense screens and costs no bitmap IPC.
             if (art == null) setImageViewResource(R.id.widgetCover, count.day.cover.art)
@@ -138,15 +138,47 @@ internal object Banner {
         }
     }
 
-    // Only one strip of border colors even on very wide or square launchers.
-    // FIT_END draws the sharp painting on top. There is no per-frame IPC.
-    private fun edgeColors(ctx: Context, cover: Cover, ratio: Float): Bitmap {
-        val thumbnail = BitmapFactory.decodeResource(ctx.resources, cover.thumb,
-            BitmapFactory.Options().apply { inSampleSize = 4 })
-        val edge = if (ratio >= 1.5f) Bitmap.createBitmap(thumbnail, 0, 0, 1, thumbnail.height)
-            else Bitmap.createBitmap(thumbnail, 0, 0, thumbnail.width, 1)
-        if (edge !== thumbnail) thumbnail.recycle()
-        return edge
+    // Blend the left and top border colors across the top-left diagonal so FIT_END
+    // matches seamlessly whether the launcher measures the slot wider or taller than 3:2.
+    internal fun blendEdgePixel(left: Int, top: Int, u: Float, v: Float): Int {
+        val sum = u + v
+        val s = if (sum > 0f) u / sum else .5f
+        val t = ((s - .35f) / .30f).coerceIn(0f, 1f)
+        val k = t * t * (3f - 2f * t)
+        val lr = (left ushr 16) and 0xFF
+        val lg = (left ushr 8) and 0xFF
+        val lb = left and 0xFF
+        val tr = (top ushr 16) and 0xFF
+        val tg = (top ushr 8) and 0xFF
+        val tb = top and 0xFF
+        val r = (lr + ((tr - lr) * k).roundToInt()).coerceIn(0, 255)
+        val g = (lg + ((tg - lg) * k).roundToInt()).coerceIn(0, 255)
+        val b = (lb + ((tb - lb) * k).roundToInt()).coerceIn(0, 255)
+        return (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+    }
+
+    private fun edgeColors(ctx: Context, cover: Cover, compact: Boolean): Bitmap {
+        val opts = if (compact) BitmapFactory.Options().apply { inSampleSize = 2 } else null
+        val thumbnail = BitmapFactory.decodeResource(ctx.resources, cover.thumb, opts)
+        val tw = thumbnail.width
+        val th = thumbnail.height
+        val w = if (compact) 48 else 64
+        val h = th
+        val left = IntArray(h) { y -> thumbnail[0, y] }
+        val top = IntArray(w) { x -> thumbnail[x * (tw - 1) / (w - 1).coerceAtLeast(1), 0] }
+        thumbnail.recycle()
+        val pixels = IntArray(w * h)
+        val maxU = (w - 1).coerceAtLeast(1).toFloat()
+        val maxV = (h - 1).coerceAtLeast(1).toFloat()
+        for (y in 0 until h) {
+            val v = y / maxV
+            val ly = left[y]
+            val row = y * w
+            for (x in 0 until w) {
+                pixels[row + x] = blendEdgePixel(ly, top[x], x / maxU, v)
+            }
+        }
+        return createBitmap(w, h).apply { setPixels(pixels, 0, w, 0, 0, w, h) }
     }
 
     fun render(ctx: Context, count: Count, width: Int, height: Int, radius: Float = 0f,
@@ -166,7 +198,7 @@ internal object Banner {
                 setBounds(0, 0, width, height)
                 draw(canvas)
             } else {
-                val source = if (w / h >= 1.5f) Rect(0, 0, 1, art.height) else Rect(0, 0, art.width, 1)
+                val source = if (w / h >= art.width.toFloat() / art.height) Rect(0, 0, 1, art.height) else Rect(0, 0, art.width, 1)
                 canvas.drawBitmap(art, source, RectF(0f, 0f, w, h), paint)
             }
             // ImageView.ScaleType.FIT_END, as in widget_subject.xml.
