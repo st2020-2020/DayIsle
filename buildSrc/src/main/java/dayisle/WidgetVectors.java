@@ -1,5 +1,7 @@
 package dayisle;
 
+import dayisle.motion.AtlasScene;
+import dayisle.motion.Track;
 import org.gradle.api.DefaultTask;
 import org.gradle.api.file.DirectoryProperty;
 import org.gradle.api.tasks.CacheableTask;
@@ -9,6 +11,7 @@ import org.gradle.api.tasks.TaskAction;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Locale;
 
 /** Package native Android drawables. Nothing in this module runs on the phone. */
 @CacheableTask
@@ -19,11 +22,23 @@ public abstract class WidgetVectors extends DefaultTask {
         Path directory = getOutputDirectory().get().getAsFile().toPath().resolve("drawable");
         Files.createDirectories(directory);
         for (String name : Illustrations.COVERS) {
-            String vector = "breeze_" + name;
-            Files.writeString(directory.resolve(vector + ".xml"), Illustrations.paint(name).xml());
-            Files.writeString(directory.resolve(vector + "_home.xml"), selector(vector, true));
-            Files.writeString(directory.resolve(vector + "_tap.xml"), selector(vector, false));
+            write(directory, name, Illustrations.paint(name));
         }
+        for (AtlasScene scene : AtlasScene.values()) {
+            VectorScene layer = new VectorScene();
+            for (Track part : scene.tracks()) {
+                layer.place(part.path, String.format(Locale.ROOT, "%06X", part.rgb), part.startMs,
+                        part.durationMs, part.x, part.y, part.rotation, part.width, part.height, part.opacity);
+            }
+            write(directory, scene.name().toLowerCase(Locale.ROOT), layer);
+        }
+    }
+
+    private static void write(Path directory, String name, VectorScene scene) throws IOException {
+        String vector = "breeze_" + name;
+        Files.writeString(directory.resolve(vector + ".xml"), scene.xml());
+        Files.writeString(directory.resolve(vector + "_home.xml"), selector(vector, true));
+        Files.writeString(directory.resolve(vector + "_tap.xml"), selector(vector, false));
     }
 
     // Either releasing the sparkle or returning focus to the launcher may start a

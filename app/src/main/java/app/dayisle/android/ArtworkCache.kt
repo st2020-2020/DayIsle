@@ -25,17 +25,22 @@ internal class ArtworkCache(private val app: IsleApp) {
     @OptIn(ExperimentalCoroutinesApi::class)
     private val decode = Dispatchers.IO.limitedParallelism(2)
 
-    private fun key(day: Day) = day.photo ?: day.cover.name
-    fun peek(day: Day): Bitmap? = images.get(key(day))
+    // Gallery tiles use a quarter of the decoded pixels. Keep the two sizes
+    // separate so a small, cached tile can never become the exported artwork.
+    private fun key(day: Day, tile: Boolean) =
+        day.photo ?: if (tile) "tile/${day.cover.name}" else day.cover.name
+    fun peek(day: Day, tile: Boolean = false): Bitmap? = images.get(key(day, tile))
 
-    suspend fun load(day: Day): Bitmap? {
-        val key = key(day)
-        peek(day)?.let { return it }
+    suspend fun load(day: Day, tile: Boolean = false): Bitmap? {
+        val key = key(day, tile)
+        images.get(key)?.let { return it }
         return locks[key.hashCode() and 15].withLock {
             images.get(key) ?: withContext(decode) {
                 val version = generation.get()
-                val bitmap = if (day.photo == null) BitmapFactory.decodeResource(app.resources, day.cover.art)
-                    else BitmapFactory.decodeFile(app.photoFile(day.photo).path)
+                val bitmap = if (day.photo == null) {
+                    val options = if (tile) BitmapFactory.Options().apply { inSampleSize = 2 } else null
+                    BitmapFactory.decodeResource(app.resources, day.cover.art, options)
+                } else BitmapFactory.decodeFile(app.photoFile(day.photo).path)
                 if (bitmap != null) {
                     bitmap.prepareToDraw()
                     synchronized(images) {
@@ -61,11 +66,11 @@ internal class ArtworkCache(private val app: IsleApp) {
     }
 }
 
-@Composable internal fun rememberArtwork(day: Day): Bitmap? {
+@Composable internal fun rememberArtwork(day: Day, tile: Boolean = false): Bitmap? {
     val cache = LocalContext.current.artworkCache
-    return key(day.photo ?: day.cover) {
-        val image by produceState(cache.peek(day)) {
-            if (value == null) value = cache.load(day)
+    return key(day.photo ?: day.cover, tile) {
+        val image by produceState(cache.peek(day, tile)) {
+            if (value == null) value = cache.load(day, tile)
         }
         image
     }

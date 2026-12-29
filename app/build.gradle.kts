@@ -11,13 +11,14 @@ plugins {
 android {
     namespace = "app.dayisle.android"
     compileSdk = 36
+    sourceSets.getByName("main").java.srcDir("../motion/src/main/java")
 
     defaultConfig {
         applicationId = "app.dayisle.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.4.0"
+        versionCode = 7
+        versionName = "1.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

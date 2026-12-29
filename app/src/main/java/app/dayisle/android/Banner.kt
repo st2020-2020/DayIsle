@@ -37,6 +37,7 @@ val Count.coverTitleWidth: Float get() = when {
     day.photo != null -> .71f
     day.cover == Cover.VINYL -> .44f
     day.cover.group == CoverGroup.ISLE -> .54f
+    day.cover.scene != null -> min(.49f, day.cover.captionRight / COVER_WIDTH - COVER_INSET)
     else -> .49f
 }
 val Count.coverTitleSize: Float get() {
@@ -44,11 +45,23 @@ val Count.coverTitleSize: Float get() {
     return ((COVER_WIDTH * coverTitleWidth / length) - .55f).coerceIn(14f, 18f)
 }
 val Count.coverNumberSize: Float get() = numberSizeFor(number)
-internal fun Count.numberSizeFor(value: Int): Float = when {
-    value == 0 -> min(43f, coverTitleWidth * COVER_WIDTH / 4f)
-    value >= 10000 -> 48f
-    value >= 1000 -> 59f
-    else -> 74f
+internal fun Count.numberSizeFor(value: Int): Float {
+    if (value == 0) return min(43f, coverTitleWidth * COVER_WIDTH / 4f)
+    val preferred = when {
+        value >= 10000 -> 48f
+        value >= 1000 -> 59f
+        else -> 74f
+    }
+    if (day.photo != null || day.cover.scene == null || value < 100) return preferred
+    // Keep a stable type size across digit rolls. The widest nonzero leading
+    // glyph of Outfit is 0.605 em and the widest following glyph is 0.661 em.
+    val rest = when {
+        value >= 10000 -> 4
+        value >= 1000 -> 3
+        else -> 2
+    }
+    val room = day.cover.captionRight - 49f + 1.8f * rest
+    return min(preferred, room / (.61f + .665f * rest))
 }
 
 /**

@@ -2,9 +2,21 @@
 
 日屿是一款原生 Android 纪念日应用。记下生日、旅行和相遇的日子，在首页、日历和桌面上查看还有几天，或已经一起走过多久。应用不需要账号，不申请网络权限。个人日子、备注和封面照片都保存在本机。
 
-版本为 1.4.0，versionCode 为 6，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+源码版本为 1.5.0，versionCode 为 7，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
 
-![在 Android 系统桌面轻点星光，樱花落向湖面](art/dayisle-1.3.webp)
+## 1.5.0 日屿百景
+
+新增 100 幅原画，连同原有 25 张，共有 125 张离线动态封面。剪纸梅花从喜鹊身旁飘落，水纹从翠鸟喙尖散开，夜雨里电车的灯光忽明忽暗。每幅画都为标题、天数和日期预留了空间。
+
+| 国韵 · 喜上眉梢 | 生灵 · 翠鸟入水 | 星海 · 极光营地 |
+| --- | --- | --- |
+| [![剪纸喜鹊](app/src/main/res/drawable-nodpi/thumb_magpies.webp)](art/atlas/heritage/magpies.png) | [![翠鸟](app/src/main/res/drawable-nodpi/thumb_kingfisher.webp)](art/atlas/wild/kingfisher.png) | [![极光](app/src/main/res/drawable-nodpi/thumb_aurora.webp)](art/atlas/galaxy/aurora.png) |
+
+打开「封面图库 → 新作」浏览 10 组新画。可以横滑主题，或点放大镜搜「生日」「星空」「毕业」等关键词。点选封面即可代入当前日子，在灵动模式下轻点星光或再次点选这张图可重播。点「使用这张封面」后再保存日子或小组件。
+
+首页画廊会从原画取色，在小卡片上保留右侧主体。两列小图按一半宽高解码，与首页大图和分享图片分开缓存。风景小组件可播放动画，方卡使用静态插画。个人照片不叠加插画动效。
+
+克隆仓库后用浏览器直接打开 [百景画册](art/atlas/index.html)，无需安装应用就能翻看 100 幅新画、试填日期与重播动效。画册直接读取源码树里的图片，浏览器只播放当前一幅。手机端使用原生绘制，桌面端沿用系统的一次性矢量动画。
 
 ## 1.4.0 更新
 
@@ -16,6 +28,8 @@
 - **小组件与效率提升**　方卡（2×2）支持封面插画或照片背景；卡片颜色新增「跟随系统」；清单小组件支持按「全部 / 仅个人 / 倒数日 / 纪念日 / 生日」筛选，拉高时自动显示最多 5 项。新增桌面图标长按快捷方式（新建日子 / 日历 / 提醒日程）、日历与搜索列表长按快捷菜单、设置页上次备份时间提示，以及「最近删除」一键清空。保持零账号、零网络权限与无加密的纯本地轻体验。
 
 ## 1.3.0 风景小组件
+
+![在 Android 系统桌面轻点星光，樱花落向湖面](art/dayisle-1.3.webp)
 
 花瓣在风里翻面，飘到湖边时水面泛起一圈涟漪。25 张内置封面各有一段短动画，换成“初雪”会下雪，“雨巷”会飘雨，“午睡”里的小猫会打呼噜。轻点卡片能打开日子，右上角的星光用来重播。上面的动图取自 Android 16 模拟器的系统桌面录屏，为演示循环显示。桌面每次只播一遍。
 
@@ -55,11 +69,11 @@
 
 ## 封面与桌面
 
-- 日屿、光影、东方、手作、画报共 25 张离线封面。在新建或编辑日子的“封面”栏点“全部 25 张”，可以用自己的标题、日期和天数预览效果。选中后点“使用这张封面”，再保存日子。
+- 日屿、光影、东方、手作、画报，加上国韵、生灵、花间、远行、星海、食光、相伴、奇境、趣玩、万象，共 15 组。新建或编辑日子时，点「封面」旁的「全部 125 张」即可预览。
 - Android 12 以上的风景组件分层显示封面和文字。调整网格时，图片按比例裁切，文字独立等比缩放。旧系统等比显示已合成的圆角卡片。
 - 每张风景组件可单独选择封面。同签名覆盖安装后已有的日子、卡片和配色继续有效。应用或系统桌面重新加载后会刷新组件。
 
-[![日屿的 25 张封面，使用 Android 实际绘制的示例日子](art/collection/gallery.webp)](art/README.md)
+[![早期 25 张封面，使用 Android 实际绘制的示例日子](art/collection/gallery.webp)](art/README.md)
 
 ## 如何使用
 
@@ -110,7 +124,7 @@
 
 ## 动效与性能
 
-**桌面**　构建时由 `buildSrc` 生成 25 组原生矢量资源。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。桌面端的 [AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。在系统标准速度下，每段最长 3.6 秒，起止帧透明。动效仅覆盖右侧 60%，在文字附近淡出。重播无需启动日屿、逐帧发送图片、循环刷新组件或运行常驻服务。
+**桌面**　构建时由 `buildSrc` 生成 125 组原生矢量资源。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。桌面端的 [AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。在系统标准速度下，每段最长 3.6 秒，起止帧透明。动效仅覆盖右侧 60%，在文字附近淡出。重播无需启动日屿、逐帧发送图片、循环刷新组件或运行常驻服务。
 
 刷新组件时会检查系统动画与省电状态。日屿进程运行期间也监听设置变化，通过[局部更新](https://developer.android.com/develop/ui/views/appwidgets/advanced)移除或恢复动效层。若进程被冻结或回收，桌面可能暂存上一状态，下次刷新或打开日屿后同步。要始终避免自动播放，请选“轻点星光”或“静止”。
 
@@ -153,7 +167,8 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 | `SystemLinks.kt`、`WidgetStudio.kt`、`WidgetArt.kt` | 通知、桌面组件配置和渲染 |
 | `WidgetAdd.kt`、`WidgetPlacement.kt` | 系统添加状态和手动添加时的一次性配置 |
 | `WidgetMotion.kt`、`buildSrc/src/main/java/dayisle` | 桌面动效模式、系统省电响应及构建时生成的插画轨迹 |
-| `CoverCatalog.kt`、`CoverGallery.kt` | 封面索引、预览和分组选择 |
+| `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`CoverGallery.kt` | 封面编号、资源、搜索与分组预览 |
+| `motion/src/main/java/dayisle/motion`、`AtlasPainter.kt` | 新增百幅插画共用的矢量形状、配色、运动路径及应用端绘制 |
 | `Banner.kt`、`Share.kt` | 风景卡片、明信片、分享与保存 |
 | `MotionCard.kt`、`MovieControls.kt`、`CardMovie.kt`、`MovieSurface.kt` | 动态日签绘制、播放控制、离线视频编码 |
 | `app/src/test`、`app/src/androidTest` | 本地单元测试和 Android 设备测试 |

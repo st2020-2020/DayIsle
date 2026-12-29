@@ -324,6 +324,26 @@ class JourneyTest {
         desc("麦田").assertIsSelected()
     }
 
+    @Test fun searchAcrossCollectionsThenKeepTheNewCoverInTheDraft() {
+        awaitDesc("添加日子")
+        val original = repo.load().days
+        desc("添加日子").performClick()
+        awaitText("新建日子")
+        text("全部 ${Cover.entries.size} 张").performScrollTo().performClick()
+        awaitText("封面图库")
+        text("新作").performClick().assertIsSelected()
+        text("日屿").performClick().assertIsSelected()
+        desc("搜索封面").performClick()
+        awaitDesc("搜索封面名称或主题")
+        desc("搜索封面名称或主题").performTextInput("生日 蜡烛")
+        awaitText("共 1 张")
+        text("许下新愿").performScrollTo().performClick().assertIsSelected()
+        text("使用这张封面").performClick()
+        awaitDesc("许下新愿")
+        desc("许下新愿").assertIsSelected()
+        assertEquals(original, repo.load().days)
+    }
+
     @Test fun widgetsCanOverrideAndRejoinTheDayCover() {
         awaitDesc("设置")
         val original = repo.load()
@@ -333,7 +353,7 @@ class JourneyTest {
         awaitText("组件封面")
         text("组件封面").performScrollTo().performClick()
         awaitText("封面图库")
-        text("画报").performClick()
+        text("画报").performScrollTo().performClick()
         awaitText("像素海港")
         text("像素海港").performScrollTo().performClick()
         text("使用这张封面").assertIsDisplayed().performClick()

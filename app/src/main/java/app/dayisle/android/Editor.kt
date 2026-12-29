@@ -71,6 +71,7 @@ private fun Kind.style() = when (this) {
     var error by rememberSaveable { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var picked by rememberSaveable { mutableStateOf(initial.photo) }
+    var previewCover by remember { mutableStateOf<Cover?>(null) }
     val ctx = nav.activity
 
     fun discardPhoto(key: String?) {
@@ -83,8 +84,13 @@ private fun Kind.style() = when (this) {
     }
     fun show(target: String) {
         focus.clearFocus()
+        previewCover = null
         error = ""
         sheet = target
+    }
+    fun selectCover(cover: Cover) {
+        draft = draft.copy(cover = cover, photo = null)
+        previewCover = cover
     }
     val close = { sheet = "" }
     val albums = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -286,6 +292,7 @@ private fun Kind.style() = when (this) {
                 }
             }
             CoverCard(draft.withPreviewTitle().count(today), Modifier.fillMaxWidth(),
+                scene = previewCover == draft.cover && draft.photo == null && sheet.isEmpty(),
                 onClick = { show(if (draft.photo != null) "cover" else "gallery") })
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -313,8 +320,8 @@ private fun Kind.style() = when (this) {
                             .semantics { contentDescription = image?.label ?: "我的照片" }
                             .selectable(active, enabled = !busy) {
                                 if (active) show(if (image == null) "cover" else "gallery")
-                                else draft = if (image == null) draft.copy(photo = picture)
-                                    else draft.copy(cover = image, photo = null)
+                                else if (image == null) draft = draft.copy(photo = picture)
+                                else selectCover(image)
                             }
                         if (image != null) CoverThumbnail(image, active, modifier)
                         else Box(modifier.then(if (active) Modifier.border(2.5.dp, colors.primary, shape) else Modifier)) {
@@ -341,7 +348,7 @@ private fun Kind.style() = when (this) {
 
     when (sheet) {
         "gallery" -> CoverGallery(draft.withPreviewTitle().count(today), draft.cover, close) { cover ->
-            if (cover != null) draft = draft.copy(cover = cover, photo = null)
+            if (cover != null) selectCover(cover)
             close()
         }
         "cover" -> PhotoOptions(draft.withPreviewTitle(), close) { frame ->

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>日屿百景 · 100 幅会动的封面</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="motions.js"></script>
+<script defer src="paintings.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header>
+    <div class="brand">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <rect width="40" height="40" rx="13" fill="#226CF0"/>
+            <circle cx="25" cy="13.5" r="5.1" fill="#FDE18A"/>
+            <path fill="#fff" d="M6 23Q12 17 17 20T33 20Q29 27 20 24T6 23ZM8 28Q13 24 20 27T31 27Q28 32 20 30T8 28Z"/>
+        </svg>
+        <h1>日屿百景</h1>
+    </div>
+    <span class="edition">DayIsle &nbsp; / &nbsp; 100 幅动态封面</span>
+</header>
+<main>
+    <section id="stage" aria-label="选中的画作">
+        <div class="caption">
+            <div><p id="position"></p><h2 id="title" aria-live="polite"></h2></div>
+            <div class="arrows">
+                <button id="prev" class="round" title="上一幅（←）" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <button id="next" class="round" title="下一幅（→）" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+            </div>
+        </div>
+        <button type="button" id="cover" aria-label="重播画面动效">
+            <img id="picture" alt="">
+            <canvas id="layer" aria-hidden="true" width="1050" height="672"></canvas>
+            <span id="sample">
+                <span class="subject"><span id="eventText"></span><span id="direction"></span></span>
+                <span id="days"><span id="number"></span><span id="unit">天</span></span>
+                <span id="dateText"></span>
+            </span>
+        </button>
+        <div class="tools">
+            <button id="replay" class="primary"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/></svg>重播</button>
+            <button id="toggle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 19 10 5l6 14M6 15h8M18 8h3M19.5 8v11M18 19h3"/></svg><span>隐藏文字</span></button>
+            <a id="source" target="_blank" rel="noopener">查看原画<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        <details id="edit">
+            <summary>换成自己的日子</summary>
+            <div class="fields">
+                <label>日子名称<input id="event" type="text" placeholder="比如，一起看海" maxlength="36" autocomplete="off"></label>
+                <label>日期<input id="date" type="date" min="1901-01-01" max="2100-12-31"></label>
+            </div>
+            <p>仅在当前页面预览，关闭后不会保存。</p>
+        </details>
+    </section>
+    <section class="collection" aria-label="画作目录">
+        <div class="findrow">
+            <div class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+                <input id="search" type="search" aria-label="搜索画作" placeholder="搜名称、主题或场合" autocomplete="off">
+            </div>
+            <span id="total" aria-live="polite"></span>
+        </div>
+        <nav aria-label="主题" id="filters"></nav>
+        <div id="grid"></div>
+        <div id="empty" hidden>
+            <p>没有找到匹配的封面</p>
+            <button id="reset">查看全部</button>
+        </div>
+    </section>
+</main>
+<noscript>浏览动态画册需要启用 JavaScript。也可以直接打开各主题文件夹查看 PNG 原画。</noscript>
+</body>
+</html>

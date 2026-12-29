@@ -1,0 +1,151 @@
+package dayisle.motion;
+
+import java.util.List;
+
+/**
+ * A focus point and a span in 350 × 224 cover coordinates, plus two effect
+ * colors sampled for the scene. All sizes are independent of screen density.
+ */
+public enum AtlasScene {
+    // 国韵
+    MAGPIES(Effect.PETAL, 298, 56, 43, 0xF35248, 0xFFB14C),
+    CRANE(Effect.GLINT, 267, 93, 51, 0xFFFBE1, 0xEDC967),
+    PUPPET(Effect.DUST, 259, 162, 41, 0xFFED9F, 0xD07A31),
+    EGRETS(Effect.RAIN, 265, 169, 27, 0xD4ECF2, 0x6394AD),
+    JADE(Effect.STARS, 282, 91, 56, 0xFFEBA0, 0xE0FFF2),
+    FAN(Effect.BUTTERFLY, 268, 135, 48, 0xB762CA, 0xFFB34D),
+    BOAT(Effect.WAKE, 244, 158, 41, 0xFFFFFF, 0x19B9C5),
+    BAMBOO(Effect.SNOW, 282, 26, 59, 0xFFFFFF, 0xC8E9FD),
+    PHOENIX(Effect.SPARKS, 293, 113, 53, 0xFDE478, 0xFF934C),
+    PORCELAIN(Effect.BIRDS, 244, 66, 56, 0x284C83, 0x5B7DA7),
+
+    // 生灵
+    REDPANDA(Effect.LEAF, 279, 25, 52, 0xD8A336, 0xA2B946),
+    OTTERS(Effect.RIPPLE, 270, 178, 48, 0x9CDAD0, 0xFFEBB7),
+    FOXDEN(Effect.SNOW, 262, 32, 64, 0xFFFFFF, 0x8ABBDC),
+    KINGFISHER(Effect.WAKE, 218, 138, 32, 0xFFFFFF, 0x5890B2),
+    MOTH(Effect.GLINT, 251, 89, 53, 0xFFE8A6, 0xC3F4CA),
+    PUG(Effect.DUST, 288, 176, 34, 0xFDF8DB, 0xEDAD6A),
+    PENGUINS(Effect.SNOW, 273, 23, 63, 0xFFFFFF, 0x9EC4E6),
+    CAPYBARA(Effect.STEAM, 268, 133, 51, 0xFFFFFF, 0xFFD688),
+    FIREFLY(Effect.FIREFLY, 231, 86, 62, 0xFFFD8A, 0xD4FF76),
+    PARROT(Effect.GLINT, 282, 92, 47, 0xFFE482, 0xFFBA6C),
+
+    // 花间
+    CYANOTYPE(Effect.GLINT, 272, 77, 55, 0xE9FEFF, 0x7FD7FF),
+    SUNFLOWER(Effect.BUTTERFLY, 275, 147, 53, 0xFFF9C3, 0xFC8834),
+    PEONY(Effect.PETAL, 289, 59, 43, 0xF96187, 0xFFC4AF),
+    LILYBELL(Effect.DEW, 248, 98, 45, 0xFFFFFF, 0x34A091),
+    LAVENDER(Effect.BIRDS, 238, 79, 63, 0x754078, 0xC27270),
+    ORCHID(Effect.FIREFLY, 271, 137, 52, 0xFFDE8C, 0xFA92A6),
+    DANDELION(Effect.SEED, 277, 117, 53, 0xFFFFFF, 0xFBEACF),
+    MARIGOLD(Effect.GLINT, 251, 106, 55, 0xFFF7CD, 0xF8AD49),
+    ANEMONE(Effect.PETAL, 277, 74, 46, 0x9270E7, 0xFF929B),
+    CACTUS(Effect.STARS, 279, 72, 52, 0xFFF3EB, 0xEBA5FE),
+
+    // 远行
+    BALLOONS(Effect.BIRDS, 247, 67, 54, 0x765044, 0xAD6B40),
+    TERRACES(Effect.RIPPLE, 267, 130, 35, 0xFFF8C6, 0xE59F82),
+    TRAM(Effect.RAIN, 264, 173, 31, 0xFFD987, 0x98CADE),
+    FJORD(Effect.WATER, 269, 176, 47, 0xFFD590, 0x91D6FF),
+    RIAD(Effect.PETAL, 293, 47, 48, 0xF64187, 0xFF934F),
+    SAHARA(Effect.DUST, 264, 133, 47, 0xFFE697, 0xCA6834),
+    TORII(Effect.WATER, 264, 141, 39, 0xFFCD78, 0xE9944A),
+    WINDMILL(Effect.BIRDS, 248, 73, 54, 0x42679F, 0x7088BA),
+    SLEEPER(Effect.METEOR, 281, 66, 37, 0xEFE5FF, 0xFFD099),
+    LAWN(Effect.SEED, 283, 159, 52, 0xFFFFF1, 0xF8D773),
+
+    // 星海
+    AURORA(Effect.AURORA, 284, 114, 42, 0x56FFC7, 0xC887FF),
+    NEBULA(Effect.STARS, 263, 110, 67, 0xE9F8FF, 0xFFBC69),
+    JELLY(Effect.BUBBLE, 267, 136, 53, 0xA6F5FF, 0x57CDEA),
+    ASTRONAUT(Effect.DUST, 257, 150, 24, 0xFDF1E2, 0xD9BAFC),
+    COMET(Effect.METEOR, 291, 49, 61, 0xB0FFF7, 0xFFEAA3),
+    SUNSPOT(Effect.GLINT, 301, 138, 41, 0xFFFFCA, 0xFF9136),
+    MANTA(Effect.BUBBLE, 277, 157, 58, 0xC1FBFF, 0x6CA8FF),
+    PLANETARIUM(Effect.ORBIT, 253, 88, 61, 0xFFEB9F, 0xFFAB2E),
+    ROCKET(Effect.SPARKS, 268, 151, 26, 0xFFC530, 0xEB5C35),
+    MOONDUST(Effect.STARS, 267, 117, 56, 0xFFF5AF, 0xF9C365),
+
+    // 食光
+    SODA(Effect.BUBBLE, 250, 140, 13, 0xFFFFFF, 0xC6FDFF),
+    RAMEN(Effect.STEAM, 246, 118, 20, 0xFFF1D6, 0xE89A68),
+    CROISSANT(Effect.STEAM, 286, 62, 11, 0xFFF7E3, 0xFFFBDF),
+    PICNIC(Effect.HEART, 263, 146, 44, 0xEA497B, 0xFFA49D),
+    DUMPLINGS(Effect.STEAM, 251, 98, 38, 0xFFFAE7, 0xFFAF77),
+    MATCHA(Effect.LEAF, 288, 51, 51, 0x458C32, 0xC6DC48),
+    PEACHES(Effect.BUTTERFLY, 276, 110, 57, 0xFFFACE, 0xED6B35),
+    SUSHI(Effect.GLINT, 252, 84, 42, 0xFFED92, 0xF89441),
+    POPCORN(Effect.CONFETTI, 284, 38, 45, 0xFFE390, 0xF19346),
+    FIGS(Effect.GLINT, 298, 110, 38, 0xFFEAB2, 0xE3A86C),
+
+    // 相伴
+    SWING(Effect.PETAL, 280, 39, 57, 0xFF7293, 0xFFEBF0),
+    RINGS(Effect.GLINT, 248, 124, 34, 0xFFFCF2, 0xF3B547),
+    BIKES(Effect.LEAF, 285, 38, 53, 0xD4931D, 0xF9C335),
+    UMBRELLAS(Effect.RAIN, 279, 170, 21, 0xF9C4AB, 0x87BEE1),
+    HOMEKEY(Effect.GLINT, 264, 166, 36, 0xFFFBE7, 0xFFBF66),
+    CAP(Effect.CONFETTI, 269, 43, 61, 0xFFAD21, 0x317CDC),
+    BOOTIES(Effect.HEART, 283, 132, 41, 0xBB80C4, 0xE8AE4F),
+    CANDLES(Effect.SPARKS, 269, 114, 48, 0xFFE7A2, 0xFD9C41),
+    HEARTS(Effect.HEART, 283, 138, 46, 0xE42861, 0xF85886),
+    SUITCASES(Effect.BIRDS, 251, 66, 64, 0x205B82, 0x6996BF),
+
+    // 奇境
+    LIBRARY(Effect.PAGES, 268, 55, 53, 0xFFFFFF, 0xF5B65B),
+    MUSHROOMS(Effect.FIREFLY, 264, 146, 54, 0xFFF58D, 0xFFCF70),
+    FLYINGFISH(Effect.BUBBLE, 252, 139, 49, 0xFFFFFF, 0xFFD483),
+    CLOCKTOWER(Effect.ORBIT, 265, 63, 43, 0xFFE094, 0xD89034),
+    TREEHOUSE(Effect.LEAF, 294, 30, 53, 0x91AF43, 0xDE9430),
+    SHIP(Effect.WATER, 244, 147, 47, 0xFFEBB4, 0xA8F3FF),
+    BEAR(Effect.METEOR, 246, 30, 47, 0xFFDD7C, 0xFDF3CE),
+    ELEPHANT(Effect.SPRAY, 225, 129, 57, 0x4996D6, 0x90CBF9),
+    DRAGON(Effect.STEAM, 297, 94, 14, 0xFFF3DC, 0xF1C0C4),
+    CAROUSEL(Effect.GLINT, 273, 93, 59, 0xFFF7D4, 0xFFC47B),
+
+    // 趣玩
+    SKATE(Effect.DUST, 264, 163, 50, 0xFFF7C8, 0xEE6438),
+    ARCADE(Effect.PIXEL, 265, 108, 53, 0xFFED82, 0x7EFCFA),
+    SAX(Effect.NOTES, 292, 109, 23, 0xFFE78B, 0xE89243),
+    CAMERA(Effect.GLINT, 249, 110, 44, 0xFFFFF4, 0xF2AE4D),
+    BIKEJUMP(Effect.DUST, 259, 163, 43, 0x42A2C1, 0xFEA546),
+    TENBEAT(Effect.CONFETTI, 249, 64, 56, 0xFF6356, 0xFFBE1A),
+    KITE(Effect.BIRDS, 254, 61, 55, 0x367FA7, 0x2A577B),
+    CLIMB(Effect.BIRDS, 237, 88, 47, 0x683E45, 0xC46037),
+    POOL(Effect.RIPPLE, 265, 151, 48, 0xFFFFFF, 0x68C8D6),
+    BALLERINA(Effect.STARS, 266, 127, 57, 0xFFF6CD, 0xFFD1E0),
+
+    // 万象
+    PRISM(Effect.GLINT, 288, 146, 35, 0xFFFFFF, 0xB8F4FF),
+    GEODE(Effect.STARS, 282, 79, 53, 0xFFFAFE, 0xE0BDFF),
+    RIBBON(Effect.GLINT, 287, 99, 44, 0xFFFCEC, 0xFFB75A),
+    INKDROP(Effect.BUBBLE, 273, 155, 44, 0xFFFFFF, 0x55C7FA),
+    PORCH(Effect.LEAF, 310, 97, 25, 0x4E804B, 0xF6AF28),
+    SUMI(Effect.SEED, 288, 128, 52, 0xFFE4A5, 0xD39F52),
+    FOAM(Effect.WAKE, 261, 130, 58, 0xE5FEFF, 0x9BF3FF),
+    ORIGAMI(Effect.BIRDS, 246, 59, 50, 0x386258, 0x819A81),
+    BUBBLEGUM(Effect.ORBIT, 273, 102, 59, 0xB6E9FF, 0xFFBBDE),
+    ZEN(Effect.RIPPLE, 251, 145, 64, 0x6B8890, 0xFFFFFF);
+
+    enum Effect {
+        PETAL, LEAF, SNOW, SEED, CONFETTI, GLINT, STARS, PIXEL, FIREFLY,
+        SPARKS, DUST, HEART, NOTES, DEW, BUBBLE, RAIN, BUTTERFLY, BIRDS,
+        RIPPLE, WATER, WAKE, STEAM, AURORA, METEOR, ORBIT, SPRAY, PAGES
+    }
+
+    final Effect effect;
+    final int x, y, span, light, shade;
+
+    AtlasScene(Effect effect, int x, int y, int span, int light, int shade) {
+        this.effect = effect;
+        this.x = x;
+        this.y = y;
+        this.span = span;
+        this.light = light;
+        this.shade = shade;
+    }
+
+    public List<Track> tracks() {
+        return new Choreography(this).build();
+    }
+}

@@ -112,6 +112,26 @@ object WidgetArt {
         }.bitmap
     }
 
+    // A square centre crop would take the right wing off a bird or cut
+    // through the candles. Extend the sampled paper above and below the art.
+    private fun drawMiniAtlas(canvas: Canvas, art: Bitmap, w: Float, h: Float, paint: Paint) {
+        val paper = art.getPixel(art.width / 5, art.height / 3)
+        val clear = paper and 0x00FFFFFF
+        val width = min(w * .92f, h * 1.24f)
+        val height = width * art.height / art.width
+        val left = w - width
+        val top = (h - height) / 2
+        canvas.drawColor(paper)
+        canvas.drawBitmap(art, null, RectF(left, top, w, top + height), paint)
+        paint.shader = LinearGradient(0f, top, 0f, top + height,
+            intArrayOf(paper, clear, clear, paper), floatArrayOf(0f, .16f, .84f, 1f), Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, 0f, w, h, paint)
+        paint.shader = LinearGradient(left, 0f, w, 0f,
+            intArrayOf(paper, paper, clear), floatArrayOf(0f, .46f, .74f), Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, 0f, w, h, paint)
+        paint.shader = null
+    }
+
     private fun miniScenic(ctx: Context, c: Count, width: Int, height: Int, radius: Float): Bitmap {
         val out = createBitmap(width, height)
         val w = width.toFloat()
@@ -122,26 +142,31 @@ object WidgetArt {
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         val day = c.day
         val photoFile = day.photo?.let { ctx.photoFile(it) }?.takeIf(File::isFile)
+        val atlas = day.photo == null && day.cover.scene != null
         val art = if (photoFile != null) BitmapFactory.decodeFile(photoFile.path)
-            else BitmapFactory.decodeResource(ctx.resources, day.cover.art)
+            else BitmapFactory.decodeResource(ctx.resources, day.cover.art,
+                if (atlas && width <= 768) BitmapFactory.Options().apply { inSampleSize = 2 } else null)
         if (art != null) {
-            canvas.drawFramedPhoto(art, if (photoFile != null) day.frame else PhotoFrame(), w, h, paint)
+            if (atlas) drawMiniAtlas(canvas, art, w, h, paint)
+            else canvas.drawFramedPhoto(art, if (photoFile != null) day.frame else PhotoFrame(), w, h, paint)
             art.recycle()
         } else {
             canvas.drawColor(0xFF293B56.toInt())
         }
         val ink = day.coverInkArgb()
         val lightInk = Color.luminance(ink) > .5f
-        val scrim = if (photoFile != null) {
+        val scrim = if (atlas) null else if (photoFile != null) {
             if (day.frame.light) intArrayOf(0xD8F7FAFF.toInt(), 0xA0F7FAFF.toInt(), 0x38F7FAFF)
             else intArrayOf(0xC9061224.toInt(), 0x7A061224, 0x26061224)
         } else {
             if (lightInk) intArrayOf(0x99061224.toInt(), 0x45061224, 0x10061224)
             else intArrayOf(0xB8FFFFFF.toInt(), 0x55FFFFFF, 0x10FFFFFF)
         }
-        paint.shader = LinearGradient(0f, 0f, 0f, h, scrim, null, Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, 0f, w, h, paint)
-        paint.shader = null
+        if (scrim != null) {
+            paint.shader = LinearGradient(0f, 0f, 0f, h, scrim, null, Shader.TileMode.CLAMP)
+            canvas.drawRect(0f, 0f, w, h, paint)
+            paint.shader = null
+        }
         val pad = 14f * k
         val icon = BitmapFactory.decodeResource(ctx.resources, day.sticker.art)
         paint.color = if (lightInk) 0x70091829 else 0xC8FFFFFF.toInt()
@@ -168,14 +193,18 @@ object WidgetArt {
         }
         drawText(day.title, pad, pad + 14f * k, 14f * k, bold, ink, w - pad * 2 - 32f * k)
         val middle = h * .55f
+        val room = if (atlas) w * .61f - pad else w - pad * 2
         if (c.isToday) {
-            drawText("就是今天", pad, middle, 26f * k, bold, ink, w - pad * 2)
+            drawText("就是今天", pad, middle, min(26f * k, room / 4.1f), bold, ink, room)
         } else {
             val num = c.number.toString()
-            val sz = (when (num.length) { 5 -> 28; 4 -> 34; 3 -> 41; else -> 49 }) * k
+            val preferred = (when (num.length) { 5 -> 28; 4 -> 34; 3 -> 41; else -> 49 }) * k
+            paint.typeface = numbers
+            paint.textSize = preferred
+            val sz = min(preferred, preferred * (room - 18f * k) / paint.measureText(num))
             val adv = drawText(num, pad, middle, sz, numbers, ink, w - pad * 2 - 22f * k)
             drawText("天", pad + adv + 4f * k, middle + sz * .20f, 13f * k, bold, ink, 22f * k)
-            drawText(c.prefix, pad, middle - sz * .52f, 11f * k, face, ink, w - pad * 2)
+            drawText(c.prefix, pad, middle - sz * .46f - 6f * k, 11f * k, face, ink, w - pad * 2)
         }
         paint.alpha = 224
         drawText(c.dateLine, pad, h - pad - 7f * k, 11.2f * k, face, ink, w - pad * 2)

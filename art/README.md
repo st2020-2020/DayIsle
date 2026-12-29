@@ -1,10 +1,11 @@
 # 日屿美术资源
 
-25 张封面和 16 款日子贴纸均以内置 image_gen 工具生成。安装包使用 app/src/main/res/drawable-nodpi 中的 WebP 作为静态图。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
+125 张封面和 16 款日子贴纸均以内置 image_gen 工具生成。安装包使用 app/src/main/res/drawable-nodpi 中的 WebP 作为静态图。图片随包分发，不需要联网加载。这里保留 PNG 原稿、提示词和字体源文件，便于后续美术迭代。
 
+- 1.5.0 新增的 100 幅画收在 [日屿百景](atlas/README.md)。同一目录有[创作指令](atlas/prompts.md)和[离线画册](atlas/index.html)，可以对照原画查看文字与矢量动效。
 - 晴海主图为 [sea.png](sea.png)。其余四幅的原稿和提示词在 [covers](covers/prompts.md)。
 - 1.0.1 新增[光影](collection/lens/prompts.md)、[东方](collection/east/prompts.md)、[手作](collection/craft/prompts.md)、[画报](collection/print/prompts.md)，每组五幅。每个链接包含实际提示词，原稿在同一目录。光影组使用摄影风格的生成图。
-- 新增封面保留 1536 × 1024 分辨率，以 WebP 质量 92 编码。选择器使用单独的 384 × 256 缩略图，质量 85。运行时通过 `CoverCatalog.kt` 选择图稿、缩略图和文字色。压缩不需要在构建时重复执行。
+- 新增封面保留 1536 × 1024 分辨率，选择器使用单独的 384 × 256 缩略图。1.0.1 的 WebP 主图和缩略图编码质量分别为 92、85，1.5.0 的百景系列分别为 90、84。运行时通过 `CoverCatalog.kt` 选择图稿、缩略图和文字色。构建时无需重复压缩。
 - `CoverCatalogTest` 检查资源、缩略图尺寸和文字区的抽样对比度，并把示例输出到测试应用的 `cache/previews/covers` 下。`WidgetLayoutTest` 对比真实 Compose 首页和 Android RemoteViews 在不同宽高比下的数字形状。
 - 贴纸原稿、透明通道处理与生成提示词在 [stickers](stickers/README.md)。
 - 应用内数字采用 Outfit 的 620 字重，SIL OFL 1.1。界面符号来自 Lucide，转换为 VectorDrawable。授权文本在 app/src/main/assets/licenses。

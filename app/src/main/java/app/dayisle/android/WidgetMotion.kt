@@ -34,34 +34,6 @@ internal class WidgetDrawing(
     @param:DrawableRes val tap: Int
 )
 
-internal val Cover.widgetDrawing: WidgetDrawing get() = when (this) {
-    Cover.SEA -> WidgetDrawing(R.drawable.breeze_sea, R.drawable.breeze_sea_home, R.drawable.breeze_sea_tap)
-    Cover.SPRING -> WidgetDrawing(R.drawable.breeze_spring, R.drawable.breeze_spring_home, R.drawable.breeze_spring_tap)
-    Cover.FIELD -> WidgetDrawing(R.drawable.breeze_field, R.drawable.breeze_field_home, R.drawable.breeze_field_tap)
-    Cover.DUSK -> WidgetDrawing(R.drawable.breeze_dusk, R.drawable.breeze_dusk_home, R.drawable.breeze_dusk_tap)
-    Cover.WINTER -> WidgetDrawing(R.drawable.breeze_winter, R.drawable.breeze_winter_home, R.drawable.breeze_winter_tap)
-    Cover.ALPINE -> WidgetDrawing(R.drawable.breeze_alpine, R.drawable.breeze_alpine_home, R.drawable.breeze_alpine_tap)
-    Cover.TULIPS -> WidgetDrawing(R.drawable.breeze_tulips, R.drawable.breeze_tulips_home, R.drawable.breeze_tulips_tap)
-    Cover.STREET -> WidgetDrawing(R.drawable.breeze_street, R.drawable.breeze_street_home, R.drawable.breeze_street_tap)
-    Cover.COAST -> WidgetDrawing(R.drawable.breeze_coast, R.drawable.breeze_coast_home, R.drawable.breeze_coast_tap)
-    Cover.COSMOS -> WidgetDrawing(R.drawable.breeze_cosmos, R.drawable.breeze_cosmos_home, R.drawable.breeze_cosmos_tap)
-    Cover.INK -> WidgetDrawing(R.drawable.breeze_ink, R.drawable.breeze_ink_home, R.drawable.breeze_ink_tap)
-    Cover.LANTERN -> WidgetDrawing(R.drawable.breeze_lantern, R.drawable.breeze_lantern_home, R.drawable.breeze_lantern_tap)
-    Cover.KOI -> WidgetDrawing(R.drawable.breeze_koi, R.drawable.breeze_koi_home, R.drawable.breeze_koi_tap)
-    Cover.OSMANTHUS -> WidgetDrawing(R.drawable.breeze_osmanthus, R.drawable.breeze_osmanthus_home, R.drawable.breeze_osmanthus_tap)
-    Cover.LOTUS -> WidgetDrawing(R.drawable.breeze_lotus, R.drawable.breeze_lotus_home, R.drawable.breeze_lotus_tap)
-    Cover.CAKE -> WidgetDrawing(R.drawable.breeze_cake, R.drawable.breeze_cake_home, R.drawable.breeze_cake_tap)
-    Cover.WHALE -> WidgetDrawing(R.drawable.breeze_whale, R.drawable.breeze_whale_home, R.drawable.breeze_whale_tap)
-    Cover.MAIL -> WidgetDrawing(R.drawable.breeze_mail, R.drawable.breeze_mail_home, R.drawable.breeze_mail_tap)
-    Cover.WOOL -> WidgetDrawing(R.drawable.breeze_wool, R.drawable.breeze_wool_home, R.drawable.breeze_wool_tap)
-    Cover.ORBIT -> WidgetDrawing(R.drawable.breeze_orbit, R.drawable.breeze_orbit_home, R.drawable.breeze_orbit_tap)
-    Cover.PIXEL -> WidgetDrawing(R.drawable.breeze_pixel, R.drawable.breeze_pixel_home, R.drawable.breeze_pixel_tap)
-    Cover.CANYON -> WidgetDrawing(R.drawable.breeze_canyon, R.drawable.breeze_canyon_home, R.drawable.breeze_canyon_tap)
-    Cover.VINYL -> WidgetDrawing(R.drawable.breeze_vinyl, R.drawable.breeze_vinyl_home, R.drawable.breeze_vinyl_tap)
-    Cover.CITRUS -> WidgetDrawing(R.drawable.breeze_citrus, R.drawable.breeze_citrus_home, R.drawable.breeze_citrus_tap)
-    Cover.SPORT -> WidgetDrawing(R.drawable.breeze_sport, R.drawable.breeze_sport_home, R.drawable.breeze_sport_tap)
-}
-
 internal fun Context.allowWidgetMotion(): Boolean =
     ValueAnimator.areAnimatorsEnabled() && !getSystemService(PowerManager::class.java).isPowerSaveMode &&
         Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f

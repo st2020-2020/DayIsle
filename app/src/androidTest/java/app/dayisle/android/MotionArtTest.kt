@@ -77,6 +77,26 @@ class MotionArtTest {
         other.recycle()
     }
 
+    @Test fun galleryTilesNeverReplaceFullSizeArtworkForSharing() = runBlocking {
+        val day = example.copy(cover = Cover.CANDLES)
+        val cache = app.artworkCache
+        cache.clear()
+        try {
+            val tile = checkNotNull(cache.load(day, tile = true))
+            assertEquals(768, tile.width)
+            assertEquals(512, tile.height)
+            assertNull(cache.peek(day))
+            val original = checkNotNull(cache.load(day))
+            assertEquals(1536, original.width)
+            assertEquals(1024, original.height)
+            assertNotSame(tile, original)
+            assertSame(original, cache.peek(day))
+            assertSame(tile, cache.peek(day, tile = true))
+        } finally {
+            cache.clear()
+        }
+    }
+
     @Test fun coverCacheUsesTheArtworkRatherThanTitleAndHandlesEviction() = runBlocking {
         val cache = app.artworkCache
         cache.clear()

@@ -422,7 +422,8 @@ import java.time.YearMonth
                     formatted.length > 7 -> 29f
                     else -> 36f
                 }
-                Box(Modifier.width((w * count.coverTitleWidth * 1.15f).dp).height((typeScale * 83).dp),
+                val space = count.coverTitleWidth * if (day.photo == null && day.cover.scene != null) 1f else 1.15f
+                Box(Modifier.width((w * space).dp).height((typeScale * 83).dp),
                     contentAlignment = Alignment.CenterStart) {
                     AnimatedContent(formatted, transitionSpec = {
                         fadeIn(tween(motion.duration(180))) togetherWith fadeOut(tween(motion.duration(130)))
@@ -492,38 +493,45 @@ import java.time.YearMonth
     val ink = day.coverInk()
     val progress = count.progress(today)
     val plate = if (ink.luminance() > .5f) Color(0x70091829) else Color.White.copy(alpha = .76f)
-    Box(modifier.aspectRatio(1.18f).clip(cardShape).pressable("查看日子", hold, onClick)) {
-        PhotoOrArt(day, Modifier.fillMaxSize(), stretch = false)
-        Column(Modifier.fillMaxSize().padding(13.dp)) {
+    BoxWithConstraints(modifier.heightIn(min = 124.dp).aspectRatio(1.18f).clip(cardShape)
+        .pressable("查看日子", hold, onClick)) {
+        val pad = if (maxWidth < 150.dp) 10.dp else 13.dp
+        val room = maxWidth.value * .59f - pad.value
+        PhotoOrArt(day, Modifier.fillMaxSize(), stretch = false, tile = true)
+        Column(Modifier.fillMaxSize().padding(pad)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(28.dp).clip(CircleShape).background(plate), contentAlignment = Alignment.Center) {
                     StickerImage(day.sticker, 21.dp)
                 }
+                if (count.prefix.isNotEmpty()) {
+                    Text(count.prefix, Modifier.padding(start = 5.dp), color = ink, fontSize = artworkSp(11f))
+                }
                 Spacer(Modifier.weight(1f))
-                if (day.hasReminder) Glyph(R.drawable.ic_bell, 13.dp, ink.copy(alpha = .85f))
-                if (day.cycle != Cycle.ONCE) {
-                    Spacer(Modifier.width(3.dp))
-                    Glyph(R.drawable.ic_repeat_2, 13.dp, ink.copy(alpha = .85f))
+                if (day.hasReminder || day.cycle != Cycle.ONCE) {
+                    Row(Modifier.background(plate, CircleShape).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                        if (day.hasReminder) Glyph(R.drawable.ic_bell, 13.dp, ink)
+                        if (day.cycle != Cycle.ONCE) Glyph(R.drawable.ic_repeat_2, 13.dp, ink)
+                    }
                 }
             }
-            Spacer(Modifier.weight(1f))
-            Text(day.title, color = ink, fontSize = 14.sp, fontWeight = FontWeight.Bold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.weight(.68f))
             if (count.isToday) {
-                Text("今天", color = ink, fontSize = artworkSp(28f), fontWeight = FontWeight.Bold)
+                Text("今天", color = ink, fontSize = artworkSp(minOf(28f, room / 2)), fontWeight = FontWeight.Bold)
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(count.prefix, Modifier.alignByBaseline(), color = ink.copy(alpha = .86f), fontSize = artworkSp(11f))
-                    Spacer(Modifier.width(3.dp))
                     val num = count.number.toString()
-                    val sp = when { num.length >= 5 -> 22f; num.length >= 4 -> 26f; else -> 31f }
+                    val sp = minOf(32f, (room - 15f) / (.66f * num.length)).coerceAtLeast(12f)
                     Text(num, Modifier.alignByBaseline(), fontFamily = digits, fontWeight = FontWeight.SemiBold,
-                        fontSize = artworkSp(sp), color = ink, letterSpacing = (-.6).sp)
+                        fontSize = artworkSp(sp), lineHeight = artworkSp(sp * 1.08f), color = ink,
+                        letterSpacing = artworkSp(-.6f), maxLines = 1)
                     Spacer(Modifier.width(3.dp))
                     Text("天", Modifier.alignByBaseline(), color = ink.copy(alpha = .92f), fontSize = artworkSp(12f), fontWeight = FontWeight.Medium)
                 }
             }
-            Text(count.subDateLine, color = ink.copy(alpha = .82f), fontSize = 10.5.sp,
+            Spacer(Modifier.weight(1f))
+            Text(day.title, color = ink, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(count.subDateLine, color = ink.copy(alpha = .94f), fontSize = 10.5.sp, lineHeight = 15.sp,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (progress != null) {

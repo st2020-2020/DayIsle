@@ -12,37 +12,6 @@ import kotlin.math.roundToInt
 
 enum class Kind(val label: String) { COUNTDOWN("倒数日"), ANNIVERSARY("纪念日"), BIRTHDAY("生日") }
 enum class Cycle(val label: String) { ONCE("不重复"), WEEKLY("每周"), MONTHLY("每月"), YEARLY("每年") }
-enum class CoverGroup(val label: String) {
-    ISLE("日屿"), LENS("光影"), EAST("东方"), CRAFT("手作"), PRINT("画报")
-}
-
-enum class Cover(val label: String, val group: CoverGroup) {
-    SEA("晴海", CoverGroup.ISLE),
-    SPRING("樱花", CoverGroup.ISLE),
-    FIELD("麦田", CoverGroup.ISLE),
-    DUSK("落日", CoverGroup.ISLE),
-    WINTER("初雪", CoverGroup.ISLE),
-    ALPINE("日照金山", CoverGroup.LENS),
-    TULIPS("花影", CoverGroup.LENS),
-    STREET("雨巷", CoverGroup.LENS),
-    COAST("逐浪", CoverGroup.LENS),
-    COSMOS("月相", CoverGroup.LENS),
-    INK("山水", CoverGroup.EAST),
-    LANTERN("灯笼", CoverGroup.EAST),
-    KOI("锦鲤", CoverGroup.EAST),
-    OSMANTHUS("桂月", CoverGroup.EAST),
-    LOTUS("荷风", CoverGroup.EAST),
-    CAKE("许愿", CoverGroup.CRAFT),
-    WHALE("鲸与月", CoverGroup.CRAFT),
-    MAIL("情书", CoverGroup.CRAFT),
-    WOOL("午睡", CoverGroup.CRAFT),
-    ORBIT("星环", CoverGroup.CRAFT),
-    PIXEL("像素海港", CoverGroup.PRINT),
-    CANYON("峡谷公路", CoverGroup.PRINT),
-    VINYL("黑胶", CoverGroup.PRINT),
-    CITRUS("柠檬海岸", CoverGroup.PRINT),
-    SPORT("蓝色球场", CoverGroup.PRINT)
-}
 
 val Kind.defaultCover: Cover get() = when (this) {
     Kind.COUNTDOWN -> Cover.SEA

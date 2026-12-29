@@ -32,6 +32,13 @@ class CoverCatalogTest {
                 assertEquals(1.5f, art.width.toFloat() / art.height, .01f)
                 assertEquals(384, thumb.width)
                 assertEquals(256, thumb.height)
+                if (cover.scene != null) {
+                    assertEquals(1536, art.width)
+                    assertEquals(1024, art.height)
+                    // This paper colour extends the art behind text in compact layouts.
+                    val paper = art[art.width / 5, art.height / 3]
+                    assertTrue(cover.label, ColorUtils.calculateContrast(cover.ink.toArgb(), paper) >= 4.5)
+                }
                 // Sample inside the text columns, accounting for the softer date color.
                 val contrast = buildList {
                     for (y in 12..68 step 2) {
@@ -47,6 +54,25 @@ class CoverCatalogTest {
             } finally {
                 art.recycle()
                 thumb.recycle()
+            }
+        }
+    }
+
+    @Test fun newIllustrationsExtendThePaperToBothEdgesOfTheSquareWidget() {
+        val today = LocalDate.of(2026, 12, 27)
+        val spec = WidgetSpec(WidgetStyle.MINI, scenic = true)
+        for (cover in listOf(Cover.CAMERA, Cover.CANDLES, Cover.MAGPIES, Cover.PORCH)) {
+            for (days in listOf(0L, 12L, 345L, -40000L)) {
+                val day = Day(title = "我们一起看过的海", date = today.plusDays(days), cover = cover)
+                val frame = WidgetArt.draw(ctx, spec, listOf(day.count(today)))
+                try {
+                    val x = frame.width / 2
+                    val paper = frame[x, frame.height / 32]
+                    assertEquals(255, Color.alpha(paper))
+                    assertEquals(paper, frame[x, frame.height * 31 / 32])
+                    assertTrue(cover.label, ColorUtils.calculateContrast(cover.ink.toArgb(), paper) >= 4.5)
+                    assertEquals(0, Color.alpha(frame[0, 0]))
+                } finally { frame.recycle() }
             }
         }
     }
@@ -67,7 +93,7 @@ class CoverCatalogTest {
             Cover.CITRUS to ("暑假" to 188L), Cover.SPORT to ("决赛" to 16L),
         )
         for (cover in gallery) {
-            val (title, delta) = examples.getValue(cover)
+            val (title, delta) = examples[cover] ?: (cover.label to 345L)
             val day = Day(title = title, date = today.plusDays(delta), cover = cover,
                 kind = if (delta < 0) Kind.ANNIVERSARY else Kind.COUNTDOWN)
             val spec = WidgetSpec(WidgetStyle.SCENE, dayId = day.id)

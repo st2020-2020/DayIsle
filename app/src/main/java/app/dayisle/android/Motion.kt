@@ -88,19 +88,6 @@ internal fun Modifier.motionFrames(active: Boolean, isolate: Boolean = false) = 
     }
 }
 
-internal val Cover.reflection: Color get() = Color(when (this) {
-    Cover.SEA, Cover.COAST, Cover.CITRUS -> 0xFF64CDFF
-    Cover.SPRING, Cover.MAIL -> 0xFFFF8CAF
-    Cover.FIELD, Cover.WOOL, Cover.LOTUS -> 0xFF6DD5A7
-    Cover.DUSK, Cover.TULIPS, Cover.CAKE -> 0xFFFFAE70
-    Cover.ALPINE, Cover.WINTER, Cover.SPORT -> 0xFF85ACFF
-    Cover.STREET, Cover.INK -> 0xFFC5AF80
-    Cover.KOI, Cover.WHALE -> 0xFF62BDD7
-    Cover.ORBIT, Cover.PIXEL, Cover.COSMOS -> 0xFFA192F9
-    Cover.VINYL, Cover.LANTERN -> 0xFFF77D77
-    Cover.OSMANTHUS, Cover.CANYON -> 0xFFFAB759
-})
-
 /** Soft reflected light just behind the header. Keep all text on the normal surface. */
 @Composable internal fun CoverLight(tone: State<Color>) {
     val dark = colors.background.luminance() < .5f

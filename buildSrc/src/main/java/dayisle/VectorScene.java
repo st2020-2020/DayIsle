@@ -1,5 +1,6 @@
 package dayisle;
 
+import dayisle.motion.Track;
 import java.util.function.DoubleUnaryOperator;
 
 /**
@@ -24,7 +25,7 @@ final class VectorScene {
     void place(String path, String color, String fold, int startMs, int durationMs,
                DoubleUnaryOperator x, DoubleUnaryOperator y, DoubleUnaryOperator angle,
                DoubleUnaryOperator width, DoubleUnaryOperator height, DoubleUnaryOperator opacity) {
-        if (startMs < 0 || durationMs <= 0 || startMs + durationMs > 3600)
+        if (startMs < 0 || durationMs <= 0 || startMs + durationMs > Track.SCENE_MS)
             throw new IllegalArgumentException("Scene must finish in 3.6 seconds");
         if (Math.abs(opacity.applyAsDouble(0)) > 0.0001 || Math.abs(opacity.applyAsDouble(1)) > 0.0001)
             throw new IllegalArgumentException("A sprite must begin and end invisible");
@@ -42,7 +43,7 @@ final class VectorScene {
                 .append("\" android:pathData=\"").append(path).append("\"");
         StringBuilder fade = new StringBuilder();
         property(fade, "fillAlpha", t -> opacity.applyAsDouble(t) *
-                captionClearance(x.applyAsDouble(t), y.applyAsDouble(t)));
+                Track.clearance(x.applyAsDouble(t), y.applyAsDouble(t)));
         if (fade.isEmpty()) throw new IllegalArgumentException("Invisible layer: " + group);
         if (fold == null) {
             drawing.append(" android:fillColor=\"#").append(color).append("\"/>\n");
@@ -64,19 +65,6 @@ final class VectorScene {
         drawing.append("</group>\n");
         animate(group, startMs, durationMs, movement);
         animate(figure, startMs, durationMs, fade);
-    }
-
-    // Even the longest title can run to x=213. Fade out approaching that
-    // boundary, then let the full width of the water show below the caption.
-    // This is baked into the opacity keys, with no mask or work per frame.
-    private static double captionClearance(double x, double y) {
-        double edge = 221 - 16*smooth((y-50)/20) - 57*smooth((y-130)/22);
-        return smooth((x-edge)/11);
-    }
-
-    private static double smooth(double t) {
-        double u = Math.max(0, Math.min(1, t));
-        return u*u*(3 - 2*u);
     }
 
     // Sample smooth paths at build time, omitting constant properties and

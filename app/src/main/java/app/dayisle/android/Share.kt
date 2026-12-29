@@ -170,12 +170,18 @@ object Postcard {
         }
         val label = if (count.isToday) "就是" else count.prefix
         text(label, 76f, 165f, 50f, ink)
-        val size = when {
+        val preferred = when {
             count.isToday -> 160f
             amount.length >= 5 -> 144f
             amount.length >= 4 -> 182f
             else -> 225f
         }
+        val size = if (photo == null && !count.isToday && d.cover.scene != null) {
+            paint.typeface = number
+            paint.textSize = preferred
+            val available = d.cover.captionRight * w / COVER_WIDTH - 152f
+            preferred * (available / paint.measureText(amount)).coerceAtMost(1f)
+        } else preferred
         val end = text(amount, 69f, 395f, size, ink, if (count.isToday) bold else number)
         if (!count.isToday) text("天", 88f + end, 392f, 62f, ink, bold)
         paint.color = paper

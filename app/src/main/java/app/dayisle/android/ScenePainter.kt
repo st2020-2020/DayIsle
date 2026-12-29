@@ -17,6 +17,7 @@ import kotlin.math.*
  * One painter belongs to one drawing thread. Paths, paint and noise are reused.
  */
 internal class ScenePainter {
+    private val atlas = AtlasPainter()
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap = Paint.Cap.ROUND }
     private val petal = Path().apply {
         moveTo(0f, 5f)
@@ -157,6 +158,7 @@ internal class ScenePainter {
                 }
                 Cover.SPORT -> serve(c, t, alpha)
                 null -> Unit // Personal photos have no automatic decoration.
+                else -> atlas.draw(c, checkNotNull(cover.scene), t)
             }
             if (today && cover != null) celebratory(c, t, alpha)
         }

@@ -101,6 +101,7 @@ internal class MotionCard private constructor(
         val available = when {
             photo -> 650f
             d.cover == Cover.VINYL -> 387f
+            d.cover.scene != null -> min(466f, d.cover.captionRight * WIDTH / COVER_WIDTH - 152f)
             else -> 466f
         }
         size = min(if (count.isToday) 148f else 236f, available * 200f / paint.measureText(amount))

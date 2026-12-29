@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -255,8 +256,9 @@ fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.to
         dismissButton = { TextButton(onClick = dismiss) { Text("取消", color = colors.onSurfaceVariant) } })
 }
 
-@Composable fun PhotoOrArt(day: Day, modifier: Modifier, stretch: Boolean = true, adjust: ((PhotoFrame) -> Unit)? = null) {
-    val image = rememberArtwork(day)
+@Composable fun PhotoOrArt(day: Day, modifier: Modifier, stretch: Boolean = true,
+                          tile: Boolean = false, adjust: ((PhotoFrame) -> Unit)? = null) {
+    val image = rememberArtwork(day, tile)
     if (day.photo != null && image != null) {
         val paint = remember { android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG) }
         val current by rememberUpdatedState(day.frame)
@@ -282,14 +284,40 @@ fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.to
             Box(Modifier.fillMaxSize().background(scrim))
         }
     } else {
-        val fit = if (stretch) ContentScale.FillBounds else ContentScale.Crop
+        val fit = when {
+            tile -> ContentScale.Fit
+            stretch -> ContentScale.FillBounds
+            else -> ContentScale.Crop
+        }
         if (day.photo != null && image == null) {
             Box(modifier.background(Color(0xFF293B56)))
         } else {
+            val focus = if (tile) Alignment.TopEnd else Alignment.Center
             val dim = colors.background.luminance() < .5f && day.cover.ink.luminance() < .5f
-            Box(modifier) {
-                if (image != null) Image(remember(image) { image.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = fit)
-                else Image(painterResource(day.cover.thumb), null, Modifier.fillMaxSize(), contentScale = fit)
+            val paper = if (!tile) Color.Transparent else remember(image, day.cover) {
+                val light = day.cover.ink.luminance() < .5f
+                val base = if (light) Color.White else Color.Black
+                val sample = if (image != null) Color(image.getPixel(image.width / 5, image.height / 3)) else base
+                lerp(sample, base, if (light) .12f else .09f)
+            }
+            Box(if (tile) modifier.background(paper) else modifier) {
+                if (image != null) Image(remember(image) { image.asImageBitmap() }, null, Modifier.fillMaxSize(),
+                    alignment = focus, contentScale = fit)
+                else Image(painterResource(day.cover.thumb), null, Modifier.fillMaxSize(), alignment = focus, contentScale = fit)
+                if (tile) {
+                    // The focal point stays clear in the upper right. Fade
+                    // into the sampled paper only behind the count and date.
+                    val backing = remember(paper) {
+                        val clear = paper.copy(alpha = 0f)
+                        Modifier.background(Brush.horizontalGradient(
+                            0f to paper.copy(alpha = .10f), .40f to paper.copy(alpha = .24f),
+                            .53f to paper.copy(alpha = .89f), .71f to clear,
+                        )).background(Brush.verticalGradient(
+                            .50f to clear, .65f to paper.copy(alpha = .89f), .77f to paper, 1f to paper,
+                        ))
+                    }
+                    Box(Modifier.fillMaxSize().then(backing))
+                }
                 if (dim) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .07f)))
             }
         }

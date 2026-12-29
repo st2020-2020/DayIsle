@@ -15,7 +15,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
@@ -139,7 +138,7 @@ private fun LocalDate.relativeLabel(now: LocalDate) = when (this) {
     val time = item.notice.at
     val date = time.toLocalDate()
     val label = date.relativeLabel(today).let { if (it.length > 9) date.dotted() else it }
-    val ink = if (d.photo != null) Color.White else d.cover.ink
+    val ink = d.coverInk()
     val spoken = "下次提醒，${date.longDate()} ${time.toLocalTime()}，${d.title}"
     BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(COVER_ASPECT).clip(coverShape)
         .pressable("调整提醒", action = edit).clearAndSetSemantics {
@@ -147,12 +146,14 @@ private fun LocalDate.relativeLabel(now: LocalDate) = when (this) {
             onClick("调整提醒") { edit(); true }
         }) {
         val scale = (maxWidth.value / COVER_WIDTH).coerceAtMost(1.3f)
+        val limit = if (d.photo == null && d.cover.scene != null) d.cover.captionRight - 24f else 172f
         PhotoOrArt(d, Modifier.fillMaxSize(), stretch = false)
-        Column(Modifier.padding(start = (24 * scale).dp, top = (24 * scale).dp).fillMaxWidth(.53f)) {
+        Column(Modifier.padding(start = (24 * scale).dp, top = (24 * scale).dp).width((limit * scale).dp)) {
             Text("下次提醒 · $label", color = ink, fontSize = artworkSp(15f * scale),
                 lineHeight = artworkSp(23f * scale), fontWeight = FontWeight.SemiBold, maxLines = 1)
             Text(time.toLocalTime().toString(), color = ink, fontFamily = digits, letterSpacing = artworkSp(-2.2f * scale),
-                fontSize = artworkSp(57f * scale), lineHeight = artworkSp(70f * scale), fontWeight = FontWeight.SemiBold)
+                fontSize = artworkSp(minOf(57f, limit / 2.88f) * scale), lineHeight = artworkSp(70f * scale),
+                fontWeight = FontWeight.SemiBold, maxLines = 1)
             Text(d.title, color = ink, fontSize = artworkSp(17f * scale), fontWeight = FontWeight.Bold,
                 lineHeight = artworkSp(24f * scale), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text("${item.notice.target.shortDate()} · ${noticeLabel(item.notice.advance)}", color = ink.copy(alpha = .86f),

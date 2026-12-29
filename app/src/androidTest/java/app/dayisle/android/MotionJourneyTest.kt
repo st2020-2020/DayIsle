@@ -77,7 +77,7 @@ class MotionJourneyTest {
         tap("设置")
         text("动效").performClick()
         waitFor(hasContentDescription("动效预览")).performTouchInput { swipeLeft() }
-        text("2 / 25").assertIsDisplayed()
+        text("2 / ${Cover.entries.size}").assertIsDisplayed()
         text("静止").performScrollTo().performClick()
         ui.waitUntil(5000) { repo.load().prefs.motion == MotionStyle.STILL }
         ui.activityRule.scenario.recreate()
