@@ -59,6 +59,7 @@ for (const cover of list) {
     const item=paintings.find(p=>p.id===id)
     assert.ok(item && item.name===name && item.tags===tags, id+' gallery entry')
     assert.equal(item.collection,themes.get(cover.collection).label,id+' theme')
+    assert.equal(item.actionBelowDate??false,cover.actionBelowDate,id+' action position')
     if (item.group.startsWith('..')) {
         assert.equal(item.captionRight,item.collection==='日屿'?213:id==='vinyl'?178:196,id+' original layout')
     } else {

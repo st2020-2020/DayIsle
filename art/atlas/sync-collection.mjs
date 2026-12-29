@@ -25,7 +25,7 @@ const art = []
 const codes = new Set()
 const titles = new Set()
 for (const {group,label,items} of volumes) {
-    for (const {id,name,tags,example,captionRight,titleRight=captionRight,ink,accent,prompt} of items) {
+    for (const {id,name,tags,example,captionRight,titleRight=captionRight,actionBelowDate=false,ink,accent,prompt} of items) {
         assert.match(id,/^[a-z][a-z0-9_]*$/)
         assert.ok(!codes.has(id) && !titles.has(name),id+' duplicate illustration')
         codes.add(id)
@@ -34,9 +34,11 @@ for (const {group,label,items} of volumes) {
         assert.doesNotMatch(name+tags,/["$\\\r\n]/)
         assert.ok(Number.isInteger(captionRight) && captionRight>=155 && captionRight<=196,id+' caption')
         assert.ok(Number.isInteger(titleRight) && titleRight>=132 && titleRight<=196,id+' title')
+        assert.equal(typeof actionBelowDate,'boolean',id+' action position')
         assert.match(ink,/^[0-9a-fA-F]{6}$/)
         assert.match(accent,/^[0-9a-fA-F]{6}$/)
-        art.push({id,name,group,collection:label,tags,example,captionRight,titleRight,ink,accent})
+        art.push({id,name,group,collection:label,tags,example,captionRight,titleRight,
+            ...(actionBelowDate ? {actionBelowDate} : {}),ink,accent})
     }
 }
 function update(file,sections) {
@@ -56,9 +58,10 @@ function update(file,sections) {
 const upper = s=>s.toUpperCase()
 update(kotlin+'Covers.kt',{
     GROUPS:volumes.map(({group,label})=>'    '+upper(group)+'("'+label+'", CoverEdition.ATLAS_2),'),
-    COVERS:art.map(({id,name,group,tags,captionRight,titleRight},i)=>(i && i%10===0?'\n':'')+
+    COVERS:art.map(({id,name,group,tags,captionRight,titleRight,actionBelowDate},i)=>(i && i%10===0?'\n':'')+
         '    '+upper(id)+'("'+name+'", CoverGroup.'+upper(group)+', "'+tags+'", captionRight = '+captionRight+
-        (titleRight===captionRight?'':', titleRight = '+titleRight)+'),')
+        (titleRight===captionRight?'':', titleRight = '+titleRight)+
+        (actionBelowDate?', actionBelowDate = true':'')+'),')
 })
 update(kotlin+'CoverCatalog.kt',{
     ART:art.map(({id,ink,accent})=>'        Cover.'+upper(id)+' -> Art(R.drawable.cover_'+id+

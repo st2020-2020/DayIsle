@@ -22,7 +22,8 @@
       "accent": "A54F23",
       "captionRight": 169,
       "prompt": "An immense mythic mountain roc represented as a tiny jewel of a bird on the RIGHT THIRD, flying in left-facing side profile with proud hooked eagle beak, scarlet crest, broad golden wings held sharply upwards and glistening sapphire blue tail curling downwards. Close articulation of feathers. A marble-sized orange sun held in its talons. An illuminated miniature in the traditions of ancient Persian manuscript painting, gold tooling with scarlet and lapis mineral pigments on very pale warm ivory parchment. A few miniature desert peaks along the lower right corner only. No other motif, no text.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "moonfox",
@@ -44,7 +45,8 @@
       "accent": "F3BA6C",
       "captionRight": 171,
       "prompt": "A mythical protective winged bull from an imagined ancient Mesopotamian city, on the RIGHT THIRD lifting one foreleg as it steps towards the left. Full animal bull head with two large elegant horns, a large solemn eye and curly ochre beard. Broad chest, stone-grey and pale turquoise hide, ONE glorious raised wing layered with alternating copper, saffron and turquoise feathers. Long thin tail ending in a curled tassel. Sculptural low relief of precious glossy architectural glazed faience mounted on a single seamless plane of dark lapis blue. Minutely textured glaze, grazing light, no panel seams. A few ancient blue lotus motifs along the very bottom right only. No inscriptions.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "carpdragon",
@@ -55,7 +57,8 @@
       "accent": "CB351C",
       "captionRight": 178,
       "prompt": "Chinese ancient story of carp becoming a dragon. One graceful creature on the RIGHT THIRD vaults upwards in a narrow S-shape, dragon head turned towards the upper left, golden antlers and two long elegant flying whiskers, one red carp body with gold-flecked scales narrowing down to a bifurcated flowing red fishtail. No legs. In the style of a luminous hand-coloured Chinese woodblock New Year print, scarlet lacquer, metallic gold, ink black, a hint of ultramarine. The background is a totally empty muted pale buttery yellow field. A single curled indigo wave with white foam rises from the extreme lower right, well below the fish.",
-      "titleRight": 188
+      "titleRight": 188,
+      "actionBelowDate": true
     },
     {
       "id": "cloudram",
@@ -109,7 +112,8 @@
       "accent": "FF9264",
       "captionRight": 177,
       "prompt": "On the RIGHT THIRD, a tiny original flame salamander made of hand-blown ruby and amber glass balances on top of a short ivory beeswax candle. Its head is round and tilted up and left, huge black glass bead eyes, two curved flame-shaped external gills, a little contented smile. Warm inner glow. Four tiny feet grip the rim of the candle, one long tapered fiery orange tail curls upwards on the right like a flame. The creature itself IS the source of light, no second candle flame. Show all of the candle and the entire creature. Realistic high-end art glass miniature, luminous caustics on a dark polished studio surface and an infinite deep aubergine background.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     }
   ]
 }

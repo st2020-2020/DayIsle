@@ -18,14 +18,28 @@
         android:clickable="false" android:focusable="false"/>
     <!-- Keep the icon above the square's paper wash. The ImageButton below
          the caption receives the press and drives the vector directly. -->
-    <ImageView android:id="@+id/widgetSpark"
-        android:layout_width="28dp" android:layout_height="28dp"
-        android:layout_gravity="top|end" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
-        android:src="@drawable/widget_replay" android:clickable="false" android:focusable="false"
-        android:visibility="gone" android:importantForAccessibility="no" android:contentDescription="@null"/>
+    <FrameLayout android:id="@+id/widgetSpark"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clickable="false" android:focusable="false" android:visibility="gone"
+        android:importantForAccessibility="noHideDescendants">
+        <ImageView android:id="@+id/sparkUpper"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:layout_gravity="top|end" android:paddingEnd="12dp" android:paddingTop="12dp"
+            android:src="@drawable/widget_replay" android:contentDescription="@null"/>
+        <!-- Only use the last 30% of the measured height. FIT_END shrinks the
+             icon on a short launcher row while keeping the full touch area. -->
+        <LinearLayout android:id="@+id/sparkLower" android:visibility="gone"
+            android:layout_width="28dp" android:layout_height="match_parent"
+            android:layout_gravity="start" android:layout_marginStart="20dp"
+            android:gravity="bottom" android:orientation="vertical" android:weightSum="1">
+            <ImageView android:id="@+id/sparkBelowDate"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight=".30"
+                android:src="@drawable/widget_replay" android:contentDescription="@null"
+                android:scaleType="fitEnd" android:paddingBottom="10dp"/>
+        </LinearLayout>
+    </FrameLayout>
     <!-- Paused square cards keep their original sticker at the replay position. -->
     <ImageView android:id="@+id/widgetBadge"
-        android:layout_width="28dp" android:layout_height="28dp" android:padding="2dp"
-        android:layout_gravity="top|end" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
+        android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="top|end"
         android:visibility="gone" android:importantForAccessibility="no" android:contentDescription="@null"/>
 </FrameLayout>

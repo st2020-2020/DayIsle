@@ -97,7 +97,8 @@
       "accent": "BB4224",
       "captionRight": 170,
       "prompt": "First frost. A lively olive-green white-eye songbird, eye encircled in pure white, pale belly and charcoal wings, perched on a slender curving dark branch beside TWO brilliant ripe vermilion persimmons dusted with frost. Close-up profile, bird looks down and left, fine black beak almost touching the top persimmon, tail up to the right. A few sculptural curling crimson leaves. Keep entire bird, both fruits and a little open air within the right third. Rest is unbroken palest warm pearl grey. Hand-carved colour linocut on Japanese washi, pale lines cutting through bold dimensional masses of leaf, orange fruit and moss-green plumage, dotted flecks of white on branch, ethereal autumn light. No other birds, no buildings.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "stoat",
@@ -108,7 +109,8 @@
       "accent": "1E6995",
       "captionRight": 162,
       "prompt": "Deep snow in the mountains. A single small wild winter stoat playfully springs headfirst towards the left, in mid bound about to land in powder snow. Long slim ivory body, little rounded ears, black beady eyes and nose, two small front paws reaching forward, hind feet extended behind, a buoyant curving tail ending in a distinct black tuft. The entire airborne animal is the hero, about 34 percent of the canvas width, clearly silhouetted against pure smooth light glacier-blue sky with room to jump. A cascade of powder at its take-off spot on the bottom right. Beneath it a couple of very low snowdrifts and tiny cobalt firs on the horizon at the foot of the image. Cinematic hand-painted animation background, frosted pastel and gouache, luminous rim light, soft blue-violet shadows on fur, exquisite detail. No other animals or objects in the sky.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     }
   ]
 }

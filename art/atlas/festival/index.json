@@ -33,7 +33,8 @@
       "accent": "85BB72",
       "captionRight": 181,
       "prompt": "Intimate sunlit Chinese Dragon Boat festival still life. A generous triangular pyramid zongzi, sticky rice dumpling wrapped in emerald bamboo leaves, a defined vermilion twine bow with two loops across its front, sitting on a very small round woven rattan dish. Behind two separate narrow pointed leaves curve up from the dish to the right. A single glossy red jujube by the front edge. Highly detailed Southern Song meticulous botanical watercolour on continuous very pale pear-green silk, individual leaf veins, translucent mineral paint, a diffuse contact shadow. Sparse warm pale celadon blank on the left and overhead.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "shuttle",
@@ -88,7 +89,8 @@
       "accent": "FF9751",
       "captionRight": 173,
       "prompt": "An original pocket-sized friendly tiny milk-white ghost popping up from a glowing carved pumpkin with a smiling face. A loose pumpkin cap balanced on the ghost’s head, a curly green stem at the top and one small striped wrapped candy near the base. Black bead eyes and tiny rosy cheeks, no fangs. Squashy playful shapes, artisan handmade plush felt needlework on a deep violet plain background, close-up stitchwork and fuzzy soft wool in a quiet pool of coral and amber lamp light. A small violet contact shadow. Flat uncluttered dark purple felt on the left.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "snowglobe",

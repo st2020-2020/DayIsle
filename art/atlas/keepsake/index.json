@@ -11,7 +11,8 @@
       "accent": "D43671",
       "captionRight": 165,
       "prompt": "The moment BEFORE opening a birthday present. A single exquisite big cube-shaped lilac gift box in three-quarter front view with an oversized coral pink satin double bow tied on the DETACHABLE slightly overhanging CLOSED lid. Smooth wide pink ribbon bands reach down the sides of the box, tiny debossed golden stars across the lavender wrapping paper, two short curling ribbon ends lying just over the rim of the lid. The box is placed low on the right occupying only about 30 percent of the image width, with generous space above the bow so the lid could fly up. Scatter a few little golden party stars and a curled paper streamer at its foot, nothing in the air. Deliciously tactile papercraft miniature photograph, soft pastels, flawless bright blush-pink cyclorama without horizon or horizon line, diffuse peach side light, delicate lilac contact shadow. No balloons, tags, words or ribbons obscuring the front.",
-      "titleRight": 192
+      "titleRight": 192,
+      "actionBelowDate": true
     },
     {
       "id": "vows",
@@ -21,7 +22,8 @@
       "ink": "FFEDD7",
       "accent": "F3B763",
       "captionRight": 171,
-      "prompt": "Two newlyweds, two keepsakes. In the lower-right, a matched pair of closed scarlet-red wedding vow booklets with a small embossed gold sprig on each, tilted slightly in opposite directions, overlapping with their spines like a fan. Their covers are absolutely free of words, seals, logos, and government insignia. Above the booklets on the right, two exquisite small ivory doves with gold-edged feathers hover facing one another, little beaks just a hair apart, arched wings raised at the outer sides. Preserve a generous clean gap of burgundy air between the two birds and the books beneath. A luminous, handcrafted gilded paper-relief sculpture photographed on a perfectly smooth, uniform deep oxblood red field, directional side light, restrained slender gold details. Both doves fully visible, no background objects, no ribbon, no border."
+      "prompt": "Two newlyweds, two keepsakes. In the lower-right, a matched pair of closed scarlet-red wedding vow booklets with a small embossed gold sprig on each, tilted slightly in opposite directions, overlapping with their spines like a fan. Their covers are absolutely free of words, seals, logos, and government insignia. Above the booklets on the right, two exquisite small ivory doves with gold-edged feathers hover facing one another, little beaks just a hair apart, arched wings raised at the outer sides. Preserve a generous clean gap of burgundy air between the two birds and the books beneath. A luminous, handcrafted gilded paper-relief sculpture photographed on a perfectly smooth, uniform deep oxblood red field, directional side light, restrained slender gold details. Both doves fully visible, no background objects, no ribbon, no border.",
+      "actionBelowDate": true
     },
     {
       "id": "movingday",
@@ -42,7 +44,8 @@
       "accent": "D34439",
       "captionRight": 176,
       "prompt": "The last correct answer in a sunny examination room. A handsome oversized scarlet lacquered wooden pencil with its sharp red lead tip pointing down-left and a brass ferrule on the top right, angled diagonally in midair above a small ivory spiral-bound plain examination pad on the lower right, the pencil point just touching the page. The pad is tilted a little counter-clockwise and absolutely blank. The pencil is the focal object with a clean outline against an unbroken pastel sky-blue studio field and generous air all around. One small dark cobalt eraser on the floor, a few fine curled pencil shavings at the foot of the pad. Delightful 1960s mid-century illustration, screen-printed bright solid planes, expressive dimensional shadows, quiet paper grain, vermilion and lapis-blue limited palette. NO tick, writing, scribbles, ruling, lettering, faces or hands.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "compass",
@@ -63,7 +66,8 @@
       "accent": "C74619",
       "captionRight": 177,
       "prompt": "Sunday breakfast at a tiny countryside inn. On the right, a wonderfully fluffy stack of three golden soufflé pancakes with one square pat of pale butter on top and a single glossy drip of amber syrup running down the front side. Above these, a FOURTH single whole pancake is caught mid-flip on a gentle tilted diagonal with air clearly around it. One tiny blueberry bounces in the air beside this top pancake. No utensils. All four pancakes fit within the right third of the canvas. The stack sits on a cobalt-and-white scalloped porcelain plate, a few red currants scattered at its foot. Delightful painterly impasto still life in thick luminous whipped gouache strokes, clear sunny shadows on light warm buttery cream background, minimalist unbroken studio backdrop, a small glimpse of blue gingham at the extreme lower right edge.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "piggy",
@@ -96,7 +100,8 @@
       "accent": "FE9474",
       "captionRight": 172,
       "prompt": "The moment before a first piano recital. An elegant, beautifully proportioned black lacquer baby grand piano alone in an intimate pool of peach stage light at the bottom right. Slightly elevated front-left three-quarter view; the ivory and ebony keys face towards the viewer and LEFT, curved body recedes to the right. Its large dark lid is propped upright on one thin brass stick. Completely unobstructed keyboard and gold pedals. Three tapering black legs with brass casters. Keep the whole instrument, especially the triangular black lid silhouette, legible against a deep-violet-to-purple stage background and within the rightmost 35% of this landscape composition. Reflections on the stage floor only on the right side. Stylish cinematic poster in velvety chalk and airbrushed gouache, strong rim lighting along the curves of the grand. No people, seat, score, lettering, spotlights in the air, music notes, curtains or microphone.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "swans",

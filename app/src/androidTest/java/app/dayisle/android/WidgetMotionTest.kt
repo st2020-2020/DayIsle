@@ -1,9 +1,13 @@
 package app.dayisle.android
 
+import android.graphics.Rect
+import android.graphics.RectF
 import android.graphics.drawable.AnimatedStateListDrawable
 import android.graphics.drawable.AnimatedVectorDrawable
-import android.graphics.RectF
+import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.RemoteViews
@@ -11,6 +15,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.time.LocalDate
 import java.util.concurrent.FutureTask
+import kotlin.math.roundToInt
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -74,7 +79,7 @@ class WidgetMotionTest {
             val caption = host.findViewById<View>(R.id.widgetBanner)
             val area = host.findViewById<View>(R.id.widgetMotion)
             val badge = host.findViewById<ImageView>(R.id.widgetBadge)
-            val spark = host.findViewById<ImageView>(R.id.widgetSpark)
+            val spark = host.findViewById<View>(R.id.widgetSpark)
             assertTrue(button.isClickable)
             assertTrue(still.hasOnClickListeners())
             assertFalse(caption.isClickable)
@@ -105,6 +110,95 @@ class WidgetMotionTest {
             val personal = DayWidget.render(ctx, tap, listOf(photo.count(today)), base.style.width,
                 base.style.height, 9740).apply(ctx, FrameLayout(ctx))
             assertNull(personal.findViewById<View>(R.id.widgetReplay))
+        }
+    }
+
+    @Test fun replayTracksTheArtAndKeepsItsTargetAfterPowerAndCoverChanges() = onMain {
+        val density = ctx.resources.displayMetrics.density
+        for (square in listOf(false, true)) {
+            val style = if (square) WidgetStyle.MINI else WidgetStyle.SCENE
+            val spec = WidgetSpec(style, scenic = square, motion = WidgetMotion.TAP)
+            fun widget(cover: Cover, width: Int = style.width, height: Int = style.height) =
+                DayWidget.render(ctx, spec, listOf(day.copy(cover = cover).count(today)), width, height, 9742)
+            val host = widget(Cover.TINBOT).apply(ctx, FrameLayout(ctx)) as ViewGroup
+            val spark = host.findViewById<View>(R.id.widgetSpark)
+            fun partial(resource: Int) = RemoteViews(ctx.packageName, R.layout.widget_subject).apply {
+                setWidgetMotion(resource)
+            }.reapply(ctx, host)
+
+            // Send a down and cancel, never a click that could open the app.
+            val targets = listOf(R.id.widgetReplay, R.id.widgetCover, R.id.subjectOpen, R.id.subjectBelow,
+                R.id.subjectAbove, R.id.subjectAfter)
+            var touched = View.NO_ID
+            for (id in targets) {
+                val view = host.findViewById<View>(id)
+                assertTrue(view.isClickable)
+                view.setOnTouchListener { v, event ->
+                    if (event.action == MotionEvent.ACTION_DOWN) touched = v.id
+                    true
+                }
+            }
+            fun touch(x: Float, y: Float): Int {
+                touched = View.NO_ID
+                val t = SystemClock.uptimeMillis()
+                val event = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, x, y, 0)
+                try {
+                    host.dispatchTouchEvent(event)
+                    event.action = MotionEvent.ACTION_CANCEL
+                    host.dispatchTouchEvent(event)
+                } finally {
+                    event.recycle()
+                }
+                return touched
+            }
+            for (cover in listOf(Cover.DUNK, Cover.TINBOT, Cover.CRANE)) {
+                widget(cover).reapply(ctx, host)
+                val below = !square && cover != Cover.TINBOT
+                val icon = host.findViewById<ImageView>(if (below) R.id.sparkBelowDate else R.id.sparkUpper)
+                val hidden = host.findViewById<View>(if (below) R.id.sparkUpper else R.id.sparkLower)
+                assertEquals(View.GONE, hidden.visibility)
+                assertEquals(View.VISIBLE, icon.visibility)
+                val sizes = if (square) listOf(160 to 166, 105 to 90, 128 to 132)
+                    else listOf(344 to 220, 170 to 96, 318 to 140, 440 to 360)
+                for ((width, height) in sizes) {
+                    if (square) widget(cover, width, height).reapply(ctx, host)
+                    val w = (width * density).roundToInt()
+                    val h = (height * density).roundToInt()
+                    host.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+                    host.layout(0, 0, w, h)
+                    val origin = Rect()
+                    host.offsetDescendantRectToMyCoords(icon, origin)
+                    val image = RectF(icon.drawable.bounds)
+                    icon.imageMatrix.mapRect(image)
+                    image.offset((origin.left + icon.paddingLeft).toFloat(), (origin.top + icon.paddingTop).toFloat())
+                    assertTrue(image.width() >= 16 * density - 1)
+                    if (below) assertTrue(image.top >= .70f * h - 1f)
+                    else if (square) {
+                        val k = minOf(width / 160f, height / 148f).coerceIn(2f / 3f, 1f)
+                        assertEquals(24 * k * density, image.width(), 1f)
+                        assertEquals(33 * k * density, image.bottom, 1.5f)
+                    }
+                    else assertTrue(image.bottom <= 41 * density)
+                    assertEquals(R.id.widgetReplay, touch(image.centerX(), image.centerY()))
+                    assertEquals(if (below) R.id.subjectAfter else R.id.subjectOpen, touch(w / 2f, h / 2f))
+                    assertEquals(if (below) R.id.subjectAbove else R.id.subjectBelow,
+                        touch(image.centerX(), h - image.centerY()))
+                    partial(0)
+                    assertEquals(View.GONE, spark.visibility)
+                    if (square) {
+                        val badge = host.findViewById<ImageView>(R.id.widgetBadge)
+                        assertEquals(icon.paddingTop, badge.paddingTop)
+                        assertEquals(icon.paddingBottom, badge.paddingBottom)
+                        assertEquals(icon.paddingLeft, badge.paddingLeft)
+                        assertEquals(icon.paddingRight, badge.paddingRight)
+                    }
+                    assertEquals(R.id.widgetCover, touch(image.centerX(), image.centerY()))
+                    partial(cover.widgetDrawing.tap)
+                    assertEquals(View.VISIBLE, spark.visibility)
+                    assertEquals(R.id.widgetReplay, touch(image.centerX(), image.centerY()))
+                }
+            }
         }
     }
 

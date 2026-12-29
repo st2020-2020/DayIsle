@@ -11,7 +11,8 @@
       "accent": "8ECAF8",
       "captionRight": 155,
       "prompt": "At the far right of an inky midnight navy blue winter sky, a white snowy owl made entirely from folded and layered cut paper flies toward us. Wide angle. Frontal view. Raised white wings curve up in a steep narrow V like a ballet leap, long tapered primaries with navy tips separately layered. Short tail, two tiny golden feet tucked under its breast, round face with expressive amber eyes. Exquisite subtle folds, real paper fibres, cool cerulean shadows between each individual paper feather. Side light. The remaining sky is absolutely plain velvety indigo. A single distant line of folded snowbanks and a few tiny pine silhouettes just along the extreme bottom right. No stars, no moon.",
-      "titleRight": 174
+      "titleRight": 174,
+      "actionBelowDate": true
     },
     {
       "id": "squirrel",
@@ -54,7 +55,8 @@
       "accent": "B34B1C",
       "captionRight": 165,
       "prompt": "A single handsome orange Bengal tiger at the far right wades towards the viewer through very shallow still water, one paw raised midsplash. Front view, head cocked slightly to its left, magnificent black stripes, white chin and chest. The long curling tail makes an S against the empty backdrop on the right. Translucent washes and precise assertive calligraphic ink strokes on very pale blue-grey xuan paper, modern Chinese painting, energetic but refined, restrained vermilion. Show entire silhouette. Very few elegant pale turquoise elliptical ripples directly under the paws and one green bamboo leaf on the water. The rest is uninterrupted pale mist, no trees, no calligraphy.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "hedgehog",
@@ -65,7 +67,8 @@
       "accent": "F5AE72",
       "captionRight": 158,
       "prompt": "Only on the RIGHT THIRD of a smooth dark claret plum backdrop, a little hedgehog seen from the side facing LEFT trots with a single shiny scarlet apple balanced on its back. The tilted apple has a short stalk and one bright green leaf. Expressive pointy snout and whiskers, tiny four boots of bare feet, chocolate quills, pale biscuit face and chest. Scandinavian folk woodcut, carved swirling strokes, saffron, blush, navy and burgundy printed on dark mulberry paper, exquisitely detailed, tactile and bold. A few forest mushrooms and blades of golden grass by its feet along the very bottom right edge.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "raccoon",
@@ -87,7 +90,8 @@
       "accent": "F5AA91",
       "captionRight": 165,
       "prompt": "A single jewel-like hummingbird hovering upright in side profile, on the RIGHT THIRD, beak pointed diagonally down to the left toward a single red trumpet-shaped fuchsia flower rising from the bottom at 62% width. Beak tip ALMOST touches the flower, with a little gap. Folded fan tail behind, two long pointed wings held high above its body and distinctly separated. Dazzling emerald feathers, iridescent violet throat, amber highlights on the wings. A masterful hyperreal botanical gouache miniature with breathtaking fine detail against perfectly plain deep black forest green. Only the bird and the one flower, no other foliage.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "treefrog",

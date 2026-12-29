@@ -44,7 +44,8 @@
       "accent": "42C8AC",
       "captionRight": 181,
       "prompt": "Close-up of a reflective, ornate Moroccan silver teapot held high by one elegant hand in a patterned saffron sleeve entering from the right. The curved spout, pointing left, pours a very thin stream of amber mint tea into a small gold-etched glass with fresh vivid green mint at bottom right. Keep the pot and its spout entirely inside the frame; profile view with handle clearly visible in the hand. Deep uniform petrol green background, a narrow ledge of geometric zellige tiles along the bottom edge. Oil painting, old-master chiaroscuro, fine impasto sparks on chased silver, lush reflective color. No other objects, face or text.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "amsterdam",
@@ -109,7 +110,8 @@
       "accent": "F95731",
       "captionRight": 175,
       "prompt": "A lone dignified adult Tang dynasty palace guard standing tall at night on the right, full body, helmet with a long scarlet horsehair plume, restrained dark lamellar armor with gold edging and a deep red cape. Three-quarter view facing left. He holds one long straight polearm with a short red tassel in one hand, vertical to the left of the body, the spear point inside the picture. Other hand at waist. Silhouette isolated in quiet very deep ink-blue sky. A low vermilion Tang palace gate with lit golden eaves peeks above the bottom edge at right only. Rich Chinese gongbi painting with mineral pigments on dark silk, fine glistening gold line and restrained blue shadows, cinematic moonlight. No seals or handwriting.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     }
   ]
 }

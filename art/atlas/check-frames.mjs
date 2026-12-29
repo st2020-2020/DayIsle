@@ -68,6 +68,26 @@ async function render(ids) {
             for (let i=1;i<19;i++) frame(i*sceneMs/19)
             assert.ok(compare(frame(sceneMs),paper),label+' last frame')
 
+            // Estimate silhouette overlap at the two actual button sizes.
+            // Compose stretches its canvas. FIT_END on the default 344×220
+            // launcher cell puts a 14 dp strip of sky on the left.
+            {
+                const below=item.actionBelowDate
+                const cx=src ? (below ? .068*350+16.5 : 319) : (below ? 20 : 304)
+                const cy=src ? (below ? 193 : 31) : (below ? 196 : 26)
+                const r=src ? 16.5 : 14
+                const sx=(src ? 350 : 330)/W, sy=(src ? 224 : 220)/H
+                let contact=0, area=0
+                for (let y=0;y<H;y++) for (let x=0;x<W;x++) {
+                    if (((x+.5)*sx-cx)**2+((y+.5)*sy-cy)**2>r*r) continue
+                    contact+=changed[y*W+x]
+                    area++
+                }
+                // Leave incidental movement at the edge, e.g. small petals.
+                assert.ok(contact/area < (below ? .08 : 1/3),
+                    label+' action covers movement ('+Math.round(100*contact/area)+'%)')
+            }
+
             // Atlas layouts specify a right edge for the title and number in
             // 350 design units. Ignore isolated antialiased edge pixels.
             if (!item.group.startsWith('..')) {
@@ -100,5 +120,5 @@ if (args[0]==='--batch') {
         if (status.error) throw status.error
         if (status.status!==0) process.exit(1)
     }
-    console.log(ids.length+' paintings in both modes · motion, seeking, text clearance and return to rest')
+    console.log(ids.length+' paintings in both modes · motion, seeking, caption & button clearance, return to rest')
 }

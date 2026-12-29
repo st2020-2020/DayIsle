@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.*
 import android.text.TextPaint
 import android.text.TextUtils
+import android.view.View
 import android.widget.RemoteViews
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.createBitmap
@@ -86,6 +87,19 @@ internal object Banner {
         val illustrated = count.day.photo == null
         val art = if (illustrated) null else backdrop(ctx, count.day, ratio, width, compact)
         return RemoteViews(ctx.packageName, if (illustrated) R.layout.widget_subject else R.layout.widget_scene).apply {
+            if (illustrated) {
+                // Set both states on every full update. A launcher may reuse the
+                // previous view, and power changes only toggle the parent layers.
+                val below = !square && count.day.cover.actionBelowDate
+                val upper = if (below) View.GONE else View.VISIBLE
+                val lower = if (below) View.VISIBLE else View.GONE
+                setViewVisibility(R.id.sparkUpper, upper)
+                setViewVisibility(R.id.subjectOpen, upper)
+                setViewVisibility(R.id.subjectBelow, upper)
+                setViewVisibility(R.id.sparkLower, lower)
+                setViewVisibility(R.id.subjectAfter, lower)
+                setViewVisibility(R.id.subjectAbove, lower)
+            }
             if (illustrated && square) {
                 val bounds = WidgetArt.miniBounds(widthDp * metrics.density, heightDp * metrics.density)
                 val left = bounds.left.roundToInt()
@@ -94,13 +108,22 @@ internal object Banner {
                 // icon and 50dp touch target stay in the top corner.
                 setViewPadding(R.id.widgetCover, left, 0, 0, bottom)
                 setViewPadding(R.id.widgetReplay, left, 0, 0, bottom)
+                // Scale only the ink, never the 50 dp hit area. Inset the
+                // same 40 dp box for both states so saver mode cannot shift it.
+                val k = min(widthDp / 160f, heightDp / 148f).coerceIn(2f / 3f, 1f)
+                fun px(dp: Float) = (dp * metrics.density).roundToInt()
+                val room = px(40f) - px(WidgetArt.MINI_ICON * k)
+                val end = px(WidgetArt.MINI_ICON_END * k)
+                val top = px(WidgetArt.MINI_ICON_TOP * k)
+                setViewPadding(R.id.sparkUpper, room - end, top, end, room - top)
+                setViewPadding(R.id.widgetBadge, room - end, top, end, room - top)
                 val paper = WidgetArt.miniPaper(ctx, count.day.cover)
                 setInt(R.id.widgetBleed, "setBackgroundColor", paper)
                 setImageViewResource(R.id.widgetCover, count.day.cover.art)
                 setImageViewResource(R.id.widgetBadge, count.day.sticker.art)
                 val scale = min(metrics.density, (if (compact) 640f else 1280f) / max(widthDp, heightDp))
                 setImageViewBitmap(R.id.widgetBanner, WidgetArt.miniCaption(ctx, count,
-                    (widthDp * scale).roundToInt(), (heightDp * scale).roundToInt(), paper, 44f * scale))
+                    (widthDp * scale).roundToInt(), (heightDp * scale).roundToInt(), paper, 44f * k * scale))
                 return@apply
             }
             if (illustrated) {

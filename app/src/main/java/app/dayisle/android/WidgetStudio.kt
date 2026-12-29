@@ -114,11 +114,14 @@ import kotlinx.coroutines.*
                                     val square = format == WidgetStyle.MINI
                                     if (caption != null && day != null) {
                                         if (style.scenes && motion != WidgetMotion.OFF) {
-                                            PreviewBreeze(day.cover.widgetDrawing, motion, square, caption)
+                                            PreviewBreeze(day.cover, motion, square, caption, scale)
                                         } else {
                                             CaptionLayer(caption)
                                             if (square) Image(painterResource(day.sticker.art), null,
-                                                Modifier.align(Alignment.TopEnd).padding((14 * scale).dp).size((24 * scale).dp))
+                                                Modifier.align(Alignment.TopEnd)
+                                                    .padding(top = (WidgetArt.MINI_ICON_TOP * scale).dp,
+                                                        end = (WidgetArt.MINI_ICON_END * scale).dp)
+                                                    .size((WidgetArt.MINI_ICON * scale).dp))
                                         }
                                     }
                                 }
@@ -254,9 +257,10 @@ import kotlinx.coroutines.*
 }
 
 /** The preview uses exactly the vector resource that the launcher will draw. */
-@Composable private fun BoxScope.PreviewBreeze(drawing: WidgetDrawing, mode: WidgetMotion, square: Boolean,
-                                                caption: ImageBitmap) {
+@Composable private fun BoxScope.PreviewBreeze(cover: Cover, mode: WidgetMotion, square: Boolean,
+                                              caption: ImageBitmap, scale: Float) {
     val ctx = LocalContext.current
+    val drawing = cover.widgetDrawing
     val vector = key(ctx, drawing.art) {
         produceState<AnimatedVectorDrawable?>(null) {
             value = withContext(Dispatchers.Default) {
@@ -279,9 +283,18 @@ import kotlinx.coroutines.*
         onPauseOrDispose { vector.stop(); vector.reset() }
     }
     CaptionLayer(caption)
-    IconButton(onClick = { vector.reset(); vector.start() },
-        modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 2.dp)) {
-        Image(painterResource(R.drawable.widget_spark), stringResource(R.string.widget_replay))
+    val anchor = when {
+        square -> Modifier.align(Alignment.TopEnd).size(50.dp)
+        cover.actionBelowDate -> Modifier.align(Alignment.BottomStart).padding(start = 10.dp)
+        else -> Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 2.dp)
+    }
+    IconButton(onClick = { vector.reset(); vector.start() }, modifier = anchor) {
+        val icon = if (square) {
+            val side = WidgetArt.MINI_ICON * scale
+            Modifier.offset(x = (25 - WidgetArt.MINI_ICON_END * scale - side / 2).dp,
+                y = (WidgetArt.MINI_ICON_TOP * scale + side / 2 - 25).dp).size(side.dp)
+        } else Modifier
+        Image(painterResource(R.drawable.widget_spark), stringResource(R.string.widget_replay), icon)
     }
 }
 
@@ -293,8 +306,8 @@ import kotlinx.coroutines.*
         limits.saving -> "省电模式下暂停播放，退出后随组件刷新恢复。"
         !limits.enabled -> "系统动画已关闭，组件暂时保持静止。"
         !LocalMotion.current.scenes -> "在「设置 → 动效」选择「灵动」后生效。"
-        current == WidgetMotion.TAP -> "只在轻点右上角星光时播放一次，平时保持静止。"
-        else -> "回到桌面时播放一次，约 3.6 秒。轻点右上角星光可以重播。"
+        current == WidgetMotion.TAP -> "只在轻点星光时播放一次，平时保持静止。"
+        else -> "回到桌面时播放一次，约 3.6 秒。轻点星光可以重播。"
     }
     Spacer(Modifier.height(14.dp))
     Group {

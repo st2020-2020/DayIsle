@@ -79,6 +79,12 @@ data class WidgetSpec(
 }
 
 object WidgetArt {
+    // The mini sticker and live replay control share a 24 dp disc at the
+    // standard size. Its lower edge sits just above the 150.4 dp painting.
+    internal const val MINI_ICON = 24f
+    internal const val MINI_ICON_TOP = 9f
+    internal const val MINI_ICON_END = 14f
+
     fun draw(ctx: Context, spec: WidgetSpec, items: List<Count>, widthDp: Int = spec.style.width,
              heightDp: Int = spec.style.height, preview: Boolean = false, compact: Boolean = false,
              separateCaption: Boolean = false): Bitmap {
@@ -206,9 +212,9 @@ object WidgetArt {
         val ink = day.coverInkArgb()
         if (badge) {
             val icon = BitmapFactory.decodeResource(ctx.resources, day.sticker.art)
-            val bx = w - pad - 14f * k
-            val by = pad + 14f * k
-            val ir = 11.5f * k
+            val ir = (if (atlas) MINI_ICON / 2 else 11.5f) * k
+            val bx = if (atlas) w - MINI_ICON_END * k - ir else w - pad - 14f * k
+            val by = if (atlas) MINI_ICON_TOP * k + ir else pad + 14f * k
             if (!atlas) {
                 paint.color = if (Color.luminance(ink) > .5f) 0x70091829 else 0xC8FFFFFF.toInt()
                 canvas.drawCircle(bx, by, 14f * k, paint)

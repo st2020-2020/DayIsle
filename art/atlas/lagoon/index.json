@@ -86,7 +86,8 @@
       "accent": "4DF3FD",
       "captionRight": 155,
       "prompt": "A single dazzling bioluminescent squid, angled like a comet, glides diagonally in black ocean water. Its pointed mantle leads up and right with two triangular side fins. Round luminous aqua eye below the mantle, a cluster of sinuous tapering arms and two long, separate, waving tentacles with club ends trailing down and left. Photographic marine macro realism with living translucent opal tissue, sparkling lines of turquoise photophores and electric violet stripes, tiny pink and cyan points along the tentacles. High contrast, wonderfully sharp rim light. Deep midnight indigo smoothly fading to near black everywhere else, clean and noiseless. No jellyfish, no other scenery, no surface or stars.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "pearlclam",
@@ -108,7 +109,8 @@
       "accent": "DF574B",
       "captionRight": 155,
       "prompt": "An extraordinarily graceful red lionfish, seen in profile facing the left, floating in a very pale luminous celadon green wash. An ornate natural fan of red-and-cream striped spines on its back, large filmy spotted pectoral fins fanned out below, cinnamon and garnet bands, bright amber iris, a delicately scalloped upright spotted tail. Painted in fine expressive Chinese mineral-pigment watercolour on silk, precise vermilion lines and touches of dissolved ink at the fin tips, elegant flowing shape, richly detailed but readable. Empty pale green water around it, faint out-of-focus deeper green striations only at the extreme lower edge. No plants, no text or red artist seal.",
-      "titleRight": 190
+      "titleRight": 190,
+      "actionBelowDate": true
     }
   ]
 }

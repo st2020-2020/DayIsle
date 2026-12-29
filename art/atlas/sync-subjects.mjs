@@ -116,7 +116,8 @@ export function covers() {
         ([,id,name,collection,tags,suffix])=>{
             const captionRight=Number(suffix.match(/captionRight = (\d+)/)?.[1]??196)
             const titleRight=Number(suffix.match(/titleRight = (\d+)/)?.[1]??captionRight)
-            return {id:id.toLowerCase(),name,collection:collection.toLowerCase(),tags,captionRight,titleRight}
+            const actionBelowDate=suffix.includes('actionBelowDate = true')
+            return {id:id.toLowerCase(),name,collection:collection.toLowerCase(),tags,captionRight,titleRight,actionBelowDate}
         })
 }
 async function generate() {

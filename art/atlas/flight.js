@@ -87,7 +87,9 @@ function layout() {
     stage.style.setProperty('--tile','url("../../app/src/main/res/drawable-nodpi/thumb_'+current.id+'.webp")')
     stage.style.setProperty('--ink','#'+current.ink)
     el('sampleCard').setAttribute('viewBox',square?'0 0 160 166':'0 0 350 224')
-    el('sampleSpark').setAttribute('transform',square?'translate(120 12)':'translate(309 12)')
+    const spark = square ? 'translate(122 9) scale(.857143)' :
+        current.actionBelowDate ? 'translate(21 185)' : 'translate(309 12)'
+    el('sampleSpark').setAttribute('transform',spark)
     el('samplePrefix').setAttribute('visibility',square?'visible':'hidden')
     // Advance of "345" in the semibold Outfit font, in em.
     const advance=1.699

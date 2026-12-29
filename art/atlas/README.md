@@ -16,6 +16,8 @@
 
 [醒狮跃桩](flight.html#liondance)　·　[琴箱开合](flight.html#squeezebox)　·　[瓢虫启翅](flight.html#ladybug)　·　[海龟长游](flight.html#turtle)　·　[金梭织星](flight.html#shuttle)　·　[雪橇疾驰](flight.html#dogsled)
 
+在[凌空灌篮](flight.html#new/dunk)里，切到「4×2 风景」，从「扣进篮圈」缓慢拖到篮球触地。星光在日期下方，能完整看见落球轨迹。换到「2×2 方卡」，缩小的星光位于篮圈上方。
+
 [早期作品局部回放](subject-motion.webp)、[第二辑局部回放](volume-two.webp)和下面的仙鹤动图仅供画册展示。
 
 ### [云鹤流金 · 细看展翅](flight.html#crane)
@@ -73,7 +75,9 @@
 - `cover_*.webp` 在原画分辨率编码，质量 90。`thumb_*.webp` 为 384 × 256，质量 84。两者位于 [drawable-nodpi](../../app/src/main/res/drawable-nodpi/)。原画和这个浏览页留在仓库中，应用只引用 Android 资源。
 - 仙鹤沿用独立的金线羽翼模型。其余作品在 [subjects](subjects/) 逐幅描述动作、关节、遮挡、笔触和桌面填色。用 [sync-subjects.mjs](sync-subjects.mjs) 生成 [动作表](subject-book.js)。[Subject.java](../../motion/src/main/java/dayisle/motion/Subject.java) 解析单幅数据，用保形三次插值算出局部位姿。
 - App 和动态日签用原画作为局部纹理，把被挡的部分画在下面，再依次绘制转动的关节。桌面使用 [SubjectVector.java](../../buildSrc/src/main/java/dayisle/SubjectVector.java) 转出的同一组父子关系和矢量细节，按视觉误差压缩关键帧。两端都在动作结束后隐藏整层，保留原始高清图。
-- 第二辑的每个主题都有一份 `index.json`。调整标签、名称、文字留白或配色后运行 `node art/atlas/sync-collection.mjs`，同步 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js` 和 `player.js` 中的标记区域，并更新逐幅索引。`titleRight` 和 `captionRight` 分别为标题和数字的右边界，单位与风景卡的 350 单位画幅一致。专用 Android 环境构建时，`WidgetVectors` 按资源表逐项核对每幅画的动作，生成原生数据和矢量动画。手机端不执行 JavaScript。
+- 第二辑的每个主题都有一份 `index.json`。调整标签、名称、文字留白或配色后运行 `node art/atlas/sync-collection.mjs`，同步 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js` 和 `player.js` 中的标记区域，并更新逐幅索引。
+- `titleRight` 和 `captionRight` 分别为标题和数字的右边界，单位与风景卡的 350 单位画幅一致。动作经过右上角的画面可设置 `actionBelowDate` 为 `true`，横版封面和风景组件会将按钮与点击区一起放到日期下方。
+- 专用 Android 环境构建时，`WidgetVectors` 按资源表逐项核对每幅画的动作，生成原生数据和矢量动画。手机端不执行 JavaScript。
 
 从项目根目录执行下面的轻量源码检查，无需 Android 环境。编辑后先运行 `node art/atlas/sync-collection.mjs` 和 `node art/atlas/sync-subjects.mjs`。
 
@@ -91,4 +95,4 @@ node --expose-gc art/atlas/encode-cover.mjs --check-all
 node art/atlas/check-frames.mjs
 ```
 
-只检查一幅时可运行 `node art/atlas/check-frames.mjs tinbot`。这些检查验证的是素材和两种画法。系统桌面的播放、重播和组件拉伸需另用专用 Android 环境的 `WidgetFramesTest` 验证。
+只检查一幅时可运行 `node art/atlas/check-frames.mjs tinbot`。脚本会在默认尺寸下检查活动区域与标题、数字、分享和重播按钮的重叠。在专用 Android 环境中，`WidgetMotionTest` 还会检查组件缩放、换图和省电切换前后的触摸位置，`WidgetFramesTest` 检查实际播放与重播。

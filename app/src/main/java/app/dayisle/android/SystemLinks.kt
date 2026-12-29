@@ -342,6 +342,8 @@ open class DayWidget : AppWidgetProvider() {
                 if (illustrated) {
                     views.setOnClickPendingIntent(R.id.subjectOpen, action)
                     views.setOnClickPendingIntent(R.id.subjectBelow, action)
+                    views.setOnClickPendingIntent(R.id.subjectAfter, action)
+                    views.setOnClickPendingIntent(R.id.subjectAbove, action)
                 }
             }
             return views

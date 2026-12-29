@@ -11,7 +11,8 @@
       "accent": "FF8044",
       "captionRight": 171,
       "prompt": "A tall Black adult basketball player flying up for a one-handed dunk, profile facing right, wearing a brilliant vermilion jersey and shorts, white socks and red high tops. Close cropped hair. One raised hand holds an orange basketball just above and to the left of the hoop at the upper right. His knees are bent behind him, his free arm floats out to balance. A simple side view red rim and white braided net jut left from a narrow backboard at the extreme right. Midnight indigo arena background almost solid, with a very low stripe of orange arena light near the floor. A beautiful two-tone woodblock sports print with indigo shadow cuts and punchy vermilion, muted gold and cream inks on finely textured paper. Daring and bold.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "fencing",
@@ -22,7 +23,8 @@
       "accent": "A44429",
       "captionRight": 155,
       "prompt": "An athletic adult foil fencer seen from the side facing left, standing en garde with legs apart and knees flexed, right arm partially bent holding a silver foil pointed diagonally upward to the LEFT. The left arm is elegantly raised behind, fingers curved. Tailored white padded uniform, white stockings, navy mask with fine metallic silver mesh, red fencing glove and ankle trim. A slim blade with a clearly rounded tip, a small bell guard, no opponent or distractions. Elegant 1920s Paris fashion illustration, swooping dark navy nib lines, powder-blue angular shadows and translucent washes on pale warm lemon paper. A ground shadow barely suggested under the shoes.",
-      "titleRight": 135
+      "titleRight": 135,
+      "actionBelowDate": true
     },
     {
       "id": "hoop",
@@ -42,7 +44,8 @@
       "ink": "473038",
       "accent": "AA481B",
       "captionRight": 179,
-      "prompt": "A seated adult harpist in profile facing LEFT, with intricately braided honey hair, wistful cheeks, and a lavish pale blue floor-length silk gown. She is playing a tall triangular gilded concert harp that fills most of the right group. Long fine pale vertical strings visible against clean parchment, a tall carved golden column on the left, curved neck above, soundboard leaning towards her right shoulder. Both hands outstretched at different heights on the string bed, ready to pluck. Meticulous late-medieval illuminated manuscript painting on pale apricot vellum, real gold-leaf highlights and sumptuous tiny blue floral ornaments on the dress and column only. Warm, lyrical, beautifully restrained. No scenery outside the character."
+      "prompt": "A seated adult harpist in profile facing LEFT, with intricately braided honey hair, wistful cheeks, and a lavish pale blue floor-length silk gown. She is playing a tall triangular gilded concert harp that fills most of the right group. Long fine pale vertical strings visible against clean parchment, a tall carved golden column on the left, curved neck above, soundboard leaning towards her right shoulder. Both hands outstretched at different heights on the string bed, ready to pluck. Meticulous late-medieval illuminated manuscript painting on pale apricot vellum, real gold-leaf highlights and sumptuous tiny blue floral ornaments on the dress and column only. Warm, lyrical, beautifully restrained. No scenery outside the character.",
+      "actionBelowDate": true
     },
     {
       "id": "conductor",
@@ -53,7 +56,8 @@
       "accent": "F2BE74",
       "captionRight": 172,
       "prompt": "An asymmetric theatre poster illustration. Two-thirds EMPTY pure dark midnight blue background on the left. At the far right edge stands a small elegant silver-haired female orchestra conductor in her fifties in a sharp formal black tailcoat with ivory cuffs, shown from the knees up in three-quarter rear view facing LEFT. Her silver-gray hair is softly swept, a touch of warm light on the cheek. One elegant raised right hand grips a thin white conductor's baton pointing nearly straight up. Free left hand held just in front of her body at chest height, elbow bent inward as if gently cradling a sound. Frame her complete narrow silhouette at 77% width, she occupies ONLY ONE QUARTER OF CANVAS WIDTH and two thirds of its height. Sculptural high contrast chiaroscuro oil portrait in buttery impasto with expressive broken gold highlights on black satin. No music sheets, lamps, other people or instruments.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "archery",
@@ -75,7 +79,8 @@
       "accent": "FFE14B",
       "captionRight": 164,
       "prompt": "An asymmetric landscape sport poster with a vast completely blank deep ultramarine blue expanse occupying its left two thirds. Every single object confined to the FAR RIGHT of the illustration. An adult football goalkeeper springing almost vertically up to catch a SINGLE black and white soccer ball between his two oversized white padded gloves just over his head, his chest twisting as he leaps, knees folded and feet tucked in. A tall slender composition, entire player and ball at 78 percent width, occupying only one quarter of image width. Curly dark hair, bright lemon yellow long-sleeved jersey, black shorts, yellow socks, dark cleats. Electric ultramarine cobalt blue paper backdrop. A narrow slab of mint grass along the bottom. A spirited modern cut-paper collage with powerful silhouettes, overlapping hand-cut colored cardstock edges, subtle shadows and playful cyan rim lights. No net or other players.",
-      "titleRight": 196
+      "titleRight": 196,
+      "actionBelowDate": true
     },
     {
       "id": "hockey",
@@ -85,7 +90,8 @@
       "ink": "12293D",
       "accent": "AF391D",
       "captionRight": 164,
-      "prompt": "An adult ice hockey player gliding to the LEFT in a low forward stance, two gloved hands on one long diagonal hockey stick whose curved blade is near a single black puck on the ice. Raised trailing skate behind, one knee bent low. Classic red and white thick jersey with a broad stripe, navy shorts, red and navy helmet with visor, skate laces. Misty light blue-gray rink with a glimmering mirrored ice floor and just a few small chips of crystalline ice near the skate. Luminous, soft winter afternoon. Render as a gorgeous loose hand-tinted cyanotype print embellished with opaque watercolour and sharp dark-blue conté marks. No spectators."
+      "prompt": "An adult ice hockey player gliding to the LEFT in a low forward stance, two gloved hands on one long diagonal hockey stick whose curved blade is near a single black puck on the ice. Raised trailing skate behind, one knee bent low. Classic red and white thick jersey with a broad stripe, navy shorts, red and navy helmet with visor, skate laces. Misty light blue-gray rink with a glimmering mirrored ice floor and just a few small chips of crystalline ice near the skate. Luminous, soft winter afternoon. Render as a gorgeous loose hand-tinted cyanotype print embellished with opaque watercolour and sharp dark-blue conté marks. No spectators.",
+      "actionBelowDate": true
     },
     {
       "id": "boxer",

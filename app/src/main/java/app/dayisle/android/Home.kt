@@ -456,7 +456,11 @@ import java.time.YearMonth
         val tap = share ?: onReplay
         if (tap != null) {
             val label = if (share != null) "分享日子" else "重播封面动效"
-            Box(Modifier.align(Alignment.TopEnd).padding(7.dp).size(48.dp).clip(CircleShape)
+            val below = day.photo == null && day.cover.actionBelowDate
+            val anchor = if (below) Modifier.align(Alignment.BottomStart)
+                .padding(start = (w * COVER_INSET - 7.5f).coerceAtLeast(0f).dp, bottom = 7.dp)
+            else Modifier.align(Alignment.TopEnd).padding(7.dp)
+            Box(anchor.size(48.dp).clip(CircleShape)
                 .semantics { contentDescription = label }.clickable(role = Role.Button, onClick = tap),
                 contentAlignment = Alignment.Center) {
                 val plate = if (ink.luminance() > .5f) Color(0x990B1727) else Color.White.copy(alpha = .78f)

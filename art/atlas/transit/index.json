@@ -110,7 +110,8 @@
       "accent": "EC6817",
       "captionRight": 178,
       "prompt": "An orange rescue helicopter with high skids, dark windows, one long horizontal two-bladed main rotor and a round exposed tail rotor. Side profile facing LEFT against an open pale warm gray mist sky. The entire helicopter, blades and tail are in upper right with adequate margins on all sides. A thin vertical winch cable descends to a small rectangular green supply crate under the helicopter, suspended just above a dark rock ledge of a misty evergreen forest valley in the bottom right. Loose expressive graphite and translucent watercolor, glowing safety orange and desaturated jade, accurate machinery and crisp little glints on glass. Unmarked body, no people or lettering.",
-      "titleRight": 168
+      "titleRight": 168,
+      "actionBelowDate": true
     }
   ]
 }
