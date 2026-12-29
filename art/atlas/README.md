@@ -1,8 +1,8 @@
 # 日屿百景
 
-[打开本地画册](index.html)　·　[细看动画](flight.html#whale)　·　[创作提示词](prompts.md)　·　[动作源码](subjects/)
+[打开本地画册](index.html)　·　[只看新作](index.html#new)　·　[细看动画](flight.html#tinbot)　·　[逐幅索引](volume-two.md)　·　[动作源码](subjects/)
 
-画册收录 15 个主题的 125 幅横版原画。最早的 25 幅来自日屿、光影、东方、手作、画报。下表另列十个主题的百幅新画。
+画册收录 25 个主题的 225 幅横版原画。最早的 25 幅来自日屿、光影、东方、手作、画报。第一辑和第二辑各有 100 幅，每幅画都有自己的动作和停顿。
 
 ## 看画与试播
 
@@ -10,11 +10,13 @@
 
 ### 逐幅看动作
 
-点「细看动作」进入[全幅播放器](flight.html#koi)。用标题两侧的箭头翻页。点画面暂停或继续，左右方向键以 1/60 秒微调，按住 Shift 以 0.25 秒微调。每幅都有三个动作节点。暂停后切换「原画」和「桌面」可比较同一姿态下的纹理和矢量填色。桌面是构图预览，实际效果由手机桌面决定。
+点「细看动作」进入[全幅播放器](flight.html#koi)。用标题两侧的箭头翻页。点画面暂停或继续，左右方向键以 1/60 秒微调，按住 Shift 以 0.25 秒微调。每幅都有三个动作节点。暂停后切换「原画」和「桌面」可比较同一姿态下的纹理和矢量填色。再切换「4×2 风景」与「2×2 方卡」查看带有标题、345 天、示例日期和重播图标的排版。两种尺寸使用同一帧矢量动画，近看细节可切回「桌面」。离线预览按默认尺寸排版，设备上的格子大小、字体和触发时机受启动器与系统设置影响。
 
 [锦鲤绕游](flight.html#koi)　·　[雨巷撑伞](flight.html#street)　·　[小马腾跃](flight.html#puppet)　·　[海獭牵手](flight.html#otters)　·　[纸鲸跃浪](flight.html#whale)　·　[翠鸟点水](flight.html#kingfisher)
 
-[四幅动态局部预览](subject-motion.webp)和下面的仙鹤动图仅供画册使用。
+[醒狮跃桩](flight.html#liondance)　·　[琴箱开合](flight.html#squeezebox)　·　[瓢虫启翅](flight.html#ladybug)　·　[海龟长游](flight.html#turtle)　·　[金梭织星](flight.html#shuttle)　·　[雪橇疾驰](flight.html#dogsled)
+
+[早期作品局部回放](subject-motion.webp)、[第二辑局部回放](volume-two.webp)和下面的仙鹤动图仅供画册展示。
 
 ### [云鹤流金 · 细看展翅](flight.html#crane)
 
@@ -23,6 +25,25 @@
 [查看循环动图](crane-flight.webp)　·　[查看原画](heritage/crane.png)
 
 画册和应用沿用原画的珠母与金线纹理。桌面端用矢量路径勾勒羽片和釉色。[CraneArt](../../motion/src/main/java/dayisle/motion/CraneArt.java) 记录各层轮廓、转轴和底色，[CraneFlight](../../motion/src/main/java/dayisle/motion/CraneFlight.java) 计算身体、颈、足、尾羽和两翼的姿态。调整这两份源码后，在项目根目录运行 `node art/atlas/sync-crane.mjs` 更新画册，追加 `--check` 可检查两端是否同步。循环动图只用于展示，应用和小组件均不加载它。
+
+## 第二辑 · 1.6.0
+
+[逐幅查看第二辑的原图、动作节点与创作指令](volume-two.md)。离线打开 `index.html#new` 后，标题旁的左右箭头仅在这 100 幅之间切换。用 `index.html#new/tinbot` 可以直接打开「发条伙伴」。
+
+| 主题 | 看点 | 适合记录的日子 |
+| --- | --- | --- |
+| [岁时](festival/) | 醒狮跃桩、莲灯渡水、七夕金梭、雪夜小火车 | 节日、团圆、跨年 |
+| [潮汐](lagoon/) | 玻璃镶嵌海龟、八爪画家、寄居蟹与珍珠贝 | 初潜、亲子、海岛之行 |
+| [心愿](keepsake/) | 惊喜礼盒、搬家纸箱、储蓄小猪、音乐盒 | 生日、乔迁、第一次登台 |
+| [造物](studio/) | 报时木鸟、打字机、手风琴、玻璃花与滚珠 | 入职、爱好、创作 |
+| [城记](cityscape/) | 运河开桥、泰晤士眼、提线木偶、长安武士 | 异地相聚、城市旅行 |
+| [森语](forest/) | 雪鸮、树蛙、洗果子的浣熊、采蜜的蜂鸟 | 成长、露营、重逢 |
+| [跃动](arena/) | 灌篮、击剑、体操、竖琴、冰球与魔术 | 比赛、演出、训练 |
+| [灵境](legend/) | 玉麒麟、九尾狐、星灯白鹿和火焰小龙 | 祝寿、许愿、升学 |
+| [物候](seasons/) | 瓢虫展翅、春燕、山茶、蛛网上的露滴 | 节气、返乡、秋游 |
+| [乘风](transit/) | 双翼飞机、滑雪缆车、月球车、雪橇、汽船 | 出发、度假、探索 |
+
+## 第一辑 · 1.5.0
 
 | 主题 | 看点 | 适合记录的日子 |
 | --- | --- | --- |
@@ -37,7 +58,7 @@
 | [趣玩](play/) | 滑轮鞋、抓娃娃机、爵士乐器、攀岩 | 演出、爱好、比赛 |
 | [万象](elements/) | 光谱、紫晶、流动绸带、浪花、折纸山 | 创作、独处、个人目标 |
 
-## 创作参考
+## 第一辑创作参考
 
 以下资料用于研究工艺、色彩与自然现象。画面由内置图像生成工具根据[逐幅指令](prompts.md)创作。画册没有嵌入或转载网站上的藏品图、照片和视频。
 
@@ -52,12 +73,22 @@
 - `cover_*.webp` 在原画分辨率编码，质量 90。`thumb_*.webp` 为 384 × 256，质量 84。两者位于 [drawable-nodpi](../../app/src/main/res/drawable-nodpi/)。原画和这个浏览页留在仓库中，应用只引用 Android 资源。
 - 仙鹤沿用独立的金线羽翼模型。其余作品在 [subjects](subjects/) 逐幅描述动作、关节、遮挡、笔触和桌面填色。用 [sync-subjects.mjs](sync-subjects.mjs) 生成 [动作表](subject-book.js)。[Subject.java](../../motion/src/main/java/dayisle/motion/Subject.java) 解析单幅数据，用保形三次插值算出局部位姿。
 - App 和动态日签用原画作为局部纹理，把被挡的部分画在下面，再依次绘制转动的关节。桌面使用 [SubjectVector.java](../../buildSrc/src/main/java/dayisle/SubjectVector.java) 转出的同一组父子关系和矢量细节，按视觉误差压缩关键帧。两端都在动作结束后隐藏整层，保留原始高清图。
-- 增改时同步维护 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js`，检查两种画法及文字边界。专用 Android 环境构建时从动作表拆出每张独立的原生资源，手机端不执行 JavaScript。
+- 第二辑的每个主题都有一份 `index.json`。调整标签、名称、文字留白或配色后运行 `node art/atlas/sync-collection.mjs`，同步 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js` 和 `player.js` 中的标记区域，并更新逐幅索引。`titleRight` 和 `captionRight` 分别为标题和数字的右边界，单位与风景卡的 350 单位画幅一致。专用 Android 环境构建时，`WidgetVectors` 按资源表逐项核对每幅画的动作，生成原生数据和矢量动画。手机端不执行 JavaScript。
 
-从项目根目录执行下面的轻量源码检查，无需 Android 环境。编辑动作后先运行 `node art/atlas/sync-subjects.mjs`。
+从项目根目录执行下面的轻量源码检查，无需 Android 环境。编辑后先运行 `node art/atlas/sync-collection.mjs` 和 `node art/atlas/sync-subjects.mjs`。
 
 ```sh
+node art/atlas/sync-collection.mjs --check
 node art/atlas/sync-subjects.mjs --check
 node art/atlas/sync-crane.mjs --check
 node art/atlas/check-subjects.mjs
 ```
+
+还可以做两项离线抽检。第一项需要本机已有的 `sharp`，串行检查第二辑全套 PNG、WebP 的尺寸和文字区对比度。第二项用 `@napi-rs/canvas` 按每批六幅的上限绘制 225 幅画，比较原画和桌面矢量模式的动作、回放一致性、留白和首尾复位。需要时可用 `NODE_PATH` 指向已有模块目录。两项均不向项目写入图片。
+
+```sh
+node --expose-gc art/atlas/encode-cover.mjs --check-all
+node art/atlas/check-frames.mjs
+```
+
+只检查一幅时可运行 `node art/atlas/check-frames.mjs tinbot`。这些检查验证的是素材和两种画法。系统桌面的播放、重播和组件拉伸需另用专用 Android 环境的 `WidgetFramesTest` 验证。

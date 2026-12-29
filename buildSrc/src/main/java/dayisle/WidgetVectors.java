@@ -19,22 +19,34 @@ import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Package native Android drawables. Nothing in this module runs on the phone. */
 @CacheableTask
 public abstract class WidgetVectors extends DefaultTask {
     @InputFile @PathSensitive(PathSensitivity.NONE)
     public abstract RegularFileProperty getBook();
+    @InputFile @PathSensitive(PathSensitivity.NONE)
+    public abstract RegularFileProperty getCatalog();
     @OutputDirectory public abstract DirectoryProperty getOutputDirectory();
 
     @TaskAction public void generate() throws IOException {
         Path res = getOutputDirectory().get().getAsFile().toPath();
         Path drawable = Files.createDirectories(res.resolve("drawable"));
         Path raw = Files.createDirectories(res.resolve("raw"));
-        Set<String> expected = new LinkedHashSet<>(Illustrations.COVERS);
-        for (AtlasScene scene : AtlasScene.values()) {
-            if (scene != AtlasScene.CRANE) expected.add(scene.name().toLowerCase(Locale.ROOT));
+        // Use the exact resource IDs referenced by the app. The crane has a
+        // separate renderer and is the only entry without a raw subject.
+        Set<String> expected = new LinkedHashSet<>();
+        Matcher references = Pattern.compile("\\bR\\.raw\\.subject_([a-z0-9_]+)\\b")
+                .matcher(Files.readString(getCatalog().get().getAsFile().toPath()));
+        while (references.find()) {
+            String id = references.group(1);
+            if ("crane".equals(id) || !expected.add(id)) {
+                throw new IllegalArgumentException("Invalid or repeated subject " + id);
+            }
         }
+        if (expected.isEmpty()) throw new IllegalArgumentException("No illustrated covers found");
         // The local gallery wraps each block in a template literal so it can
         // open on file://. Only the plain data inside is packaged for Android.
         StringBuilder script = null;

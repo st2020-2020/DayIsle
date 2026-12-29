@@ -176,7 +176,7 @@ object Postcard {
             amount.length >= 4 -> 182f
             else -> 225f
         }
-        val size = if (photo == null && !count.isToday && d.cover.scene != null) {
+        val size = if (photo == null && !count.isToday && d.cover.hasCaptionBounds) {
             paint.typeface = number
             paint.textSize = preferred
             val available = d.cover.captionRight * w / COVER_WIDTH - 152f

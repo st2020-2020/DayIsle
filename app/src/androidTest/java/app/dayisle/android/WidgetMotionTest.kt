@@ -36,6 +36,8 @@ class WidgetMotionTest {
         for (cover in Cover.entries) onMain {
             val art = cover.widgetDrawing
             val item = day.copy(cover = cover)
+            assertEquals(0, scene.copy(motion = WidgetMotion.OFF).selector(item))
+            assertEquals(0, scene.selector(item.copy(photo = "test-photo")))
             assertTrue(cover.name, ids.add(art.art))
             assertTrue(ctx.getDrawable(art.art) is AnimatedVectorDrawable)
             for (mode in listOf(WidgetMotion.HOME, WidgetMotion.TAP)) {
@@ -107,7 +109,8 @@ class WidgetMotionTest {
     }
 
     @Test fun eachSubjectFitsItsStillAtEveryAspectAndReleasesTheReplayAreaWhenPaused() {
-        for (cover in listOf(Cover.CRANE, Cover.WHALE, Cover.SPRING, Cover.MAGPIES, Cover.CANDLES)) {
+        for (cover in listOf(Cover.CRANE, Cover.WHALE, Cover.SPRING, Cover.MAGPIES, Cover.CANDLES,
+            Cover.TINBOT, Cover.LIONDANCE, Cover.SQUEEZEBOX, Cover.TURTLE)) {
             for (base in listOf(scene, WidgetSpec(WidgetStyle.MINI, scenic = true))) {
                 onMain { checkPlacement(cover, base.copy(motion = WidgetMotion.TAP)) }
             }

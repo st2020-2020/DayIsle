@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>日屿百景 · 125 幅会动的封面</title>
+<title>日屿百景 · 225 幅会动的封面</title>
 <link rel="stylesheet" href="gallery.css">
 <script defer src="motions.js"></script>
 <script defer src="paintings.js"></script>
@@ -25,7 +25,7 @@
         </svg>
         <h1>日屿百景</h1>
     </div>
-    <span class="edition">DayIsle &nbsp; / &nbsp; 125 幅动态封面</span>
+    <span class="edition">DayIsle &nbsp; / &nbsp; 225 幅动态封面</span>
 </header>
 <main>
     <section id="stage" aria-label="选中的画作">
@@ -33,11 +33,11 @@
             <div><p id="position"></p><h2 id="title" aria-live="polite"></h2></div>
             <div class="arrows">
                 <a id="flight" href="flight.html">细看动作</a>
-                <button id="prev" class="round" title="上一幅（←）" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
-                <button id="next" class="round" title="下一幅（→）" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
+                <button id="prev" class="round" disabled title="上一幅（←）" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
+                <button id="next" class="round" disabled title="下一幅（→）" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg></button>
             </div>
         </div>
-        <button type="button" id="cover" aria-label="重播画面动效">
+        <button type="button" id="cover" aria-label="重播画面动效" disabled>
             <img id="picture" alt="">
             <canvas id="layer" aria-hidden="true" width="1050" height="672"></canvas>
             <span id="sample">
@@ -48,7 +48,7 @@
         </button>
         <p id="sceneCaption"></p>
         <div class="tools">
-            <button id="replay" class="primary"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/></svg>重播</button>
+            <button id="replay" class="primary" disabled><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6"/></svg>重播</button>
             <button id="toggle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 19 10 5l6 14M6 15h8M18 8h3M19.5 8v11M18 19h3"/></svg><span>隐藏文字</span></button>
             <a id="source" target="_blank" rel="noopener">查看原画<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         </div>
@@ -65,7 +65,7 @@
         <div class="findrow">
             <div class="search">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-                <input id="search" type="search" aria-label="搜索画作" placeholder="搜名称、主题或场合" autocomplete="off">
+                <input id="search" type="search" aria-label="搜索画作" placeholder="搜名称、场合或画风" autocomplete="off">
             </div>
             <span id="total" aria-live="polite"></span>
         </div>

@@ -256,6 +256,22 @@ fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.to
         dismissButton = { TextButton(onClick = dismiss) { Text("取消", color = colors.onSurfaceVariant) } })
 }
 
+@Composable internal fun ThumbnailArt(
+    cover: Cover,
+    modifier: Modifier,
+    alignment: Alignment = Alignment.Center,
+    contentScale: ContentScale = ContentScale.Crop,
+) {
+    val image = rememberThumbnail(cover)
+    if (image == null) {
+        val paper = if (cover.ink.luminance() < .5f) Color.White else Color(0xFF152237)
+        Box(modifier.background(lerp(paper, cover.reflection, .16f)))
+    } else {
+        Image(remember(image) { image.asImageBitmap() }, null, modifier,
+            alignment = alignment, contentScale = contentScale)
+    }
+}
+
 @Composable fun PhotoOrArt(day: Day, modifier: Modifier, stretch: Boolean = true,
                           tile: Boolean = false, adjust: ((PhotoFrame) -> Unit)? = null) {
     val image = rememberArtwork(day, tile)
@@ -303,7 +319,7 @@ fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.to
             Box(if (tile) modifier.background(paper) else modifier) {
                 if (image != null) Image(remember(image) { image.asImageBitmap() }, null, Modifier.fillMaxSize(),
                     alignment = focus, contentScale = fit)
-                else Image(painterResource(day.cover.thumb), null, Modifier.fillMaxSize(), alignment = focus, contentScale = fit)
+                else ThumbnailArt(day.cover, Modifier.fillMaxSize(), alignment = focus, contentScale = fit)
                 if (tile) {
                     // The focal point stays clear in the upper right. Fade
                     // into the sampled paper only behind the count and date.

@@ -1,0 +1,114 @@
+{
+  "label": "潮汐",
+  "template": "Use case: illustration-story.\n{scene}\nCreate one complete original landscape painting, exactly 1536 × 1024 px (3:2 horizontal), edge to edge. This is an anniversary keepsake illustration with a very asymmetric layout. Compose with the entire creature on the RIGHT, centred near 77% width and 48% height. Fit it in the rightmost 40% and use 52–63% of image height. Show its whole clear silhouette and every fin, feet or feeler in the frame with a little breathing room all around and a simple open background behind. Keep the entire left 56% through the upper 76% of the painting free and calm, a continuous LOW CONTRAST colour wash with only subtle tonal or tactile texture of the environment, no objects. This intentional negative space is critical. Ground or nautical details if any must stay only in the bottom 18% or extreme right. Keep the picture fresh, distinguished, charming, precisely finished even at small scale. Never depict a card, layout, poster edge, panel, lettering, numbers, words, border, badge, signature, logo, UI or watermark.",
+  "items": [
+    {
+      "id": "turtle",
+      "name": "碧海长游",
+      "tags": "海龟海底潜水旅行珊瑚夏天长寿玻璃镶嵌马赛克蓝绿海洋海岛",
+      "example": "潜水考证",
+      "ink": "E8FFF7",
+      "accent": "53D8BB",
+      "captionRight": 158,
+      "prompt": "A single majestic green sea turtle glides diagonally up and left through deep petrol-blue water. A beautiful three-quarter top view: head faces upper left, distinct dark glossy eye, domed shell studded with jewel-like tiles of jade, turquoise, deep teal and warm amber arranged in realistic radiating scutes. One long foreflipper stretches up, the other sweeps down-left, both clearly separated; two much smaller hind flippers. Made by hand in vitreous mosaic with delicate warm brass seams between the tiny irregular tiles. Sharp, luminous, sunlit facets. Surrounding water is a very smooth plain dark petrol blue, almost black teal, with a distant low line of crushed turquoise coral branches on the bottom right only. No other animals.",
+      "titleRight": 170
+    },
+    {
+      "id": "nautilus",
+      "name": "螺旋之梦",
+      "tags": "鹦鹉螺贝壳大海自然历史航海复古博物馆海洋版画雕刻收藏",
+      "example": "海洋馆之约",
+      "ink": "4A2118",
+      "accent": "DA7749",
+      "captionRight": 174,
+      "prompt": "A hand-tinted antique marine naturalist's aquatint on pale warm ivory vellum. WIDE ANGLE, generous margins, the left two thirds are totally blank ivory paper. ONLY on the right third a single SMALL living chambered nautilus swims DOWN, facing toward the bottom right. Seen from the side, its beautiful whole spiralling cream shell is at the TOP of its vertical silhouette, tapering rusty cinnamon bands facing the viewer, delicately hatched curved whorls. Head emerging from the LOWER RIGHT shell opening, one pearl-black eye, several slender curled ivory tentacles draping downwards towards the floor. The whole animal is much taller than it is wide. The animal occupies only 29% of the image width, centred at 78% of the picture. Cultured museum-quality copperplate engraving tinted with soft mineral pigments of burnt sienna and indigo. A hint of finely engraved blue sea fern bordering the very bottom-right corner. No framing conventions, no calligraphy, no annotations.",
+      "titleRight": 188
+    },
+    {
+      "id": "seahorse",
+      "name": "珊瑚骑士",
+      "tags": "海马珊瑚金色守护海底红色浪漫漆器守望相遇七夕海洋",
+      "example": "纪念初遇",
+      "ink": "FFF2D8",
+      "accent": "FD8864",
+      "captionRight": 184,
+      "prompt": "One ornate ruby-red seahorse in a graceful upright S curve facing left, horse-like head with long slender snout, one round obsidian eye, ridged belly, small fan-shaped translucent fin on its back, long delicate coiled tail curling forwards. Inspired by the art of Japanese fine carved coral and gold inlay jewellery. Its body has carved coral striations, tiny warm gilt edges and round cabochons. A sprig of pale blush branch coral rises only in the extreme lower right, well clear of the tail. Studio lighting against an infinite dark aubergine lacquer background with exquisite depth and extremely subtle wine colour variations. No other creatures, no chain or clasp.",
+      "titleRight": 196
+    },
+    {
+      "id": "octopus",
+      "name": "八爪画家",
+      "tags": "章鱼黏土绘画海洋可爱亲子儿童节橙色孩子美术开学手工粘土",
+      "example": "第一堂美术课",
+      "ink": "573036",
+      "accent": "F86453",
+      "captionRight": 170,
+      "prompt": "A tiny happy octopus artist made of soft apricot-orange sculpted modelling clay, a bulbous head with two glossy dark eyes and a tiny smile, eight distinct curled tentacles and a miniature periwinkle blue beret. In the tentacle at its left it holds one slender wooden paintbrush pointing up-left, with a small drop of ultramarine paint at the tip. Playful tactile stop-motion animation figurine on a seamless very pale buttery yellow clay backdrop. A soft oval shadow under the character, three tiny scattered cobalt clay paint blobs on the floor. Close macro studio lighting, visible little handmade fingerprints. Maintain clean separations between the tool, head, arms. No painting, no easel."
+    },
+    {
+      "id": "dolphin",
+      "name": "跃上海风",
+      "tags": "海豚浪花夕阳海岛冲浪旅行日落版画海洋假期",
+      "example": "我们的旅行",
+      "ink": "101A2A",
+      "accent": "F75B47",
+      "captionRight": 162,
+      "prompt": "A radiant mid-century Japanese travel screenprint of a single bottle-nosed dolphin breaching above a scalloped ocean swell. Elegant leaping arc, nose and friendly dark eye point left, indigo back, white underside, streamlined curved dorsal fin, defined side flipper and graceful forked tail trailing down-right. Whole animal clear against a bright pastel apricot-peach sky, no clouds behind it. Stylized arcs of turquoise and navy breakers with ivory foam fill the very bottom, break into a few droplets beneath its tail. Graphic two-tone planes and fine hand-printed paper grain, bold angular rhythm, exceptional vintage printmaking craftsmanship. No sun disc, no boats, no other animals."
+    },
+    {
+      "id": "hermit",
+      "name": "背家赶海",
+      "tags": "寄居蟹贝壳沙滩赶海旅行搬家乔迁油画海滨假期新家",
+      "example": "搬家第一天",
+      "ink": "172F49",
+      "accent": "EB563E",
+      "captionRight": 163,
+      "prompt": "A sunlit beach vignette in thick, buttery plein-air oil paint. WIDE ANGLE VIEW, on the RIGHT THIRD of the frame a small charming realistic scarlet hermit crab walking towards the viewer across pale champagne sand, carrying a big spiralled shell of luminous cornflower blue and creamy white. Its whole body, large and smaller claws, delicate feelers and expressive black stalk eyes face us in frontal pose, the shell sits high on top of the creature, centered behind its two eyes. A tall composition for the creature. The crab is completely visible, centered at 78% width and occupies only 27% of canvas width. Chunky impasto brushstrokes, cobalt-violet shadow touching the ground, warm midday golden light. Smooth almost blank warm pale sand fills the left two thirds, no horizon, the thinnest lick of light turquoise sea foam and a few salt crystals along the bottom edge. No other objects.",
+      "titleRight": 196
+    },
+    {
+      "id": "sealpup",
+      "name": "雪团招手",
+      "tags": "竖琴海豹幼崽雪地北极冬天治愈可爱粉彩彩铅雪团宝宝满月冬季",
+      "example": "宝宝满月",
+      "ink": "173051",
+      "accent": "549ACC",
+      "captionRight": 155,
+      "prompt": "One very fluffy baby harp seal lounging belly-down on an icy shelf, turning its adorable round face up toward the left. Two large glossy black eyes with natural reflections, tiny black nose, soft white whiskers. One foreflipper raised slightly to greet the viewer, two short rear flippers tucked to the right. A studio-portrait approach to pastel pencils and delicate chalk on pale powder-blue cotton paper; individually drawn fur glows in northern daylight. A cool diffuse blue-violet contact shadow on snow, tiny faceted ice crystal at the lower right. Behind it only luminous, pale, misty blue air without horizon. No scarves, no clothing or additional animals.",
+      "titleRight": 196
+    },
+    {
+      "id": "squid",
+      "name": "深蓝霓虹",
+      "tags": "鱿鱼荧光深海霓虹海洋夜色科幻发光蓝色科技音乐节",
+      "example": "生日音乐节",
+      "ink": "ECF6FF",
+      "accent": "4DF3FD",
+      "captionRight": 155,
+      "prompt": "A single dazzling bioluminescent squid, angled like a comet, glides diagonally in black ocean water. Its pointed mantle leads up and right with two triangular side fins. Round luminous aqua eye below the mantle, a cluster of sinuous tapering arms and two long, separate, waving tentacles with club ends trailing down and left. Photographic marine macro realism with living translucent opal tissue, sparkling lines of turquoise photophores and electric violet stripes, tiny pink and cyan points along the tentacles. High contrast, wonderfully sharp rim light. Deep midnight indigo smoothly fading to near black everywhere else, clean and noiseless. No jellyfish, no other scenery, no surface or stars.",
+      "titleRight": 196
+    },
+    {
+      "id": "pearlclam",
+      "name": "海藏明珠",
+      "tags": "珍珠贝壳婚礼纪念日礼物粉色浪漫珠宝海洋求婚表白相爱纪念",
+      "example": "纪念日快乐",
+      "ink": "5A2843",
+      "accent": "D26086",
+      "captionRight": 165,
+      "prompt": "Exquisite French Art Deco illustration of an open fan-ribbed scallop shell, oblique frontal view. One perfect lustrous white pearl in its lower bowl at the hinge, between the two clearly defined valves; top valve stands upright like a fan, rosy mother-of-pearl fluting edged in the finest real gold foil. Silky bands of luminous blush, champagne, raspberry and pale lilac. A low narrow row of stylized gold and pink seaweed wave motifs along the very bottom right. Sparse tasteful details. No other objects interrupt the very pale blush-pink opaline background, soft reflected shadow beneath the shell. Elegant geometry of a hand-coloured 1920s pochoir luxury print.",
+      "titleRight": 196
+    },
+    {
+      "id": "lionfish",
+      "name": "锦扇入海",
+      "tags": "狮子鱼热带观赏鱼海底水彩游泳国风水墨海洋中国画潜水",
+      "example": "海岛初潜",
+      "ink": "0A3733",
+      "accent": "DF574B",
+      "captionRight": 155,
+      "prompt": "An extraordinarily graceful red lionfish, seen in profile facing the left, floating in a very pale luminous celadon green wash. An ornate natural fan of red-and-cream striped spines on its back, large filmy spotted pectoral fins fanned out below, cinnamon and garnet bands, bright amber iris, a delicately scalloped upright spotted tail. Painted in fine expressive Chinese mineral-pigment watercolour on silk, precise vermilion lines and touches of dissolved ink at the fin tips, elegant flowing shape, richly detailed but readable. Empty pale green water around it, faint out-of-focus deeper green striations only at the extreme lower edge. No plants, no text or red artist seal.",
+      "titleRight": 190
+    }
+  ]
+}

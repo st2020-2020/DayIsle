@@ -1,0 +1,115 @@
+{
+  "label": "城记",
+  "template": "Use case: illustration-story.\n{scene}\nCreate one original, polished collectible city illustration, 1536×1024 landscape aspect ratio 3:2. Paint edge to edge. Strong asymmetric editorial composition. The complete main subject belongs in the right 40 percent with breathing room around every moving part, portrait-like and clearly legible at small scale. Leave the upper 76 percent of the left 56 percent of the canvas completely clear, uninterrupted quiet low-contrast color for future captions. The negative space is part of the scenery. Keep landmarks low and on the right. Avoid centered composition, split layouts, border, typography, lettering, signatures, symbols resembling text, brand logos and watermark.",
+  "items": [
+    {
+      "id": "istanbul",
+      "name": "海峡蓝眸",
+      "tags": "伊斯坦布尔蓝眼猫土耳其海峡旅行守护橘猫猫咪水粉出境游小猫宠物",
+      "example": "第一次去土耳其",
+      "ink": "213B5F",
+      "accent": "2ABAB8",
+      "captionRight": 157,
+      "prompt": "A curious orange tabby street cat sitting on a weathered blue wooden pier in Istanbul, right profile facing left, one front paw raised to tap a suspended cobalt-blue round glass Nazar amulet on a thin red string. Make the raised paw, medallion, ears, and curling tail cleanly separated against light sky. The amulet dangles freely from the top edge to just in front of the cat's face. Across the Bosphorus, a few very small distant blue domes and minarets sit just above the bottom edge. Saffron fur with burnt sienna stripes, jade eye, turquoise water. Silky eggshell ivory sky. Hand-painted gouache on warm cotton paper with dry brush pigment, delightful graphic shapes. No buildings behind the cat's head.",
+      "titleRight": 180
+    },
+    {
+      "id": "montmartre",
+      "name": "蒙马琴声",
+      "tags": "巴黎蒙马特手风琴艺人埃菲尔铁塔旅行法国水彩音乐街头约会",
+      "example": "去巴黎听一场音乐会",
+      "ink": "552234",
+      "accent": "DC6B51",
+      "captionRight": 178,
+      "prompt": "Sunset in Montmartre. One adult Parisian street musician wearing a soft charcoal beret, cream shirt, black trousers and loafers, seated on a simple stool playing a cherry-red accordion, seen in near-frontal three-quarter view. Show the whole musician from cap to feet. The two box ends of the accordion and clearly pleated golden bellows sit broad and horizontal, both hands visible in playing position. Ink drawing with razor-sharp linework and translucent peach, claret and indigo watercolor washes, poetic mid-century French fashion illustration. Quiet pale apricot sky; a tiny distant Eiffel Tower and zinc rooftops skim the low horizon, lower right only.",
+      "titleRight": 196
+    },
+    {
+      "id": "osaka",
+      "name": "浪花蟹灯",
+      "tags": "大阪日本道顿堀螃蟹美食霓虹夜市夜景旅行夜游朋友",
+      "example": "关西游记",
+      "ink": "FFECD4",
+      "accent": "FF765B",
+      "captionRight": 155,
+      "prompt": "An enormous articulated vermilion toy crab mounted above a small charming Osaka street-food shop rooftop in Dotonbori at night. The crab is seen straight from the front, two open pincers raised into clear dark night, three splayed jointed side legs to each side, two black stalk eyes and a polished orange shell. Make each limb separately silhouetted for a puppet performance. Large glowing mechanical model, hinges visible. A low row of tiny amber paper lanterns and turquoise eaves along the bottom. Dramatic cobalt navy, almost black, empty sky. Electrifying premium miniature diorama, sculpted lacquer, realistic warm cinematic bounce lighting; no signs or neon words anywhere.",
+      "titleRight": 196
+    },
+    {
+      "id": "marrakech",
+      "name": "薄荷茶瀑",
+      "tags": "摩洛哥马拉喀什薄荷茶集市银壶异域茶壶油画旅行饮茶相遇",
+      "example": "相约喝茶",
+      "ink": "F3E3AA",
+      "accent": "42C8AC",
+      "captionRight": 181,
+      "prompt": "Close-up of a reflective, ornate Moroccan silver teapot held high by one elegant hand in a patterned saffron sleeve entering from the right. The curved spout, pointing left, pours a very thin stream of amber mint tea into a small gold-etched glass with fresh vivid green mint at bottom right. Keep the pot and its spout entirely inside the frame; profile view with handle clearly visible in the hand. Deep uniform petrol green background, a narrow ledge of geometric zellige tiles along the bottom edge. Oil painting, old-master chiaroscuro, fine impasto sparks on chased silver, lush reflective color. No other objects, face or text.",
+      "titleRight": 196
+    },
+    {
+      "id": "amsterdam",
+      "name": "运河开桥",
+      "tags": "荷兰阿姆斯特丹运河桥船旅行纸雕剪纸出游欧洲桥梁约会",
+      "example": "一起逛运河",
+      "ink": "263345",
+      "accent": "D5663B",
+      "captionRight": 155,
+      "prompt": "A precise, charming cut-paper model of a traditional white Dutch wooden lifting bridge over a turquoise canal. Strict flat SIDE ELEVATION. One single rectangular bridge deck extends horizontally to the left from its fixed hinge and white twin post at the far right bank. Show the long white overhead pivoted beam parallel to the deck, with a dark chain hanging straight down from its left tip to the deck tip, and a short weighted counterarm at right. Small red launch boat on the left of the bridge near the bottom. White bridge machinery clearly outlined against empty pale powder blue sky. Tiny brick canal houses only at lower far right. Colorful stacked hand-cut card, crisp cast shadows, folded paper water, papercraft. No perspective, steel trusses, arch spans, or suspension towers.",
+      "titleRight": 166
+    },
+    {
+      "id": "london",
+      "name": "泰晤士眼",
+      "tags": "英国伦敦眼摩天轮泰晤士河夜景跨年版画旅行欧洲情人节约会夜色",
+      "example": "伦敦之旅",
+      "ink": "F4E6FB",
+      "accent": "FFA3A2",
+      "captionRight": 176,
+      "prompt": "Twilight on the Thames. A single luminous observation wheel dominates the right side, its entire perfectly circular rim visible, viewed square-on, with slender radiating spokes and exactly twelve small, equally spaced pale gold oval passenger capsules like hour marks. Structural A-frame support reaches the central hub. The wheel shines rose, copper and luminous coral on a very dark plum-to-midnight-purple sky. The far-right distance holds tiny silhouettes of Gothic riverside architecture. A thin sliver of water under the wheel reflects fractured magenta light. Refined Art Deco screenprint with very fine gilded foil engraving, rich dark negative space. No markings or numbers.",
+      "titleRight": 196
+    },
+    {
+      "id": "himeji",
+      "name": "白鹭鲤风",
+      "tags": "日本姬路城鲤鱼旗儿童节春游旅行版画木刻亚洲亲子孩子",
+      "example": "孩子的节日",
+      "ink": "132646",
+      "accent": "E55730",
+      "captionRight": 155,
+      "prompt": "Spring over Himeji. A large scarlet Japanese koinobori windsock in the upper right and a smaller dark indigo one directly below, their round open mouths facing a slender bamboo mast at the far right edge and their flowing pointed tails extending LEFT into clear sky. Each is a distinct carp-shaped fabric kite with one graphic round eye, creamy scalloped scale pattern and silky forked tail. No poles between them. Small snow-white Japanese castle peeking up through pale cherry blossom at bottom right. Traditional Japanese woodblock printing with delicate line, gradated pale blue bokashi sky and mulberry paper fibers. No clouds obscuring the silhouettes. No calligraphy."
+    },
+    {
+      "id": "jaipur",
+      "name": "粉城舞偶",
+      "tags": "印度斋浦尔木偶舞蹈粉城手艺刺绣木雕提线手作旅行剧场",
+      "example": "遇见粉红城",
+      "ink": "5C203D",
+      "accent": "DD3B57",
+      "captionRight": 178,
+      "prompt": "A traditional Rajasthani kathputli hanging string puppet, richly colored carved wooden female dancer in a flared tiered vermilion skirt with tiny mirror sequins, jade blouse, ornate golden tiara and veiled head. Full puppet suspended in mid-air by a few very thin strings ascending out of frame. Elbows slightly bent, separate wooden forearms and hands held out in open space on both sides of the body. Its skirt is an elegant embossed bell shape with an embroidered scalloped hem. Quiet pale blush-peach background. Jaipur's honeycomb pink sandstone palace only in a very narrow ornamental line along the bottom. Handmade painted cloth and burnished wood, fine raised gold miniature painting, warm side light and exuberant Indian ornament, concentrated on the puppet.",
+      "titleRight": 188
+    },
+    {
+      "id": "dubai",
+      "name": "金沙猎隼",
+      "tags": "迪拜猎鹰沙漠猎隼中东探索铅笔彩铅猛禽旅行沙丘飞行",
+      "example": "出发去沙漠",
+      "ink": "453125",
+      "accent": "BA632B",
+      "captionRight": 182,
+      "prompt": "A proud peregrine falcon perched near the right edge on a leather falconer's glove that enters from the lower-right, its head in left-facing profile, wings folded along its body, no hood. The hooked golden beak and dark alert eye are crisp against bright sky. Upper body and wing tips fully visible. In distant golden desert haze a tiny slender stepped needle-shaped skyscraper rises only from the far lower right above dune ridges. Negative space of warm light sand-colored sky. A naturalist's elegant graphite and colored-pencil illustration, precise luminous feather tips, sepia, charcoal gray and ochre on fine vellum. No lettering, no decorative frame.",
+      "titleRight": 196
+    },
+    {
+      "id": "xian",
+      "name": "长安执戟",
+      "tags": "西安唐代大唐长安城武士城门古都唐朝国风国潮中国画水墨旅行",
+      "example": "再回长安",
+      "ink": "F9E2BD",
+      "accent": "F95731",
+      "captionRight": 175,
+      "prompt": "A lone dignified adult Tang dynasty palace guard standing tall at night on the right, full body, helmet with a long scarlet horsehair plume, restrained dark lamellar armor with gold edging and a deep red cape. Three-quarter view facing left. He holds one long straight polearm with a short red tassel in one hand, vertical to the left of the body, the spear point inside the picture. Other hand at waist. Silhouette isolated in quiet very deep ink-blue sky. A low vermilion Tang palace gate with lit golden eaves peeks above the bottom edge at right only. Rich Chinese gongbi painting with mineral pigments on dark silk, fine glistening gold line and restrained blue shadows, cinematic moonlight. No seals or handwriting.",
+      "titleRight": 196
+    }
+  ]
+}

@@ -18,8 +18,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -156,7 +154,7 @@ import kotlin.math.abs
                     .heightIn(min = 84.dp).padding(start = 12.dp, end = 2.dp, top = 9.dp, bottom = 9.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     val image = Modifier.size(67.dp, 48.dp).clip(RoundedCornerShape(11.dp))
-                    if (day.photo == null) Image(painterResource(day.cover.thumb), null, image, contentScale = ContentScale.Crop)
+                    if (day.photo == null) ThumbnailArt(day.cover, image)
                     else Box(image) { PhotoOrArt(day, Modifier.fillMaxSize()) }
                     Spacer(Modifier.width(11.dp))
                     Column(Modifier.weight(1f)) {

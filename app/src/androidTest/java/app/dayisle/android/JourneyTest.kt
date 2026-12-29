@@ -336,11 +336,29 @@ class JourneyTest {
         desc("搜索封面").performClick()
         awaitDesc("搜索封面名称或主题")
         desc("搜索封面名称或主题").performTextInput("生日 蜡烛")
-        awaitText("共 1 张")
+        awaitText("共 2 张")
         text("许下新愿").performScrollTo().performClick().assertIsSelected()
         text("使用这张封面").performClick()
         awaitDesc("许下新愿")
         desc("许下新愿").assertIsSelected()
+        assertEquals(original, repo.load().days)
+    }
+
+    @Test fun theVisualIndexJumpsToAThemeAndKeepsTheDraftPrivate() {
+        awaitDesc("添加日子")
+        val original = repo.load().days
+        desc("添加日子").performClick()
+        awaitText("新建日子")
+        text("全部 ${Cover.entries.size} 张").performScrollTo().performClick()
+        awaitDesc("查看所有封面主题")
+        desc("查看所有封面主题").performClick()
+        awaitText("按主题挑选")
+        text("造物").performScrollTo().performClick()
+        awaitText("森林报时")
+        text("森林报时").performClick()
+        text("使用这张封面").performClick()
+        awaitDesc("森林报时")
+        desc("森林报时").assertIsSelected()
         assertEquals(original, repo.load().days)
     }
 

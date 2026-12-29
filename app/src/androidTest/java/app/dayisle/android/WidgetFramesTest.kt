@@ -45,11 +45,12 @@ class WidgetFramesTest {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
         assumeTrue(ctx.allowWidgetMotion())
         assumeTrue(Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 1f)
-        val gallery = InstrumentationRegistry.getArguments().getString("widgetGallery") == "true"
-        val covers = when {
-            gallery -> Cover.entries
-            square -> listOf(Cover.CANDLES, Cover.KOI)
-            else -> listOf(Cover.SPRING, Cover.CRANE, Cover.KOI)
+        val gallery = InstrumentationRegistry.getArguments().getString("widgetGallery")
+        val covers = when (gallery) {
+            "true" -> Cover.entries
+            "new" -> recentPaintings
+            else -> if (square) listOf(Cover.CANDLES, Cover.KOI, Cover.TINBOT, Cover.TURTLE)
+                else listOf(Cover.SPRING, Cover.CRANE, Cover.KOI, Cover.LIONDANCE, Cover.LADYBUG)
         }
         val today = LocalDate.of(2027, 3, 1)
         val style = if (square) WidgetStyle.MINI else WidgetStyle.SCENE
@@ -91,7 +92,7 @@ class WidgetFramesTest {
             replay()
             SystemClock.sleep(Track.SCENE_MS * 38L / 100)
             val live = snapshot()
-            if (gallery) {
+            if (gallery == "true") {
                 folder.mkdirs()
                 for ((state, image) in listOf("still" to still, "live" to live)) {
                     File(folder, "${cover.name}-$state.png").outputStream().use {

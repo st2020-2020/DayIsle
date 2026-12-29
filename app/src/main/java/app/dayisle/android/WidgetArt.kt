@@ -119,6 +119,14 @@ object WidgetArt {
         return RectF(w - width, top, w, h - top)
     }
 
+    // Map the same motion-safe edge as the wide card into the inset painting.
+    // The caption and the unit share this limit in the preview and on the launcher.
+    internal fun miniNumberRight(cover: Cover, width: Float, art: RectF): Float {
+        val limit = width * .61f
+        if (!cover.hasCaptionBounds) return limit
+        return min(limit, art.left + art.width() * cover.captionRight / COVER_WIDTH)
+    }
+
     internal fun miniPaper(ctx: Context, cover: Cover): Int {
         val tile = BitmapFactory.decodeResource(ctx.resources, cover.thumb,
             BitmapFactory.Options().apply { inSampleSize = 4 })
@@ -173,21 +181,29 @@ object WidgetArt {
         val h = canvas.height.toFloat()
         val k = min(w / 160f, h / 148f)
         val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        val day = c.day
+        val pad = 14f * k
         val atlas = paper != null
+        val bounded = atlas && day.cover.hasCaptionBounds
+        var right = w - pad
         if (paper != null) {
             val clear = paper and 0x00FFFFFF
             val art = miniBounds(w, h)
+            right = miniNumberRight(day.cover, w, art)
             paint.shader = LinearGradient(0f, art.top, 0f, art.bottom,
                 intArrayOf(paper, clear, clear, paper), floatArrayOf(0f, .14f, .86f, 1f), Shader.TileMode.CLAMP)
             canvas.drawRect(0f, art.top - 1f, w, art.bottom + 1f, paint)
+            // Finish the paper wash earlier on a tight composition so that
+            // a hand, a fin or an instrument does not disappear beneath it.
+            val edge = day.cover.captionRight / COVER_WIDTH
+            val start = if (bounded) min(.43f, edge - .105f) else .43f
+            val stop = if (bounded) min(.74f, edge + .14f) else .74f
             paint.shader = LinearGradient(art.left, 0f, w, 0f,
-                intArrayOf(paper, paper, clear), floatArrayOf(0f, .43f, .74f), Shader.TileMode.CLAMP)
+                intArrayOf(paper, paper, clear), floatArrayOf(0f, start, stop), Shader.TileMode.CLAMP)
             canvas.drawRect(0f, 0f, w, h, paint)
             paint.shader = null
         }
-        val day = c.day
         val ink = day.coverInkArgb()
-        val pad = 14f * k
         if (badge) {
             val icon = BitmapFactory.decodeResource(ctx.resources, day.sticker.art)
             val bx = w - pad - 14f * k
@@ -217,7 +233,7 @@ object WidgetArt {
         }
         drawText(day.title, pad, pad + 14f * k, 14f * k, bold, ink, w - pad - maxOf(46f * k, corner))
         val middle = h * .55f
-        val room = if (atlas) w * .61f - pad else w - pad * 2
+        val room = right - pad
         if (c.isToday) {
             drawText("就是今天", pad, middle, min(26f * k, room / 4.1f), bold, ink, room)
         } else {
@@ -225,9 +241,11 @@ object WidgetArt {
             val preferred = (when (num.length) { 5 -> 28; 4 -> 34; 3 -> 41; else -> 49 }) * k
             paint.typeface = numbers
             paint.textSize = preferred
-            val sz = min(preferred, preferred * (room - 18f * k) / paint.measureText(num))
+            val gap = (if (bounded) 2f else 4f) * k
+            val unit = (if (bounded) 12f else 13f) * k
+            val sz = min(preferred, preferred * (room - unit - gap - k) / paint.measureText(num))
             val adv = drawText(num, pad, middle, sz, numbers, ink, w - pad * 2 - 22f * k)
-            drawText("天", pad + adv + 4f * k, middle + sz * .20f, 13f * k, bold, ink, 22f * k)
+            drawText("天", pad + adv + gap, middle + sz * .20f, unit, bold, ink, 22f * k)
             drawText(c.prefix, pad, middle - sz * .46f - 6f * k, 11f * k, face, ink, w - pad * 2)
         }
         paint.alpha = 224

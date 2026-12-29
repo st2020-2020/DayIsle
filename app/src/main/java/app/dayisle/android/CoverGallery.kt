@@ -1,5 +1,6 @@
 package app.dayisle.android
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -25,11 +26,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -51,9 +50,17 @@ import androidx.compose.ui.unit.sp
 ) {
     var chosen by rememberSaveable { mutableStateOf(initial) }
     var tab by rememberSaveable { mutableStateOf(ALL_COVERS) }
+    var topics by rememberSaveable { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var replay by remember { mutableIntStateOf(0) }
+    // Returning from the theme index keeps the current artwork at rest.
+    // Selecting a new picture or tapping replay starts a fresh scene.
+    var playSelection by remember(chosen, replay) { mutableStateOf(true) }
+    val closeTopics = {
+        playSelection = false
+        topics = false
+    }
     // Search the entire library even when opened from one collection.
     val options = remember(tab, searching, query) {
         if (searching) galleryMatches(ALL_COVERS, query) else galleryMatches(tab, "")
@@ -75,74 +82,97 @@ import androidx.compose.ui.unit.sp
             val columns = if (wide || maxWidth < 302.dp) 2 else 3
             val previewWidth = minOf(maxWidth, maxHeight * .34f * COVER_ASPECT)
             val showPreview = wide || maxHeight >= 410.dp
-            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Spacer(Modifier.height(10.dp))
-                Box(Modifier.size(34.dp, 4.dp).background(colors.outlineVariant, CircleShape))
-                Row(Modifier.fillMaxWidth().heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (searching) {
-                        GallerySearch(query, Modifier.weight(1f)) { query = it }
-                        TextButton(onClick = { query = ""; searching = false }) { Text("取消") }
+            BackHandler(enabled = topics, onBack = closeTopics)
+            Crossfade(topics, Modifier.fillMaxSize(), animationSpec = tween(LocalMotion.current.duration(178)),
+                label = "浏览封面主题") { showTopics ->
+                if (showTopics) {
+                    TopicIndex(tab, done = closeTopics) {
+                        tab = it
+                        closeTopics()
+                    }
+                    return@Crossfade
+                }
+                Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Spacer(Modifier.height(10.dp))
+                    Box(Modifier.size(34.dp, 4.dp).background(colors.outlineVariant, CircleShape))
+                    Row(Modifier.fillMaxWidth().heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (searching) {
+                            GallerySearch(query, Modifier.weight(1f)) { query = it }
+                            TextButton(onClick = { query = ""; searching = false }) { Text("取消") }
+                        } else {
+                            Text("封面图库", fontWeight = FontWeight.Bold, fontSize = 19.sp, maxLines = 1)
+                            Spacer(Modifier.width(9.dp))
+                            Text(theme?.label ?: "跟随日子", Modifier.weight(1f), fontSize = 13.sp,
+                                color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (allowFollow && theme != null) {
+                                TextButton(onClick = { chosen = null }) { Text("跟随日子", maxLines = 1) }
+                            }
+                            GlyphButton(R.drawable.ic_search, "搜索封面", action = { searching = true })
+                            GlyphButton(R.drawable.ic_x, "关闭图库", action = close)
+                        }
+                    }
+                    if (!wide && showPreview) {
+                        GalleryPreview(selection, Modifier.width(previewWidth), replay, playSelection) { replay++ }
+                        Spacer(Modifier.height(6.dp))
+                    }
+                    if (searching && query.isBlank()) {
+                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min = 48.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            for (term in gallerySuggestions) {
+                                SuggestionChip(
+                                    onClick = { query = term; focus.clearFocus() },
+                                    label = { Text(term, maxLines = 1) },
+                                    shape = CircleShape,
+                                )
+                            }
+                        }
+                    } else if (searching) {
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Caption("共 ${options.size} 张", Modifier.weight(1f))
+                            Caption("已选  ${theme?.label ?: "跟随日子"}")
+                        }
                     } else {
-                        Text("封面图库", fontWeight = FontWeight.Bold, fontSize = 19.sp, maxLines = 1)
-                        Spacer(Modifier.width(9.dp))
-                        Text(theme?.label ?: "跟随日子", Modifier.weight(1f), fontSize = 13.sp,
-                            color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (allowFollow && theme != null) {
-                            TextButton(onClick = { chosen = null }) { Text("跟随日子", maxLines = 1) }
-                        }
-                        GlyphButton(R.drawable.ic_search, "搜索封面", action = { searching = true })
-                        GlyphButton(R.drawable.ic_x, "关闭图库", action = close)
+                        GalleryTabs(tab, openTopics = { topics = true }) { tab = it }
                     }
-                }
-                if (!wide && showPreview) {
-                    GalleryPreview(selection, Modifier.width(previewWidth), replay) { replay++ }
-                    Spacer(Modifier.height(6.dp))
-                }
-                if (searching) {
-                    Row(Modifier.fillMaxWidth().heightIn(min = 36.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Caption("共 ${options.size} 张", Modifier.weight(1f))
-                        Caption("已选  ${theme?.label ?: "跟随日子"}")
-                    }
-                } else {
-                    GalleryTabs(tab) { tab = it }
-                }
-                Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    if (wide) {
-                        Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-                            GalleryPreview(selection, Modifier.fillMaxWidth(), replay) { replay++ }
+                    Row(Modifier.fillMaxWidth().weight(1f), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        if (wide) {
+                            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                                GalleryPreview(selection, Modifier.fillMaxWidth(), replay, playSelection) { replay++ }
+                            }
                         }
-                    }
-                    if (options.isEmpty()) {
-                        Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                            Caption("没有找到，试试「星空」「生日」或「海」")
-                            TextButton(onClick = { query = "" }) { Text("查看全部封面") }
-                        }
-                    } else LazyVerticalGrid(
-                        columns = GridCells.Fixed(columns),
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        state = state,
-                        contentPadding = PaddingValues(top = 8.dp, bottom = 12.dp),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        items(options, key = { it.name }) { option ->
-                            val active = option == theme
-                            Column(Modifier.clip(RoundedCornerShape(14.dp)).selectable(active) {
-                                focus.clearFocus()
-                                if (active) replay++ else chosen = option
-                            }, horizontalAlignment = Alignment.CenterHorizontally) {
-                                CoverThumbnail(option, active, Modifier.fillMaxWidth().aspectRatio(1.5f))
-                                Text(option.label, Modifier.padding(top = 5.dp), fontSize = 13.sp,
-                                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                                    color = if (active) colors.primary else colors.onSurfaceVariant,
-                                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (options.isEmpty()) {
+                            Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                Caption("没有找到，试试「星空」「生日」或「海」")
+                                TextButton(onClick = { query = "" }) { Text("查看全部封面") }
+                            }
+                        } else LazyVerticalGrid(
+                            columns = GridCells.Fixed(columns),
+                            modifier = Modifier.weight(1f).fillMaxHeight(),
+                            state = state,
+                            contentPadding = PaddingValues(top = 8.dp, bottom = 12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            items(options, key = { it.name }) { option ->
+                                val active = option == theme
+                                Column(Modifier.clip(RoundedCornerShape(14.dp)).selectable(active) {
+                                    focus.clearFocus()
+                                    if (active) replay++ else chosen = option
+                                }, horizontalAlignment = Alignment.CenterHorizontally) {
+                                    CoverThumbnail(option, active, Modifier.fillMaxWidth().aspectRatio(1.5f))
+                                    Text(option.label, Modifier.padding(top = 5.dp), fontSize = 13.sp,
+                                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                        color = if (active) colors.primary else colors.onSurfaceVariant,
+                                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
                             }
                         }
                     }
+                    Spacer(Modifier.height(8.dp))
+                    Primary(if (theme == null) "跟随日子封面" else "使用这张封面", Modifier.fillMaxWidth()) { accept(theme) }
                 }
-                Spacer(Modifier.height(8.dp))
-                Primary(if (theme == null) "跟随日子封面" else "使用这张封面", Modifier.fillMaxWidth()) { accept(theme) }
             }
         }
     }
@@ -164,7 +194,7 @@ import androidx.compose.ui.unit.sp
             cursorBrush = SolidColor(colors.primary),
             decorationBox = { input ->
                 Box(Modifier.fillMaxWidth().heightIn(min = 44.dp), contentAlignment = Alignment.CenterStart) {
-                    if (query.isEmpty()) Text("搜名称、主题或场合", color = colors.outline, fontSize = 15.sp, maxLines = 1)
+                    if (query.isEmpty()) Text("搜名称、场合或画风", color = colors.outline, fontSize = 15.sp, maxLines = 1)
                     input()
                 }
             })
@@ -172,14 +202,72 @@ import androidx.compose.ui.unit.sp
     }
 }
 
-@Composable private fun GalleryPreview(count: Count, modifier: Modifier, replay: Int, again: () -> Unit) {
+@Composable private fun GalleryPreview(
+    count: Count, modifier: Modifier, replay: Int, play: Boolean, again: () -> Unit,
+) {
     Crossfade(count, modifier.aspectRatio(COVER_ASPECT), animationSpec = tween(LocalMotion.current.duration(208)), label = "切换图片") { current ->
         val canReplay = LocalMotion.current.scenes && current.day.photo == null
-        CoverCard(current, Modifier.fillMaxWidth(), scene = true, replay = replay, onReplay = if (canReplay) again else null)
+        CoverCard(current, Modifier.fillMaxWidth(), scene = play && current == count, replay = replay,
+            onReplay = if (canReplay) again else null)
     }
 }
 
-@Composable private fun GalleryTabs(selected: String, choose: (String) -> Unit) {
+/** A visual shortcut for the 25 themes, sharing thumbnails with the picker. */
+@Composable private fun TopicIndex(
+    active: String,
+    done: () -> Unit,
+    choose: (String) -> Unit,
+) {
+    val density = LocalDensity.current
+    val cellWidth = maxOf(76.dp, with(density) { 14.sp.toDp() * 4 + 12.dp })
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
+            GlyphButton(R.drawable.ic_chevron_left, "返回封面图库", action = done)
+            Text("按主题挑选", fontWeight = FontWeight.Bold, fontSize = 19.sp)
+            Spacer(Modifier.weight(1f))
+            Caption("${galleryTopics.size} 组")
+        }
+        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            for ((name, total) in listOf(ALL_COVERS to gallery.size, NEW_COVERS to recentPaintings.size)) {
+                val selected = name == active
+                Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(16.dp))
+                    .background(if (selected) colors.primaryContainer else colors.surfaceVariant)
+                    .selectable(selected, role = Role.Tab) { choose(name) }.padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                        color = if (selected) colors.primary else colors.onSurface)
+                    Spacer(Modifier.weight(1f))
+                    Caption("$total 张")
+                }
+            }
+        }
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(cellWidth), modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(top = 4.dp, bottom = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            items(galleryTopics, key = { it.first().group.name }) { covers ->
+                val first = covers.first()
+                val title = first.group.label
+                val selected = title == active
+                Column(Modifier.clip(RoundedCornerShape(14.dp))
+                    .selectable(selected, role = Role.Tab) { choose(title) },
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    CoverThumbnail(first, selected, Modifier.fillMaxWidth().aspectRatio(1.5f))
+                    Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                            color = if (selected) colors.primary else colors.onSurface)
+                        Spacer(Modifier.width(4.dp))
+                        Caption(covers.size.toString())
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable private fun GalleryTabs(selected: String, openTopics: () -> Unit, choose: (String) -> Unit) {
     val density = LocalDensity.current
     val textSize = if (density.fontScale > 1.2f) 13.sp else 15.sp
     val tabWidth = maxOf(54.dp, with(density) { textSize.toDp() * 2 + 22.dp })
@@ -194,26 +282,30 @@ import androidx.compose.ui.unit.sp
             if (motion.moves) scroll.animateScrollTo(x, tween(motion.duration(242))) else scroll.scrollTo(x)
         }
     }
-    Row(Modifier.fillMaxWidth().onSizeChanged { viewport = it.width }.horizontalScroll(scroll).selectableGroup()) {
-        for (item in galleryTabs) {
-            val active = selected == item
-            val line by animateDpAsState(if (active) 21.dp else 0.dp, tween(motion.duration(168)), label = "主题选择")
-            Column(Modifier.width(tabWidth).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
-                .selectable(active, role = Role.Tab) { choose(item) }.padding(top = 10.dp),
-                horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(item, fontSize = textSize, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                    color = if (active) colors.primary else colors.onSurfaceVariant, maxLines = 1)
-                Spacer(Modifier.height(6.dp))
-                Box(Modifier.size(line, 3.dp).background(colors.primary, CircleShape))
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f).onSizeChanged { viewport = it.width }.horizontalScroll(scroll).selectableGroup()) {
+            for (item in galleryTabs) {
+                val active = selected == item
+                val line by animateDpAsState(if (active) 21.dp else 0.dp, tween(motion.duration(168)), label = "主题选择")
+                Column(Modifier.width(tabWidth).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
+                    .selectable(active, role = Role.Tab) { choose(item) }.padding(top = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(item, fontSize = textSize, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                        color = if (active) colors.primary else colors.onSurfaceVariant, maxLines = 1)
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.size(line, 3.dp).background(colors.primary, CircleShape))
+                }
             }
         }
+        GlyphButton(R.drawable.ic_layout_grid, "查看所有封面主题", tint = colors.onSurfaceVariant,
+            size = 20.dp, action = openTopics)
     }
 }
 
 @Composable fun CoverThumbnail(cover: Cover, active: Boolean, modifier: Modifier) {
     val shape = RoundedCornerShape(14.dp)
     Box(modifier.clip(shape).then(if (active) Modifier.border(2.5.dp, colors.primary, shape) else Modifier)) {
-        Image(painterResource(cover.thumb), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        ThumbnailArt(cover, Modifier.fillMaxSize())
         if (active) Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(20.dp).background(colors.primary, CircleShape),
             contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_check, 14.dp, colors.onPrimary) }
     }

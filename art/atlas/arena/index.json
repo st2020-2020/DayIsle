@@ -1,0 +1,111 @@
+{
+  "label": "跃动",
+  "template": "Use case: illustration-story.\n{scene}\nCreate one premium original horizontal full-bleed painting at 1536×1024, 3:2 landscape. This is a deliberately asymmetric composition. Leave the complete LEFT 56% and central gutter up to the lower quarter as immaculate, softly textured negative space with consistent tone. Everything happens in the RIGHT 40%, clearly framed with breathing room around the complete figure and its props. The protagonist is large and easy to read at small size, about 70 percent of canvas height. Strong graceful gesture and expressive hands. Uncluttered setting, frozen sharp, no motion trails or duplicated limbs. Original adult subjects only, nobody recognizable. No writing, titles, jersey numbers, branding, letters, logos, signatures, frames, labels or typography.",
+  "items": [
+    {
+      "id": "dunk",
+      "name": "凌空灌篮",
+      "tags": "篮球灌篮扣篮运动跳跃比赛决赛木刻版画投篮球队上场运动会",
+      "example": "篮球联赛决赛",
+      "ink": "FCEFC9",
+      "accent": "FF8044",
+      "captionRight": 171,
+      "prompt": "A tall Black adult basketball player flying up for a one-handed dunk, profile facing right, wearing a brilliant vermilion jersey and shorts, white socks and red high tops. Close cropped hair. One raised hand holds an orange basketball just above and to the left of the hoop at the upper right. His knees are bent behind him, his free arm floats out to balance. A simple side view red rim and white braided net jut left from a narrow backboard at the extreme right. Midnight indigo arena background almost solid, with a very low stripe of orange arena light near the floor. A beautiful two-tone woodblock sports print with indigo shadow cuts and punchy vermilion, muted gold and cream inks on finely textured paper. Daring and bold.",
+      "titleRight": 196
+    },
+    {
+      "id": "fencing",
+      "name": "银剑出鞘",
+      "tags": "击剑花剑剑术比赛运动赛场插画运动会训练体育",
+      "example": "击剑首战",
+      "ink": "162A3E",
+      "accent": "A44429",
+      "captionRight": 155,
+      "prompt": "An athletic adult foil fencer seen from the side facing left, standing en garde with legs apart and knees flexed, right arm partially bent holding a silver foil pointed diagonally upward to the LEFT. The left arm is elegantly raised behind, fingers curved. Tailored white padded uniform, white stockings, navy mask with fine metallic silver mesh, red fencing glove and ankle trim. A slim blade with a clearly rounded tip, a small bell guard, no opponent or distractions. Elegant 1920s Paris fashion illustration, swooping dark navy nib lines, powder-blue angular shadows and translucent washes on pale warm lemon paper. A ground shadow barely suggested under the shoes.",
+      "titleRight": 135
+    },
+    {
+      "id": "hoop",
+      "name": "金环流光",
+      "tags": "艺术体操圆环舞蹈比赛韵律运动金色旋转演出舞台",
+      "example": "体操汇演",
+      "ink": "F3F1C9",
+      "accent": "F3BF61",
+      "captionRight": 161,
+      "prompt": "A graceful adult rhythmic gymnast with long dark hair in a tight bun, in side profile facing left, lifting a SINGLE thin round luminous gold hoop vertically above and ahead of her head with one hand touching its lowest point. A poised single-leg balance with one straight leg on tiptoe, the other leg lifted behind in a beautiful arabesque, other hand reaching behind. She wears an iridescent jade full-length fitted performance unitard with shimmering silk sleeve accents, gold trim and tiny seed pearls. A sophisticated stage design in Art Deco emerald glass mosaic and delicate polished gold inlay, sculpted jewel-like highlights and subtly faceted edges. Even very dark peacock-green background. A pool of gold light on the floor."
+    },
+    {
+      "id": "harpist",
+      "name": "弦上晨曦",
+      "tags": "竖琴音乐会演奏古典乐器独奏舞台古典音乐演奏会音乐节",
+      "example": "第一次登台独奏",
+      "ink": "473038",
+      "accent": "AA481B",
+      "captionRight": 179,
+      "prompt": "A seated adult harpist in profile facing LEFT, with intricately braided honey hair, wistful cheeks, and a lavish pale blue floor-length silk gown. She is playing a tall triangular gilded concert harp that fills most of the right group. Long fine pale vertical strings visible against clean parchment, a tall carved golden column on the left, curved neck above, soundboard leaning towards her right shoulder. Both hands outstretched at different heights on the string bed, ready to pluck. Meticulous late-medieval illuminated manuscript painting on pale apricot vellum, real gold-leaf highlights and sumptuous tiny blue floral ornaments on the dress and column only. Warm, lyrical, beautifully restrained. No scenery outside the character."
+    },
+    {
+      "id": "conductor",
+      "name": "挥动星河",
+      "tags": "音乐指挥交响音乐会乐团演出舞台油画交响乐新年音乐会",
+      "example": "新年音乐会",
+      "ink": "F9F1CF",
+      "accent": "F2BE74",
+      "captionRight": 172,
+      "prompt": "An asymmetric theatre poster illustration. Two-thirds EMPTY pure dark midnight blue background on the left. At the far right edge stands a small elegant silver-haired female orchestra conductor in her fifties in a sharp formal black tailcoat with ivory cuffs, shown from the knees up in three-quarter rear view facing LEFT. Her silver-gray hair is softly swept, a touch of warm light on the cheek. One elegant raised right hand grips a thin white conductor's baton pointing nearly straight up. Free left hand held just in front of her body at chest height, elbow bent inward as if gently cradling a sound. Frame her complete narrow silhouette at 77% width, she occupies ONLY ONE QUARTER OF CANVAS WIDTH and two thirds of its height. Sculptural high contrast chiaroscuro oil portrait in buttery impasto with expressive broken gold highlights on black satin. No music sheets, lamps, other people or instruments.",
+      "titleRight": 196
+    },
+    {
+      "id": "archery",
+      "name": "满弦追风",
+      "tags": "弓箭射箭古风传统运动练习比赛木刻版画弓道体育训练",
+      "example": "弓道初试",
+      "ink": "302C4C",
+      "accent": "A63E2A",
+      "captionRight": 158,
+      "prompt": "A fully clothed traditional adult female archer in elegant side profile looking left, wearing a soft white wrap jacket, deep wine pleated divided skirts, a black arm guard and long black ponytail tied with red cord. Her left arm extended horizontally holds a pale bamboo recurve bow upright and her right hand draws the string to her cheek. One narrow feathered arrow nocked straight, pointing LEFT. Show the whole bow from tip to tip, with a generous margin above and below. Luminous Japanese woodcut on pale ivory washi, graphic indigo key lines, infinitesimal printed fibers, muted vermilion. A few earthy blue-gray grass tufts at her feet, otherwise the pale warm paper is entirely still. A competition practice scene; no target, opponent or threat.",
+      "titleRight": 192
+    },
+    {
+      "id": "goalie",
+      "name": "飞身扑救",
+      "tags": "足球守门员扑球比赛世界杯运动拼贴纸雕球赛运动会体育",
+      "example": "校友足球赛",
+      "ink": "F5FFF5",
+      "accent": "FFE14B",
+      "captionRight": 164,
+      "prompt": "An asymmetric landscape sport poster with a vast completely blank deep ultramarine blue expanse occupying its left two thirds. Every single object confined to the FAR RIGHT of the illustration. An adult football goalkeeper springing almost vertically up to catch a SINGLE black and white soccer ball between his two oversized white padded gloves just over his head, his chest twisting as he leaps, knees folded and feet tucked in. A tall slender composition, entire player and ball at 78 percent width, occupying only one quarter of image width. Curly dark hair, bright lemon yellow long-sleeved jersey, black shorts, yellow socks, dark cleats. Electric ultramarine cobalt blue paper backdrop. A narrow slab of mint grass along the bottom. A spirited modern cut-paper collage with powerful silhouettes, overlapping hand-cut colored cardstock edges, subtle shadows and playful cyan rim lights. No net or other players.",
+      "titleRight": 196
+    },
+    {
+      "id": "hockey",
+      "name": "冰锋突击",
+      "tags": "冰球滑冰球杆冰场冬季比赛运动水彩冰雪冬天运动会",
+      "example": "冰球队首战",
+      "ink": "12293D",
+      "accent": "AF391D",
+      "captionRight": 164,
+      "prompt": "An adult ice hockey player gliding to the LEFT in a low forward stance, two gloved hands on one long diagonal hockey stick whose curved blade is near a single black puck on the ice. Raised trailing skate behind, one knee bent low. Classic red and white thick jersey with a broad stripe, navy shorts, red and navy helmet with visor, skate laces. Misty light blue-gray rink with a glimmering mirrored ice floor and just a few small chips of crystalline ice near the skate. Luminous, soft winter afternoon. Render as a gorgeous loose hand-tinted cyanotype print embellished with opaque watercolour and sharp dark-blue conté marks. No spectators."
+    },
+    {
+      "id": "boxer",
+      "name": "节拍拳影",
+      "tags": "拳击训练速度球健身格斗打卡版画开练健身房运动",
+      "example": "拳馆训练满百天",
+      "ink": "37213D",
+      "accent": "BC281C",
+      "captionRight": 155,
+      "prompt": "An athletic adult woman boxer in profile facing LEFT at a training gym, waist up rising from the bottom edge at the far right. Tight braided dark hair, rich brown skin, turquoise sleeveless athletic shirt, two large glossy cherry-red old-school leather boxing gloves raised next to her face, elbows clear and bent. A small pear-shaped red leather speed bag hangs at eye level just in front of her, connected at its narrow end to a short top swivel under a simple dark wooden platform that enters from above, entirely within the right side. An empty pale sunny yellow backdrop. Original 1960s pop-art silkscreen sports poster, gorgeous halftone shadows, purple contour and lively turquoise and red inks. A calm moment of focus before practice. No opponent, injury or violent contact."
+    },
+    {
+      "id": "magician",
+      "name": "礼帽奇遇",
+      "tags": "魔术白兔礼帽表演剧场奇幻舞台魔法舞台礼物惊喜儿童节孩子",
+      "example": "魔术之夜",
+      "ink": "FFF2DE",
+      "accent": "FAAFD5",
+      "captionRight": 180,
+      "prompt": "An elaborate miniature theatrical still life. A wide black velvet magician's top hat turned upside down on a round red velvet-covered pedestal on the right, open oval brim facing up, embellished with a lustrous raspberry satin band and a little silver star. A sweet ivory rabbit peeks up through the opening with just its head and two front paws resting on the brim; one ear stands up, the other curls over. Next to the rabbit a slim floating dark magic wand with two ivory tips, angled diagonally, fully visible. Aubergine-purple matte backdrop, a hint of velvet curtain in the far-right sliver and warm spotlight on the pedestal. Handmade stop-motion puppet craft, visible soft felt fibers, tactile embroidery, polished glass eyes and tiny gold sequins. Whimsical, sumptuous and quietly magical. No people or hands."
+    }
+  ]
+}

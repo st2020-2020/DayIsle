@@ -1,0 +1,115 @@
+{
+  "label": "灵境",
+  "template": "Use case: illustration-story.\n{scene}\nCreate one original imaginary creature for an anniversary keepsake as an elegant, complete, landscape 1536 × 1024 illustration (3:2 horizontal). Compose off-centre like a tiny treasure in a wide open setting. The entire LEFT 62% of the scene is uninterrupted, VERY LOW CONTRAST with only delicate tactile variations of the background material. The creature stands out on the far RIGHT, centre of mass near 78% width and 48% height. Fit the entire subject in the rightmost 34%, about 57% of the image height. Every limb, tail, ornament and wing must be entirely visible with breathing room on all sides. Surround the silhouette with open space so limbs can move freely. Optional environmental accents restricted to the right edge of the BOTTOM 15%. Fresh design from imagination or ancient folklore, no recognizable modern characters or copyrighted designs. No text, numbers, lettering, scrolls, book pages, labels, watermarks, frames, borders, titles, seals, logos or UI.",
+  "items": [
+    {
+      "id": "qilin",
+      "name": "麒麟踏玉",
+      "tags": "麒麟吉祥平安国风青玉祥云瑞兽玉雕祝福新家乔迁",
+      "example": "喜迁新居",
+      "ink": "F1FCE5",
+      "accent": "C5E5AD",
+      "captionRight": 173,
+      "prompt": "On the RIGHT THIRD, a small Chinese qilin carved in translucent pale green jade. Elegant leaping profile facing left with both cloven forehooves tucked up, sinuous deer-like body, dragon scales along its back, an expressive dragon muzzle, one curved horn, a windblown mane carved in wisps of cloud and a curling ox tail. Tiny vermilion agate eyes and very slender brushed gold accents on its antlers and anklets. Cinematic museum lighting reveals delicate veins of the celadon nephrite. A few wisps of gold incense mist far below its feet in the bottom right corner. Inky deep dark peacock teal silk backdrop, subtly woven, otherwise completely empty. No plinth or strings.",
+      "titleRight": 196
+    },
+    {
+      "id": "roc",
+      "name": "金翅逐日",
+      "tags": "大鹏金翅鸟神话沙海远行鹰高飞金色神鸟翅膀梦想毕业",
+      "example": "奔赴理想",
+      "ink": "482B44",
+      "accent": "A54F23",
+      "captionRight": 169,
+      "prompt": "An immense mythic mountain roc represented as a tiny jewel of a bird on the RIGHT THIRD, flying in left-facing side profile with proud hooked eagle beak, scarlet crest, broad golden wings held sharply upwards and glistening sapphire blue tail curling downwards. Close articulation of feathers. A marble-sized orange sun held in its talons. An illuminated miniature in the traditions of ancient Persian manuscript painting, gold tooling with scarlet and lapis mineral pigments on very pale warm ivory parchment. A few miniature desert peaks along the lower right corner only. No other motif, no text.",
+      "titleRight": 196
+    },
+    {
+      "id": "moonfox",
+      "name": "九尾映月",
+      "tags": "九尾狐月亮国风神话狐狸夜色星光刺绣白狐月光浪漫中秋",
+      "example": "共赏圆月",
+      "ink": "FFF1F3",
+      "accent": "E2B6FB",
+      "captionRight": 177,
+      "prompt": "A tiny gentle white fox with NINE lavish fluffy tails curling up and behind like a fan of peony petals. Sitting on its haunches on the RIGHT THIRD, turns its snout up to an ivory crescent moon just over its nose. Delicate pink tips on the tails, brilliant blue eyes, one small red tassel at the throat. Exquisite fine silk thread embroidery on a smooth deep midnight violet silk ground. Natural silvery sheen from directional long stitches of icy white, pale lilac and blush. A few embroidered grass blades in the extreme bottom-right. No stars, no landscape.",
+      "titleRight": 194
+    },
+    {
+      "id": "lamassu",
+      "name": "琉璃守城",
+      "tags": "守护神牛翅膀城门琉璃陶砖历史异域神兽雕刻守望博物馆旅行",
+      "example": "博物馆奇遇",
+      "ink": "FFEFCF",
+      "accent": "F3BA6C",
+      "captionRight": 171,
+      "prompt": "A mythical protective winged bull from an imagined ancient Mesopotamian city, on the RIGHT THIRD lifting one foreleg as it steps towards the left. Full animal bull head with two large elegant horns, a large solemn eye and curly ochre beard. Broad chest, stone-grey and pale turquoise hide, ONE glorious raised wing layered with alternating copper, saffron and turquoise feathers. Long thin tail ending in a curled tassel. Sculptural low relief of precious glossy architectural glazed faience mounted on a single seamless plane of dark lapis blue. Minutely textured glaze, grazing light, no panel seams. A few ancient blue lotus motifs along the very bottom right only. No inscriptions.",
+      "titleRight": 196
+    },
+    {
+      "id": "carpdragon",
+      "name": "锦鲤化龙",
+      "tags": "鲤鱼跃龙门金榜题名考试锦鲤金龙国风版画木刻水墨好运高考升学",
+      "example": "金榜题名",
+      "ink": "411914",
+      "accent": "CB351C",
+      "captionRight": 178,
+      "prompt": "Chinese ancient story of carp becoming a dragon. One graceful creature on the RIGHT THIRD vaults upwards in a narrow S-shape, dragon head turned towards the upper left, golden antlers and two long elegant flying whiskers, one red carp body with gold-flecked scales narrowing down to a bifurcated flowing red fishtail. No legs. In the style of a luminous hand-coloured Chinese woodblock New Year print, scarlet lacquer, metallic gold, ink black, a hint of ultramarine. The background is a totally empty muted pale buttery yellow field. A single curled indigo wave with white foam rises from the extreme lower right, well below the fish.",
+      "titleRight": 188
+    },
+    {
+      "id": "cloudram",
+      "name": "云角织雨",
+      "tags": "绵羊白云雨滴天气春雨彩虹毛线羊毛毡手作宝宝春天可爱羊年",
+      "example": "雨季初遇",
+      "ink": "213453",
+      "accent": "975131",
+      "captionRight": 176,
+      "prompt": "A tiny original ram made of fluffy wool clouds drifts on the RIGHT THIRD. Its body is a puffy cluster of white hand-tufted pom-poms, four dangling charcoal blue knitted hooves, warm cream muzzle with a smile, black bead eyes, two magnificent shiny spiral horns crocheted with golden and copper thread. A few tiny felt raindrops falling directly underneath its belly. Lovely modern fibre art photographed with soft studio lighting against a completely seamless powder blue background. No wires, strings, ground, shadows on the backdrop or other motifs."
+    },
+    {
+      "id": "moonelk",
+      "name": "鹿衔星灯",
+      "tags": "神鹿灯笼夜晚星光许愿初雪水粉星空祝愿圣诞节冬天",
+      "example": "新年许愿",
+      "ink": "FFF2D5",
+      "accent": "FFA95A",
+      "captionRight": 169,
+      "prompt": "A slender celestial elk on the RIGHT THIRD, standing in left-facing profile, neck slightly lowered. Its tall branching antlers support three miniature luminous amber lanterns hanging on visibly separate fine gold chains, dangling free in the open. Midnight blue coat with subtle starlike cream patches, liquid gold eye, delicate long legs and dark hooves, copper-tinged ruff. A finely painted theatrical fantasy in luminous gouache on DULL BLACK NAVY paper, showing inviting warm lantern light on the muzzle and antlers. A very low bank of snow and a sprig of winter berries along the bottom right edge. The entire sky is absolutely empty, no stars, forest or moon.",
+      "titleRight": 192
+    },
+    {
+      "id": "sandwyrm",
+      "name": "沙海回声",
+      "tags": "沙漠飞龙沙丘沙金冒险落日铜色神龙神话大漠旅行",
+      "example": "大漠之旅",
+      "ink": "4D1D35",
+      "accent": "9D4619",
+      "captionRight": 176,
+      "prompt": "A small mythical desert sea-serpent made of sun-warmed sandstone emerges in an S curve straight UP from a low sand dune on the far RIGHT of the frame. No limbs. One noble lizard-like dragon head faces LEFT, open amber eye with a vertical pupil, a frilled crest of alternating copper and turquoise triangular spines, articulated warm terracotta armour plates, soft pale underbelly and two short curved backswept horns. Playful and kind, bold like a traditional sandpainting, warm granular pigment and crisp silhouettes. A tiny spray of sand at the foot of the beast. Completely empty smooth pale peach apricot sky and one low dune at bottom.",
+      "titleRight": 196
+    },
+    {
+      "id": "oracle",
+      "name": "龟背蓬莱",
+      "tags": "神龟仙岛山川古松瀑布长寿祝福国风山水祝寿爸爸父亲节长辈",
+      "example": "外公八十大寿",
+      "ink": "2B3B36",
+      "accent": "557042",
+      "captionRight": 166,
+      "prompt": "A very small enchanted tortoise carrying a miniature mountain island on its back, slowly striding through the clouds at the RIGHT THIRD of the composition. Kind ancient face in left-facing profile, warm brown scaled feet, domed mossy green shell. On the shell a miniature world of blue-and-green craggy peaks, a pine tree, one vermilion pagoda with a little dangling bell, a thread of white waterfall cascading over stone into mist. A refined imaginary Chinese landscape in delicate mineral colours and gold outlines on pale warm ivory silk. The rest of the sky is perfectly blank, a single very low ribbon of paler mist at bottom right only.",
+      "titleRight": 196
+    },
+    {
+      "id": "wickling",
+      "name": "灯芯小灵",
+      "tags": "火苗精灵蜡烛生日蛋糕灯光小火龙玻璃许愿庆祝可爱宝宝周岁",
+      "example": "吹蜡烛许愿",
+      "ink": "FFECDE",
+      "accent": "FF9264",
+      "captionRight": 177,
+      "prompt": "On the RIGHT THIRD, a tiny original flame salamander made of hand-blown ruby and amber glass balances on top of a short ivory beeswax candle. Its head is round and tilted up and left, huge black glass bead eyes, two curved flame-shaped external gills, a little contented smile. Warm inner glow. Four tiny feet grip the rim of the candle, one long tapered fiery orange tail curls upwards on the right like a flame. The creature itself IS the source of light, no second candle flame. Show all of the candle and the entire creature. Realistic high-end art glass miniature, luminous caustics on a dark polished studio surface and an infinite deep aubergine background.",
+      "titleRight": 196
+    }
+  ]
+}

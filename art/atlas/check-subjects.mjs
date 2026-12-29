@@ -14,34 +14,65 @@ const kotlin = android+'java/app/dayisle/android/'
 const catalog = read(kotlin+'CoverCatalog.kt')
 const assets = android+'res/drawable-nodpi/'
 const list = covers()
-const {paintings,subjectBook,motionInfo,browse,sceneMs} = runInNewContext(
+const {paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,linkedSelection,hashFor} = runInNewContext(
     ['paintings.js','subject-book.js','player.js'].map(read).join('\n') +
-    '\n;({paintings,subjectBook,motionInfo,browse,sceneMs})', {SubjectMotion}
+    '\n;({paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,linkedSelection,hashFor})', {SubjectMotion}
 )
+assert.equal(list.length,225)
 assert.equal(browse.length, list.length)
 assert.equal(new Set(paintings.map(item=>item.id)).size,list.length)
+assert.equal(new Set(paintings.map(item=>item.name)).size,list.length)
 assert.equal(Object.keys(subjectBook).length,list.length-1)
+const entries = Array.from(read(kotlin+'Covers.kt').matchAll(/^    (\w+)\("([^"]+)", CoverEdition\.(\w+)\),/gm),
+    ([,key,label,edition])=>[key.toLowerCase(),{label,edition}])
+const themes = new Map(entries)
+assert.equal(themes.size,25)
+assert.equal(new Set(entries.map(([,t])=>t.label)).size,themes.size)
 const groups = Array.from(read(kotlin+'GalleryIndex.kt').matchAll(/CoverGroup\.(\w+)/g), m => m[1].toLowerCase())
+assert.deepEqual(groups.slice().sort(),[...themes.keys()].sort(),'theme order')
+const second = groups.map(k=>themes.get(k)).filter(t=>t.edition==='ATLAS_2')
+assert.equal(second.length,10)
+assert.deepEqual(Array.from(newCollections),second.map(t=>t.label),'new filter')
+assert.equal(latest.length,100)
+assert.deepEqual(latest,browse.filter(p=>newCollections.includes(p.collection)))
+assert.equal(linkedSelection('#new').item,latest[0])
+assert.equal(linkedSelection('#new/crane').item,latest[0])
+for (const sequence of [browse,latest]) for(const item of sequence) {
+    const selection=linkedSelection(hashFor(item,sequence===latest))
+    assert.equal(selection.item,item,item.id+' direct link')
+    assert.equal(selection.list,sequence,item.id+' return link')
+}
 const expected = groups.map(k=>list.filter(c=>c.collection===k))
+for (const [i,group] of groups.entries())
+    assert.equal(expected[i].length,themes.get(group).edition==='ORIGINAL'?5:10,group)
 const order = Array.from({length:Math.max(...expected.map(a=>a.length))},
     (_,i)=>expected.flatMap(items=>items[i]?.id ?? []))
 assert.deepEqual(Array.from(browse,item=>item.id),order.flat())
 assert.equal(sceneMs,Number(read('../../motion/src/main/java/dayisle/motion/Track.java')
     .match(/SCENE_MS = (\d+)/)[1]))
 const names = new Set(), actions = new Set(), designs = new Set()
+const raw = Array.from(catalog.matchAll(/\bR\.raw\.subject_([a-z0-9_]+)\b/g), m=>m[1])
+assert.deepEqual(raw.sort(),Object.keys(subjectBook).sort(),'widget generator inputs')
 let longest=0, joints=0, paths=0
 for (const cover of list) {
     const {id,name,tags}=cover
     const item=paintings.find(p=>p.id===id)
     assert.ok(item && item.name===name && item.tags===tags, id+' gallery entry')
-    if (!item.group.startsWith('..')) assert.equal(item.captionRight,cover.captionRight,id+' caption width')
+    assert.equal(item.collection,themes.get(cover.collection).label,id+' theme')
+    if (item.group.startsWith('..')) {
+        assert.equal(item.captionRight,item.collection==='日屿'?213:id==='vinyl'?178:196,id+' original layout')
+    } else {
+        assert.equal(item.captionRight,cover.captionRight,id+' caption width')
+        assert.equal(item.titleRight??item.captionRight,cover.titleRight,id+' headline width')
+    }
     const itemText=catalog.split('Cover.'+id.toUpperCase()+' -> Art(')[1]?.split(')')[0]
     for(const ref of ['cover_'+id,'thumb_'+id,'breeze_'+id,'breeze_'+id+'_home','breeze_'+id+'_tap']) {
         assert.ok(itemText?.split(/[\s,]+/).includes('R.drawable.'+ref),id+' missing '+ref)
         assert.ok(!names.has(ref),ref)
         names.add(ref)
     }
-    assert.ok(itemText.toUpperCase().includes('0XFF'+item.ink.toUpperCase()),id+' ink')
+    assert.deepEqual(itemText.toUpperCase().match(/0XFF[A-F0-9]{6}/g),
+        [item.ink,item.accent].map(c=>'0XFF'+c.toUpperCase()),id+' ink and reflection')
     for(const path of [item.group+'/'+id+'.png',assets+'cover_'+id+'.webp',assets+'thumb_'+id+'.webp'])
         assert.ok(existsSync(resolve(dir,path)),path)
     const info=motionInfo(item)

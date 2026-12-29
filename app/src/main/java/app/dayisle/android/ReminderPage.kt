@@ -146,7 +146,8 @@ private fun LocalDate.relativeLabel(now: LocalDate) = when (this) {
             onClick("调整提醒") { edit(); true }
         }) {
         val scale = (maxWidth.value / COVER_WIDTH).coerceAtMost(1.3f)
-        val limit = if (d.photo == null && d.cover.scene != null) d.cover.captionRight - 24f else 172f
+        val limit = if (d.photo == null && d.cover.hasCaptionBounds)
+            minOf(d.cover.titleRight, d.cover.captionRight) - 24f else 172f
         PhotoOrArt(d, Modifier.fillMaxSize(), stretch = false)
         Column(Modifier.padding(start = (24 * scale).dp, top = (24 * scale).dp).width((limit * scale).dp)) {
             Text("下次提醒 · $label", color = ink, fontSize = artworkSp(15f * scale),

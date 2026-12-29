@@ -18,8 +18,14 @@ fun Canvas.drawFramedPhoto(image: Bitmap, frame: PhotoFrame, w: Float, h: Float,
     drawBitmap(image, null, RectF(pos.left, pos.top, pos.left + pos.w, pos.top + pos.h), paint)
 }
 
-val Count.heading: String get() =
-    if (delta > 0 && day.title.length <= 8) "距离" + day.title else day.title
+private fun String.titleUnits() = sumOf { if (it.code < 128) .57 else 1.0 }.toFloat()
+
+val Count.heading: String get() {
+    if (delta <= 0 || day.title.length > 8) return day.title
+    // Omit the optional prefix before taking any characters from the name.
+    val units = day.title.titleUnits() + 2f + suffix.titleUnits()
+    return if (units * 14.55f <= coverTitleWidth * COVER_WIDTH) "距离" + day.title else day.title
+}
 
 val Count.suffix: String get() = when {
     isToday -> ""
@@ -33,26 +39,28 @@ val Count.suffix: String get() = when {
 const val COVER_ASPECT = 1.565f
 const val COVER_WIDTH = 350f
 const val COVER_INSET = .068f
-val Count.coverTitleWidth: Float get() = when {
+private fun Count.coverWidth(right: Int): Float = when {
     day.photo != null -> .71f
     day.cover == Cover.VINYL -> .44f
     day.cover.group == CoverGroup.ISLE -> .54f
-    day.cover.scene != null -> min(.49f, day.cover.captionRight / COVER_WIDTH - COVER_INSET)
+    day.cover.hasCaptionBounds -> min(.49f, right / COVER_WIDTH - COVER_INSET)
     else -> .49f
 }
+val Count.coverTitleWidth: Float get() = coverWidth(day.cover.titleRight)
+internal val Count.coverNumberWidth: Float get() = coverWidth(day.cover.captionRight)
 val Count.coverTitleSize: Float get() {
-    val length = (heading + suffix).sumOf { if (it.code < 128) 0.57 else 1.0 }.toFloat().coerceAtLeast(1f)
+    val length = (heading + suffix).titleUnits().coerceAtLeast(1f)
     return ((COVER_WIDTH * coverTitleWidth / length) - .55f).coerceIn(14f, 18f)
 }
 val Count.coverNumberSize: Float get() = numberSizeFor(number)
 internal fun Count.numberSizeFor(value: Int): Float {
-    if (value == 0) return min(43f, coverTitleWidth * COVER_WIDTH / 4f)
+    if (value == 0) return min(43f, coverNumberWidth * COVER_WIDTH / 4f)
     val preferred = when {
         value >= 10000 -> 48f
         value >= 1000 -> 59f
         else -> 74f
     }
-    if (day.photo != null || day.cover.scene == null || value < 100) return preferred
+    if (day.photo != null || !day.cover.hasCaptionBounds || value < 100) return preferred
     // Keep a stable type size across digit rolls. The widest nonzero leading
     // glyph of Outfit is 0.605 em and the widest following glyph is 0.661 em.
     val rest = when {

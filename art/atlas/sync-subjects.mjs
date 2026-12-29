@@ -113,12 +113,15 @@ export async function loadCollection(name) {
 export function covers() {
     const src = readFileSync(resolve(here,'../../app/src/main/java/app/dayisle/android/Covers.kt'),'utf8')
     return Array.from(src.matchAll(/^    (\w+)\("([^"]+)", CoverGroup\.(\w+), "([^"]+)"(.*)$/gm),
-        ([,id,name,collection,tags,suffix])=>({id:id.toLowerCase(),name,collection:collection.toLowerCase(),tags,
-            captionRight:Number(suffix.match(/captionRight = (\d+)/)?.[1]??196)}))
+        ([,id,name,collection,tags,suffix])=>{
+            const captionRight=Number(suffix.match(/captionRight = (\d+)/)?.[1]??196)
+            const titleRight=Number(suffix.match(/titleRight = (\d+)/)?.[1]??captionRight)
+            return {id:id.toLowerCase(),name,collection:collection.toLowerCase(),tags,captionRight,titleRight}
+        })
 }
 async function generate() {
     const list=covers().filter(c=>c.id!=='crane')
-    assert.equal(list.length,124)
+    assert.equal(list.length,224)
     const modules=new Map()
     const data=[]
     let joints=0,shapes=0

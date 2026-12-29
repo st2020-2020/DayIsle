@@ -26,12 +26,25 @@
         </div>
         <a id="original" href="heritage/crane.png" target="_blank" rel="noopener">原画<svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
     </header>
-    <button id="stage" aria-label="播放动画" disabled>
-        <span id="art">
-            <img alt="" id="still" width="1536" height="1024">
-            <canvas id="flight" width="1536" height="1024" aria-hidden="true"></canvas>
-        </span>
-    </button>
+    <div class="frame">
+        <button id="stage" aria-label="播放动画" disabled>
+            <span id="art">
+                <img alt="" id="still" width="1536" height="1024">
+                <canvas id="flight" width="1536" height="1024" aria-hidden="true"></canvas>
+            </span>
+            <svg id="sampleCard" aria-hidden="true" viewBox="0 0 350 224" hidden>
+                <text id="sampleName" font-weight="650"></text>
+                <text id="samplePrefix" x="14" font-size="11">还有</text>
+                <text id="sampleNumber" font-family="Outfit,sans-serif" font-weight="620">345</text>
+                <text id="sampleUnit" font-weight="550">天</text>
+                <text id="sampleDate" opacity=".88" font-weight="500"></text>
+                <g id="sampleSpark">
+                    <circle cx="14" cy="14" r="13.2" fill="#ffffffb8" stroke="#ffffffa6" stroke-width=".7"/>
+                    <path fill="#2f3146e9" d="M12.2 7.7Q13.4 13.7 18.6 14.8Q13.3 15.8 12.2 22Q11.1 15.8 5.8 14.8Q11 13.7 12.2 7.7Z M18.4 5.6Q19 8.6 21.5 9.1Q19 9.7 18.4 12.5Q17.8 9.7 15.3 9.1Q17.8 8.6 18.4 5.6Z M19.4 16.5Q19.8 18.2 21.4 18.6Q19.8 19.1 19.4 20.8Q19 19.1 17.4 18.6Q19 18.2 19.4 16.5Z"/>
+                </g>
+            </svg>
+        </button>
+    </div>
     <div class="transport">
         <button id="play" aria-label="播放" disabled>
             <svg id="start" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg>
@@ -47,6 +60,8 @@
         <div class="mode" role="group" aria-label="绘制方式">
             <button id="app" aria-pressed="true">原画</button>
             <button id="widget" aria-pressed="false">桌面</button>
+            <button id="wide" aria-pressed="false" title="风景组件排版示例">4×2 风景</button>
+            <button id="square" aria-pressed="false" title="方卡组件排版示例">2×2 方卡</button>
         </div>
         <div id="poses" role="group" aria-label="停在指定动作">
             <button data-ms="655">展翅</button>

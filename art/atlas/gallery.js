@@ -12,9 +12,9 @@ const nextDate = new Date()
 nextDate.setDate(nextDate.getDate() + 100)
 $('date').value = dateValue(nextDate)
 for (const p of paintings) p.action = motionInfo(p)?.caption ?? ''
-const initial = paintings.find(p => '#' + p.id === location.hash)
-let current = initial || browse[0]
-let section = '全部'
+const initial = linkedSelection(location.hash)
+let current = initial.item || browse[0]
+let section = initial.list === latest ? '新作' : '全部'
 let results = browse
 let frame = 0
 let paint = null
@@ -48,40 +48,34 @@ function caption() {
     const delta = Math.round((then - Date.parse(dateValue(new Date()))) / 86400000)
     const custom = $('event').value.trim()
     const title = custom || current.example
-    const heading = (delta > 0 && title.length <= 8 ? '距离' : '') + title
     const suffix = delta > 0 ? '还有' : delta < 0 ? '已过' : ''
+    const {heading,space,font,number} = captionMetrics(current,title,delta,suffix)
     $('eventText').textContent = heading
     $('direction').textContent = suffix
     $('number').textContent = delta ? Math.abs(delta) : '就是今天'
-    // Keep the same title, unit and number bounds as Banner.kt.
-    const classic = current.group.startsWith('..')
-    const roomWidth = current.collection === '日屿' ? .54 : current.id === 'vinyl' ? .44 : .49
-    const textSpace = Math.min(roomWidth * 350, current.captionRight - .068 * 350)
-    const length = (heading + suffix).split('').reduce((n,c) => n + (c.charCodeAt(0) < 128 ? .57 : 1), 0)
-    const titleSize = Math.min(18, Math.max(14, textSpace / Math.max(length, 1) - .55))
-    const digits = String(Math.abs(delta)).length
-    const preferred = digits > 4 ? 48 : digits > 3 ? 59 : 74
-    const room = current.captionRight - 49 + 1.8 * (digits - 1)
-    const limit = room / (.61 + .665 * (digits - 1))
-    const em = delta ? classic || digits < 3 ? preferred : Math.min(preferred, limit) : Math.min(43, textSpace / 4)
     const style = $('sample').style
-    style.setProperty('--title-size', titleSize / 3.5 + 'cqw')
-    style.setProperty('--number-size', em / 3.5 + 'cqw')
-    style.setProperty('--safe', textSpace / 3.5 + 'cqw')
+    style.setProperty('--title-size', font / 3.5 + 'cqw')
+    style.setProperty('--number-size', number / 3.5 + 'cqw')
+    style.setProperty('--safe', space / 3.5 + 'cqw')
     $('unit').hidden = !delta
     $('dateText').textContent = iso.replaceAll('-', '.') + '  周' + '日一二三四五六'[new Date(then).getUTCDay()]
+}
+
+function updateLinks() {
+    const hash = hashFor(current,section === '新作')
+    $('flight').href = 'flight.html' + hash
+    if (location.hash !== hash) {
+        // A few local file viewers block the history API.
+        try { history.replaceState(null, '', hash) } catch {}
+    }
 }
 
 function show(item, scroll = false) {
     stop()
     paint = null
     current = item
-    if (location.hash !== '#' + item.id) {
-        // A few local file viewers block the history API.
-        try { history.replaceState(null, '', '#' + item.id) } catch {}
-    }
+    updateLinks()
     $('replay').disabled = $('cover').disabled = true
-    $('flight').href = 'flight.html#' + item.id
     $('sceneCaption').textContent = item.action || unavailable
     $('source').href = item.group + '/' + item.id + '.png'
     $('title').textContent = item.name
@@ -124,13 +118,15 @@ function show(item, scroll = false) {
 
 function filter() {
     const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
-    results = browse.filter(p => (section === '全部' || p.collection === section) &&
+    results = browse.filter(p => (section === '全部' || p.collection === section ||
+        (section === '新作' && isNew(p))) &&
         words.every(w => [p.name, p.id, p.collection, p.tags, p.action].some(s => s.includes(w))))
     $('total').textContent = results.length + ' 幅'
     $('grid').replaceChildren(...results.map(p => tiles.get(p.id)))
     $('empty').hidden = results.length > 0
     $('prev').disabled = $('next').disabled = results.length < 2
     if (results.length && !results.includes(current)) show(results[0])
+    else updateLinks()
     for (const btn of $('filters').children) btn.setAttribute('aria-pressed', String(btn.textContent === section))
 }
 
@@ -144,7 +140,7 @@ function toggleText(visible) {
     $('toggle').querySelector('span').textContent = visible ? '隐藏文字' : '显示文字'
 }
 
-for (const value of ['全部', ...series.keys()]) {
+for (const value of ['全部', '新作', ...series.keys()]) {
     const button = document.createElement('button')
     button.textContent = value
     button.addEventListener('click', () => {
@@ -183,14 +179,13 @@ $('replay').addEventListener('click', play)
 $('cover').addEventListener('click', play)
 window.addEventListener('pagehide', stop)
 window.addEventListener('hashchange', () => {
-    const item = paintings.find(p => '#' + p.id === location.hash)
-    if (!item) return
-    if (!results.includes(item)) {
-        section = '全部'
-        $('search').value = ''
-        filter()
-    }
-    show(item, true)
+    const link = linkedSelection(location.hash)
+    if (!link.item) return
+    section = link.list === latest ? '新作' : '全部'
+    $('search').value = ''
+    current = link.item
+    filter()
+    show(current, true)
 })
 reduced.addEventListener('change', () => { if (reduced.matches) stop() })
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop() })
@@ -202,4 +197,4 @@ document.addEventListener('keydown', e => {
     }
 })
 filter()
-show(current, Boolean(initial))
+show(current, Boolean(initial.item))

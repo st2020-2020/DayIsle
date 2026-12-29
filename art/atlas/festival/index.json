@@ -1,0 +1,115 @@
+{
+  "label": "岁时",
+  "template": "Use case: illustration-story.\n{scene}\nDayIsle anniversary cover art. One original horizontal 3:2 landscape painting, full bleed 1536 by 1024, no frame. Strongly asymmetric design. Keep the entire main subject centered at x=77%, y=51%, fully contained within the right 40%, with ample room between it and every edge. The left 56% from top through 76% height is quiet, airy negative space of very even luminosity, a natural continuation of the scene. A narrow foreground can reach across the bottom. Never divide the composition into panels. Intricate original craftsmanship visible up close, very clear silhouette at small size. Absolutely no lettering, numbers, words, brands, watermarks, borders, stamps, labels or UI.",
+  "items": [
+    {
+      "id": "liondance",
+      "name": "瑞狮点睛",
+      "tags": "醒狮舞狮过年春节元旦新年新春开业鸿运红色剪纸纸雕国风节日舞台聚会",
+      "example": "开门大吉",
+      "ink": "FFF1CB",
+      "accent": "FFB451",
+      "captionRight": 162,
+      "prompt": "Spectacular Southern Chinese lunar new year lion dance. One bright vermilion and ivory dance lion with large lively round eyes, fluffy curled fur, teal and golden scalloped paper armor, short red cloth body and two pairs of gold slippers visible beneath, in profile facing left, poised on two gilded plum-blossom poles in the far right foreground, one paw lifted. A few loose red firecracker paper curls below it. Theatrical layered dyed mulberry papercut diorama, tactile micro fibers, copper foil catching morning light, soft realistic drop shadows. Unbroken empty deep warm maroon background with a faint vignette, no sun or clouds or ornament on the left.",
+      "titleRight": 176
+    },
+    {
+      "id": "lotuslight",
+      "name": "莲灯渡水",
+      "tags": "元宵花灯河灯夏夜祈愿许愿思念寄托莲花荷花纸灯水粉团聚重逢",
+      "example": "元宵灯会",
+      "ink": "FEF5CD",
+      "accent": "ECB73C",
+      "captionRight": 177,
+      "prompt": "A single illuminated pink lotus paper lantern made of luminous translucent silk petals afloat on dark blue-green canal water, side view close-up so the open golden flame in the center and the reflection are both visible. Below the lamp a little glowing orange fish curves up to investigate the light. Fine circular ripples descending into broken gold and rose-colored filaments on water. A nocturne painted in rich layered gouache over indigo paper with precious miniature flecks of gold, partly dry brush. Make the negative space at left and across the top an uninterrupted deep midnight peacock teal, serene and velvety.",
+      "titleRight": 196
+    },
+    {
+      "id": "reedwrap",
+      "name": "粽叶飘香",
+      "tags": "端午节粽子艾叶红枣团圆国风美食家乡水彩乡愁父亲节妈妈家人团聚",
+      "example": "端午回家",
+      "ink": "253C26",
+      "accent": "85BB72",
+      "captionRight": 181,
+      "prompt": "Intimate sunlit Chinese Dragon Boat festival still life. A generous triangular pyramid zongzi, sticky rice dumpling wrapped in emerald bamboo leaves, a defined vermilion twine bow with two loops across its front, sitting on a very small round woven rattan dish. Behind two separate narrow pointed leaves curve up from the dish to the right. A single glossy red jujube by the front edge. Highly detailed Southern Song meticulous botanical watercolour on continuous very pale pear-green silk, individual leaf veins, translucent mineral paint, a diffuse contact shadow. Sparse warm pale celadon blank on the left and overhead.",
+      "titleRight": 196
+    },
+    {
+      "id": "shuttle",
+      "name": "织一条银河",
+      "tags": "七夕织女鹊桥情侣情人节星星织布银河相遇星空织锦刺绣恋爱异地重逢相爱",
+      "example": "七夕相会",
+      "ink": "FDF2E1",
+      "accent": "F0A4DA",
+      "captionRight": 169,
+      "prompt": "A small Chinese tabletop wooden loom, viewed nearly front on, with discrete rosewood horizontal rollers, clearly visible upright cobalt warp threads, a gold boat-shaped shuttle carrying red thread mid-way through the warp. A deep indigo miniature tapestry of constellations and two stars flows out underneath, its fringe warps into a tiny glowing Milky Way low on the right. Lyrical fantasy, hand embroidered indigo silk on ink-blue fabric, golden thread outlines and raised long and short stitches; muted mauve, glowing gold and warm copper. Left half is plain dark indigo fabric, no stars there.",
+      "titleRight": 192
+    },
+    {
+      "id": "mooncake",
+      "name": "月满一壶",
+      "tags": "中秋月饼月圆团圆茶壶桂花回家节日中秋节摄影家人家庭思念团聚",
+      "example": "中秋赏月",
+      "ink": "6A361C",
+      "accent": "E9A84B",
+      "captionRight": 177,
+      "prompt": "Mid Autumn festival. Exquisite tabletop editorial photo with only three large objects: a small smooth ivory round teapot in the upper right, spout pointing diagonally down left over a tiny white porcelain teacup, and a single caramel-brown round mooncake with an entirely floral relief of osmanthus, no writing, on a cobalt saucer directly below in front. A few scattered osmanthus blossoms, a calm plane of buttery pale apricot and cream, sunlight through one soft round moon-shaped pool behind the little teapot on the right. Real ceramic glints, thin shadows, no steam, no pouring yet. Keep the left half blank pale vanilla.",
+      "titleRight": 196
+    },
+    {
+      "id": "windbell",
+      "name": "檐下听风",
+      "tags": "夏日祭烟火祭风铃玻璃金鱼暑假旅行日系水彩海边暑期假期清新",
+      "example": "夏日祭",
+      "ink": "153F52",
+      "accent": "58AECE",
+      "captionRight": 172,
+      "prompt": "Close-up of a glass Japanese wind bell hanging by a fine vertical vermilion thread from the very top of the picture. Upside-down round transparent hand-blown bell with tiny hand-painted indigo goldfish swimming around its rim, bead clapper beneath, long slim blue translucent paper streamer decorated purely with white water ripples, no calligraphy. A single soft maple branch barely enters just the upper-right corner. Realistic watercolor washes and precise translucent blue ink linework on pale sky-blue paper, sun-flooded, wide open almost white sky and a low turquoise sea horizon along the lowest eighth. The wind chime is large, crisp, and entirely visible.",
+      "titleRight": 196
+    },
+    {
+      "id": "skywish",
+      "name": "灯火寄愿",
+      "tags": "孔明灯祈愿放飞跨年新年节庆生日灯会纸灯蜡笔梦想告白表白朋友",
+      "example": "放飞心愿",
+      "ink": "FFEFCE",
+      "accent": "FF9A44",
+      "captionRight": 178,
+      "prompt": "A quietly luminous night scene in the mountains above a village on a pool of sapphire water. A single large glowing orange paper sky lantern, round at the top with a visible open ring at the bottom, lifts into the sky on the right. Detailed paper sections with a tiny fire suspended below, the seams lit from within. Three much smaller distant lanterns in the lower right near the village lights, silhouetted hills low in the bottom quarter. Cinematic velvety pastel drawing on black paper and wax crayon overpaint. Hold the entire left side and the region around the lantern almost completely empty in rich dark navy night, a few faint stars at most.",
+      "titleRight": 196
+    },
+    {
+      "id": "pumpkin",
+      "name": "南瓜小夜",
+      "tags": "万圣节童趣南瓜小幽灵糖果儿童节派对羊毛毡毛绒手作孩子万圣夜",
+      "example": "南瓜派对",
+      "ink": "FFF4DA",
+      "accent": "FF9751",
+      "captionRight": 173,
+      "prompt": "An original pocket-sized friendly tiny milk-white ghost popping up from a glowing carved pumpkin with a smiling face. A loose pumpkin cap balanced on the ghost’s head, a curly green stem at the top and one small striped wrapped candy near the base. Black bead eyes and tiny rosy cheeks, no fangs. Squashy playful shapes, artisan handmade plush felt needlework on a deep violet plain background, close-up stitchwork and fuzzy soft wool in a quiet pool of coral and amber lamp light. A small violet contact shadow. Flat uncluttered dark purple felt on the left.",
+      "titleRight": 196
+    },
+    {
+      "id": "snowglobe",
+      "name": "雪夜小火车",
+      "tags": "圣诞节平安夜冬天雪景雪花球小火车新年水晶球玻璃冬日礼物",
+      "example": "平安夜",
+      "ink": "183953",
+      "accent": "6CAAD7",
+      "captionRight": 174,
+      "prompt": "A large pristine round snow globe with a thick red lacquer wooden base, a complete glass orb fully within frame. Inside, a little dark spruce tree topped with one yellow star, ceramic snowdrifts and a miniature cherry red toy steam locomotive in profile with a tall smokestack and small brass wheels facing left on the snowy base. Only a few sparse floating flakes. Midcentury 1950s festive children’s book illustration in color lithography with fine halftone, stamped foil and dazzling curved white glass highlights. Background and left side continuous pale glacier blue. A narrow shadow sits under the globe.",
+      "titleRight": 196
+    },
+    {
+      "id": "toast",
+      "name": "星河碰杯",
+      "tags": "跨年庆祝纪念日香槟派对生日婚礼结婚周年好朋友闺蜜聚会求婚爱人浪漫",
+      "example": "新年快乐",
+      "ink": "FFEECA",
+      "accent": "FFC257",
+      "captionRight": 170,
+      "prompt": "A pair of exquisite tall narrow champagne coupes with long jewel-like stems, two separate glasses filled with pale champagne, almost meeting in the air to make a toast, no hands. Stems slightly angled away from one another at bottom, clear gap between bowls at top. Fine trails of air bubbles. A few tiny scattered geometric gold confetti pieces at the lower right only. Parisian Art Deco graphic poster, obsidian black and gold with precise etched and gilded details on a deep, almost black malachite-green ground. Beautiful subtle shine on the elegant rims. The whole left side is plain, very dark empty forest green."
+    }
+  ]
+}

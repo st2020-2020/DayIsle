@@ -8,37 +8,71 @@ import java.time.LocalDate
 import kotlin.math.abs
 
 class AtlasTest {
-    @Test fun allNewPaintingsHaveOneUniqueSceneAndSearchTerms() {
+    @Test fun allEditionsHaveDistinctNamesAndSearchTerms() {
         val fresh = galleryMatches(NEW_COVERS, "")
         assertEquals(100, fresh.size)
-        assertEquals(125, gallery.size)
-        assertEquals(15, gallery.map { it.group }.distinct().size)
-        assertEquals(AtlasScene.values().toSet(), fresh.mapNotNull { it.scene }.toSet())
+        assertEquals(225, gallery.size)
+        assertEquals(25, gallery.map { it.group }.distinct().size)
+        assertEquals(Cover.entries.toSet(), gallery.toSet())
+        assertEquals(CoverEdition.ATLAS_2, fresh.map { it.group.edition }.distinct().single())
+        assertEquals(10, fresh.map { it.group }.distinct().size)
+        assertEquals(10, fresh.take(10).map { it.group }.distinct().size)
+        assertEquals(25, gallery.count { it.group.edition == CoverEdition.ORIGINAL })
+        val firstVolume = gallery.filter { it.group.edition == CoverEdition.ATLAS_1 }
+        assertEquals(AtlasScene.values().map { it.name }.toSet(), firstVolume.map { it.name }.toSet())
         assertEquals(gallery.size, gallery.distinctBy { it.label }.size)
         for (item in gallery) {
             assertTrue(item.keywords.isNotBlank())
             assertTrue(item in galleryMatches(ALL_COVERS, item.label))
             assertTrue(item in galleryMatches(item.group.label, ""))
-            item.scene?.let { assertEquals(item.name, it.name) }
+            assertEquals(item.group.edition != CoverEdition.ORIGINAL, item.hasCaptionBounds)
         }
         assertTrue(Cover.MAGPIES in galleryMatches(ALL_COVERS, "剪纸 喜鹊"))
-        assertTrue(Cover.AURORA in galleryMatches(NEW_COVERS, "AuRoRa"))
+        assertTrue(Cover.AURORA in galleryMatches(ALL_COVERS, "AuRoRa"))
+        assertTrue(Cover.AURORA !in fresh)
+        assertTrue(Cover.LIONDANCE in galleryMatches(NEW_COVERS, "醒狮 春节"))
+        assertTrue(Cover.TINBOT in galleryMatches(NEW_COVERS, "造物 tInBoT"))
+        assertTrue(Cover.TURTLE in galleryMatches(CoverGroup.LAGOON.label, "海龟"))
         assertTrue(Cover.CAKE !in galleryMatches(NEW_COVERS, "生日"))
         assertTrue(Cover.CAKE in galleryMatches(ALL_COVERS, "生日"))
         assertTrue(galleryMatches(CoverGroup.WILD.label, "生日蜡烛").isEmpty())
-        assertEquals(listOf(Cover.CANDLES), galleryMatches(ALL_COVERS, "  生日　 蜡烛 "))
+        assertEquals(setOf(Cover.CANDLES, Cover.WICKLING), galleryMatches(ALL_COVERS, "  生日　 蜡烛 ").toSet())
+        assertEquals(listOf(Cover.WICKLING), galleryMatches(NEW_COVERS, "生日 蜡烛"))
+        assertEquals(CoverGroup.entries.size, galleryTopics.size)
+        assertEquals(gallery.take(25), galleryTopics.map { it.first() })
+        assertEquals(gallery.toSet(), galleryTopics.flatten().toSet())
         assertEquals(gallery, galleryMatches(ALL_COVERS, " "))
         assertTrue(galleryTabs.distinct().size == galleryTabs.size)
+        for (term in gallerySuggestions) {
+            assertTrue(term, galleryMatches(ALL_COVERS, term).size >= 2)
+        }
+        assertTrue(Cover.LADYBUG in galleryMatches(ALL_COVERS, "羊毛毡 春天"))
+        assertTrue(Cover.MOONFOX in galleryMatches(NEW_COVERS, "刺绣 狐狸"))
+    }
+
+    @Test fun titlesAndNumbersHaveSeparateMarginsAsTheSubjectMoves() {
+        val today = LocalDate.of(2026, 12, 27)
+        val match = Day(title = "击剑首战", date = today.plusDays(345), cover = Cover.FENCING)
+        val foil = match.count(today)
+        assertEquals("击剑首战", foil.heading)
+        assertEquals("还有", foil.suffix)
+        assertTrue(foil.coverTitleWidth < foil.coverNumberWidth)
+        val keys = match.copy(title = "第一份工作", cover = Cover.TYPECASE).count(today)
+        assertEquals("距离第一份工作", keys.heading)
+        assertTrue(keys.coverTitleWidth > keys.coverNumberWidth)
+        assertEquals(keys.coverNumberSize, foil.coverNumberSize, .001f)
     }
 
     @Test fun textStaysInTheSpaceReservedByEachNewPainting() {
         val date = LocalDate.of(2026, 12, 27)
-        for (cover in galleryMatches(NEW_COVERS, "")) {
+        for (cover in gallery.filter { it.hasCaptionBounds }) {
             val item = Day(title = "一起看海".repeat(6), cover = cover, date = date).count(date)
             val edge = cover.captionRight + .01f
             if (cover == Cover.CRANE) assertEquals(158, cover.captionRight)
             else assertTrue(cover.name, cover.captionRight in 155..196)
-            assertTrue(cover.name, (COVER_INSET + item.coverTitleWidth) * COVER_WIDTH <= edge)
+            assertTrue(cover.name, cover.titleRight in 132..196)
+            assertTrue(cover.name, (COVER_INSET + item.coverTitleWidth) * COVER_WIDTH <= cover.titleRight + .01f)
+            assertTrue(cover.name, (COVER_INSET + item.coverNumberWidth) * COVER_WIDTH <= edge)
             assertTrue(cover.name, COVER_INSET * COVER_WIDTH + item.numberSizeFor(0) * 4 <= edge)
             for (n in listOf(7, 28, 365, 8888, 40000, 73000)) {
                 val rest = n.toString().length - 1

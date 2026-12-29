@@ -1,0 +1,116 @@
+{
+  "label": "乘风",
+  "template": "Use case: illustration-story.\n{scene}\nCreate one meticulously finished original landscape artwork, 1536×1024, 3:2 horizontal. Strong asymmetrical magazine-cover design for a date illustration. Reserve the entire LEFT 56% above the bottom quarter as smooth, clean, unbroken negative space. Concentrate the entire vehicle to the RIGHT, about 33–36% of image width, with open space around the complete silhouette and ample headroom. Keep secondary scenery low and near the bottom. Crisp legible silhouette and rich lively detail. Full bleed. No typography, license numbers, logos, stickers, lettering, signature, frame, map, labels, words, bleed marks or collage.",
+  "items": [
+    {
+      "id": "biplane",
+      "name": "云端领航",
+      "tags": "飞机双翼机飞行员晴空旅行出发水粉复古天空云朵探险",
+      "example": "第一次坐飞机",
+      "ink": "0E2B41",
+      "accent": "F04836",
+      "captionRight": 155,
+      "prompt": "One cheerful scarlet vintage aerobatic biplane, soaring left into brilliant morning light, strict side view with the two stacked wings slightly foreshortened. Its large wooden two-bladed propeller is frozen sharp and nearly vertical at the left-facing engine. A tiny adult pilot in a leather helmet, goggles, and long yellow silk scarf streaming right above the fuselage. Dark little round landing wheels. Behind the vehicle, serene powder-blue sky. A fluffy, sculptural line of ivory cloud tops only at the very bottom. Adventurous 1930s air race travel art in luminous colored pencils and rich opaque gouache on smooth board. No markings.",
+      "titleRight": 170
+    },
+    {
+      "id": "cablecar",
+      "name": "雪线缆车",
+      "tags": "阿尔卑斯雪峰缆车瑞士雪山假期旅行滑雪山顶冬季出行欧洲",
+      "example": "阿尔卑斯之约",
+      "ink": "283242",
+      "accent": "F17B39",
+      "captionRight": 172,
+      "prompt": "An enclosed lemon-yellow vintage mountain cable gondola, with blue panoramic glass and a pair of red skis clipped on its outside, hangs below a slim dark single cable. Seen from the front in three-quarter view. Show the detailed black articulated hanger and pulley assembly above the roof. The cable runs diagonally from the top RIGHT at 95 percent image width to a barely visible tower at the bottom center; it must avoid the left half completely. A very low range of sharp snow-covered summits just above the bottom edge; a few blue-tinted fir tops. Empty pale icy mint sky. Stylish Swiss graphic design with precise geometric offset lithography, cut shapes and subtle riso grain.",
+      "titleRight": 196
+    },
+    {
+      "id": "outrigger",
+      "name": "桨下晚霞",
+      "tags": "海岛桨艇独木舟划桨日落旅行海洋划船夕阳黄昏探险出行",
+      "example": "去海边划船",
+      "ink": "451D30",
+      "accent": "E5593D",
+      "captionRight": 170,
+      "prompt": "A lone adult Polynesian paddler in teal trunks, white tank and a red headband seated facing LEFT on a slim traditional deep teal outrigger canoe. His two hands grip one long straight paddle with a broad copper blade held forward toward the water. Show the entire canoe in side elevation on the right, including its thin extended outrigger float. Dramatic terracotta and turquoise screenprint with thick carved linocut marks, expressive strong silhouette, thin golden rim light on anatomy. Sunset tropical sea only in the bottom 24 percent, tiny glowing ripples and a distant palm islet on far right. Light golden apricot sky empty of sun and cloud.",
+      "titleRight": 196
+    },
+    {
+      "id": "submarine",
+      "name": "深海采珠",
+      "tags": "海底探险潜水艇珍珠机械海洋复古珐琅黄铜海岛深潜旅行",
+      "example": "一起去潜水",
+      "ink": "D9F6F5",
+      "accent": "19D3C4",
+      "captionRight": 178,
+      "prompt": "A small fanciful retro brass and lemon yellow submarine suspended in the dark sea, facing LEFT. Sphere-like cabin with large round porthole glowing azure, a periscope, and a visible little propeller at rear. One segmented robotic arm with a brass two-pronged claw extends diagonally down-left under the craft toward a large glowing pearl resting on an open turquoise scallop shell at the bottom right. A few bubbles over the hull. Gentle bioluminescent deep dark midnight teal background, dim coral reef along the very bottom. Exquisite imaginative handcrafted miniature, enamel metal highlights, cinematic underwater caustics confined to the golden subject and seabed.",
+      "titleRight": 196
+    },
+    {
+      "id": "scooter",
+      "name": "海盐小镇",
+      "tags": "踏板摩托车小狗柯基金毛意大利海滨度假黏土粘土狗狗小动物旅行宠物",
+      "example": "海岸公路旅行",
+      "ink": "233F42",
+      "accent": "DF552E",
+      "captionRight": 175,
+      "prompt": "Whimsical hand-sculpted claymation seaside holiday scene. A single charming tan-and-white corgi sitting upright riding a vintage coral-red step-through scooter, paws on handlebars, wearing a snug aqua open-face helmet and yellow neckerchief trailing right. Leftward strict side view, both wheels fully visible on a flat sunlit beach road close to the bottom. Large expressive black nose, little pearl headlight and chrome accents. A tiny Mediterranean pastel village and turquoise sea along the bottom, quiet pale warm butter-yellow sky. Felt grass, salt-grain texture, beautiful diffuse light and sculpted edges. No plates, no letters.",
+      "titleRight": 196
+    },
+    {
+      "id": "camper",
+      "name": "松林车宿",
+      "tags": "露营房车帐篷森林星空自驾复古周末亲子假期朋友",
+      "example": "周末去露营",
+      "ink": "F2E6C9",
+      "accent": "FDA23D",
+      "captionRight": 173,
+      "prompt": "The side profile of a stationary vintage mint-green and cream camping van in the right foreground of a pine forest camp. Straight-on view of its long side, front facing left. Its hinged canvas wedge pop-up roof is halfway open on the left, hinge on the right. A rectangular open sliding door reveals a cozy bed with a soft plaid blanket; a little shaggy white terrier peeks out. A miniature orange lamp glows beside the wheel. Deep dark blue-green moonlit night, very little sky texture, tiny pines along the low horizon at right, no trees or stars above the van. Enchanting picture book in layered opaque pastel on indigo paper, candlelit details.",
+      "titleRight": 196
+    },
+    {
+      "id": "moonbuggy",
+      "name": "月面漫游",
+      "tags": "月球车探索太空星球宇宙梦想摄影航天月亮星空科技科研",
+      "example": "向月球出发",
+      "ink": "EDF5FE",
+      "accent": "6AD8FF",
+      "captionRight": 181,
+      "prompt": "An elegant compact robotic six-wheeled lunar rover with detailed silver suspension arms, white chassis, gold foil and folded blue solar wings, one tall slender binocular camera mast and a small ivory dish antenna, traveling LEFT over the gray lunar surface. Orthographic side elevation, clearly separated treaded wheels and suspension joints. A small distant glowing blue Earth floats near the upper-right corner, separated from the rover. Deep black indigo sky, except for this one small blue planet. Knife-edge lunar ridges line the bottom of the canvas. Hard science fiction, razor-sharp mineral textures and a restrained cinematic monochrome photographic lighting study. No astronaut or flag.",
+      "titleRight": 196
+    },
+    {
+      "id": "dogsled",
+      "name": "极地雪橇",
+      "tags": "阿拉斯加雪橇犬雪地旅行冬天哈士奇羊毛毡手作刺绣小狗宠物礼物",
+      "example": "北极圈雪地探险",
+      "ink": "273252",
+      "accent": "D24834",
+      "captionRight": 155,
+      "prompt": "A single strong silver and black Siberian husky with a bright red harness running LEFT, pulling a small curved wooden sled laden with a neat bundle of striped blankets and one golden parcel. A taut red tow line visibly connects the dog and sled. Side elevation in mid-stride, distinct outstretched dog paws, fluffy tail, joyful determined expression. Both dog and sled contained in the right 40 percent. A low white snowy path, a cluster of frosted pines at bottom right. Soft pale lavender pink winter sky. Detailed Scandinavian textile art with layered wool felt cutouts and raised hand-stitched embroidery, fuzzy but crisp. No humans.",
+      "titleRight": 196
+    },
+    {
+      "id": "riverboat",
+      "name": "蒸汽河湾",
+      "tags": "轮船蒸汽船河流游船南方旅行版画复古河岸春天旅途",
+      "example": "乘船去看春天",
+      "ink": "3A2633",
+      "accent": "C63F35",
+      "captionRight": 172,
+      "prompt": "A white two-deck nineteenth-century Mississippi-style river steamboat with a large exposed bright red paddle wheel, open wooden spokes and flat paddles on the visible side. Two tall black smokestacks and a pair of flapping pennants. Strict side view facing LEFT, no perspective. Warm sunshine on white gingerbread railings, wide red awnings, shimmering reflections in olive-teal water and a thin wooded shoreline near the bottom. No smoke clouds except two tiny wisps hugging the stacks. Soft cream sky. Delicate vintage banknote engraving in muted black lines, hand tinted red, ochre and blue-green. No words or printing.",
+      "titleRight": 196
+    },
+    {
+      "id": "helicopter",
+      "name": "云谷吊运",
+      "tags": "山谷直升机救援飞行高山物资水彩梦想职业旅行",
+      "example": "成为飞行员",
+      "ink": "173541",
+      "accent": "EC6817",
+      "captionRight": 178,
+      "prompt": "An orange rescue helicopter with high skids, dark windows, one long horizontal two-bladed main rotor and a round exposed tail rotor. Side profile facing LEFT against an open pale warm gray mist sky. The entire helicopter, blades and tail are in upper right with adequate margins on all sides. A thin vertical winch cable descends to a small rectangular green supply crate under the helicopter, suspended just above a dark rock ledge of a misty evergreen forest valley in the bottom right. Loose expressive graphite and translucent watercolor, glowing safety orange and desaturated jade, accurate machinery and crisp little glints on glass. Unmarked body, no people or lettering.",
+      "titleRight": 168
+    }
+  ]
+}

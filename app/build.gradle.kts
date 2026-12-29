@@ -17,8 +17,8 @@ android {
         applicationId = "app.dayisle.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.5.0"
+        versionCode = 8
+        versionName = "1.6.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -55,8 +55,10 @@ android {
 }
 
 val animationBook = rootProject.layout.projectDirectory.file("art/atlas/subject-book.js")
+val artCatalog = layout.projectDirectory.file("src/main/java/app/dayisle/android/CoverCatalog.kt")
 val widgetVectors = tasks.register<WidgetVectors>("generateWidgetVectors") {
     book.set(animationBook)
+    catalog.set(artCatalog)
 }
 androidComponents.onVariants { variant ->
     variant.sources.res?.addGeneratedSourceDirectory(widgetVectors, WidgetVectors::getOutputDirectory)

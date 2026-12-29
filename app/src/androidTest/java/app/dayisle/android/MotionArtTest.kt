@@ -14,6 +14,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.LargeTest
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -129,6 +131,31 @@ class MotionArtTest {
         } finally {
             cache.clear()
         }
+    }
+
+    @Test fun scrollingThroughTheNewCollectionKeepsTheActiveCoverAndDeduplicatesThumbnails() = runBlocking {
+        val cache = app.artworkCache
+        val current = example.copy(cover = Cover.TINBOT)
+        val paintings = galleryMatches(NEW_COVERS, "")
+        cache.clear()
+        try {
+            val art = checkNotNull(cache.load(current))
+            val requests = List(4) { async { checkNotNull(cache.thumbnail(current.cover)) } }.awaitAll()
+            val thumbnail = requests.first()
+            assertTrue(requests.all { it === thumbnail })
+            assertNotSame(art, thumbnail)
+            assertEquals(384, thumbnail.width)
+            assertEquals(256, thumbnail.height)
+            paintings.forEach { checkNotNull(cache.thumbnail(it)) }
+            assertSame(art, cache.peek(current))
+            assertNull(cache.peekThumbnail(current.cover))
+            assertNotNull(cache.peekThumbnail(paintings.last()))
+            assertFalse(thumbnail.isRecycled)
+        } finally {
+            cache.clear()
+        }
+        assertNull(cache.peekThumbnail(paintings.last()))
+        assertNull(cache.peek(current))
     }
 
     @Test fun coverCacheUsesTheArtworkRatherThanTitleAndHandlesEviction() = runBlocking {

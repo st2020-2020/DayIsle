@@ -1,0 +1,114 @@
+{
+  "label": "物候",
+  "template": "Use case: illustration-story.\n{scene}\nSingle full-bleed landscape image, 3:2 horizontal 1536 × 1024 px. This is a standalone illustration for a treasured date. One seamless expanse of the same quiet background across the canvas. Reserve the entire left 56 percent from the top down to 76 percent height as generous uninterrupted low-contrast negative space with no objects at all. Place the clearly silhouetted focal subject wholly in the rightmost 40 percent, centered near 78 percent width with a small margin to the edge. Secondary landscape may skim the lowest 16 percent. A close view with tactile, finely resolved detail at thumbnail scale. Nothing typeset, absolutely no lettering, numerals, signature, stamp, logo, frame, UI, borders, inset, tile grid or watermark.",
+  "items": [
+    {
+      "id": "thaw",
+      "name": "立春融雪",
+      "tags": "立春冰凌迎春花冰雪节气春水版画木刻春天新年初春踏青",
+      "example": "春游的日子",
+      "ink": "17344D",
+      "accent": "C87813",
+      "captionRight": 180,
+      "prompt": "The thaw at the very beginning of spring. A branch of real winter jasmine with a few luminous golden six-petalled blossoms arcs from the upper right, tipped with soft white snow. One prominent transparent sculptural ICICLE hangs straight down from that branch at three quarters width, catching bright turquoise facets, a plump, clear teardrop poised at its tip against a plain pale ice-blue sky. Far below the drop near the bottom right, a tiny ring on a narrow azure creek through snowy fields and one distant winter cottage at the foot of a mountain. No people. A crisp jewel-like Japanese shin-hanga woodblock print in glacial blue, white, midnight indigo and sunny yellow, subtle bokashi gradient in the sky and fine grain on the snow. The long icicle, droplet and flowers are focal objects. Leave open space between the icicle tip and water."
+    },
+    {
+      "id": "ladybug",
+      "name": "惊蛰启翅",
+      "tags": "惊蛰瓢虫初醒嫩芽昆虫春雷节气羊毛毡手作春天开学动物红色",
+      "example": "新学期开始",
+      "ink": "513428",
+      "accent": "B62D1C",
+      "captionRight": 184,
+      "prompt": "Spring thunder has just awakened the beetles. An exquisitely tactile miniature built by hand from needle-felted wool: a scarlet seven-spot ladybird rests on the crest of a newly unfurling jade-green fiddlehead in the lower right. The beetle is the hero, quite large (a fifth of canvas width), seen from slightly above, facing towards upper left, two scarlet wing cases with black spots and a dark fine centre seam, delicate black bent legs, a charcoal head with two white patches and antennae. Clear warm butter-ivory studio backdrop and soft backlit wool fibres; a few distant blurred felt sprouts hug the bottom edge. Keep air all around the entire ladybird and space above to fly, no other bugs, no anthropomorphic features.",
+      "titleRight": 196
+    },
+    {
+      "id": "swallow",
+      "name": "春分燕归",
+      "tags": "春分归燕燕子柳枝南方江南水乡思念春天节气水墨国风燕归重逢团聚回家",
+      "example": "回家看外婆",
+      "ink": "1A403F",
+      "accent": "C44B38",
+      "captionRight": 163,
+      "prompt": "The river village welcomes the first returning barn swallow at spring equinox. A single graceful barn swallow in left-facing profile banking through an open pale seafoam sky over the water, with a dark indigo back, a cinnabar forehead and throat, pearl breast, two long swept pointed wings separated clearly from one another, long slender forked tail. Centre this complete bird in clear sky on the right, about 32% of canvas width, generous air around both wingtips. Far below, along the very bottom edge, a narrow line of Jiangnan canal houses with black upturned tiled roofs, tiny willow leaves and shimmering horizontal reflections. Contemporary Chinese ink and colour on warm mulberry paper, calligraphic dry brush in the plumage, translucent jade washes, precise elegant anatomy. No sun or moon.",
+      "titleRight": 196
+    },
+    {
+      "id": "teatip",
+      "name": "谷雨新茶",
+      "tags": "谷雨茶山茶叶春雨绿茶雨滴采茶节气水粉春天茶园郊游",
+      "example": "一起去茶山",
+      "ink": "163C2D",
+      "accent": "508025",
+      "captionRight": 174,
+      "prompt": "Spring rain in Fujian tea country, beautifully precise botanical gouache with fine colored-pencil veins. Tiny distant bands of rolling turquoise tea fields at the bottom edge. A very large expanse of smooth pale celadon mist. A single delicate vertical tea shoot with three leaf blades: a folded chartreuse spearhead at the top and two bright lime-green, finely serrated new leaves cupped upwards on its sides, on the far right. A brilliant clear drop of dew hangs from a leaf tip and smaller droplets on the upper surfaces catch highlights from the sky. The entire upright shoot stands against the pale celadon, nowhere near the centre. Keep the plant narrow, in only the last third of the picture. Overall composition is two thirds perfectly empty luminous pale tea-green mist on the left and one third with the tea sprig at right.",
+      "titleRight": 196
+    },
+    {
+      "id": "crab",
+      "name": "夏至横行",
+      "tags": "夏至小蟹螃蟹水乡荷叶河塘消暑暑假节气版画夏天儿童节池塘荷花",
+      "example": "暑假第一天",
+      "ink": "FAF5D9",
+      "accent": "FFA050",
+      "captionRight": 162,
+      "prompt": "High summer coolness beneath a great round lotus leaf. A plump orange-red freshwater crab, facing forward on a pale river pebble on the right side, lifts two strong, open pincer claws in mid-dance, four pairs of jointed legs, two gleaming eyes on short stalks. The whole little creature, about 33 percent of the width, is clearly silhouetted against smooth very dark petroleum-teal water. A single oversized jade lotus leaf seen from below like a parasol canopy over the crab at the extreme upper-right corner. Keep dark empty water between leaf and claws. A few elliptical ripples touch the pebble at the bottom and refracted gold sunlight pools on its edge. A delightful mid-century screen-printed animal illustration, chunky cut-paper forms, dry silkscreen ink, rich celadon, orange and deep teal, graphic precise edges. No flowers, no other animals.",
+      "titleRight": 172
+    },
+    {
+      "id": "cicada",
+      "name": "小暑蝉声",
+      "tags": "小暑知了夏蝉蝉鸣盛夏树荫节气玻璃夏日夏天鸣蝉毕业旅行",
+      "example": "毕业旅行出发",
+      "ink": "F8F0D4",
+      "accent": "D8B167",
+      "captionRight": 155,
+      "prompt": "The cicadas begin to sing in the first heat of July. Exquisite decorative art in the manner of an antique verre églomisé panel of blackened bottle-green glass, etched brass lines and iridescent mother-of-pearl inlay. On the right a single anatomically believable cicada, detailed jewel-like green and gold segmented body with dark ruby eyes, two large glassy, elegantly veined overlapping wings edged in fine brass, clinging to a small diagonally inclined amber-brown tree branch. A dramatic close-up, its head faces up, abdomen below, transparent wings extend down and slightly left of the twig, clear air around them. Only two long, restrained green leaves far above it at the upper-right corner. Fine gold iridescence in a dark verdigris field, sparkling summer heat. No pattern across the field, no framing ornament, no other insects."
+    },
+    {
+      "id": "dewweb",
+      "name": "白露悬珠",
+      "tags": "白露蛛网水滴露珠清晨深秋节气彩铅蜘蛛秋天雨露金色清新",
+      "example": "秋游倒计时",
+      "ink": "FFF5DA",
+      "accent": "A4E1E0",
+      "captionRight": 185,
+      "prompt": "A tiny golden orb-weaver spider rappels from the dew at daybreak. A delicate triangular portion of one silvery radial spiderweb only in the upper-right corner between two slender grasses, every silk glistening with pinprick pearl dew. A single luminous silk thread descends vertically from the lower edge of that web. At its tip against empty, velvet dark-blue air, a tiny, elegant orb-weaver with a rounded marigold-gold abdomen and eight gracefully jointed filigree legs hangs head down, about 14 percent canvas width including legs. Give it generous room below to descend. Dark midnight-blue background, a few extremely defocused cool blue lights in the lower right only. Poetic naturalistic macro painting in pastel pencils on deep indigo paper, fine silver filaments and point highlights like jewellery. Quiet and delicate, no anthropomorphic face, no horror.",
+      "titleRight": 196
+    },
+    {
+      "id": "harvest",
+      "name": "寒露稻香",
+      "tags": "寒露稻穗丰收田鼠秋收谷子金秋节气水彩小鼠仓鼠秋天田野风景",
+      "example": "丰收的日子",
+      "ink": "573321",
+      "accent": "B45916",
+      "captionRight": 166,
+      "prompt": "The harvest mouse in a golden October. A single tiny, caramel-coloured wild harvest mouse with round ears, cream belly, pink toes and glossy dark eyes, in profile facing left, nibbling a golden rice seed in both little forepaws. It balances halfway up one slender VERTICAL rice stalk. A long pink tail wraps around the stem and curls. ONE compact ear of ripe rice bows above the mouse, short oval rice grains clustered together. Make the whole stalk, ear and mouse a slim, tall vignette within only the far rightmost third of the image. The mouse is entirely isolated in blank pale golden peach mist. A hint of distant fields at the foot. Classic natural-history storybook watercolour and fine brown hatchwork on paper, deeply endearing but natural proportions, soft fur, warm low sunshine. Left two thirds completely empty, no stalks anywhere else in the picture.",
+      "titleRight": 186
+    },
+    {
+      "id": "persimmon",
+      "name": "霜降柿红",
+      "tags": "霜降柿子柿柿如意小鸟绣眼红叶秋天节气国风好运吉祥红色秋天",
+      "example": "心愿成真的日子",
+      "ink": "47352E",
+      "accent": "BB4224",
+      "captionRight": 170,
+      "prompt": "First frost. A lively olive-green white-eye songbird, eye encircled in pure white, pale belly and charcoal wings, perched on a slender curving dark branch beside TWO brilliant ripe vermilion persimmons dusted with frost. Close-up profile, bird looks down and left, fine black beak almost touching the top persimmon, tail up to the right. A few sculptural curling crimson leaves. Keep entire bird, both fruits and a little open air within the right third. Rest is unbroken palest warm pearl grey. Hand-carved colour linocut on Japanese washi, pale lines cutting through bold dimensional masses of leaf, orange fruit and moss-green plumage, dotted flecks of white on branch, ethereal autumn light. No other birds, no buildings.",
+      "titleRight": 196
+    },
+    {
+      "id": "stoat",
+      "name": "大雪寻踪",
+      "tags": "大雪白鼬雪貂冬天雪原森林松树下雪节气水粉冬季雪景可爱相约",
+      "example": "看雪的约定",
+      "ink": "10364A",
+      "accent": "1E6995",
+      "captionRight": 162,
+      "prompt": "Deep snow in the mountains. A single small wild winter stoat playfully springs headfirst towards the left, in mid bound about to land in powder snow. Long slim ivory body, little rounded ears, black beady eyes and nose, two small front paws reaching forward, hind feet extended behind, a buoyant curving tail ending in a distinct black tuft. The entire airborne animal is the hero, about 34 percent of the canvas width, clearly silhouetted against pure smooth light glacier-blue sky with room to jump. A cascade of powder at its take-off spot on the bottom right. Beneath it a couple of very low snowdrifts and tiny cobalt firs on the horizon at the foot of the image. Cinematic hand-painted animation background, frosted pastel and gouache, luminous rim light, soft blue-violet shadows on fur, exquisite detail. No other animals or objects in the sky.",
+      "titleRight": 196
+    }
+  ]
+}

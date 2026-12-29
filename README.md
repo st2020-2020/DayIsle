@@ -2,29 +2,43 @@
 
 日屿是一款原生 Android 纪念日应用。记下生日、旅行和相遇的日子，在首页、日历和桌面上查看还有几天，或已经一起走过多久。应用不需要账号，不申请网络权限。个人日子、备注和封面照片都保存在本机。
 
-源码版本为 1.5.0，versionCode 为 7，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+源码版本为 1.6.0，versionCode 为 8，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
 
 ## 会动的日屿百景
 
-[翻阅 125 幅画](art/atlas/index.html)　·　[半速细看锦鲤](art/atlas/flight.html#koi)　·　[桌面动效设计](art/atlas/README.md)
+[翻阅 225 幅画](art/atlas/index.html)　·　[100 幅新作](art/atlas/volume-two.md)　·　[细看醒狮](art/atlas/flight.html#liondance)　·　[桌面动效](art/atlas/README.md)
 
-![锦鲤绕游、剪纸喜鹊、落日热气球和跃出纸浪的鲸](art/atlas/subject-motion.webp)
+### 1.6.0 新作
 
-画册的四幅局部回放。App 里每次只播放所选的一幅，桌面沿用相同的动作节奏，改用分层的矢量配色。
+![醒狮跃桩、铁皮机器人招手、瓢虫展翅和海龟划水的局部回放](art/atlas/volume-two.webp)
+
+醒狮先蹲下蓄力，腾空后四只脚依次落桩。发条小人醒来挥手，眨了眨眼，头顶的天线还在轻颤。绒毡瓢虫打开鞘翅，亮出半透明的薄翼。玻璃镶嵌的海龟舒展前鳍，掠过海底的珊瑚。
+
+本次新增岁时、潮汐、心愿、造物、城记、森语、跃动、灵境、物候、乘风，每组十幅。打开「封面图库 → 新作」浏览这 100 幅，或点主题栏右侧的网格图标，从 25 个主题的代表图中挑选。个人照片和之前选好的封面会保留。
+
+| 岁时 · 莲灯渡水 | 森语 · 蜂鸟吻花 | 乘风 · 云端领航 |
+| --- | --- | --- |
+| [![湖上莲灯](app/src/main/res/drawable-nodpi/thumb_lotuslight.webp)](art/atlas/festival/lotuslight.png) | [![蜂鸟](app/src/main/res/drawable-nodpi/thumb_hummingbird.webp)](art/atlas/forest/hummingbird.png) | [![双翼飞机](app/src/main/res/drawable-nodpi/thumb_biplane.webp)](art/atlas/transit/biplane.png) |
+
+App、动态日签和桌面共用动作时间轴。上面是四幅画的局部循环演示。手机上每次播放当前封面的一段 3.6 秒动画，结束后停回高清原画。风景组件和开启「封面背景」的方卡使用分层矢量动画，可以选「回到桌面」「轻点星光」或「静止」。回到桌面能否触发取决于启动器。
+
+选择器按需解码缩略图，复用已有的图片内存预算。缩略图和大图分开缓存，快速翻画时仍可保留正在预览的原图。
 
 ### 1.5.0 原画集
 
-首批 25 幅和新增的 100 幅原画均有独立动作。锦鲤的尾鳍逐节拨水，红伞下的人走过咖啡馆，鲸鱼跃出纸浪。主画面为标题、天数和日期预留空间。
+[首批 25 幅和第一辑 100 幅](art/atlas/subject-motion.webp)均有独立动作。锦鲤的尾鳍逐节拨水，红伞下的人走过咖啡馆，鲸鱼跃出纸浪。主画面为标题、天数和日期预留空间。
 
 | 国韵 · 喜上眉梢 | 生灵 · 翠鸟入水 | 星海 · 极光营地 |
 | --- | --- | --- |
 | [![剪纸喜鹊](app/src/main/res/drawable-nodpi/thumb_magpies.webp)](art/atlas/heritage/magpies.png) | [![翠鸟](app/src/main/res/drawable-nodpi/thumb_kingfisher.webp)](art/atlas/wild/kingfisher.png) | [![极光](app/src/main/res/drawable-nodpi/thumb_aurora.webp)](art/atlas/galaxy/aurora.png) |
 
-打开「封面图库 → 新作」浏览 10 组新画。可以横滑主题，或点放大镜搜「生日」「星空」「毕业」等关键词。点选封面即可代入当前日子，在灵动模式下轻点星光或再次点选这张图可重播。点「使用这张封面」后再保存日子或小组件。
+### 选画与回放
+
+在封面图库里可以横滑主题，或点放大镜搜「生日」「星空」「毕业」等关键词。点选封面即可代入当前日子，在灵动模式下轻点星光或再次点选这张图可重播。点「使用这张封面」后再保存日子或小组件。
 
 首页画廊会从原画取色。两列小图按一半宽高解码，与首页大图和分享图片分开缓存。风景小组件和启用「封面背景」的方卡可播放动画，个人照片始终静止。
 
-浏览器直接打开 [本地画册](art/atlas/index.html) 即可按名称、动作或日子查找，试填日期，查看原画。点「细看动作」可切换原画和桌面两种画法，逐幅查看三个关键姿态。画册和手机共用同一份动作数据。
+浏览器直接打开 [本地画册](art/atlas/index.html) 即可按名称、动作或日子查找，试填日期，查看原画。点「细看动作」可在原画和桌面画法之间切换。选「4×2 风景」或「2×2 方卡」，可以在同一个动作节点比较两种组件的文字与画面比例。画册和手机共用动作数据，桌面排版为离线示意。
 
 **[云鹤流金](art/atlas/crane-flight.webp)**　白鹤抬起双翼，长羽稍晚转向，下拍时身体跟着升起。两次扇翅后，白鹤滑翔回到原画的位置。打开本地的[细看展翅](art/atlas/flight.html)，可以半速回放、拖动进度，或在同一姿态切换原画和桌面两种画法。
 
@@ -79,8 +93,8 @@
 
 ## 封面与桌面
 
-- 日屿、光影、东方、手作、画报，加上国韵、生灵、花间、远行、星海、食光、相伴、奇境、趣玩、万象，共 15 组。新建或编辑日子时，点「封面」旁的「全部 125 张」即可预览。
-- 插画小组件将画面、动效和文字分开绘制，底图与动画等比缩放，共用对齐方式。调整网格时标题和日期始终在上层。
+- 新建或编辑日子时，点「封面」旁的「全部 225 张」即可预览。用「按主题挑选」跳转到任意一组。搜索框下可以点选「生日」「水彩」「羊毛毡」等关键词，或组合搜索「刺绣 狐狸」「羊毛毡 春天」。
+- 插画小组件将画面、动效和文字分开绘制，底图与动画等比缩放，共用对齐方式。标题和天数分别预留空间，长标题会先省去可选的「距离」。方卡也按原画中主体的位置调整数字宽度和底色渐变。
 - 每张风景组件可单独选择封面。同签名覆盖安装后已有的日子、卡片和配色继续有效。应用或系统桌面重新加载后会刷新组件。
 
 [![早期 25 张封面，使用 Android 实际绘制的示例日子](art/collection/gallery.webp)](art/README.md)
@@ -154,7 +168,7 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-在专用 Android 环境中关闭省电模式，设置系统动画为 1×。`WidgetFramesTest` 检查风景与插画方卡的实际文字像素、播放、复位和重播。下面的完整画廊测试会将每幅的静止帧和播放帧写进调试包的 `cache/widget-frames` 与 `cache/square-frames`，请为这些可选测试截图预留空间。
+在专用 Android 环境中关闭省电模式，设置系统动画为 1×。`WidgetFramesTest` 检查风景与插画方卡的实际文字像素、播放、复位和重播。常规测试覆盖两种尺寸和新旧作品，将下面的参数设为 `widgetGallery=new` 可只测 100 幅新作，两个模式都不保存截图。设为 `widgetGallery=true` 的完整测试会将每幅的静止帧和播放帧写进调试包的 `cache/widget-frames` 与 `cache/square-frames`，请为这些可选测试截图预留空间。
 
 ```sh
 ./gradlew :app:connectedDebugAndroidTest \
@@ -178,7 +192,8 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 | `WidgetAdd.kt`、`WidgetPlacement.kt` | 系统添加状态和手动添加时的一次性配置 |
 | `WidgetMotion.kt`、`buildSrc/src/main/java/dayisle` | 桌面动效模式、系统省电响应及构建时生成的插画轨迹 |
 | `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`CoverGallery.kt` | 封面编号、资源、搜索与分组预览 |
-| `motion/src/main/java/dayisle/motion`、`AtlasPainter.kt` | 新增百幅插画共用的矢量形状、配色、运动路径及应用端绘制 |
+| `motion/src/main/java/dayisle/motion`、`art/atlas/subjects` | 关节、材质、遮挡、运动路径和各画的动作编排 |
+| `art/atlas/sync-collection.mjs`、`art/atlas/sync-subjects.mjs` | 从原画目录及动作源码同步图库、Android 资源引用和动画数据 |
 | `Banner.kt`、`Share.kt` | 风景卡片、明信片、分享与保存 |
 | `MotionCard.kt`、`MovieControls.kt`、`CardMovie.kt`、`MovieSurface.kt` | 动态日签绘制、播放控制、离线视频编码 |
 | `app/src/test`、`app/src/androidTest` | 本地单元测试和 Android 设备测试 |

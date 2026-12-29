@@ -18,11 +18,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 button:hover,a:hover,button[aria-pressed="true"]{color:var(--gold)}
 button:disabled{cursor:wait}
 svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:18px;height:18px}
+.frame{display:grid;place-items:center;aspect-ratio:3/2}
 #stage{display:block;width:100%;position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:clamp(12px,2vw,24px);background:#001f2e;box-shadow:0 20px 46px #0003}
 #stage::after{position:absolute;content:"";inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #d6efe916;pointer-events:none}
 #art,img,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #art{transform-origin:right var(--focus,50%);transition:transform .52s cubic-bezier(.2,.7,.2,1)}
 #art.near{transform:scale(1.36)}
+#sampleCard{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:var(--ink);pointer-events:none}
+/* The two layouts keep the original and moving layer in one aligned box.
+   Use a small area of the thumbnail for paper. No pixel readback is needed
+   when previewing the gallery from the local filesystem. */
+#stage[data-view=wide]{aspect-ratio:344/220;border-radius:6.4% / 10%;background:var(--tile) left center / 10000% 100% no-repeat}
+#stage[data-view=wide] #art{left:auto;width:95.93%}
+#stage[data-view=square]{width:64.257%;aspect-ratio:160/166;border-radius:13.75% / 13.253%;background:var(--tile) 20% 33.33% / 4800% 4800% no-repeat}
+#stage[data-view=square] #art{
+    inset:19.8% 0 auto auto;width:94%;height:60.4%;
+    mask-image:linear-gradient(to bottom,transparent,#000 14% 86%,transparent),linear-gradient(to right,transparent var(--wash),#000 var(--clear));
+    mask-composite:intersect;
+}
+#zoom:disabled{opacity:.42;cursor:default}
 .transport{gap:clamp(10px,2.5vw,22px);min-height:72px}
 #play{background:var(--gold);border-radius:50%;color:#05202c;width:42px;flex:none}
 #play:hover{background:#ffe1aa}
@@ -35,13 +49,18 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;str
 #time{font:450 14px Outfit,sans-serif;font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
 #elapsed{color:var(--paper)}
 #speed,#zoom{min-width:34px}
-.options{border-top:1px solid var(--line);padding-top:9px}
+.options{border-top:1px solid var(--line);padding-top:9px;flex-wrap:wrap;gap:6px}
 .mode{gap:2px;background:#09252f;border-radius:22px;padding:3px}
-.mode button{min-height:34px;padding:0 18px;border-radius:22px}
+.mode button{min-height:36px;padding:0 14px;border-radius:22px;white-space:nowrap}
 .mode [aria-pressed=true]{background:#1a404b;color:var(--paper)}
 #poses button{padding:0 12px}
 #poses button:last-child{padding-right:1px}
 #error:empty{display:none}
+@media(max-width:760px){
+    .options{justify-content:center}
+    #poses{justify-content:center;flex-wrap:wrap}
+    #poses button,#poses button:last-child{padding:0 9px}
+}
 @media(max-width:530px){
     .switch{gap:0}.switch button{width:31px}.switch h1{letter-spacing:.05em;font-size:clamp(15px,4.3vw,18px);text-align:center}
     header{grid-template-columns:auto 1fr auto;gap:6px}.switch{justify-content:center}
@@ -50,7 +69,7 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;str
     #poses{flex-wrap:wrap;justify-content:space-around}
     body{padding-top:0}header{min-height:54px}
     a,button,#time{font-size:13px}.transport{min-height:64px;gap:10px}
-    #play{width:36px;min-height:36px}.mode button{padding:0 13px}
+    #play{width:36px;min-height:36px}.mode button{padding:0 clamp(7px,2.45vw,13px)}
     #poses button{padding:0 9px}
 }
 @media(max-width:380px){#time{display:none}.switch button{width:26px}.switch h1{margin:0;font-size:14px}header a{white-space:nowrap}}

@@ -1,0 +1,116 @@
+{
+  "label": "造物",
+  "template": "Use case: illustration-story.\n{scene}\nDayIsle anniversary cover art. One original horizontal 3:2 landscape painting, full bleed 1536 by 1024, no frame. Strongly asymmetric design. Keep the entire main subject centered at x=77%, y=51%, fully contained within the right 40%, with ample room between it and every edge. The left 56% from top through 76% height is quiet, airy negative space of very even luminosity, a natural continuation of the scene. A narrow foreground can reach across the bottom. Never divide the composition into panels. Intricate original craftsmanship visible up close, very clear silhouette at small size. Absolutely no lettering, numbers, words, brands, watermarks, borders, stamps, labels or UI.",
+  "items": [
+    {
+      "id": "cuckoo",
+      "name": "森林报时",
+      "tags": "布谷鸟时钟木屋钟摆时间纪念相遇新家木雕手作木头乔迁复古挂钟",
+      "example": "搬家一周年",
+      "ink": "482714",
+      "accent": "DA7F3C",
+      "captionRight": 173,
+      "prompt": "One delightful miniature Bavarian cuckoo clock in hand-carved honey-colored linden wood. Front-on symmetrical tiny chalet with two pine trees, cream clock face with simple gold tick marks only, strictly no numbers, neat black hands. Little cyan wooden bird already peeking through a dark arched door in the gable. A pair of hanging pinecone weights and one long thin rod with a round brass pendulum disk end below, all fully visible. Tactile children’s museum design object, slight cast shadow, a seam-free warm pale milky sage backdrop on the left, convincing wood grain, crafted joints.",
+      "titleRight": 196
+    },
+    {
+      "id": "typecase",
+      "name": "键上春信",
+      "tags": "打字机书信工作写作毕业入职纪念信笺搪瓷复古办公情书表白异地",
+      "example": "第一份工作",
+      "ink": "163937",
+      "accent": "62B6A5",
+      "captionRight": 155,
+      "prompt": "One mint-green 1950s enamel manual typewriter, viewed directly from the front slightly above, entire carriage and round keys visible. A clean ivory sheet comes out of the platen with exactly one small pressed red poppy flower about midway up the page, absolutely no writing, all keycaps blank black circles with silver rims. A slim chrome return lever sticks out to the left. One petal landed beside it. Retro editorial airbrush on continuous powder pink studio sweep, satin sheen, tiny chrome reflections, hard morning shadow. Soft pink left half completely empty.",
+      "titleRight": 184
+    },
+    {
+      "id": "sewing",
+      "name": "一针一线",
+      "tags": "缝纫机裁缝手作母亲节生日家人陪伴油画妈妈家庭亲情复古",
+      "example": "妈妈的生日",
+      "ink": "FEF1D2",
+      "accent": "F6B454",
+      "captionRight": 167,
+      "prompt": "Antique black and gold domestic sewing machine in profile, the slender needle at left, large round brass spoked handwheel in clear view on the right. Short piece of patterned red and cream gingham fabric extending under the foot to the lower left within the right half. A vertical spool of red thread on top and thread leading over the arm. No maker’s mark, only delicate stylized vines. Elegant moody chiaroscuro oil on fine canvas, amber rim light, dark umber studio with a narrow walnut shelf at the base. Deep smooth warm near-black ground on the left.",
+      "titleRight": 196
+    },
+    {
+      "id": "wheel",
+      "name": "拉坯成器",
+      "tags": "陶艺陶瓷花瓶设计美术手工兴趣毕业水粉陶土手作瓷器花器",
+      "example": "第一次陶艺课",
+      "ink": "FFF4D8",
+      "accent": "F5A778",
+      "captionRight": 172,
+      "prompt": "A refined tall vase of wet, raw terracotta still being thrown on a spinning potter’s wheel. Thin lip, elegant pinched waist and generous rounded belly, spiraling wet horizontal ridges and glistening highlights. A modest pair of clay-stained fingers just entering from the right with a wooden rib shaping the vessel low on the right, no people or faces visible. Simple circular wheel, narrow spindle and base emerge beneath at lower right, a few small loose spiral shavings of clay. Contemporary editorial gouache, terracotta under rich cobalt shadows, cobalt-blue wall and floor without a horizon, epic contrast between blue wall and orange pottery. Empty deep ultramarine left.",
+      "titleRight": 196
+    },
+    {
+      "id": "cinema",
+      "name": "光影留声",
+      "tags": "电影胶片放映机电影院约会周年经典怀旧复古首映胶卷朋友放假相遇",
+      "example": "第一次看电影",
+      "ink": "FAF4DF",
+      "accent": "ECA058",
+      "captionRight": 174,
+      "prompt": "Vintage 16mm film projector with two large separate identical five-hole film reels sitting high over a small olive and brass body in a profile view, lens pointing left. Large simple sharp graphic silhouettes of exposed spools with visible central spindles, a thin strip of film threaded between them. A tiny warm amber gleam in the lens and a narrow cone of pale gold light fading almost immediately above the projector platform before reaching the middle. Screen printed mid-century flat geometry, thin linework, subtle registration offsets and flecked ink, deep blue-black blank background left and top.",
+      "titleRight": 196
+    },
+    {
+      "id": "squeezebox",
+      "name": "风箱圆舞曲",
+      "tags": "手风琴音乐演奏合奏艺术音乐节演出复古乐器红色音乐会伙伴",
+      "example": "我们的演出",
+      "ink": "541F36",
+      "accent": "DD6189",
+      "captionRight": 155,
+      "prompt": "A rose-red vintage piano accordion, front on with a gentle tilt, standing alone on its two little feet. Clearly defined black pleated bellows with thin ivory and red pleat edges opened part way across the middle, left red end box with round pearl buttons, tall ivory and black piano keyboard on the right end. Tiny ornamental ivory inlays with no name or brand. Playful European hand-painted folk poster of thick opaque tempera on slightly grainy palest rose paper, a warm maroon oval contact shadow, two tiny cutout red tulips at bottom. Pale pink almost cream empty left half.",
+      "titleRight": 196
+    },
+    {
+      "id": "tinbot",
+      "name": "发条伙伴",
+      "tags": "机器人玩具科技比赛儿童节朋友程序员生日发条复古金属摄影孩子童年礼物",
+      "example": "一起长大",
+      "ink": "15263A",
+      "accent": "5698C6",
+      "captionRight": 165,
+      "prompt": "A charming original small, round-bellied wind-up tin toy robot in faded cream and bright poppy red enamel. A large key sticks out of its right side, a single thin spring antenna with a blue ball perched on the head, two dark circular glass eyes, a white faceplate, articulated jointed arms ending in rounded two-pronged claws. One arm lifted in a wave toward the left, two short legs with big boots. Full body visible. Unmistakably original, no familiar character design. Macro studio photography of a handcrafted and slightly scratched tin collectible with glossy reflections, on an uninterrupted powder blue cyclorama with cast shadow.",
+      "titleRight": 196
+    },
+    {
+      "id": "mobile",
+      "name": "星星的平衡",
+      "tags": "平衡木吊饰风铃宝宝出生满月新家艺术星空太阳月亮孩子亲子家庭",
+      "example": "宝宝满月",
+      "ink": "253137",
+      "accent": "EB6A37",
+      "captionRight": 178,
+      "prompt": "Museum-worthy kinetic hanging mobile. Distinct red crescent arc of thin bent wire with two off-center crossbars and taut vertical threads. On different branches hang a small ochre cut metal sun with radiating rays, one saturated blue crescent moon, a tiny red five-pointed star and a black oval counterweight. Shapes widely separated so each can swing independently. A slim cord enters the top edge at three quarters width. Scandinavian sparse editorial photograph against even warm ivory limewash, gentle directional shadows echo the separated colored shapes. No ground line. Keep the entire left field empty ivory, not a diagram.",
+      "titleRight": 196
+    },
+    {
+      "id": "glassrose",
+      "name": "吹出一朵光",
+      "tags": "琉璃玻璃工艺手工艺生日玫瑰盛放浪漫摄影玻璃花表白爱人相爱母亲节",
+      "example": "周年约会",
+      "ink": "FAEEE4",
+      "accent": "F7A97C",
+      "captionRight": 167,
+      "prompt": "Close-up of an exquisite handmade blown glass orange-red rose in mid opening with separate sculpted translucent curved petals, one smoky emerald glass stem with two long curved leaves. One transparent droplet clings to the bottom tip of a petal. A single minute golden air bubble inside. Side view of a hot studio glasswork, whole rose bloom contained against a dark blank background, luminous refractions like liquid fire, sharp golden caustics at the base. High-contrast macro product photography on a pure deep aubergine background, reflected in a thin strip of black tabletop across the bottom.",
+      "titleRight": 196
+    },
+    {
+      "id": "marblepath",
+      "name": "滚珠工坊",
+      "tags": "滚珠机关木制迷宫童趣玩具物理科学节日木头红球科学实验孩子童年游戏",
+      "example": "科学展",
+      "ink": "173746",
+      "accent": "58AC8D",
+      "captionRight": 176,
+      "prompt": "A small wood and enamel tabletop marble run toy. Side elevation, simple three horizontal zigzag ramps connected like stair steps descending left, then right, then left, starting high at top right. A single glossy bright cherry-red marble resting at the upper right end of the top inclined track. At the bottom a small four-paddle golden pinwheel and a wooden landing cup. Carefully composed educational craft collectible in a graphic design magazine, axonometric cut-paper model made of maple wood, contemporary Memphis turquoise, sun yellow and orange accents, lightly textured warm pale sand background with a simple long contact shadow.",
+      "titleRight": 196
+    }
+  ]
+}

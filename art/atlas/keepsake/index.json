@@ -1,0 +1,113 @@
+{
+  "label": "心愿",
+  "template": "Use case: illustration-story.\n{scene}\nSingle full-bleed landscape image, 3:2 horizontal 1536 × 1024 px. This is a standalone illustration for a treasured date. One seamless expanse of the same quiet background across the canvas. Reserve the entire left 56 percent from the top down to 76 percent height as generous uninterrupted low-contrast negative space with no objects at all. Place the clearly silhouetted focal subject wholly in the rightmost 40 percent, centered near 78 percent width with a small margin to the edge. Secondary landscape may skim the lowest 16 percent. A close view with tactile, finely resolved detail at thumbnail scale. Nothing typeset, absolutely no lettering, numerals, signature, stamp, logo, frame, UI, borders, inset, tile grid or watermark.",
+  "items": [
+    {
+      "id": "surprise",
+      "name": "生日惊喜",
+      "tags": "生日派对惊喜心愿礼物礼盒彩带祝福庆祝纸雕朋友闺蜜聚会儿童节拆礼物",
+      "example": "生日派对",
+      "ink": "432057",
+      "accent": "D43671",
+      "captionRight": 165,
+      "prompt": "The moment BEFORE opening a birthday present. A single exquisite big cube-shaped lilac gift box in three-quarter front view with an oversized coral pink satin double bow tied on the DETACHABLE slightly overhanging CLOSED lid. Smooth wide pink ribbon bands reach down the sides of the box, tiny debossed golden stars across the lavender wrapping paper, two short curling ribbon ends lying just over the rim of the lid. The box is placed low on the right occupying only about 30 percent of the image width, with generous space above the bow so the lid could fly up. Scatter a few little golden party stars and a curled paper streamer at its foot, nothing in the air. Deliciously tactile papercraft miniature photograph, soft pastels, flawless bright blush-pink cyclorama without horizon or horizon line, diffuse peach side light, delicate lilac contact shadow. No balloons, tags, words or ribbons obscuring the front.",
+      "titleRight": 192
+    },
+    {
+      "id": "vows",
+      "name": "结为连理",
+      "tags": "领证红本纪念结婚新婚登记双鸽爱情周年红色纸雕婚礼恋爱相爱纪念日",
+      "example": "领证纪念日",
+      "ink": "FFEDD7",
+      "accent": "F3B763",
+      "captionRight": 171,
+      "prompt": "Two newlyweds, two keepsakes. In the lower-right, a matched pair of closed scarlet-red wedding vow booklets with a small embossed gold sprig on each, tilted slightly in opposite directions, overlapping with their spines like a fan. Their covers are absolutely free of words, seals, logos, and government insignia. Above the booklets on the right, two exquisite small ivory doves with gold-edged feathers hover facing one another, little beaks just a hair apart, arched wings raised at the outer sides. Preserve a generous clean gap of burgundy air between the two birds and the books beneath. A luminous, handcrafted gilded paper-relief sculpture photographed on a perfectly smooth, uniform deep oxblood red field, directional side light, restrained slender gold details. Both doves fully visible, no background objects, no ribbon, no border."
+    },
+    {
+      "id": "movingday",
+      "name": "搬家日记",
+      "tags": "搬家入住开箱新家乔迁小猫宠物新房新生活水粉家庭入住领养橘猫猫咪",
+      "example": "我们搬家啦",
+      "ink": "16433E",
+      "accent": "CB642F",
+      "captionRight": 187,
+      "prompt": "A moving-day kitten. One ginger tabby kitten with big amber eyes, gazing slightly upward and tilting its head, peering above the front wall of a compact brown corrugated cardboard moving box. Its two soft front paws resting on the rim. Its striped tail curls up on its right against empty mint-green air. One little folded teal blanket peeks out. No plants. A patch of tan packing tape at the bottom, no labels. Small upright COMPACT subject only in the rightmost THIRD, zoom out to keep the entire open brown box and little cat inside this area, with lots of empty mint green surrounding them. The panel on the left and all the space in the middle completely empty. An original hand-painted storybook illustration in soft wax pastels and dry gouache on perfectly smooth pale mint-green paper. Gentle warm sunlight, cozy furry detail, lovable natural cat expression, subtle ground shadow."
+    },
+    {
+      "id": "pencil",
+      "name": "落笔有成",
+      "tags": "考试高考中考考研考证学习成绩通过铅笔打卡开学升学期末金榜题名",
+      "example": "考试加油",
+      "ink": "232C56",
+      "accent": "D34439",
+      "captionRight": 176,
+      "prompt": "The last correct answer in a sunny examination room. A handsome oversized scarlet lacquered wooden pencil with its sharp red lead tip pointing down-left and a brass ferrule on the top right, angled diagonally in midair above a small ivory spiral-bound plain examination pad on the lower right, the pencil point just touching the page. The pad is tilted a little counter-clockwise and absolutely blank. The pencil is the focal object with a clean outline against an unbroken pastel sky-blue studio field and generous air all around. One small dark cobalt eraser on the floor, a few fine curled pencil shavings at the foot of the pad. Delightful 1960s mid-century illustration, screen-printed bright solid planes, expressive dimensional shadows, quiet paper grain, vermilion and lapis-blue limited palette. NO tick, writing, scribbles, ruling, lettering, faces or hands.",
+      "titleRight": 196
+    },
+    {
+      "id": "compass",
+      "name": "山海有向",
+      "tags": "旅行出发航海指南针远方环游世界徒步假期黄铜复古探险出行户外",
+      "example": "下一站山海",
+      "ink": "FFE6B0",
+      "accent": "F0A259",
+      "captionRight": 190,
+      "prompt": "A treasured expedition compass. Directly overhead view of one exquisite round vintage brass pocket compass with a small suspension ring at the top, flat dark navy enamel dial, crisp unlabeled fine golden tick marks, one striking two-tone long diamond needle (cinnabar on the north half, silver-white on the south), small round brass centre pin. One circular compass only, centred in the far RIGHT third, diameter just 30 percent of the full canvas width. A narrow blue silk cord tied at the top ring sweeps lightly up towards the far right edge. The compass rests on a pristine dark ink-navy travel journal cover, lightly pebbled leather surface stretching across the whole picture, no spine, no lettering. A minimal low band of imagined gold-foil mountain ridges, a few wave crests and tiny pines skim the bottom edge. Cinematic macro still life, brilliant metal reflections. No compass letters, numbers, words, cartography or lid."
+    },
+    {
+      "id": "pancakes",
+      "name": "松饼晴天",
+      "tags": "美食早餐早安松饼黄油枫糖甜点约会纪念日水粉周末家庭餐厅度假",
+      "example": "早餐约会",
+      "ink": "532323",
+      "accent": "C74619",
+      "captionRight": 177,
+      "prompt": "Sunday breakfast at a tiny countryside inn. On the right, a wonderfully fluffy stack of three golden soufflé pancakes with one square pat of pale butter on top and a single glossy drip of amber syrup running down the front side. Above these, a FOURTH single whole pancake is caught mid-flip on a gentle tilted diagonal with air clearly around it. One tiny blueberry bounces in the air beside this top pancake. No utensils. All four pancakes fit within the right third of the canvas. The stack sits on a cobalt-and-white scalloped porcelain plate, a few red currants scattered at its foot. Delightful painterly impasto still life in thick luminous whipped gouache strokes, clear sunny shadows on light warm buttery cream background, minimalist unbroken studio backdrop, a small glimpse of blue gingham at the extreme lower right edge.",
+      "titleRight": 196
+    },
+    {
+      "id": "piggy",
+      "name": "小猪存梦",
+      "tags": "存钱罐储蓄工资发薪小猪理财愿望第一个目标陶瓷瓷器新工作入职发财攒钱",
+      "example": "第一笔工资",
+      "ink": "411936",
+      "accent": "AE2A5E",
+      "captionRight": 179,
+      "prompt": "The very first coin saved. A charming, high-gloss strawberry-pink ceramic piggy bank on the lower right in three-quarter view, smiling little snout pointing left. Two sculptural rounded ears, friendly black dot eyes, four stubby feet, a tiny curly spring tail clearly separated on the right. A clear dark slot visible along its back. A single gold coin suspended directly above the slot, with plenty of air around the coin, oriented upright and embossed with only a little four-point star. The coin is about 8% of the image width, piglet about 31%. An irresistibly tactile 3D studio still life, delicate porcelain crazing, glossy rim light, subtle contact shadow and warm pink reflections. Uniform unbroken pale cool lavender cyclorama, no horizon line. Absolutely no symbols for currencies, no decorations or other coins.",
+      "titleRight": 196
+    },
+    {
+      "id": "musicbox",
+      "name": "珍藏星曲",
+      "tags": "八音盒星月礼物音乐心愿周年发条宝石珐琅珠宝月亮星星恋爱浪漫七夕",
+      "example": "收到礼物那天",
+      "ink": "FFEDCC",
+      "accent": "FFC770",
+      "captionRight": 172,
+      "prompt": "A tiny musical keepsake on a dark plum evening. One exquisite jeweled clockwork music box, a low circular base of deep lapis-blue enamel with small gold feet, intricate gold star details and a small ornate TWO-LOOP gold winding key protruding horizontally from its right side. Atop the base a slender golden crescent moon standing upright on a short pivot, tips pointing right; a single faceted pale opal five-pointed star suspended on a thread from the upper horn of the moon in its open centre. Entire silhouetted piece held inside the far right third. A joyful finely rendered original miniature, goldsmith artistry and precise reflections against a seamless matte near-black aubergine backdrop, a pool of specular light below. An elegant celestial music box, no watch face, no dome or lid, no extra stars floating around it, no notes.",
+      "titleRight": 190
+    },
+    {
+      "id": "recital",
+      "name": "初次登台",
+      "tags": "钢琴舞台音乐演奏表演考级音乐会梦想水粉音乐家练琴独奏毕业",
+      "example": "第一次独奏",
+      "ink": "FFF2E6",
+      "accent": "FE9474",
+      "captionRight": 172,
+      "prompt": "The moment before a first piano recital. An elegant, beautifully proportioned black lacquer baby grand piano alone in an intimate pool of peach stage light at the bottom right. Slightly elevated front-left three-quarter view; the ivory and ebony keys face towards the viewer and LEFT, curved body recedes to the right. Its large dark lid is propped upright on one thin brass stick. Completely unobstructed keyboard and gold pedals. Three tapering black legs with brass casters. Keep the whole instrument, especially the triangular black lid silhouette, legible against a deep-violet-to-purple stage background and within the rightmost 35% of this landscape composition. Reflections on the stage floor only on the right side. Stylish cinematic poster in velvety chalk and airbrushed gouache, strong rim lighting along the curves of the grand. No people, seat, score, lettering, spotlights in the air, music notes, curtains or microphone.",
+      "titleRight": 196
+    },
+    {
+      "id": "swans",
+      "name": "初见如故",
+      "tags": "相遇天鹅恋爱约会湖面情侣定情告白纪念日爱人天鹅湖爱情相爱表白初见",
+      "example": "第一次见面",
+      "ink": "592441",
+      "accent": "C75C5B",
+      "captionRight": 164,
+      "prompt": "Place the only subject at 78% canvas width, leaving more than two thirds of the entire canvas as softly luminous clear pink lake surface. Two petite but elegant ivory swans in opposite profiles with curved necks forming an open HEART silhouette between them; the two orange beaks nearly touch. Two complete birds entirely contained within a compact cluster measuring 30% of the full width. Graceful ivory and opal-lavender wings. Tiny horizontal bands of rose-gold reflections just below them. Their entire silhouettes are surrounded on all sides by the same warm pale pink water. No horizon, sun, sky, plants or any other birds. Exquisite original art-glass illustration in creamy opalescent stained glass, fine flowing metal outlines in dark rosewood divide the individual feathers and iridescent reflections. Rest of the canvas is one unbroken pale blush-pink glass sheet with no seams.",
+      "titleRight": 196
+    }
+  ]
+}

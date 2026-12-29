@@ -32,7 +32,7 @@ class CoverCatalogTest {
                 assertEquals(1.5f, art.width.toFloat() / art.height, .01f)
                 assertEquals(384, thumb.width)
                 assertEquals(256, thumb.height)
-                if (cover.scene != null) {
+                if (cover.hasCaptionBounds) {
                     assertEquals(1536, art.width)
                     assertEquals(1024, art.height)
                     // This paper colour extends the art behind text in compact layouts.
@@ -58,10 +58,23 @@ class CoverCatalogTest {
         }
     }
 
+    @Test fun squareWidgetKeepsTheCountInsideEachPaintingsInsetCaptionArea() {
+        for (cover in gallery.filter { it.hasCaptionBounds }) {
+            for ((w, h) in listOf(160f to 166f, 132f to 174f, 220f to 148f)) {
+                val art = WidgetArt.miniBounds(w, h)
+                val right = WidgetArt.miniNumberRight(cover, w, art)
+                assertTrue(cover.name, right <= w * .61f)
+                assertTrue(cover.name, (right - art.left) * COVER_WIDTH / art.width() <= cover.captionRight + .01f)
+                assertTrue(cover.name, right >= w * .47f)
+            }
+        }
+    }
+
     @Test fun newIllustrationsExtendThePaperToBothEdgesOfTheSquareWidget() {
         val today = LocalDate.of(2026, 12, 27)
         val spec = WidgetSpec(WidgetStyle.MINI, scenic = true)
-        for (cover in listOf(Cover.CAMERA, Cover.CANDLES, Cover.MAGPIES, Cover.PORCH)) {
+        for (cover in listOf(Cover.CAMERA, Cover.CANDLES, Cover.MAGPIES, Cover.PORCH,
+            Cover.TINBOT, Cover.LIONDANCE, Cover.TURTLE, Cover.SQUEEZEBOX)) {
             for (days in listOf(0L, 12L, 345L, -40000L)) {
                 val day = Day(title = "我们一起看过的海", date = today.plusDays(days), cover = cover)
                 val frame = WidgetArt.draw(ctx, spec, listOf(day.count(today)))
@@ -79,7 +92,11 @@ class CoverCatalogTest {
 
     @Test fun renderAllCoversWithRealDatesAndCounts() {
         val today = LocalDate.of(2026, 12, 27)
-        val directory = File(ctx.cacheDir, "previews/covers").apply { mkdirs() }
+        // Render and verify the whole library on every run. Only save the
+        // 225 PNGs when someone explicitly asks for a visual review.
+        val export = InstrumentationRegistry.getArguments().getString("coverGallery") == "true"
+        val directory = File(ctx.cacheDir, "previews/covers")
+        if (export) directory.mkdirs()
         val examples = mapOf(
             Cover.SEA to ("去看海" to 12L), Cover.SPRING to ("小满的生日" to 345L),
             Cover.FIELD to ("回家" to 7L), Cover.DUSK to ("相遇" to -520L), Cover.WINTER to ("滑雪" to 18L),
@@ -102,7 +119,7 @@ class CoverCatalogTest {
             try {
                 assertEquals(0, Color.alpha(b[0, 0]))
                 assertEquals(255, Color.alpha(b[b.width / 2, b.height / 2]))
-                File(directory, cover.name.lowercase() + ".png").outputStream().use {
+                if (export) File(directory, cover.name.lowercase() + ".png").outputStream().use {
                     assertTrue(b.compress(Bitmap.CompressFormat.PNG, 100, it))
                 }
             } finally { b.recycle() }
