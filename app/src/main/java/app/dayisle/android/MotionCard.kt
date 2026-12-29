@@ -18,7 +18,8 @@ import kotlin.math.*
 /** A portrait moving postcard. Preview and encoder call the same time-based
  * renderer. No screenshots, database, notes or reference birth year enter the film. */
 internal class MotionCard private constructor(
-    context: Context, private val count: Count, today: LocalDate, private val picture: Bitmap
+    context: Context, private val count: Count, today: LocalDate, private val picture: Bitmap,
+    private val painter: ScenePainter?
 ) {
     companion object {
         const val DURATION_MS = 5000
@@ -26,7 +27,9 @@ internal class MotionCard private constructor(
         const val HEIGHT = 1440
         suspend fun create(context: Context, count: Count, today: LocalDate): MotionCard {
             val app = context.applicationContext
-            return MotionCard(app, count, today, checkNotNull(app.artworkCache.load(count.day)))
+            val picture = checkNotNull(app.artworkCache.load(count.day))
+            val painter = if (count.day.photo == null) ScenePainter.create(app, count.day.cover, picture) else null
+            return MotionCard(app, count, today, picture, painter)
         }
     }
 
@@ -48,7 +51,6 @@ internal class MotionCard private constructor(
     private val shade = LinearGradient(0f, 0f, 1030f, 0f,
         if (d.frame.light) intArrayOf(0xD8F7FAFF.toInt(), 0x8AF7FAFF.toInt(), 0x1CF7FAFF)
         else intArrayOf(0xCE061127.toInt(), 0x66061127, 0x20061127), null, Shader.TileMode.CLAMP)
-    private val painter = ScenePainter(if (!photo && d.cover == Cover.CRANE) picture else null)
     private val titleInk = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
         typeface = bold
         color = navy
@@ -187,7 +189,7 @@ internal class MotionCard private constructor(
                     c.drawRect(0f, 0f, WIDTH.toFloat(), 720f, paint)
                     paint.shader = null
                 } else {
-                    painter.draw(c, WIDTH.toFloat(), 720f, d.cover, t, count.isToday)
+                    painter?.draw(c, WIDTH.toFloat(), 720f, t, count.isToday)
                 }
                 text(c, label, 74f, 179f, 53f, artInk, bold)
                 var x = 67f

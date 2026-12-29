@@ -9,21 +9,15 @@ import dayisle.motion.Track
 import kotlin.math.roundToInt
 
 /** Owned by one ScenePainter. No decoder, random generator or path parser runs per frame. */
-internal class AtlasPainter {
+internal class AtlasPainter(scene: AtlasScene) {
     private class Layer(val path: Path, val track: Track)
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val paths = mutableMapOf<String, Path>()
-    private var scene: AtlasScene? = null
-    private var layers = emptyList<Layer>()
+    private val layers = scene.tracks().map { track ->
+        Layer(requireNotNull(PathParser.createPathFromPathData(track.path)), track)
+    }
 
-    fun draw(canvas: Canvas, next: AtlasScene, phase: Float) {
-        if (next != scene) {
-            layers = next.tracks().map { track ->
-                Layer(paths.getOrPut(track.path) { requireNotNull(PathParser.createPathFromPathData(track.path)) }, track)
-            }
-            scene = next
-        }
+    fun draw(canvas: Canvas, phase: Float) {
         val ms = phase.toDouble() * Track.SCENE_MS
         for (i in layers.indices) {
             val layer = layers[i]

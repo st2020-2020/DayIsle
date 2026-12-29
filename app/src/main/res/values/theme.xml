@@ -17,7 +17,10 @@
     <string name="shortcut_reminders_long">查看提醒日程</string>
     <color name="launch">#F5F8FC</color>
     <color name="sky">#86D4FF</color>
-    <style name="WidgetContainer"/>
+    <style name="WidgetContainer">
+        <item name="android:background">@drawable/widget_surface</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
     <style name="WidgetCaption">
         <item name="android:scaleType">fitCenter</item>
     </style>

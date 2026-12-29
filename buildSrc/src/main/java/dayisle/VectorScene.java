@@ -93,8 +93,13 @@ final class VectorScene {
         changes.append("</propertyValuesHolder>\n");
     }
 
-    private static String number(double value) {
-        return Float.toString(Math.round(value * 10000) / 10000f);
+    static String number(double value) {
+        // Keep a decimal point on integer-valued float keys and avoid
+        // scientific notation in XML attributes close to zero.
+        long scaled = Math.round(value * 100000);
+        if (scaled != 0 && Math.abs(scaled) < 100)
+            return java.math.BigDecimal.valueOf(scaled, 5).stripTrailingZeros().toPlainString();
+        return Float.toString(scaled / 100000f);
     }
 
     private void animate(String target, int delay, int length, StringBuilder values) {
@@ -106,7 +111,7 @@ final class VectorScene {
         animations.append("""
                 <target android:name="%s">
                     <aapt:attr name="android:animation">
-                        <objectAnimator android:duration="%d" android:startOffset="%d"
+                        <objectAnimator android:duration="%s" android:startOffset="%s"
                             android:interpolator="@android:anim/linear_interpolator">
                             %s
                         </objectAnimator>

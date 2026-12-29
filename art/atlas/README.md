@@ -1,16 +1,24 @@
 # 日屿百景
 
-[打开本地画册](index.html)　·　[创作提示词](prompts.md)　·　[动画定位与配色](../../motion/src/main/java/dayisle/motion/AtlasScene.java)
+[打开本地画册](index.html)　·　[细看动画](flight.html#whale)　·　[创作提示词](prompts.md)　·　[动作源码](subjects/)
 
-这 100 幅横版原画按 10 个主题收录。每幅画都是单独绘制的 1536 × 1024 PNG。画面左边给日子名称、天数和日期，右边安排叙事主体。选择一幅，可以从细节里发现节日、季节或一个生活片段。
+画册收录 15 个主题的 125 幅横版原画。最早的 25 幅来自日屿、光影、东方、手作、画报。下表另列十个主题的百幅新画。
 
 ## 看画与试播
 
 保留仓库目录结构，直接在浏览器里打开 `art/atlas/index.html`。画册加载已有的 WebP，点「查看原画」可打开 PNG。可以输入自己的日子，隐藏文字，或用左右方向键换画。页面只对当前画面播放一轮动画，切到后台会停下。系统偏好减少动态效果时，点「重播」即可手动看一遍。
 
-### [云鹤流金 · 细看展翅](flight.html)
+### 逐幅看动作
 
-点画面暂停或继续，点「近看」放大羽毛。拖动进度条或点「展翅」「下拍」「滑翔」停在对应姿态。暂停时切换「原画」和「桌面」，可以对照两种绘制方式。左右方向键可逐步查看动作。这里的桌面模式用于预览矢量构图，实际效果以手机桌面为准。
+点「细看动作」进入[全幅播放器](flight.html#koi)。用标题两侧的箭头翻页。点画面暂停或继续，左右方向键以 1/60 秒微调，按住 Shift 以 0.25 秒微调。每幅都有三个动作节点。暂停后切换「原画」和「桌面」可比较同一姿态下的纹理和矢量填色。桌面是构图预览，实际效果由手机桌面决定。
+
+[锦鲤绕游](flight.html#koi)　·　[雨巷撑伞](flight.html#street)　·　[小马腾跃](flight.html#puppet)　·　[海獭牵手](flight.html#otters)　·　[纸鲸跃浪](flight.html#whale)　·　[翠鸟点水](flight.html#kingfisher)
+
+[四幅动态局部预览](subject-motion.webp)和下面的仙鹤动图仅供画册使用。
+
+### [云鹤流金 · 细看展翅](flight.html#crane)
+
+点「近看」放大羽毛。拖动进度条或点「展翅」「下拍」「滑翔」可以停在对应姿态。
 
 [查看循环动图](crane-flight.webp)　·　[查看原画](heritage/crane.png)
 
@@ -42,6 +50,14 @@
 ## 编排与资源
 
 - `cover_*.webp` 在原画分辨率编码，质量 90。`thumb_*.webp` 为 384 × 256，质量 84。两者位于 [drawable-nodpi](../../app/src/main/res/drawable-nodpi/)。原画和这个浏览页留在仓库中，应用只引用 Android 资源。
-- [AtlasScene](../../motion/src/main/java/dayisle/motion/AtlasScene.java) 给每张图设置位置、跨度、色彩与动作。[Choreography](../../motion/src/main/java/dayisle/motion/Choreography.java) 负责花瓣翻转、水波扩散、光点明灭等运动，另给车灯、烛芯、火箭尾焰等细节单独定位。
-- 应用和动态日签由 Canvas 沿曲线绘制。小组件在构建时把同一批路径转为原生矢量和关键帧。画册用浏览器 Canvas 预览这些轨迹，桌面实际效果受设备、系统动效设置和桌面实现影响。
-- 增改画作时一同维护 `Covers.kt`、`CoverCatalog.kt`、`AtlasScene.java` 和画册中的 `paintings.js`。若更改动画曲线，也需同步浏览器侧的 `motions.js`。
+- 仙鹤沿用独立的金线羽翼模型。其余作品在 [subjects](subjects/) 逐幅描述动作、关节、遮挡、笔触和桌面填色。用 [sync-subjects.mjs](sync-subjects.mjs) 生成 [动作表](subject-book.js)。[Subject.java](../../motion/src/main/java/dayisle/motion/Subject.java) 解析单幅数据，用保形三次插值算出局部位姿。
+- App 和动态日签用原画作为局部纹理，把被挡的部分画在下面，再依次绘制转动的关节。桌面使用 [SubjectVector.java](../../buildSrc/src/main/java/dayisle/SubjectVector.java) 转出的同一组父子关系和矢量细节，按视觉误差压缩关键帧。两端都在动作结束后隐藏整层，保留原始高清图。
+- 增改时同步维护 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js`，检查两种画法及文字边界。专用 Android 环境构建时从动作表拆出每张独立的原生资源，手机端不执行 JavaScript。
+
+从项目根目录执行下面的轻量源码检查，无需 Android 环境。编辑动作后先运行 `node art/atlas/sync-subjects.mjs`。
+
+```sh
+node art/atlas/sync-subjects.mjs --check
+node art/atlas/sync-crane.mjs --check
+node art/atlas/check-subjects.mjs
+```

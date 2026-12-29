@@ -299,10 +299,10 @@ open class DayWidget : AppWidgetProvider() {
             val scene = spec.style == WidgetStyle.SCENE && counts.isNotEmpty()
             // Subject motion needs a common scale and anchor for both layers
             // on every host. Other pre-12 cards can use a pre-rounded bitmap.
-            val flight = scene && id != null && counts.first().day.hasCraneFlight
+            val illustrated = spec.showsCover && id != null && counts.isNotEmpty() && counts.first().day.photo == null
             val layered = Build.VERSION.SDK_INT >= 31 && id != null
-            val views = if (scene && (layered || flight)) {
-                Banner.views(ctx, counts.first(), width, height, compact)
+            val views = if (illustrated || (scene && layered)) {
+                Banner.views(ctx, counts.first(), width, height, compact, square = spec.style == WidgetStyle.MINI)
             } else {
                 val layout = when {
                     id == null -> R.layout.widget_request
@@ -318,7 +318,7 @@ open class DayWidget : AppWidgetProvider() {
             }
             val label = counts.joinToString("，") { "${it.day.title}，${it.spoken}，${it.dateLine}" }.ifEmpty { "打开日屿" }
             if (id == null) return views
-            if (scene) views.setWidgetMotion(if (compact) 0 else motion, flight)
+            if (illustrated) views.setWidgetMotion(if (compact) 0 else motion)
             val cells = listOf(R.id.widgetFirst, R.id.widgetSecond, R.id.widgetThird, R.id.widgetFourth, R.id.widgetFifth)
             if (!scene && counts.size > 1) {
                 views.setViewVisibility(R.id.widgetLinks, android.view.View.VISIBLE)
@@ -331,16 +331,17 @@ open class DayWidget : AppWidgetProvider() {
                     }
                 }
             } else {
-                if (!scene) views.setViewVisibility(R.id.widgetLinks, android.view.View.GONE)
+                if (!scene && !illustrated) views.setViewVisibility(R.id.widgetLinks, android.view.View.GONE)
                 val action = if (spec.dayId != null && counts.isEmpty()) {
                     val setup = Intent(ctx, WidgetSetup::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
                     PendingIntent.getActivity(ctx, id, setup, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
                 } else ctx.activityFor(counts.firstOrNull()?.day?.id, id * 8)
-                views.setContentDescription(R.id.widgetBanner, label)
-                views.setOnClickPendingIntent(R.id.widgetBanner, action)
-                if (flight) {
-                    views.setOnClickPendingIntent(R.id.flightOpen, action)
-                    views.setOnClickPendingIntent(R.id.flightBelow, action)
+                val hit = if (illustrated) R.id.widgetCover else R.id.widgetBanner
+                views.setContentDescription(hit, label)
+                views.setOnClickPendingIntent(hit, action)
+                if (illustrated) {
+                    views.setOnClickPendingIntent(R.id.subjectOpen, action)
+                    views.setOnClickPendingIntent(R.id.subjectBelow, action)
                 }
             }
             return views

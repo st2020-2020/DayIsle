@@ -4,9 +4,17 @@
 
 源码版本为 1.5.0，versionCode 为 7，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
 
-## 1.5.0 日屿百景
+## 会动的日屿百景
 
-新增 100 幅原画，连同原有 25 张，共有 125 张离线动态封面。剪纸梅花从喜鹊身旁飘落，水纹从翠鸟喙尖散开，夜雨里电车的灯光忽明忽暗。每幅画都为标题、天数和日期预留了空间。
+[翻阅 125 幅画](art/atlas/index.html)　·　[半速细看锦鲤](art/atlas/flight.html#koi)　·　[桌面动效设计](art/atlas/README.md)
+
+![锦鲤绕游、剪纸喜鹊、落日热气球和跃出纸浪的鲸](art/atlas/subject-motion.webp)
+
+画册的四幅局部回放。App 里每次只播放所选的一幅，桌面沿用相同的动作节奏，改用分层的矢量配色。
+
+### 1.5.0 原画集
+
+首批 25 幅和新增的 100 幅原画均有独立动作。锦鲤的尾鳍逐节拨水，红伞下的人走过咖啡馆，鲸鱼跃出纸浪。主画面为标题、天数和日期预留空间。
 
 | 国韵 · 喜上眉梢 | 生灵 · 翠鸟入水 | 星海 · 极光营地 |
 | --- | --- | --- |
@@ -14,9 +22,9 @@
 
 打开「封面图库 → 新作」浏览 10 组新画。可以横滑主题，或点放大镜搜「生日」「星空」「毕业」等关键词。点选封面即可代入当前日子，在灵动模式下轻点星光或再次点选这张图可重播。点「使用这张封面」后再保存日子或小组件。
 
-首页画廊会从原画取色，在小卡片上保留右侧主体。两列小图按一半宽高解码，与首页大图和分享图片分开缓存。风景小组件可播放动画，方卡使用静态插画。个人照片不叠加插画动效。
+首页画廊会从原画取色。两列小图按一半宽高解码，与首页大图和分享图片分开缓存。风景小组件和启用「封面背景」的方卡可播放动画，个人照片始终静止。
 
-克隆仓库后用浏览器直接打开 [百景画册](art/atlas/index.html)，无需安装应用就能翻看 100 幅新画、试填日期与重播动效。画册直接读取源码树里的图片，浏览器只播放当前一幅。手机端使用原生绘制，桌面端沿用系统的一次性矢量动画。
+浏览器直接打开 [本地画册](art/atlas/index.html) 即可按名称、动作或日子查找，试填日期，查看原画。点「细看动作」可切换原画和桌面两种画法，逐幅查看三个关键姿态。画册和手机共用同一份动作数据。
 
 **[云鹤流金](art/atlas/crane-flight.webp)**　白鹤抬起双翼，长羽稍晚转向，下拍时身体跟着升起。两次扇翅后，白鹤滑翔回到原画的位置。打开本地的[细看展翅](art/atlas/flight.html)，可以半速回放、拖动进度，或在同一姿态切换原画和桌面两种画法。
 
@@ -43,7 +51,7 @@
 | 轻点星光 | 只在按下并松开星光时播放，适合经常解锁、频繁切换应用的人 |
 | 静止 | 关闭动画并隐藏星光 |
 
-风景组件使用个人照片时保持静止。可以仅给组件单独换一张插画。方卡、横条、清单始终保持静止。全局“设置 → 动效”选“轻柔”或“静止”会一起暂停桌面插画，切回“灵动”会恢复每张卡原先的选择。
+风景和启用「封面背景」的方卡可以单独换成插画。个人照片、纯色方卡、横条和清单保持静止。全局「设置 → 动效」选「轻柔」或「静止」会一起暂停桌面插画，切回「灵动」会恢复每张卡原先的选择。
 
 不同桌面传递窗口焦点和按压状态的方式有差异。没有自动播放时可以试试星光。系统桌面不支持这些效果时仍能读日期、看天数和打开日子。
 
@@ -72,7 +80,7 @@
 ## 封面与桌面
 
 - 日屿、光影、东方、手作、画报，加上国韵、生灵、花间、远行、星海、食光、相伴、奇境、趣玩、万象，共 15 组。新建或编辑日子时，点「封面」旁的「全部 125 张」即可预览。
-- Android 12 以上的风景组件分层显示封面和文字。调整网格时，图片按比例裁切，文字独立等比缩放。旧系统等比显示已合成的圆角卡片。
+- 插画小组件将画面、动效和文字分开绘制，底图与动画等比缩放，共用对齐方式。调整网格时标题和日期始终在上层。
 - 每张风景组件可单独选择封面。同签名覆盖安装后已有的日子、卡片和配色继续有效。应用或系统桌面重新加载后会刷新组件。
 
 [![早期 25 张封面，使用 Android 实际绘制的示例日子](art/collection/gallery.webp)](art/README.md)
@@ -126,7 +134,7 @@
 
 ## 动效与性能
 
-**桌面**　构建时由 `buildSrc` 生成 125 组原生矢量资源。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。桌面端的 [AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。在系统标准速度下，每段最长 3.6 秒，起止帧透明。花瓣、微光等动效覆盖右侧 60%，在文字附近淡出。「云鹤流金」的鹤与静态底画共用 3∶2 画幅，等比缩放并靠右下对齐。重播无需启动日屿、逐帧发送图片、循环刷新组件或运行常驻服务。
+**桌面**　构建时由 `buildSrc` 为每幅原画生成独立的原生矢量和两种播放选择器。应用通过 [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews) 传递资源 ID。[AnimatedStateListDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedStateListDrawable) 根据窗口与按压状态触发一次 [AnimatedVectorDrawable](https://developer.android.com/reference/android/graphics/drawable/AnimatedVectorDrawable)。标准速度下每段 3.6 秒，起止帧透明，随后回到原画。重播无需唤醒日屿、逐帧传图、循环刷新或运行常驻服务。
 
 刷新组件时会检查系统动画与省电状态。日屿进程运行期间也监听设置变化，通过[局部更新](https://developer.android.com/develop/ui/views/appwidgets/advanced)移除或恢复动效层。若进程被冻结或回收，桌面可能暂存上一状态，下次刷新或打开日屿后同步。要始终避免自动播放，请选“轻点星光”或“静止”。
 
@@ -146,7 +154,7 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 ./gradlew :app:connectedDebugAndroidTest
 ```
 
-在系统动画速度为 1×、省电模式关闭的模拟器上，`WidgetFramesTest` 通过屏幕像素比较验证樱花播放、文字保护、恢复静图和重播。要逐张验证全部插画并在调试包的 `cache/widget-frames` 目录保留静止和播放中各一帧，可运行以下命令。
+在专用 Android 环境中关闭省电模式，设置系统动画为 1×。`WidgetFramesTest` 检查风景与插画方卡的实际文字像素、播放、复位和重播。下面的完整画廊测试会将每幅的静止帧和播放帧写进调试包的 `cache/widget-frames` 与 `cache/square-frames`，请为这些可选测试截图预留空间。
 
 ```sh
 ./gradlew :app:connectedDebugAndroidTest \
@@ -162,7 +170,7 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 | `Home.kt`、`Calendar.kt`、`Editor.kt`、`DatePicker.kt`、`Detail.kt`、`Library.kt` | 主要页面 |
 | `HomeCovers.kt`、`CoverOrder.kt` | 首页滑动、管理和拖动排序 |
 | `Motion.kt`、`MotionStyle.kt`、`MotionSettings.kt` | 动效偏好、系统状态和插画预览 |
-| `CoverMotion.kt`、`ScenePainter.kt`、`ArtworkCache.kt` | 封面过渡、插画动效、后台解码与缓存 |
+| `CoverMotion.kt`、`ScenePainter.kt`、`SubjectPainter.kt`、`ArtworkCache.kt` | 封面过渡、主体关节、原画纹理、后台解码与缓存 |
 | `DayClock.kt`、`NumberRoll.kt` | 当地日期同步与封面数字换日动效 |
 | `Milestones.kt`、`MilestonePanel.kt` | 纪念日与生日的天数计算、周年和独立倒数 |
 | `Reminders.kt`、`ReminderPage.kt` | 多次提醒的时间计算和提醒日程 |

@@ -61,9 +61,9 @@ import kotlinx.coroutines.*
     // The still image is deliberately independent of playback preferences.
     val paper = WidgetSpec(kind, tone, id, if (allowCover) cover else null,
         scenic = kind == WidgetStyle.MINI && scenic, agendaScope = agendaScope)
-    val spec = if (kind == WidgetStyle.SCENE) paper.copy(motion = motion) else paper
+    val spec = if (paper.showsCover) paper.copy(motion = motion) else paper
     val counts = remember(paper, db, today) { paper.counts(db, today) }
-    val illustrated = counts.firstOrNull()?.day?.takeIf { kind == WidgetStyle.SCENE && it.photo == null }
+    val illustrated = counts.firstOrNull()?.day?.takeIf { paper.showsCover && it.photo == null }
     val style = LocalMotion.current
     val glow by animateColorAsState(illustrated?.cover?.reflection ?: Color(0xff82b7ff),
         tween(style.duration(340)), label = "桌面底色")
@@ -90,22 +90,35 @@ import kotlinx.coroutines.*
                     Crossfade(paper to counts, Modifier.fillMaxWidth().height((224 * scale).dp),
                         animationSpec = tween(style.duration(220)), label = "桌面预览") { (option, events) ->
                         val format = option.style
-                        val bitmap by produceState<ImageBitmap?>(null, option, events) {
+                        val bitmap by produceState<Pair<ImageBitmap, ImageBitmap?>?>(null, option, events) {
                             value = withContext(Dispatchers.Default) {
-                                WidgetArt.draw(ctx, option, events, preview = true).asImageBitmap()
+                                val scene = events.firstOrNull()?.takeIf { option.showsCover && it.day.photo == null }
+                                val art = WidgetArt.draw(ctx, option, events, preview = true,
+                                    separateCaption = scene != null).asImageBitmap()
+                                val text = scene?.let {
+                                    if (format == WidgetStyle.MINI)
+                                        WidgetArt.miniCaption(ctx, it, art.width, art.height).asImageBitmap()
+                                    else Banner.caption(ctx, it, it.day.coverInkArgb(), art.width).asImageBitmap()
+                                }
+                                art to text
                             }
                         }
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            bitmap?.let { art ->
+                            bitmap?.let { (art, caption) ->
                                 Box(Modifier.size((format.width * scale).dp, (format.height * scale).dp)
                                     .shadow(7.dp, RoundedCornerShape((22 * scale).dp), clip = true,
                                         ambientColor = Color(0x40133159), spotColor = Color(0x45133159))) {
                                     Image(art, format.title + "小组件预览", Modifier.matchParentSize(),
                                         contentScale = ContentScale.Fit)
-                                    if (format == WidgetStyle.SCENE && style.scenes && motion != WidgetMotion.OFF) {
-                                        val day = events.firstOrNull()?.day
-                                        if (day != null && day.photo == null) {
-                                            PreviewBreeze(day.cover.widgetDrawing, motion)
+                                    val day = events.firstOrNull()?.day
+                                    val square = format == WidgetStyle.MINI
+                                    if (caption != null && day != null) {
+                                        if (style.scenes && motion != WidgetMotion.OFF) {
+                                            PreviewBreeze(day.cover.widgetDrawing, motion, square, caption)
+                                        } else {
+                                            CaptionLayer(caption)
+                                            if (square) Image(painterResource(day.sticker.art), null,
+                                                Modifier.align(Alignment.TopEnd).padding((14 * scale).dp).size((24 * scale).dp))
                                         }
                                     }
                                 }
@@ -152,7 +165,7 @@ import kotlinx.coroutines.*
                     WidgetMotionOptions(motion) { motion = it }
                 } else {
                     Caption(when {
-                        kind != WidgetStyle.SCENE -> "轻点小组件，打开这个日子的详情。"
+                        !paper.showsCover -> "轻点小组件，打开这个日子的详情。"
                         counts.firstOrNull()?.day?.photo != null -> "照片保持静止。只为这张卡片换一幅插画，就能开启桌面动效。"
                         else -> "可为这张小组件单独换图，首页的封面会保留。"
                     }, Modifier.padding(top = 9.dp, start = 4.dp))
@@ -236,20 +249,36 @@ import kotlinx.coroutines.*
     }
 }
 
+@Composable private fun BoxScope.CaptionLayer(caption: ImageBitmap) {
+    Image(caption, null, Modifier.matchParentSize(), contentScale = ContentScale.Fit, alignment = Alignment.TopStart)
+}
+
 /** The preview uses exactly the vector resource that the launcher will draw. */
-@Composable private fun BoxScope.PreviewBreeze(drawing: WidgetDrawing, mode: WidgetMotion) {
+@Composable private fun BoxScope.PreviewBreeze(drawing: WidgetDrawing, mode: WidgetMotion, square: Boolean,
+                                                caption: ImageBitmap) {
     val ctx = LocalContext.current
-    val vector = remember(ctx, drawing.art) { ctx.getDrawable(drawing.art)?.mutate() as? AnimatedVectorDrawable }
-        ?: return
-    val flight = drawing.art == R.drawable.breeze_crane
+    val vector = key(ctx, drawing.art) {
+        produceState<AnimatedVectorDrawable?>(null) {
+            value = withContext(Dispatchers.Default) {
+                ctx.resources.getDrawable(drawing.art, null)?.mutate() as? AnimatedVectorDrawable
+            }
+        }.value
+    }
+    if (vector == null) {
+        CaptionLayer(caption)
+        return
+    }
+    val bounds = if (square) Modifier.align(Alignment.CenterEnd).fillMaxWidth(.94f).aspectRatio(1.5f)
+        else Modifier.matchParentSize()
     AndroidView(factory = { ImageView(it) }, update = {
-        it.scaleType = if (flight) ImageView.ScaleType.FIT_END else ImageView.ScaleType.FIT_XY
+        it.scaleType = ImageView.ScaleType.FIT_END
         it.setImageDrawable(vector)
-    }, modifier = Modifier.fillMaxWidth(if (flight) 1f else .6f).fillMaxHeight().align(Alignment.CenterEnd))
+    }, modifier = bounds)
     LifecycleResumeEffect(vector, mode) {
         if (mode == WidgetMotion.HOME) vector.start()
         onPauseOrDispose { vector.stop(); vector.reset() }
     }
+    CaptionLayer(caption)
     IconButton(onClick = { vector.reset(); vector.start() },
         modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 2.dp)) {
         Image(painterResource(R.drawable.widget_spark), stringResource(R.string.widget_replay))
@@ -265,7 +294,7 @@ import kotlinx.coroutines.*
         !limits.enabled -> "系统动画已关闭，组件暂时保持静止。"
         !LocalMotion.current.scenes -> "在「设置 → 动效」选择「灵动」后生效。"
         current == WidgetMotion.TAP -> "只在轻点右上角星光时播放一次，平时保持静止。"
-        else -> "回到桌面时播放约 3 秒，轻点右上角星光重播。"
+        else -> "回到桌面时播放一次，约 3.6 秒。轻点右上角星光可以重播。"
     }
     Spacer(Modifier.height(14.dp))
     Group {
@@ -339,11 +368,12 @@ import kotlinx.coroutines.*
                                     fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                                 val color = when {
                                     style == WidgetStyle.SCENE -> {
-                                        val day = counts.firstOrNull()?.day
+                                    val day = counts.firstOrNull()?.day
                                         val art = spec.cover?.let { "  ·  ${it.label}" }.orEmpty()
                                         if (day != null && day.photo == null) "$art  ·  ${spec.motion.title}" else art
                                     }
-                                    style == WidgetStyle.MINI && spec.scenic -> "  ·  封面背景" + spec.cover?.let { " · ${it.label}" }.orEmpty()
+                                style == WidgetStyle.MINI && spec.scenic -> "  ·  封面背景" +
+                                    if (counts.firstOrNull()?.day?.photo == null) "  ·  ${spec.motion.title}" else ""
                                     else -> "  ·  ${spec.tone.label}"
                                 }
                                 Caption("${style.title}  ${style.grid}$color")

@@ -7,7 +7,6 @@ import android.graphics.*
 import android.text.TextPaint
 import android.text.TextUtils
 import androidx.core.graphics.createBitmap
-import java.io.File
 import java.time.LocalDate
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -74,15 +73,15 @@ data class WidgetSpec(
         }
         val count = (if (dayId == null) library.front(today) else library.visible.find { it.id == dayId }?.count(today))
             ?: return emptyList()
-        val allowCover = style == WidgetStyle.SCENE || (style == WidgetStyle.MINI && scenic)
-        if (!allowCover || cover == null) return listOf(count)
+        if (!showsCover || cover == null) return listOf(count)
         return listOf(count.copy(day = count.day.copy(cover = cover, photo = null)))
     }
 }
 
 object WidgetArt {
     fun draw(ctx: Context, spec: WidgetSpec, items: List<Count>, widthDp: Int = spec.style.width,
-             heightDp: Int = spec.style.height, preview: Boolean = false, compact: Boolean = false): Bitmap {
+             heightDp: Int = spec.style.height, preview: Boolean = false, compact: Boolean = false,
+             separateCaption: Boolean = false): Bitmap {
         val maxEdge = when {
             compact -> 640f
             preview -> 1280f
@@ -93,10 +92,10 @@ object WidgetArt {
         val height = (heightDp * scale).roundToInt()
         val radius = 22f * scale
         if (items.isNotEmpty() && spec.style == WidgetStyle.SCENE) {
-            return Banner.render(ctx, items.first(), width, height, radius)
+            return Banner.render(ctx, items.first(), width, height, radius, includeCaption = !separateCaption)
         }
         if (items.isNotEmpty() && spec.style == WidgetStyle.MINI && spec.scenic) {
-            return miniScenic(ctx, items.first(), width, height, radius)
+            return miniScenic(ctx, items.first(), width, height, radius, separateCaption)
         }
         return Paper(ctx, spec.tone.resolved(ctx), width, height, radius).apply {
             when {
@@ -112,71 +111,96 @@ object WidgetArt {
         }.bitmap
     }
 
-    // A square centre crop would take the right wing off a bird or cut
-    // through the candles. Extend the sampled paper above and below the art.
-    private fun drawMiniAtlas(canvas: Canvas, art: Bitmap, w: Float, h: Float, paint: Paint) {
-        val paper = art.getPixel(art.width / 5, art.height / 3)
-        val clear = paper and 0x00FFFFFF
-        val width = min(w * .92f, h * 1.24f)
-        val height = width * art.height / art.width
-        val left = w - width
-        val top = (h - height) / 2
-        canvas.drawColor(paper)
-        canvas.drawBitmap(art, null, RectF(left, top, w, top + height), paint)
-        paint.shader = LinearGradient(0f, top, 0f, top + height,
-            intArrayOf(paper, clear, clear, paper), floatArrayOf(0f, .16f, .84f, 1f), Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, 0f, w, h, paint)
-        paint.shader = LinearGradient(left, 0f, w, 0f,
-            intArrayOf(paper, paper, clear), floatArrayOf(0f, .46f, .74f), Shader.TileMode.CLAMP)
-        canvas.drawRect(0f, 0f, w, h, paint)
-        paint.shader = null
+    // The square keeps the entire subject, including wingtips and tall stems.
+    // Use exactly the same FIT_END insets for the still, animation and preview.
+    internal fun miniBounds(w: Float, h: Float): RectF {
+        val width = min(w * .94f, h * 1.24f)
+        val top = (h - width / 1.5f) * .5f
+        return RectF(w - width, top, w, h - top)
     }
 
-    private fun miniScenic(ctx: Context, c: Count, width: Int, height: Int, radius: Float): Bitmap {
+    internal fun miniPaper(ctx: Context, cover: Cover): Int {
+        val tile = BitmapFactory.decodeResource(ctx.resources, cover.thumb,
+            BitmapFactory.Options().apply { inSampleSize = 4 })
+        val paper = tile.getPixel(tile.width / 5, tile.height / 3)
+        tile.recycle()
+        return paper
+    }
+
+    internal fun miniCaption(ctx: Context, count: Count, width: Int, height: Int,
+                             paper: Int = miniPaper(ctx, count.day.cover),
+                             corner: Float = 44f * width / 160f): Bitmap {
+        val out = createBitmap(width, height)
+        miniInk(ctx, count, Canvas(out), paper, badge = false, corner = corner)
+        return out
+    }
+
+    private fun miniScenic(ctx: Context, c: Count, width: Int, height: Int, radius: Float,
+                           separateCaption: Boolean): Bitmap {
         val out = createBitmap(width, height)
         val w = width.toFloat()
         val h = height.toFloat()
-        val k = min(w / 160f, h / 148f)
         val canvas = Canvas(out)
         canvas.clipPath(Path().apply { addRoundRect(0f, 0f, w, h, radius, radius, Path.Direction.CW) })
-        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         val day = c.day
-        val photoFile = day.photo?.let { ctx.photoFile(it) }?.takeIf(File::isFile)
-        val atlas = day.photo == null && day.cover.scene != null
-        val art = if (photoFile != null) BitmapFactory.decodeFile(photoFile.path)
-            else BitmapFactory.decodeResource(ctx.resources, day.cover.art,
-                if (atlas && width <= 768) BitmapFactory.Options().apply { inSampleSize = 2 } else null)
-        if (art != null) {
-            if (atlas) drawMiniAtlas(canvas, art, w, h, paint)
-            else canvas.drawFramedPhoto(art, if (photoFile != null) day.frame else PhotoFrame(), w, h, paint)
+        if (day.photo == null) {
+            val paper = miniPaper(ctx, day.cover)
+            canvas.drawColor(paper)
+            val options = if (width <= 768) BitmapFactory.Options().apply { inSampleSize = 2 } else null
+            val art = BitmapFactory.decodeResource(ctx.resources, day.cover.art, options)
+            canvas.drawBitmap(art, null, miniBounds(w, h), paint)
             art.recycle()
+            if (!separateCaption) miniInk(ctx, c, canvas, paper, badge = true)
         } else {
-            canvas.drawColor(0xFF293B56.toInt())
-        }
-        val ink = day.coverInkArgb()
-        val lightInk = Color.luminance(ink) > .5f
-        val scrim = if (atlas) null else if (photoFile != null) {
-            if (day.frame.light) intArrayOf(0xD8F7FAFF.toInt(), 0xA0F7FAFF.toInt(), 0x38F7FAFF)
-            else intArrayOf(0xC9061224.toInt(), 0x7A061224, 0x26061224)
-        } else {
-            if (lightInk) intArrayOf(0x99061224.toInt(), 0x45061224, 0x10061224)
-            else intArrayOf(0xB8FFFFFF.toInt(), 0x55FFFFFF, 0x10FFFFFF)
-        }
-        if (scrim != null) {
+            val file = ctx.photoFile(day.photo)
+            val photo = if (file.isFile) BitmapFactory.decodeFile(file.path) else null
+            val art = photo ?: BitmapFactory.decodeResource(ctx.resources, day.cover.art)
+            canvas.drawFramedPhoto(art, if (photo != null) day.frame else PhotoFrame(), w, h, paint)
+            art.recycle()
+            val scrim = if (day.frame.light) intArrayOf(0xD8F7FAFF.toInt(), 0xA0F7FAFF.toInt(), 0x38F7FAFF)
+                else intArrayOf(0xC9061224.toInt(), 0x7A061224, 0x26061224)
             paint.shader = LinearGradient(0f, 0f, 0f, h, scrim, null, Shader.TileMode.CLAMP)
+            canvas.drawRect(0f, 0f, w, h, paint)
+            miniInk(ctx, c, canvas, null, badge = true)
+        }
+        return out
+    }
+
+    private fun miniInk(ctx: Context, c: Count, canvas: Canvas, paper: Int?, badge: Boolean,
+                        corner: Float = 0f) {
+        val w = canvas.width.toFloat()
+        val h = canvas.height.toFloat()
+        val k = min(w / 160f, h / 148f)
+        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        val atlas = paper != null
+        if (paper != null) {
+            val clear = paper and 0x00FFFFFF
+            val art = miniBounds(w, h)
+            paint.shader = LinearGradient(0f, art.top, 0f, art.bottom,
+                intArrayOf(paper, clear, clear, paper), floatArrayOf(0f, .14f, .86f, 1f), Shader.TileMode.CLAMP)
+            canvas.drawRect(0f, art.top - 1f, w, art.bottom + 1f, paint)
+            paint.shader = LinearGradient(art.left, 0f, w, 0f,
+                intArrayOf(paper, paper, clear), floatArrayOf(0f, .43f, .74f), Shader.TileMode.CLAMP)
             canvas.drawRect(0f, 0f, w, h, paint)
             paint.shader = null
         }
+        val day = c.day
+        val ink = day.coverInkArgb()
         val pad = 14f * k
-        val icon = BitmapFactory.decodeResource(ctx.resources, day.sticker.art)
-        paint.color = if (lightInk) 0x70091829 else 0xC8FFFFFF.toInt()
-        val badgeR = 14f * k
-        val bx = w - pad - badgeR
-        val by = pad + badgeR
-        canvas.drawCircle(bx, by, badgeR, paint)
-        val ir = 10.5f * k
-        canvas.drawBitmap(icon, null, RectF(bx - ir, by - ir, bx + ir, by + ir), paint)
-        icon.recycle()
+        if (badge) {
+            val icon = BitmapFactory.decodeResource(ctx.resources, day.sticker.art)
+            val bx = w - pad - 14f * k
+            val by = pad + 14f * k
+            val ir = 11.5f * k
+            if (!atlas) {
+                paint.color = if (Color.luminance(ink) > .5f) 0x70091829 else 0xC8FFFFFF.toInt()
+                canvas.drawCircle(bx, by, 14f * k, paint)
+                paint.alpha = 255
+            }
+            canvas.drawBitmap(icon, null, RectF(bx - ir, by - ir, bx + ir, by + ir), paint)
+            icon.recycle()
+        }
 
         val face = Typeface.create("sans-serif", Typeface.NORMAL)
         val bold = Typeface.create("sans-serif", Typeface.BOLD)
@@ -191,7 +215,7 @@ object WidgetArt {
             canvas.drawText(shown, x, baseline, paint)
             return paint.measureText(shown)
         }
-        drawText(day.title, pad, pad + 14f * k, 14f * k, bold, ink, w - pad * 2 - 32f * k)
+        drawText(day.title, pad, pad + 14f * k, 14f * k, bold, ink, w - pad - maxOf(46f * k, corner))
         val middle = h * .55f
         val room = if (atlas) w * .61f - pad else w - pad * 2
         if (c.isToday) {
@@ -209,7 +233,6 @@ object WidgetArt {
         paint.alpha = 224
         drawText(c.dateLine, pad, h - pad - 7f * k, 11.2f * k, face, ink, w - pad * 2)
         paint.alpha = 255
-        return out
     }
 
     private class Paper(val ctx: Context, val tone: WidgetTone, width: Int, height: Int, radius: Float) {

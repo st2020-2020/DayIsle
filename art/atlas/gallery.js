@@ -11,10 +11,9 @@ const dateValue = date => [date.getFullYear(), pad(date.getMonth() + 1), pad(dat
 const nextDate = new Date()
 nextDate.setDate(nextDate.getDate() + 100)
 $('date').value = dateValue(nextDate)
-// Interleave collections so adjacent tiles show different media.
-const browse = [...paintings].sort((a,b) => (paintings.indexOf(a) % 10) - (paintings.indexOf(b) % 10))
+for (const p of paintings) p.action = motionInfo(p)?.caption ?? ''
 const initial = paintings.find(p => '#' + p.id === location.hash)
-let current = initial || paintings[0]
+let current = initial || browse[0]
 let section = '全部'
 let results = browse
 let frame = 0
@@ -55,14 +54,16 @@ function caption() {
     $('direction').textContent = suffix
     $('number').textContent = delta ? Math.abs(delta) : '就是今天'
     // Keep the same title, unit and number bounds as Banner.kt.
-    const textSpace = Math.min(.49 * 350, current.captionRight - .068 * 350)
+    const classic = current.group.startsWith('..')
+    const roomWidth = current.collection === '日屿' ? .54 : current.id === 'vinyl' ? .44 : .49
+    const textSpace = Math.min(roomWidth * 350, current.captionRight - .068 * 350)
     const length = (heading + suffix).split('').reduce((n,c) => n + (c.charCodeAt(0) < 128 ? .57 : 1), 0)
     const titleSize = Math.min(18, Math.max(14, textSpace / Math.max(length, 1) - .55))
     const digits = String(Math.abs(delta)).length
     const preferred = digits > 4 ? 48 : digits > 3 ? 59 : 74
     const room = current.captionRight - 49 + 1.8 * (digits - 1)
     const limit = room / (.61 + .665 * (digits - 1))
-    const em = delta ? Math.min(preferred, limit) : Math.min(43, textSpace / 4)
+    const em = delta ? classic || digits < 3 ? preferred : Math.min(preferred, limit) : Math.min(43, textSpace / 4)
     const style = $('sample').style
     style.setProperty('--title-size', titleSize / 3.5 + 'cqw')
     style.setProperty('--number-size', em / 3.5 + 'cqw')
@@ -75,10 +76,16 @@ function show(item, scroll = false) {
     stop()
     paint = null
     current = item
-    $('flight').hidden = item.id !== 'crane'
+    if (location.hash !== '#' + item.id) {
+        // A few local file viewers block the history API.
+        try { history.replaceState(null, '', '#' + item.id) } catch {}
+    }
+    $('replay').disabled = $('cover').disabled = true
+    $('flight').href = 'flight.html#' + item.id
+    $('sceneCaption').textContent = item.action || unavailable
     $('source').href = item.group + '/' + item.id + '.png'
     $('title').textContent = item.name
-    $('position').textContent = item.collection + '  ·  ' + pad(paintings.indexOf(item) % 10 + 1) + ' / 10'
+    $('position').textContent = item.collection + '  ·  ' + pad(position(item)+1) + ' / ' + pad(series.get(item.collection).length)
     $('cover').style.setProperty('--letter', '#' + item.ink)
     $('stage').style.setProperty('--accent', '#' + item.accent)
     $('event').placeholder = item.example
@@ -95,25 +102,30 @@ function show(item, scroll = false) {
     }
     if (scroll && $('cover').getBoundingClientRect().bottom < 100) $('stage').scrollIntoView({block:'start'})
     if (pending) pending.onload = pending.onerror = null
-    pending = new Image()
+    const next = pending = new Image()
     const finish = image => {
+        if (pending !== next || current !== item) return
         pending = null
-        paint = motionLayer(ctx, item, image)
+        if (image) $('picture').src = image.src
+        if (!item.action) return
+        try { paint = motionLayer(ctx, item, image) }
+        catch {
+            $('sceneCaption').textContent = unavailable
+            return
+        }
+        $('replay').disabled = $('cover').disabled = false
         if (!reduced.matches) play()
     }
-    pending.onload = () => {
-        $('picture').src = pending.src
-        finish(pending)
-    }
+    next.onload = () => finish(next)
     // Even if a full-size file is unavailable, keep the tile and its motion.
-    pending.onerror = () => finish(null)
-    pending.src = assetRoot + 'cover_' + item.id + '.webp'
+    next.onerror = () => finish(null)
+    next.src = assetRoot + 'cover_' + item.id + '.webp'
 }
 
 function filter() {
     const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
     results = browse.filter(p => (section === '全部' || p.collection === section) &&
-        words.every(w => [p.name, p.id, p.collection, p.tags].some(s => s.includes(w))))
+        words.every(w => [p.name, p.id, p.collection, p.tags, p.action].some(s => s.includes(w))))
     $('total').textContent = results.length + ' 幅'
     $('grid').replaceChildren(...results.map(p => tiles.get(p.id)))
     $('empty').hidden = results.length > 0
@@ -132,7 +144,7 @@ function toggleText(visible) {
     $('toggle').querySelector('span').textContent = visible ? '隐藏文字' : '显示文字'
 }
 
-for (const value of ['全部', ...new Set(paintings.map(p => p.collection))]) {
+for (const value of ['全部', ...series.keys()]) {
     const button = document.createElement('button')
     button.textContent = value
     button.addEventListener('click', () => {

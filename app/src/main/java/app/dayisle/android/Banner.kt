@@ -69,14 +69,36 @@ internal fun Count.numberSizeFor(value: Int): Float {
  * Keep art and caption independent until ImageView measures the actual desktop cell.
  */
 internal object Banner {
-    fun views(ctx: Context, count: Count, widthDp: Int, heightDp: Int, compact: Boolean): RemoteViews {
+    fun views(ctx: Context, count: Count, widthDp: Int, heightDp: Int, compact: Boolean,
+              square: Boolean = false): RemoteViews {
         val metrics = ctx.resources.displayMetrics
         val screen = min(metrics.widthPixels, metrics.heightPixels)
         val width = if (compact) min(640, screen) else screen.coerceIn(480, 1600)
         val ratio = widthDp.toFloat() / heightDp
-        val flight = count.day.hasCraneFlight
-        val art = if (flight) null else backdrop(ctx, count.day, ratio, width, compact)
-        return RemoteViews(ctx.packageName, if (flight) R.layout.widget_flight else R.layout.widget_scene).apply {
+        val illustrated = count.day.photo == null
+        val art = if (illustrated) null else backdrop(ctx, count.day, ratio, width, compact)
+        return RemoteViews(ctx.packageName, if (illustrated) R.layout.widget_subject else R.layout.widget_scene).apply {
+            if (illustrated && square) {
+                val bounds = WidgetArt.miniBounds(widthDp * metrics.density, heightDp * metrics.density)
+                val left = bounds.left.roundToInt()
+                val bottom = bounds.top.roundToInt()
+                // Identical insets and FIT_END on both layers. The replay
+                // icon and 50dp touch target stay in the top corner.
+                setViewPadding(R.id.widgetCover, left, 0, 0, bottom)
+                setViewPadding(R.id.widgetReplay, left, 0, 0, bottom)
+                val paper = WidgetArt.miniPaper(ctx, count.day.cover)
+                setInt(R.id.widgetBleed, "setBackgroundColor", paper)
+                setImageViewResource(R.id.widgetCover, count.day.cover.art)
+                setImageViewResource(R.id.widgetBadge, count.day.sticker.art)
+                val scale = min(metrics.density, (if (compact) 640f else 1280f) / max(widthDp, heightDp))
+                setImageViewBitmap(R.id.widgetBanner, WidgetArt.miniCaption(ctx, count,
+                    (widthDp * scale).roundToInt(), (heightDp * scale).roundToInt(), paper, 44f * scale))
+                return@apply
+            }
+            if (illustrated) {
+                if (count.day.cover == Cover.CRANE) setImageViewResource(R.id.widgetBleed, R.drawable.crane_sky)
+                else setImageViewBitmap(R.id.widgetBleed, edgeColors(ctx, count.day.cover, ratio))
+            }
             // The original resource stays sharp on dense screens and costs no bitmap IPC.
             if (art == null) setImageViewResource(R.id.widgetCover, count.day.cover.art)
             else setImageViewBitmap(R.id.widgetCover, art)
@@ -85,9 +107,21 @@ internal object Banner {
         }
     }
 
-    fun render(ctx: Context, count: Count, width: Int, height: Int, radius: Float = 0f): Bitmap {
+    // Only one strip of border colors even on very wide or square launchers.
+    // FIT_END draws the sharp painting on top. There is no per-frame IPC.
+    private fun edgeColors(ctx: Context, cover: Cover, ratio: Float): Bitmap {
+        val thumbnail = BitmapFactory.decodeResource(ctx.resources, cover.thumb,
+            BitmapFactory.Options().apply { inSampleSize = 4 })
+        val edge = if (ratio >= 1.5f) Bitmap.createBitmap(thumbnail, 0, 0, 1, thumbnail.height)
+            else Bitmap.createBitmap(thumbnail, 0, 0, thumbnail.width, 1)
+        if (edge !== thumbnail) thumbnail.recycle()
+        return edge
+    }
+
+    fun render(ctx: Context, count: Count, width: Int, height: Int, radius: Float = 0f,
+               includeCaption: Boolean = true): Bitmap {
         val day = count.day
-        val rendered = if (day.hasCraneFlight) null else backdrop(ctx, day, width.toFloat() / height, max(width, height), false)
+        val rendered = if (day.photo == null) null else backdrop(ctx, day, width.toFloat() / height, max(width, height), false)
         val art = rendered ?: BitmapFactory.decodeResource(ctx.resources, day.cover.art)
         val ink = day.coverInkArgb()
         val out = createBitmap(width, height)
@@ -96,21 +130,24 @@ internal object Banner {
         val canvas = Canvas(out)
         canvas.clipPath(Path().apply { addRoundRect(0f, 0f, w, h, radius, radius, Path.Direction.CW) })
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        if (day.hasCraneFlight) {
-            ctx.getDrawable(R.drawable.crane_sky)?.apply {
+        if (day.photo == null) {
+            if (day.cover == Cover.CRANE) ctx.getDrawable(R.drawable.crane_sky)?.apply {
                 setBounds(0, 0, width, height)
                 draw(canvas)
+            } else {
+                val source = if (w / h >= 1.5f) Rect(0, 0, 1, art.height) else Rect(0, 0, art.width, 1)
+                canvas.drawBitmap(art, source, RectF(0f, 0f, w, h), paint)
             }
-            // ImageView.ScaleType.FIT_END, as in widget_flight.xml.
+            // ImageView.ScaleType.FIT_END, as in widget_subject.xml.
             val scale = min(w / art.width, h / art.height)
             canvas.drawBitmap(art, null, RectF(w - art.width * scale, h - art.height * scale, w, h), paint)
         } else canvas.drawFramedPhoto(art, PhotoFrame(), w, h, paint)
         art.recycle()
-        drawCaption(ctx, canvas, count, ink, min(w, h * COVER_ASPECT))
+        if (includeCaption) drawCaption(ctx, canvas, count, ink, min(w, h * COVER_ASPECT))
         return out
     }
 
-    private fun caption(ctx: Context, count: Count, ink: Int, width: Int): Bitmap {
+    fun caption(ctx: Context, count: Count, ink: Int, width: Int): Bitmap {
         val image = createBitmap(width, (width / COVER_ASPECT).roundToInt())
         drawCaption(ctx, Canvas(image), count, ink, width.toFloat())
         return image

@@ -27,4 +27,16 @@ class WidgetMotionRulesTest {
         }
         assertEquals(0, scene.copy(motion = WidgetMotion.OFF).selector(day))
     }
+
+    @Test fun onlyTheIllustratedSquareSharesTheWideCardsAnimation() {
+        val square = WidgetSpec(WidgetStyle.MINI, scenic = true)
+        assertTrue(square.showsCover)
+        assertFalse(square.copy(scenic = false).showsCover)
+        assertFalse(WidgetSpec(WidgetStyle.STRIP, scenic = true).showsCover)
+        for (mode in WidgetMotion.entries) {
+            assertEquals(0, square.copy(motion = mode).selector(null))
+            assertEquals(0, square.copy(motion = mode).selector(day.copy(photo = "mine")))
+        }
+        assertEquals(0, square.copy(motion = WidgetMotion.OFF).selector(day))
+    }
 }

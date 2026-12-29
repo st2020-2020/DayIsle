@@ -1,9 +1,11 @@
 package app.dayisle.android
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.os.SystemClock
 import android.provider.Settings
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -21,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dayisle.motion.Track
 import java.io.File
 import java.time.LocalDate
 import org.junit.Assert.*
@@ -34,19 +37,29 @@ import org.junit.runner.RunWith
 class WidgetFramesTest {
     @get:Rule val ui = createComposeRule()
 
-    @Test fun replayMovesTheIllustrationThenReturnsToTheExactStill() {
+    @Test fun replayMovesTheIllustrationThenReturnsToTheExactStill() = checkReplay(square = false)
+
+    @Test fun illustratedSquareKeepsItsOwnCaptionDuringReplay() = checkReplay(square = true)
+
+    private fun checkReplay(square: Boolean) {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
         assumeTrue(ctx.allowWidgetMotion())
         assumeTrue(Settings.Global.getFloat(ctx.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 1f)
         val gallery = InstrumentationRegistry.getArguments().getString("widgetGallery") == "true"
-        val covers = if (gallery) Cover.entries else listOf(Cover.SPRING)
+        val covers = when {
+            gallery -> Cover.entries
+            square -> listOf(Cover.CANDLES, Cover.KOI)
+            else -> listOf(Cover.SPRING, Cover.CRANE, Cover.KOI)
+        }
         val today = LocalDate.of(2027, 3, 1)
-        val spec = WidgetSpec(WidgetStyle.SCENE, motion = WidgetMotion.TAP)
+        val style = if (square) WidgetStyle.MINI else WidgetStyle.SCENE
+        val spec = WidgetSpec(style, scenic = square, motion = WidgetMotion.TAP)
         lateinit var frame: FrameLayout
         ui.setContent {
             Box(Modifier.fillMaxSize().background(Color(0xffedf2fa)), contentAlignment = Alignment.Center) {
                 AndroidView(factory = { FrameLayout(it).also { host -> frame = host } },
-                    modifier = Modifier.fillMaxWidth(.92f).aspectRatio(350f/224f).testTag("host"))
+                    modifier = Modifier.fillMaxWidth(if (square) .47f else .92f)
+                        .aspectRatio(style.width.toFloat() / style.height).testTag("host"))
             }
         }
         fun snapshot() = ui.onNodeWithTag("host").captureToImage().asAndroidBitmap()
@@ -57,19 +70,26 @@ class WidgetFramesTest {
                 star.isPressed = false
             }
         }
-        fun text(image: Bitmap, right: Int, top: Int, bottom: Int) = Bitmap.createBitmap(
-            image, 0, top*image.height/224, right*image.width/350, (bottom-top)*image.height/224)
-        val folder = File(ctx.cacheDir, "widget-frames")
+        val folder = File(ctx.cacheDir, if (square) "square-frames" else "widget-frames")
         for (cover in covers) {
             val day = Day(title = "约好去看海", date = today.plusDays(345), cover = cover)
-            val views = DayWidget.render(ctx, spec, listOf(day.count(today)), 350, 224, 13257)
+            val views = DayWidget.render(ctx, spec, listOf(day.count(today)), style.width, style.height, 13257)
             ui.runOnIdle {
                 frame.removeAllViews()
                 frame.addView(views.apply(frame.context, frame))
             }
             val still = snapshot()
+            val mask = ui.runOnIdle {
+                val caption = frame.findViewById<View>(R.id.widgetBanner)
+                val parent = caption.parent as ViewGroup
+                assertTrue(parent.indexOfChild(caption) >
+                    parent.indexOfChild(frame.findViewById(R.id.widgetMotion)))
+                Bitmap.createBitmap(caption.width, caption.height, Bitmap.Config.ARGB_8888).also {
+                    caption.draw(Canvas(it))
+                }
+            }
             replay()
-            SystemClock.sleep(1380)
+            SystemClock.sleep(Track.SCENE_MS * 38L / 100)
             val live = snapshot()
             if (gallery) {
                 folder.mkdirs()
@@ -80,12 +100,11 @@ class WidgetFramesTest {
                 }
             }
             assertFalse(cover.name, still.sameAs(live))
-            // Reserve the widest possible title, five-digit number with unit, and date.
-            for ((right, top, bottom) in listOf(Triple(213, 20, 48), Triple(196, 58, 125), Triple(143, 132, 154))) {
-                assertTrue("${cover.name} / $top",
-                    text(still, right, top, bottom).sameAs(text(live, right, top, bottom)))
-            }
-            SystemClock.sleep(2540)
+            // A moving wing may enter whitespace between glyphs. Verify the
+            // actual overprinted caption, including the translucent date.
+            verifyCaption(cover, mask, still, live)
+            mask.recycle()
+            SystemClock.sleep(Track.SCENE_MS * 62L / 100 + 320)
             assertTrue(cover.name, still.sameAs(snapshot()))
             if (cover == Cover.SPRING) {
                 replay()
@@ -93,5 +112,31 @@ class WidgetFramesTest {
                 assertFalse(still.sameAs(snapshot()))
             }
         }
+    }
+
+    private fun verifyCaption(cover: Cover, mask: Bitmap, still: Bitmap, live: Bitmap) {
+        var opaque = 0
+        val w = minOf(mask.width, still.width, live.width)
+        val h = minOf(mask.height, still.height, live.height)
+        val row = IntArray(w)
+        val first = IntArray(w)
+        val second = IntArray(w)
+        for (y in 1 until h - 1) {
+            mask.getPixels(row, 0, w, 0, y, w, 1)
+            still.getPixels(first, 0, w, 0, y, w, 1)
+            live.getPixels(second, 0, w, 0, y, w, 1)
+            for (x in 1 until w - 1) {
+                val alpha = row[x] ushr 24
+                if (alpha < 210) continue
+                if (alpha == 255) opaque++
+                if (first[x] == second[x]) continue
+                for (shift in 0..16 step 8) {
+                    val delta = ((first[x] ushr shift) and 255) - ((second[x] ushr shift) and 255)
+                    if (kotlin.math.abs(delta) > 255 - alpha + 3)
+                        fail("${cover.name} covered the caption at $x, $y")
+                }
+            }
+        }
+        assertTrue(cover.name, opaque > 80)
     }
 }

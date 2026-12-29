@@ -54,7 +54,10 @@ android {
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }
 
-val widgetVectors = tasks.register<WidgetVectors>("generateWidgetVectors")
+val animationBook = rootProject.layout.projectDirectory.file("art/atlas/subject-book.js")
+val widgetVectors = tasks.register<WidgetVectors>("generateWidgetVectors") {
+    book.set(animationBook)
+}
 androidComponents.onVariants { variant ->
     variant.sources.res?.addGeneratedSourceDirectory(widgetVectors, WidgetVectors::getOutputDirectory)
 }

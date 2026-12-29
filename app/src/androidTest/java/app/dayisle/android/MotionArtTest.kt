@@ -2,6 +2,7 @@ package app.dayisle.android
 
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.media.MediaExtractor
@@ -27,31 +28,33 @@ class MotionArtTest {
     private val date = LocalDate.of(2026, 12, 27)
     private val example = Day(title = "去看鲸", date = date.plusDays(12), cover = Cover.WHALE, sticker = Sticker.BOAT)
 
-    @Test fun eachSceneComesToRestAndItsMotionIsRepeatable() {
+    @Test fun eachSceneComesToRestAndItsMotionIsRepeatable() = runBlocking {
         val frame = createBitmap(700, 448)
         val first = createBitmap(700, 448)
         val clear = createBitmap(700, 448)
-        val painter = ScenePainter()
-        fun draw(bitmap: Bitmap, cover: Cover?, time: Float) {
+        fun draw(bitmap: Bitmap, painter: ScenePainter, time: Float) {
             bitmap.eraseColor(Color.TRANSPARENT)
             val canvas = Canvas(bitmap)
-            painter.draw(canvas, 700f, 448f, cover, time)
+            painter.draw(canvas, 700f, 448f, time)
             assertEquals(1, canvas.saveCount)
         }
         for (cover in Cover.entries) {
-            draw(frame, cover, 0f)
-            assertTrue(frame.sameAs(clear))
-            draw(first, cover, .34f)
-            assertFalse(cover.name, first.sameAs(clear))
-            draw(frame, cover, .67f)
-            assertFalse(cover.name, frame.sameAs(first))
-            draw(frame, cover, .34f)
-            assertTrue(cover.name, frame.sameAs(first))
-            draw(frame, cover, 1f)
-            assertTrue(frame.sameAs(clear))
+            val source = BitmapFactory.decodeResource(app.resources, cover.thumb)
+            try {
+                val painter = ScenePainter.create(app, cover, source)
+                draw(frame, painter, 0f)
+                assertTrue(frame.sameAs(clear))
+                draw(first, painter, .34f)
+                assertFalse(cover.name, first.sameAs(clear))
+                draw(frame, painter, .67f)
+                assertFalse(cover.name, frame.sameAs(first))
+                draw(frame, painter, .34f)
+                assertTrue(cover.name, frame.sameAs(first))
+                draw(frame, painter, 1f)
+                assertTrue(frame.sameAs(clear))
+                assertFalse(source.isRecycled)
+            } finally { source.recycle() }
         }
-        draw(frame, null, .4f)
-        assertTrue(frame.sameAs(clear))
         first.recycle()
         frame.recycle()
         clear.recycle()
@@ -61,10 +64,10 @@ class MotionArtTest {
         val original = checkNotNull(app.artworkCache.load(example.copy(cover = Cover.CRANE)))
         val frame = createBitmap(original.width, original.height)
         val canvas = Canvas(frame)
-        val painter = ScenePainter(original)
+        val painter = ScenePainter.create(app, Cover.CRANE, original)
         fun at(phase: Float) {
             canvas.drawBitmap(original, 0f, 0f, null)
-            painter.draw(canvas, frame.width.toFloat(), frame.height.toFloat(), Cover.CRANE, phase)
+            painter.draw(canvas, frame.width.toFloat(), frame.height.toFloat(), phase)
             assertEquals(1, canvas.saveCount)
             assertEquals(original.getPixel(379, 445), frame.getPixel(379, 445))
             assertEquals(original.getPixel(1090, 830), frame.getPixel(1090, 830))

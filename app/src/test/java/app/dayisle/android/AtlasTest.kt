@@ -37,7 +37,7 @@ class AtlasTest {
             val item = Day(title = "一起看海".repeat(6), cover = cover, date = date).count(date)
             val edge = cover.captionRight + .01f
             if (cover == Cover.CRANE) assertEquals(158, cover.captionRight)
-            else assertTrue(cover.name, cover.captionRight in 165..196)
+            else assertTrue(cover.name, cover.captionRight in 155..196)
             assertTrue(cover.name, (COVER_INSET + item.coverTitleWidth) * COVER_WIDTH <= edge)
             assertTrue(cover.name, COVER_INSET * COVER_WIDTH + item.numberSizeFor(0) * 4 <= edge)
             for (n in listOf(7, 28, 365, 8888, 40000, 73000)) {

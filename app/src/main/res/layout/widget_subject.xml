@@ -1,0 +1,31 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:layoutDirection="ltr" style="@style/WidgetContainer">
+    <ImageView android:id="@+id/widgetBleed"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:contentDescription="@null" android:scaleType="fitXY"/>
+    <!-- FIT_END keeps the artwork and its animation registered even when
+         the launcher reports one size and measures a different one. -->
+    <ImageView android:id="@id/widgetCover"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:contentDescription="@null" android:scaleType="fitEnd"/>
+    <include layout="@layout/widget_motion"/>
+    <!-- Never let moving shapes or their backdrop erase countdown text. -->
+    <ImageView android:id="@id/widgetBanner"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:contentDescription="@null" android:scaleType="fitStart"
+        android:clickable="false" android:focusable="false"/>
+    <!-- Keep the icon above the square's paper wash. The ImageButton below
+         the caption receives the press and drives the vector directly. -->
+    <ImageView android:id="@+id/widgetSpark"
+        android:layout_width="28dp" android:layout_height="28dp"
+        android:layout_gravity="top|end" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
+        android:src="@drawable/widget_replay" android:clickable="false" android:focusable="false"
+        android:visibility="gone" android:importantForAccessibility="no" android:contentDescription="@null"/>
+    <!-- Paused square cards keep their original sticker at the replay position. -->
+    <ImageView android:id="@+id/widgetBadge"
+        android:layout_width="28dp" android:layout_height="28dp" android:padding="2dp"
+        android:layout_gravity="top|end" android:layout_marginEnd="12dp" android:layout_marginTop="12dp"
+        android:visibility="gone" android:importantForAccessibility="no" android:contentDescription="@null"/>
+</FrameLayout>

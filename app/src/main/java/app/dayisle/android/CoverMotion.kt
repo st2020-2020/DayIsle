@@ -10,10 +10,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import dayisle.motion.Track
 import kotlin.math.abs
 
 internal class CoverTravel(
@@ -52,28 +54,27 @@ internal fun Modifier.coverDepth(offset: (() -> Float)?): Modifier {
 @Composable internal fun BoxScope.SceneLayer(count: Count, replay: Int = 0, depth: (() -> Float)? = null) {
     if (count.day.photo != null || !LocalMotion.current.scenes) return
     val cover = count.day.cover
-    val texture = if (cover == Cover.CRANE) {
-        rememberArtwork(count.day) ?: return
-    } else null
+    val texture = rememberArtwork(count.day) ?: return
+    val app = LocalContext.current.applicationContext
+    val painter = key(cover, texture) {
+        produceState<ScenePainter?>(null) { value = ScenePainter.create(app, cover, texture) }.value
+    } ?: return
     val phase = remember(cover, count.day.id, count.isToday, replay) { Animatable(0f) }
     val life = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(phase, life) {
         life.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             if (phase.value < 1f) {
-                phase.animateTo(1f, tween(((1f - phase.value) * 3950f).toInt(), easing = LinearEasing))
+                phase.animateTo(1f, tween(((1f - phase.value) * Track.SCENE_MS).toInt(), easing = LinearEasing))
             }
         }
     }
     val finished by remember(phase) { derivedStateOf { phase.value >= 1f } }
     if (finished) return
-    val painter = remember(texture) { ScenePainter(texture) }
-    // The articulated bird and the underlying sky have to travel together
-    // even if the user swipes to the next card in the middle of a wingbeat.
-    val offset = if (cover == Cover.CRANE) depth else null
-    Canvas(Modifier.matchParentSize().coverDepth(offset).motionFrames(active = true, isolate = true)) {
+    // The subject and its backdrop travel together, including during swipes.
+    Canvas(Modifier.matchParentSize().coverDepth(depth).motionFrames(active = true, isolate = true)) {
         val t = phase.value
         if (t > 0f && t < 1f) drawIntoCanvas {
-            painter.draw(it.nativeCanvas, size.width, size.height, cover, t, count.isToday)
+            painter.draw(it.nativeCanvas, size.width, size.height, t, count.isToday)
         }
     }
 }

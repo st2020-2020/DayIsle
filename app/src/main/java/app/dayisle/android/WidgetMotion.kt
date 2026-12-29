@@ -38,20 +38,22 @@ internal fun Context.allowWidgetMotion(): Boolean =
     ValueAnimator.areAnimatorsEnabled() && !getSystemService(PowerManager::class.java).isPowerSaveMode &&
         Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
 
-internal val Day.hasCraneFlight: Boolean get() = photo == null && cover == Cover.CRANE
+internal val WidgetSpec.showsCover: Boolean
+    get() = style == WidgetStyle.SCENE || (style == WidgetStyle.MINI && scenic)
 
 @DrawableRes internal fun WidgetSpec.selector(day: Day?): Int {
-    if (style != WidgetStyle.SCENE || day == null || day.photo != null || motion == WidgetMotion.OFF) return 0
+    if (!showsCover || day == null || day.photo != null || motion == WidgetMotion.OFF) return 0
     val drawing = day.cover.widgetDrawing
     return if (motion == WidgetMotion.TAP) drawing.tap else drawing.home
 }
 
 // A resource ID goes across Binder once. No frame bitmaps, clock, network,
 // broadcast or app process are involved in the actual animation or replay.
-internal fun RemoteViews.setWidgetMotion(@DrawableRes resource: Int, flight: Boolean = false) {
-    if (flight) setImageViewResource(R.id.widgetReplay, resource)
-    else setInt(R.id.widgetEffects, "setBackgroundResource", resource)
+internal fun RemoteViews.setWidgetMotion(@DrawableRes resource: Int) {
+    setImageViewResource(R.id.widgetReplay, resource)
     setViewVisibility(R.id.widgetMotion, if (resource == 0) View.GONE else View.VISIBLE)
+    setViewVisibility(R.id.widgetSpark, if (resource == 0) View.GONE else View.VISIBLE)
+    setViewVisibility(R.id.widgetBadge, if (resource == 0) View.VISIBLE else View.GONE)
 }
 
 /**
@@ -71,7 +73,7 @@ internal class WidgetPower(private val app: IsleApp) {
 
     private val signal = if (Build.VERSION.SDK_INT >= 33) ScaleSignal(::changed) else null
     private var layers = emptyMap<Int, Int>()
-    private var active = false
+    private val active = mutableSetOf<Int>()
     private val power = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = changed()
     }
@@ -87,26 +89,37 @@ internal class WidgetPower(private val app: IsleApp) {
     private fun sync() {
         if (layers.isEmpty()) return
         val enabled = app.allowWidgetMotion()
-        if (active == enabled) return
-        active = enabled
+        val expectedCount = if (enabled) layers.size else 0
+        if (active.size == expectedCount) return
         val manager = AppWidgetManager.getInstance(app)
         for ((id, resource) in layers) {
-            val flight = resource == R.drawable.breeze_crane_home || resource == R.drawable.breeze_crane_tap
-            val partial = RemoteViews(app.packageName, if (flight) R.layout.widget_flight else R.layout.widget_scene)
-            partial.setWidgetMotion(if (enabled) resource else 0, flight)
+            if ((id in active) == enabled) continue
+            val partial = RemoteViews(app.packageName, R.layout.widget_subject)
+            partial.setWidgetMotion(if (enabled) resource else 0)
             runCatching { manager.partiallyUpdateAppWidget(id, partial) }
+                .onSuccess { if (enabled) active.add(id) else active.remove(id) }
         }
     }
 
     fun forget(ids: IntArray) {
         app.scope.launch {
             synchronized(DayWidget) {
-                if (layers.isNotEmpty()) track(layers - ids.toSet(), active)
+                if (layers.isNotEmpty()) {
+                    val removed = ids.toSet()
+                    active.removeAll(removed)
+                    observe(layers - removed)
+                }
             }
         }
     }
 
     fun track(selectors: Map<Int, Int>, enabled: Boolean) {
+        active.clear()
+        if (enabled) active.addAll(selectors.keys)
+        observe(selectors)
+    }
+
+    private fun observe(selectors: Map<Int, Int>) {
         if (layers.isEmpty() && selectors.isNotEmpty()) {
             ContextCompat.registerReceiver(app, power, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED),
                 ContextCompat.RECEIVER_NOT_EXPORTED)
@@ -119,7 +132,6 @@ internal class WidgetPower(private val app: IsleApp) {
             if (Build.VERSION.SDK_INT >= 33) signal?.stop()
         }
         layers = selectors
-        active = enabled
         sync()
     }
 }

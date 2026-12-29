@@ -1,60 +1,84 @@
 package dayisle;
 
 import dayisle.motion.AtlasScene;
+import dayisle.motion.Subject;
 import dayisle.motion.Track;
 import org.gradle.api.DefaultTask;
 import org.gradle.api.file.DirectoryProperty;
+import org.gradle.api.file.RegularFileProperty;
 import org.gradle.api.tasks.CacheableTask;
+import org.gradle.api.tasks.InputFile;
 import org.gradle.api.tasks.OutputDirectory;
+import org.gradle.api.tasks.PathSensitive;
+import org.gradle.api.tasks.PathSensitivity;
 import org.gradle.api.tasks.TaskAction;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashSet;
 import java.util.Locale;
+import java.util.Set;
 
 /** Package native Android drawables. Nothing in this module runs on the phone. */
 @CacheableTask
 public abstract class WidgetVectors extends DefaultTask {
+    @InputFile @PathSensitive(PathSensitivity.NONE)
+    public abstract RegularFileProperty getBook();
     @OutputDirectory public abstract DirectoryProperty getOutputDirectory();
 
     @TaskAction public void generate() throws IOException {
-        Path directory = getOutputDirectory().get().getAsFile().toPath().resolve("drawable");
-        Files.createDirectories(directory);
-        for (String name : Illustrations.COVERS) {
-            write(directory, name, Illustrations.paint(name), false);
-        }
+        Path res = getOutputDirectory().get().getAsFile().toPath();
+        Path drawable = Files.createDirectories(res.resolve("drawable"));
+        Path raw = Files.createDirectories(res.resolve("raw"));
+        Set<String> expected = new LinkedHashSet<>(Illustrations.COVERS);
         for (AtlasScene scene : AtlasScene.values()) {
-            VectorScene layer = new VectorScene();
-            for (Track part : scene.tracks()) {
-                layer.place(part.path, String.format(Locale.ROOT, "%06X", part.rgb), part.startMs,
-                        part.durationMs, part.x, part.y, part.rotation, part.width, part.height, part.opacity);
-            }
-            write(directory, scene.name().toLowerCase(Locale.ROOT), layer, scene == AtlasScene.CRANE);
+            if (scene != AtlasScene.CRANE) expected.add(scene.name().toLowerCase(Locale.ROOT));
         }
+        // The local gallery wraps each block in a template literal so it can
+        // open on file://. Only the plain data inside is packaged for Android.
+        StringBuilder script = null;
+        for (String line : Files.readAllLines(getBook().get().getAsFile().toPath())) {
+            if (line.startsWith("@")) script = new StringBuilder();
+            if (script == null) continue;
+            if (!line.equals("`")) {
+                script.append(line).append('\n');
+                continue;
+            }
+            Subject subject = Subject.parse(script.toString());
+            if (!expected.remove(subject.id)) throw new IllegalArgumentException("Unexpected subject " + subject.id);
+            Files.writeString(raw.resolve("subject_" + subject.id + ".txt"), script);
+            write(drawable, subject.id, new SubjectVector(subject).xml());
+            script = null;
+        }
+        if (!expected.isEmpty()) throw new IllegalArgumentException("Missing subjects: " + expected);
+        VectorScene pearls = new VectorScene();
+        for (Track part : AtlasScene.CRANE.tracks()) {
+            pearls.place(part.path, String.format(Locale.ROOT, "%06X", part.rgb), part.startMs,
+                    part.durationMs, part.x, part.y, part.rotation, part.width, part.height, part.opacity);
+        }
+        write(drawable, "crane", pearls.xml(true));
     }
 
-    private static void write(Path directory, String name, VectorScene scene, boolean fullSize) throws IOException {
+    private static void write(Path directory, String name, String xml) throws IOException {
         String vector = "breeze_" + name;
-        Files.writeString(directory.resolve(vector + ".xml"), scene.xml(fullSize));
-        Files.writeString(directory.resolve(vector + "_home.xml"), selector(vector, true, fullSize));
-        Files.writeString(directory.resolve(vector + "_tap.xml"), selector(vector, false, fullSize));
+        Files.writeString(directory.resolve(vector + ".xml"), xml);
+        Files.writeString(directory.resolve(vector + "_home.xml"), selector(vector, true));
+        Files.writeString(directory.resolve(vector + "_tap.xml"), selector(vector, false));
     }
 
-    // Either releasing the sparkle or returning focus to the launcher may start a
-    // single transition. Neither state has a visible resting drawable.
-    private static String selector(String vector, boolean home, boolean fullSize) {
-        // An ImageView measures the initially transparent selector. Its intrinsic
-        // aspect must already match the painting before a transition starts.
+    // Either releasing the sparkle or returning focus to the launcher starts
+    // one transition. Both resting items are completely transparent.
+    private static String selector(String vector, boolean home) {
         return """
                 <animated-selector xmlns:android="http://schemas.android.com/apk/res/android"
-                    android:constantSize="%s">
+                    android:constantSize="true">
                     <item android:id="@+id/breezeReady" android:state_pressed="false" %s
                         android:drawable="@android:color/transparent"/>
                     <item android:id="@+id/breezeIdle" android:drawable="@android:color/transparent"/>
                     <transition android:fromId="@id/breezeIdle" android:toId="@id/breezeReady"
                         android:drawable="@drawable/%s"/>
                 </animated-selector>
-                """.formatted(fullSize, home ? "android:state_window_focused=\"true\"" : "", vector);
+                """.formatted(home ? "android:state_window_focused=\"true\"" : "", vector);
     }
 }
