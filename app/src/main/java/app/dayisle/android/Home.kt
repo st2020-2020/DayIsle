@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
 
-@Composable fun Home() {
+@Composable fun Home(openCalendarTick: Int = 0) {
     val nav = LocalNav.current
     val today = LocalToday.current
     val db = LocalLibrary.current
@@ -44,10 +44,13 @@ import java.time.YearMonth
     var calendarDate by rememberSaveable { mutableStateOf<String?>(null) }
     var calendarMonth by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
     var filter by rememberSaveable { mutableIntStateOf(0) }
+    var activeTag by rememberSaveable { mutableStateOf("") }
     var sorting by rememberSaveable { mutableStateOf(false) }
     var shortcuts by rememberSaveable { mutableStateOf<String?>(null) }
     val scroll = rememberLazyListState()
+    val scrolled by remember { derivedStateOf { scroll.firstVisibleItemIndex > 0 || scroll.firstVisibleItemScrollOffset > 8 } }
     val scope = rememberCoroutineScope()
+    LaunchedEffect(openCalendarTick) { if (openCalendarTick > 0) calendar = true }
     val kind = Kind.entries.getOrNull(filter - 1)
     val group = remember(counts, kind) { if (kind == null) counts else counts.filter { it.day.kind == kind } }
     val covers = remember(group) { homeCovers(group) }
@@ -56,7 +59,13 @@ import java.time.YearMonth
     var accent by rememberSaveable { mutableStateOf(top?.day?.cover ?: Cover.SEA) }
     val tone = animateColorAsState((if (top == null) kind?.defaultCover ?: Cover.SEA else accent).reflection,
         tween(motion.duration(430), easing = Glide), label = "封面映色")
-    val rows = remember(group, top) { group.filterNot { it.day.pinned || it.day.id == top?.day?.id } }
+    val baseRows = remember(group, top) { group.filterNot { it.day.pinned || it.day.id == top?.day?.id } }
+    val tags = remember(baseRows) { baseRows.map { it.day.tag }.filter { it.isNotBlank() }.distinct().sorted() }
+    LaunchedEffect(tags) { if (activeTag.isNotEmpty() && activeTag !in tags) activeTag = "" }
+    val rows = remember(baseRows, activeTag) {
+        if (activeTag.isEmpty()) baseRows else baseRows.filter { it.day.tag == activeTag }
+    }
+    val hasAlertWarning = !LocalNotifications.current && db.visible.any { it.hasReminder }
     val create = {
         val month = YearMonth.parse(calendarMonth)
         val date = calendarDate?.let(LocalDate::parse) ?: if (month == YearMonth.from(today)) today else month.atDay(1)
@@ -80,7 +89,14 @@ import java.time.YearMonth
                             Spacer(Modifier.width(7.dp))
                             StickerImage(Sticker.GULL, 34.dp, Modifier.offset(y = 1.dp))
                             Spacer(Modifier.weight(1f))
-                            GlyphButton(R.drawable.ic_bell, "提醒日程", size = 23.dp) { nav.push("reminders") }
+                            Box(contentAlignment = Alignment.Center) {
+                                GlyphButton(R.drawable.ic_bell, "提醒日程", size = 23.dp) { nav.push("reminders") }
+                                if (hasAlertWarning) {
+                                    Box(Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 10.dp)
+                                        .size(9.dp).background(colors.background, CircleShape).padding(1.5.dp)
+                                        .background(colors.secondary, CircleShape))
+                                }
+                            }
                             GlyphButton(R.drawable.ic_search, "搜索日子", size = 24.dp) { nav.push("search") }
                             GlyphButton(R.drawable.ic_settings, "设置") { nav.push("settings") }
                         }
@@ -114,17 +130,43 @@ import java.time.YearMonth
                             LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = scroll, contentPadding = PaddingValues(bottom = 33.dp)) {
                                 if (!wide) item("cover") { hero() }
                                 stickyHeader("filters") {
-                                    FilterRow(filter, { value ->
-                                        filter = value
-                                        scope.launch { scroll.scrollToItem(0) }
-                                    }) { sorting = true }
+                                    FilterRow(filter, prefs.homeLayout, prefs.order != Ordering.NEAREST, scrolled,
+                                        change = { value ->
+                                            filter = value
+                                            activeTag = ""
+                                            scope.launch { scroll.scrollToItem(0) }
+                                        },
+                                        toggleLayout = {
+                                            val next = if (prefs.homeLayout == HomeLayout.LIST) HomeLayout.GALLERY else HomeLayout.LIST
+                                            nav.savePrefs(prefs.copy(homeLayout = next))
+                                        }) { sorting = true }
                                 }
-                                items(rows, key = { it.day.id }) { count ->
-                                    DayRow(count, if (motion.moves) Modifier.animateItem() else Modifier, hold = { shortcuts = count.day.id }) { nav.detail(count.day.id) }
-                                    Spacer(Modifier.height(11.dp))
+                                if (tags.isNotEmpty()) item("tags") {
+                                    TagFilterRow(tags, activeTag) { activeTag = it }
+                                }
+                                if (prefs.homeLayout == HomeLayout.GALLERY && rows.isNotEmpty()) {
+                                    items(rows.chunked(2), key = { pair -> "g-" + pair.joinToString("-") { it.day.id } }) { pair ->
+                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(11.dp)) {
+                                            pair.forEach { count ->
+                                                DayGalleryCard(count, Modifier.weight(1f), hold = { shortcuts = count.day.id }) {
+                                                    nav.detail(count.day.id)
+                                                }
+                                            }
+                                            if (pair.size == 1) Spacer(Modifier.weight(1f))
+                                        }
+                                        Spacer(Modifier.height(11.dp))
+                                    }
+                                } else {
+                                    items(rows, key = { it.day.id }) { count ->
+                                        DayRow(count, if (motion.moves) Modifier.animateItem() else Modifier, hold = { shortcuts = count.day.id }) { nav.detail(count.day.id) }
+                                        Spacer(Modifier.height(11.dp))
+                                    }
                                 }
                                 if (rows.isEmpty()) item("empty") {
                                     when {
+                                        activeTag.isNotEmpty() -> Group {
+                                            ActionRow(R.drawable.ic_x, "查看全部标签", "已筛选「$activeTag」") { activeTag = "" }
+                                        }
                                         covers.size > 1 -> Group {
                                             ActionRow(R.drawable.ic_house, "管理首页封面", "左右滑动可切换") { nav.push("covers") }
                                             Rule()
@@ -176,18 +218,31 @@ import java.time.YearMonth
         nav.savePrefs(prefs.copy(order = it))
     }
     db[shortcuts]?.let { day ->
-        fun open(path: String) { shortcuts = null; nav.push("$path/${day.id}") }
-        Sheet(day.title, { shortcuts = null }) {
-            ActionRow(R.drawable.ic_pencil_line, "编辑日子") { open("edit") }
-            ActionRow(if (day.pinned) R.drawable.ic_pin_off else R.drawable.ic_pin,
-                if (day.pinned) "取消固定" else "设为首页封面") {
-                shortcuts = null
-                nav.togglePin(day)
-                scope.launch { if (motion.moves) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
+        DayQuickSheet(day, { shortcuts = null }) {
+            scope.launch { if (motion.moves) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
+        }
+    }
+}
+
+@Composable fun DayQuickSheet(day: Day, close: () -> Unit, onPinned: () -> Unit = {}) {
+    val nav = LocalNav.current
+    fun open(path: String) { close(); nav.push("$path/${day.id}") }
+    Sheet(day.title, close) {
+        ActionRow(R.drawable.ic_pencil_line, "编辑日子") { open("edit") }
+        ActionRow(if (day.pinned) R.drawable.ic_pin_off else R.drawable.ic_pin,
+            if (day.pinned) "取消固定" else "设为首页封面") {
+            close()
+            nav.togglePin(day)
+            onPinned()
+        }
+        if (day.pinned) ActionRow(R.drawable.ic_house, "管理首页封面") { close(); nav.push("covers") }
+        ActionRow(R.drawable.ic_panels_top_left, "添加到桌面") { open("widgets") }
+        ActionRow(R.drawable.ic_share_2, "分享日子") { open("share") }
+        if (!day.archived) ActionRow(R.drawable.ic_archive, "归档") {
+            close()
+            nav.update({ nav.store.save(day.copy(archived = true, pinned = false)) }) {
+                nav.message("已归档，提醒已暂停")
             }
-            if (day.pinned) ActionRow(R.drawable.ic_house, "管理首页封面") { shortcuts = null; nav.push("covers") }
-            ActionRow(R.drawable.ic_panels_top_left, "添加到桌面") { open("widgets") }
-            ActionRow(R.drawable.ic_share_2, "分享日子") { open("share") }
         }
     }
 }
@@ -206,81 +261,119 @@ import java.time.YearMonth
     }
 }
 
-@Composable private fun FilterRow(selected: Int, change: (Int) -> Unit, sort: () -> Unit) {
+@Composable private fun TagFilterRow(tags: List<String>, selected: String, choose: (String) -> Unit) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 11.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        (listOf("") + tags).forEach { item ->
+            val active = selected == item
+            val label = item.ifEmpty { "全部标签" }
+            Box(Modifier.clip(CircleShape)
+                .background(if (active) colors.primaryContainer else colors.surface)
+                .selectable(active, role = Role.Tab) { choose(item) }
+                .padding(horizontal = 13.dp, vertical = 6.dp)) {
+                Text(label, fontSize = 13.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                    color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant, maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable private fun FilterRow(selected: Int, layout: HomeLayout, customOrder: Boolean, scrolled: Boolean,
+                                  change: (Int) -> Unit, toggleLayout: () -> Unit, sort: () -> Unit) {
     val choices = remember { listOf("全部") + Kind.entries.map { it.label } }
     val motion = LocalMotion.current
     val compact = LocalSmall.current || LocalDensity.current.fontScale > 1.15f
     val small = LocalSmall.current
-    val size = with(LocalDensity.current) { 16.sp.toDp().coerceAtMost(if (small) 16.dp else 19.dp) }
-    val gap = if (compact) 8.dp else 12.dp
-    val widths = remember(size) { choices.map { maxOf(44.dp, size * it.length + 4.dp) } }
+    val size = with(LocalDensity.current) { 16.sp.toDp().coerceAtMost(if (small) 15.5.dp else 18.dp) }
+    val gap = if (compact) 4.dp else 9.dp
+    val widths = remember(size) { choices.map { maxOf(40.dp, size * it.length + 4.dp) } }
     val center = widths.take(selected).fold(0.dp) { sum, width -> sum + width + gap } + widths[selected] / 2
     val beam = animateDpAsState(center, tween(motion.duration(302, 140), easing = Settle), label = "筛选位置")
+    val lineAlpha by animateFloatAsState(if (scrolled) 1f else 0f, tween(motion.duration(180)), label = "吸顶分割")
     val accent = colors.primary
-    Row(Modifier.fillMaxWidth().background(colors.background).heightIn(min = 68.dp).padding(top = 4.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).drawBehind {
-            val x = beam.value.toPx()
-            val stretch = if (motion.scenes) (kotlin.math.abs(center.toPx() - x) * .15f).coerceAtMost(9.dp.toPx()) else 0f
-            val radius = 1.6.dp.toPx()
-            val half = 10.2.dp.toPx() + stretch
-            drawRoundRect(accent, Offset(x - half, this.size.height - 8.dp.toPx()),
-                Size(half * 2, 2f * radius), CornerRadius(radius))
-        }, horizontalArrangement = Arrangement.spacedBy(gap)) {
-            choices.forEachIndexed { index, label ->
-                val active = selected == index
-                val ink by animateColorAsState(if (active) colors.onSurface else colors.onSurfaceVariant,
-                    tween(motion.duration(170)), label = "筛选文字")
-                val scale = animateFloatAsState(if (active || !motion.scenes) 1f else .948f,
-                    tween(motion.duration(235), easing = Glide), label = "分类强调")
-                Box(Modifier.width(widths[index]).height(53.dp).clip(RoundedCornerShape(14.dp))
-                    .selectable(active, role = Role.Tab) { change(index) }, contentAlignment = Alignment.Center) {
-                    Text(label, Modifier.offset(y = (-2).dp).graphicsLayer { scaleX = scale.value; scaleY = scale.value },
-                        fontSize = artworkSp(size.value), color = ink, maxLines = 1,
-                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, lineHeight = artworkSp(23f))
+    Column(Modifier.fillMaxWidth().background(colors.background)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(top = 4.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).drawBehind {
+                val x = beam.value.toPx()
+                val stretch = if (motion.scenes) (kotlin.math.abs(center.toPx() - x) * .15f).coerceAtMost(9.dp.toPx()) else 0f
+                val radius = 1.6.dp.toPx()
+                val half = 10.2.dp.toPx() + stretch
+                drawRoundRect(accent, Offset(x - half, this.size.height - 8.dp.toPx()),
+                    Size(half * 2, 2f * radius), CornerRadius(radius))
+            }, horizontalArrangement = Arrangement.spacedBy(gap)) {
+                choices.forEachIndexed { index, label ->
+                    val active = selected == index
+                    val ink by animateColorAsState(if (active) colors.onSurface else colors.onSurfaceVariant,
+                        tween(motion.duration(170)), label = "筛选文字")
+                    val scale = animateFloatAsState(if (active || !motion.scenes) 1f else .948f,
+                        tween(motion.duration(235), easing = Glide), label = "分类强调")
+                    Box(Modifier.width(widths[index]).height(50.dp).clip(RoundedCornerShape(14.dp))
+                        .selectable(active, role = Role.Tab) { change(index) }, contentAlignment = Alignment.Center) {
+                        Text(label, Modifier.offset(y = (-2).dp).graphicsLayer { scaleX = scale.value; scaleY = scale.value },
+                            fontSize = artworkSp(size.value), color = ink, maxLines = 1,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, lineHeight = artworkSp(23f))
+                    }
                 }
             }
+            GlyphButton(if (layout == HomeLayout.LIST) R.drawable.ic_layout_grid else R.drawable.ic_layout_list,
+                if (layout == HomeLayout.LIST) "切换为画廊视图" else "切换为列表视图",
+                Modifier.size(40.dp).offset(x = 4.dp), tint = colors.onSurfaceVariant, size = 19.dp, action = toggleLayout)
+            Box(Modifier.offset(x = 6.dp), contentAlignment = Alignment.Center) {
+                GlyphButton(R.drawable.ic_arrow_up_down, "排列方式", Modifier.size(40.dp),
+                    tint = if (customOrder) colors.primary else colors.onSurface, size = 19.dp, action = sort)
+                if (customOrder) Box(Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp)
+                    .size(5.dp).background(colors.primary, CircleShape))
+            }
         }
-        GlyphButton(R.drawable.ic_arrow_up_down, "排列方式", Modifier.offset(x = 8.dp), size = 20.dp, action = sort)
+        if (lineAlpha > 0f) {
+            HorizontalDivider(Modifier.graphicsLayer { alpha = lineAlpha }, 0.75.dp, colors.outlineVariant)
+        }
     }
 }
 
 @Composable private fun TabBar(calendar: Boolean, select: (Boolean) -> Unit, add: () -> Unit) {
     val tap = LocalHapticFeedback.current
     val motion = LocalMotion.current
+    val dark = colors.background.luminance() < .5f
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        Row(Modifier.fillMaxWidth().shadow(12.dp, spotColor = Color(0x251C3555), ambientColor = Color(0x271C3555))
-            .background(colors.surface).heightIn(min = 72.dp).padding(horizontal = edge, vertical = 5.dp),
-            horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            listOf(false, true).forEach { isCal ->
-                if (isCal) Spacer(Modifier.width(70.dp))
-                val active = isCal == calendar
-                val tint by animateColorAsState(if (active) colors.primary else colors.onSurfaceVariant,
-                    tween(motion.duration(190)), label = "导航")
-                val uplift = animateFloatAsState(if (active && motion.scenes) 1f else 0f,
-                    tween(motion.duration(236), easing = Glide), label = "导航图标")
-                Column(Modifier.weight(1f).widthIn(max = 180.dp).clip(RoundedCornerShape(20.dp))
-                    .selectable(active, role = Role.Tab) { select(isCal) }.padding(vertical = 5.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.graphicsLayer {
-                        scaleX = 1f + .06f * uplift.value
-                        scaleY = scaleX
-                        translationY = -1.5.dp.toPx() * uplift.value
-                    }) { Glyph(if (isCal) R.drawable.ic_calendar_days else R.drawable.ic_house, 24.dp, tint) }
-                    Spacer(Modifier.height(3.dp))
-                    Text(if (isCal) "日历" else "日子", fontSize = 12.sp, lineHeight = 17.sp,
-                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, color = tint)
+        Column(Modifier.fillMaxWidth().shadow(if (dark) 6.dp else 12.dp, spotColor = Color(0x251C3555), ambientColor = Color(0x271C3555))
+            .background(colors.surface)) {
+            HorizontalDivider(thickness = 0.5.dp, color = colors.outlineVariant.copy(alpha = .7f))
+            Row(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = edge, vertical = 5.dp),
+                horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                listOf(false, true).forEach { isCal ->
+                    if (isCal) Spacer(Modifier.width(70.dp))
+                    val active = isCal == calendar
+                    val tint by animateColorAsState(if (active) colors.primary else colors.onSurfaceVariant,
+                        tween(motion.duration(190)), label = "导航")
+                    val uplift = animateFloatAsState(if (active && motion.scenes) 1f else 0f,
+                        tween(motion.duration(236), easing = Glide), label = "导航图标")
+                    Column(Modifier.weight(1f).widthIn(max = 180.dp).clip(RoundedCornerShape(20.dp))
+                        .selectable(active, role = Role.Tab) { select(isCal) }.padding(vertical = 5.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.graphicsLayer {
+                            scaleX = 1f + .06f * uplift.value
+                            scaleY = scaleX
+                            translationY = -1.5.dp.toPx() * uplift.value
+                        }) { Glyph(if (isCal) R.drawable.ic_calendar_days else R.drawable.ic_house, 24.dp, tint) }
+                        Spacer(Modifier.height(3.dp))
+                        Text(if (isCal) "日历" else "日子", fontSize = 12.sp, lineHeight = 17.sp,
+                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, color = tint)
+                    }
                 }
             }
         }
-        Box(Modifier.offset(y = (-10).dp).size(60.dp)
-            .shadow(12.dp, CircleShape, ambientColor = Color(0x664C8CED), spotColor = Color(0x9A2A77FF))
-            .clip(CircleShape).background(Brush.verticalGradient(listOf(Color(0xFF4998FF), Blue)))
+        val fabGradient = if (dark) listOf(Color(0xFF9AC4FF), colors.primary) else listOf(Color(0xFF4998FF), colors.primary)
+        Box(Modifier.offset(y = (-10).dp).size(62.dp)
+            .border(2.5.dp, colors.surface, CircleShape)
+            .shadow(if (dark) 6.dp else 10.dp, CircleShape, ambientColor = Color(0x444C8CED), spotColor = Color(0x662A77FF))
+            .clip(CircleShape).background(Brush.verticalGradient(fabGradient))
             .semantics { contentDescription = "添加日子" }.pressable {
                 tap.performHapticFeedback(HapticFeedbackType.LongPress)
                 add()
             }, contentAlignment = Alignment.Center) {
-            Glyph(R.drawable.ic_plus, 32.dp, Color.White)
+            Glyph(R.drawable.ic_plus, 31.dp, colors.onPrimary)
         }
     }
 }
@@ -293,12 +386,17 @@ import java.time.YearMonth
                           offset: (() -> Float)? = null,
                           linked: Boolean = false,
                           replay: Int = 0,
-                          onReplay: (() -> Unit)? = null) {
+                          onReplay: (() -> Unit)? = null,
+                          unitMode: TimeUnitMode = TimeUnitMode.DAYS,
+                          today: LocalDate = LocalToday.current) {
     val day = count.day
-    val ink = if (day.photo != null) Color.White else day.cover.ink
+    val ink = day.coverInk()
+    val dark = colors.background.luminance() < .5f
     val click = if (onClick != null) Modifier.pressable("查看详情", hold, onClick) else Modifier
+    val frameBorder = if (dark) Modifier.border(.75.dp, Color.White.copy(alpha = .08f), coverShape) else Modifier
     val motion = LocalMotion.current
-    BoxWithConstraints(modifier.aspectRatio(COVER_ASPECT).travelWithCover(day.id, linked).clip(coverShape).then(click)) {
+    BoxWithConstraints(modifier.aspectRatio(COVER_ASPECT).travelWithCover(day.id, linked)
+        .clip(coverShape).then(frameBorder).then(click)) {
         val w = maxWidth.value
         val typeScale = (w / COVER_WIDTH).coerceAtMost(1.25f)
         val suffix = count.suffix
@@ -317,7 +415,24 @@ import java.time.YearMonth
                     fontSize = artworkSp(typeScale * titleSize), lineHeight = artworkSp(typeScale * 25f), maxLines = 1)
             }
             val number = if (count.isToday) 0 else count.number
-            if ((scene || linked) && motion.moves) {
+            if (unitMode != TimeUnitMode.DAYS && !count.isToday) {
+                val formatted = count.breakdown(today, unitMode)
+                val fontSp = when {
+                    formatted.length > 10 -> 24f
+                    formatted.length > 7 -> 29f
+                    else -> 36f
+                }
+                Box(Modifier.width((w * count.coverTitleWidth * 1.15f).dp).height((typeScale * 83).dp),
+                    contentAlignment = Alignment.CenterStart) {
+                    AnimatedContent(formatted, transitionSpec = {
+                        fadeIn(tween(motion.duration(180))) togetherWith fadeOut(tween(motion.duration(130)))
+                    }, label = "单位切换") { value ->
+                        Text(value, color = ink, fontWeight = FontWeight.Bold,
+                            fontSize = artworkSp(typeScale * fontSp), lineHeight = artworkSp(typeScale * (fontSp + 7f)),
+                            maxLines = 2)
+                    }
+                }
+            } else if ((scene || linked) && motion.moves) {
                 AnimatedContent(number, modifier = Modifier.fillMaxWidth().clipToBounds(),
                     // Only change the entire line for “就是今天” or a change
                     // in digit count. Other live changes keep the unit still.
@@ -371,49 +486,117 @@ import java.time.YearMonth
     }
 }
 
+@Composable fun DayGalleryCard(count: Count, modifier: Modifier = Modifier, hold: (() -> Unit)? = null, onClick: () -> Unit) {
+    val day = count.day
+    val today = LocalToday.current
+    val ink = day.coverInk()
+    val progress = count.progress(today)
+    val plate = if (ink.luminance() > .5f) Color(0x70091829) else Color.White.copy(alpha = .76f)
+    Box(modifier.aspectRatio(1.18f).clip(cardShape).pressable("查看日子", hold, onClick)) {
+        PhotoOrArt(day, Modifier.fillMaxSize(), stretch = false)
+        Column(Modifier.fillMaxSize().padding(13.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(28.dp).clip(CircleShape).background(plate), contentAlignment = Alignment.Center) {
+                    StickerImage(day.sticker, 21.dp)
+                }
+                Spacer(Modifier.weight(1f))
+                if (day.hasReminder) Glyph(R.drawable.ic_bell, 13.dp, ink.copy(alpha = .85f))
+                if (day.cycle != Cycle.ONCE) {
+                    Spacer(Modifier.width(3.dp))
+                    Glyph(R.drawable.ic_repeat_2, 13.dp, ink.copy(alpha = .85f))
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Text(day.title, color = ink, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (count.isToday) {
+                Text("今天", color = ink, fontSize = artworkSp(28f), fontWeight = FontWeight.Bold)
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(count.prefix, Modifier.alignByBaseline(), color = ink.copy(alpha = .86f), fontSize = artworkSp(11f))
+                    Spacer(Modifier.width(3.dp))
+                    val num = count.number.toString()
+                    val sp = when { num.length >= 5 -> 22f; num.length >= 4 -> 26f; else -> 31f }
+                    Text(num, Modifier.alignByBaseline(), fontFamily = digits, fontWeight = FontWeight.SemiBold,
+                        fontSize = artworkSp(sp), color = ink, letterSpacing = (-.6).sp)
+                    Spacer(Modifier.width(3.dp))
+                    Text("天", Modifier.alignByBaseline(), color = ink.copy(alpha = .92f), fontSize = artworkSp(12f), fontWeight = FontWeight.Medium)
+                }
+            }
+            Text(count.subDateLine, color = ink.copy(alpha = .82f), fontSize = 10.5.sp,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (progress != null) {
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.5.dp).background(ink.copy(alpha = .18f))) {
+                Box(Modifier.fillMaxWidth(progress.fraction).fillMaxHeight().background(ink.copy(alpha = .85f)))
+            }
+        }
+    }
+}
+
 @Composable fun DayRow(count: Count, modifier: Modifier = Modifier, hold: (() -> Unit)? = null, onClick: () -> Unit) {
     val day = count.day
+    val today = LocalToday.current
     val tiny = LocalSmall.current || LocalDensity.current.fontScale > 1.2f
     val gap = if (tiny) 11.dp else 15.dp
     val tint = when {
         count.isToday -> colors.tertiary
+        count.isPastOneOff -> colors.onSurfaceVariant
         count.delta < 0 || count.ordinal -> colors.secondary
         else -> colors.primary
     }
-    Row(modifier.fillMaxWidth().clip(cardShape).background(colors.surface).pressable("查看日子", hold, onClick)
-        .heightIn(min = if (tiny) 79.dp else 85.dp).padding(horizontal = gap, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        StickerImage(day.sticker, if (tiny) 40.dp else 46.dp)
-        Spacer(Modifier.width(gap))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(day.title, Modifier.weight(1f, false), fontWeight = FontWeight.SemiBold, fontSize = 16.sp,
-                    lineHeight = 22.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (day.hasReminder || day.cycle != Cycle.ONCE) {
-                    Spacer(Modifier.width(6.dp))
-                    Glyph(if (day.hasReminder) R.drawable.ic_bell else R.drawable.ic_repeat_2, 14.dp, colors.outline)
+    val progress = count.progress(today)
+    val celebration = if (!count.isToday) day.todayCelebration(today) else null
+    Column(modifier.fillMaxWidth().clip(cardShape).background(colors.surface).pressable("查看日子", hold, onClick)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = if (tiny) 79.dp else 85.dp)
+            .padding(horizontal = gap, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            StickerImage(day.sticker, if (tiny) 40.dp else 46.dp)
+            Spacer(Modifier.width(gap))
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(day.title, Modifier.weight(1f, false), fontWeight = FontWeight.SemiBold, fontSize = 16.sp,
+                        lineHeight = 22.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (day.hasReminder) {
+                        Spacer(Modifier.width(5.dp))
+                        Glyph(R.drawable.ic_bell, 13.dp, colors.outline)
+                    }
+                    if (day.cycle != Cycle.ONCE) {
+                        Spacer(Modifier.width(4.dp))
+                        Glyph(R.drawable.ic_repeat_2, 13.dp, colors.outline)
+                    }
+                }
+                Spacer(Modifier.height(5.dp))
+                Text(count.subDateLine, color = colors.onSurfaceVariant, fontSize = if (tiny) 12.sp else 13.sp,
+                    lineHeight = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (celebration != null) {
+                    Spacer(Modifier.height(5.dp))
+                    Text(celebration, Modifier.clip(CircleShape).background(colors.secondary.copy(alpha = .12f))
+                        .padding(horizontal = 8.dp, vertical = 2.dp), color = colors.secondary,
+                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
-            Spacer(Modifier.height(5.dp))
-            Text(count.dateLine, color = colors.onSurfaceVariant, fontSize = if (tiny) 12.sp else 13.sp,
-                lineHeight = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.width(6.dp))
+            if (count.isToday) {
+                Text("今天", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = tint)
+            } else {
+                val number = count.number.toString()
+                val compact = number.length >= 4 || tiny
+                val numSize = if (number.length >= 5) 25f else if (compact) 30f else 34f
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clearAndSetSemantics {
+                    contentDescription = count.spoken
+                }) {
+                    Text(count.prefix, Modifier.alignByBaseline(), fontSize = artworkSp(12f), color = colors.onSurfaceVariant)
+                    Spacer(Modifier.width(if (compact) 3.dp else 5.dp))
+                    Text(number, Modifier.alignByBaseline(), fontFamily = digits, fontWeight = FontWeight.SemiBold,
+                        fontSize = artworkSp(numSize), color = tint, letterSpacing = (-.7).sp)
+                    Spacer(Modifier.width(4.dp))
+                    Text("天", Modifier.alignByBaseline(), color = tint, fontWeight = FontWeight.Medium, fontSize = artworkSp(13f))
+                }
+            }
         }
-        Spacer(Modifier.width(6.dp))
-        if (count.isToday) {
-            Text("今天", fontWeight = FontWeight.Bold, fontSize = 20.sp, color = tint)
-        } else {
-            val number = count.number.toString()
-            val compact = number.length >= 4 || tiny
-            val numSize = if (number.length >= 5) 25f else if (compact) 30f else 34f
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clearAndSetSemantics {
-                contentDescription = count.spoken
-            }) {
-                Text(count.prefix, Modifier.alignByBaseline(), fontSize = artworkSp(12f), color = colors.onSurfaceVariant)
-                Spacer(Modifier.width(if (compact) 3.dp else 5.dp))
-                Text(number, Modifier.alignByBaseline(), fontFamily = digits, fontWeight = FontWeight.SemiBold,
-                    fontSize = artworkSp(numSize), color = tint, letterSpacing = (-.7).sp)
-                Spacer(Modifier.width(4.dp))
-                Text("天", Modifier.alignByBaseline(), color = tint, fontWeight = FontWeight.Medium, fontSize = artworkSp(13f))
+        if (progress != null) {
+            Box(Modifier.fillMaxWidth().height(3.dp).background(colors.primaryContainer)) {
+                Box(Modifier.fillMaxWidth(progress.fraction).fillMaxHeight().background(colors.primary))
             }
         }
     }

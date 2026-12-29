@@ -27,6 +27,7 @@ import java.time.YearMonth
 import kotlin.math.abs
 
 @Composable fun Segments(values: List<String>, selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
+    val labelSize = if (values.size >= 4 && (LocalSmall.current || LocalDensity.current.fontScale > 1.15f)) 13.sp else 15.sp
     Box(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant).padding(4.dp)) {
         SlidingSelection(selected, values.size)
         Row(Modifier.fillMaxWidth()) {
@@ -37,7 +38,8 @@ import kotlin.math.abs
                     androidx.compose.animation.core.tween(LocalMotion.current.duration(175)), label = "选项颜色")
                 Box(Modifier.weight(1f).heightIn(min = 42.dp).clip(RoundedCornerShape(13.dp))
                     .selectable(active, role = Role.Tab) { onSelect(i) }, contentAlignment = Alignment.Center) {
-                    Text(text, color = tint, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium, fontSize = 15.sp)
+                    Text(text, color = tint, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                        fontSize = labelSize, maxLines = 1)
                 }
             }
         }
@@ -97,7 +99,8 @@ import kotlin.math.abs
 }
 
 @Composable fun ChooseDate(initial: LocalDate, initialLunar: Boolean, close: () -> Unit,
-                            birthday: Boolean? = null, accept: (LocalDate, Boolean, Boolean) -> Unit) {
+                            birthday: Boolean? = null, clearLabel: String? = null,
+                            onClear: (() -> Unit)? = null, accept: (LocalDate, Boolean, Boolean) -> Unit) {
     var only by rememberSaveable { mutableStateOf(birthday == true) }
     val today = LocalToday.current
     var full by rememberSaveable { mutableLongStateOf(
@@ -165,6 +168,11 @@ import kotlin.math.abs
                     else if (!valid) "请选择 1901 至 2100 年的日期"
                     else if (lunar) "公历 ${date.longDate()}  ${date.weekday()}"
                     else "农历${moon.text}  ${date.weekday()}", Modifier.weight(1f))
+            if (clearLabel != null && onClear != null) {
+                androidx.compose.material3.TextButton(onClick = { onClear(); close() }) {
+                    Text(clearLabel, color = colors.error)
+                }
+            }
             androidx.compose.material3.TextButton(onClick = { epoch = (if (only) today.asBirthdayReference(lunar) else today).toEpochDay() }) { Text("今天") }
         }
     }

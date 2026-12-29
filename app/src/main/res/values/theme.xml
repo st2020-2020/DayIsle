@@ -9,6 +9,12 @@
     <string name="widget_strip_description">一行显示名称、天数和日期</string>
     <string name="widget_agenda_title">日屿 · 清单</string>
     <string name="widget_agenda_description">查看最近三个即将到来的日子</string>
+    <string name="shortcut_add_short">新建日子</string>
+    <string name="shortcut_add_long">新建重要日子</string>
+    <string name="shortcut_calendar_short">日历</string>
+    <string name="shortcut_calendar_long">查看月历</string>
+    <string name="shortcut_reminders_short">提醒日程</string>
+    <string name="shortcut_reminders_long">查看提醒日程</string>
     <color name="launch">#F5F8FC</color>
     <color name="sky">#86D4FF</color>
     <style name="WidgetContainer"/>

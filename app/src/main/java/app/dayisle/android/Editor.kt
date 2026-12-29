@@ -64,8 +64,8 @@ private fun Kind.style() = when (this) {
             cycle = if (kind == Kind.COUNTDOWN) Cycle.ONCE else Cycle.YEARLY))
     }.value
     var draft by rememberSaveable(stateSaver = daySaver) { mutableStateOf(initial) }
-    val hint = remember(draft.title, draft.kind, draft.lunar, today) {
-        if (!draft.lunar) QuickDate.suggest(draft.title, today, draft.kind) else null
+    val hint = remember(draft.title, draft.kind, today) {
+        QuickDate.suggest(draft.title, today, draft.kind)
     }
     var sheet by rememberSaveable { mutableStateOf(if (showReminder) "reminder" else "") }
     var error by rememberSaveable { mutableStateOf("") }
@@ -160,6 +160,7 @@ private fun Kind.style() = when (this) {
                                 cycle = if (next == Kind.COUNTDOWN) Cycle.ONCE else Cycle.YEARLY,
                                 inclusive = next == Kind.ANNIVERSARY && draft.inclusive,
                                 monthDayOnly = false,
+                                startDate = if (next == Kind.COUNTDOWN) draft.startDate else null,
                                 date = when {
                                     draft.monthDayOnly -> if (next == Kind.ANNIVERSARY) today else draft.next(today) ?: today
                                     source == null && draft.date == initial.date && chosen == null && next != Kind.COUNTDOWN -> today
@@ -200,13 +201,23 @@ private fun Kind.style() = when (this) {
                         .fillMaxWidth().clip(RoundedCornerShape(15.dp)).background(colors.primaryContainer)
                         .clickable {
                             focus.clearFocus()
-                            draft = draft.copy(title = hint.title, date = hint.date, monthDayOnly = hint.monthDayOnly)
+                            draft = draft.copy(
+                                title = hint.title, date = hint.date, monthDayOnly = hint.monthDayOnly,
+                                lunar = hint.lunar,
+                                cycle = if (hint.lunar && draft.cycle in listOf(Cycle.WEEKLY, Cycle.MONTHLY)) Cycle.ONCE else draft.cycle,
+                                startDate = draft.startDate?.takeIf { draft.kind == Kind.COUNTDOWN && it < hint.date }
+                            )
                             error = ""
                         }.heightIn(min = 50.dp).padding(horizontal = 13.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         Glyph(R.drawable.ic_calendar_check, 19.dp, colors.onPrimaryContainer)
                         Spacer(Modifier.width(8.dp))
-                        val label = if (hint.monthDayOnly) "每年" + hint.date.shortDate() else hint.date.longDate()
+                        val label = when {
+                            hint.lunar && hint.monthDayOnly -> "每年农历" + LunarDates.of(hint.date).text
+                            hint.lunar -> "农历" + LunarDates.of(hint.date).let { "${it.year}年${it.text}" }
+                            hint.monthDayOnly -> "每年" + hint.date.shortDate()
+                            else -> hint.date.longDate()
+                        }
                         Text("使用 $label", Modifier.weight(1f), color = colors.onPrimaryContainer, fontSize = 14.sp)
                         Glyph(R.drawable.ic_chevron_right, 16.dp, colors.onPrimaryContainer)
                     }
@@ -242,6 +253,12 @@ private fun Kind.style() = when (this) {
                 }
                 Rule()
                 ActionRow(R.drawable.ic_bell, "提醒", draft.reminderText) { show("reminder") }
+                if (draft.kind == Kind.COUNTDOWN) {
+                    Rule()
+                    ActionRow(R.drawable.ic_flag, "进度起始日", draft.startDate?.longDate() ?: "不显示") { show("startDate") }
+                }
+                Rule()
+                ActionRow(R.drawable.ic_bookmark, "分组标签", draft.tag.ifEmpty { "未分组" }) { show("tag") }
             }
             if (error.isNotEmpty()) Caption(error, Modifier.padding(top = 9.dp, start = 4.dp), colors.error)
             if (draft.lunar && draft.cycle == Cycle.YEARLY) {
@@ -268,6 +285,9 @@ private fun Kind.style() = when (this) {
                     Glyph(R.drawable.ic_chevron_right, 16.dp, colors.primary)
                 }
             }
+            CoverCard(draft.withPreviewTitle().count(today), Modifier.fillMaxWidth(),
+                onClick = { show(if (draft.photo != null) "cover" else "gallery") })
+            Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 val picture = picked
                 Box(Modifier.size(65.dp, 65.dp).clip(RoundedCornerShape(16.dp)).background(colors.surface)
@@ -299,8 +319,8 @@ private fun Kind.style() = when (this) {
                         if (image != null) CoverThumbnail(image, active, modifier)
                         else Box(modifier.then(if (active) Modifier.border(2.5.dp, colors.primary, shape) else Modifier)) {
                             PhotoOrArt(draft.copy(photo = picture), Modifier.fillMaxSize())
-                            if (active) Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(20.dp).background(Blue, CircleShape),
-                                contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_check, 14.dp, Color.White) }
+                            if (active) Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(20.dp).background(colors.primary, CircleShape),
+                                contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_check, 14.dp, colors.onPrimary) }
                         }
                     }
                 }
@@ -331,7 +351,27 @@ private fun Kind.style() = when (this) {
         "date" -> ChooseDate(draft.date, draft.lunar, close,
             if (draft.kind == Kind.BIRTHDAY) draft.monthDayOnly else null) { date, lunar, only ->
             draft = draft.copy(date = date, lunar = lunar, monthDayOnly = only,
-                cycle = if (lunar && draft.cycle in listOf(Cycle.WEEKLY, Cycle.MONTHLY)) Cycle.ONCE else draft.cycle)
+                cycle = if (lunar && draft.cycle in listOf(Cycle.WEEKLY, Cycle.MONTHLY)) Cycle.ONCE else draft.cycle,
+                startDate = draft.startDate?.takeIf { draft.kind == Kind.COUNTDOWN && it < date })
+        }
+        "startDate" -> ChooseDate(
+            initial = draft.startDate ?: minOf(today, draft.date.minusDays(1)).coerceAtLeast(LocalDate.of(MIN_YEAR, 1, 1)),
+            initialLunar = false,
+            close = close,
+            clearLabel = if (draft.startDate != null) "清除起始日" else null,
+            onClear = { draft = draft.copy(startDate = null) }
+        ) { date, _, _ ->
+            if (date < draft.date) draft = draft.copy(startDate = date)
+            else nav.message("起始日需早于目标日期")
+        }
+        "tag" -> {
+            val existingTags = remember(lib.days) {
+                (presetTags + lib.days.map { it.tag }.filter { it.isNotBlank() }).distinct()
+            }
+            TagPickerSheet(draft.tag, existingTags, close) { tag ->
+                draft = draft.copy(tag = tag)
+                close()
+            }
         }
         "reminder" -> ChooseReminder(draft, close) { days, minute -> draft = draft.withReminders(days, minute) }
         "cycle" -> ChoiceSheet("重复方式",
@@ -347,11 +387,17 @@ private fun Kind.style() = when (this) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     row.forEach { icon ->
                         val active = draft.sticker == icon
-                        Box(Modifier.weight(1f).padding(vertical = 4.dp).clip(RoundedCornerShape(17.dp))
+                        Column(Modifier.weight(1f).padding(vertical = 4.dp).clip(RoundedCornerShape(17.dp))
                             .background(if (active) colors.primaryContainer else Color.Transparent)
                             .semantics { contentDescription = icon.label }
-                            .selectable(active) { draft = draft.copy(sticker = icon); close() }.padding(vertical = 12.dp),
-                            contentAlignment = Alignment.Center) { StickerImage(icon, 51.dp) }
+                            .selectable(active) { draft = draft.copy(sticker = icon); close() }.padding(vertical = 10.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally) {
+                            StickerImage(icon, 44.dp)
+                            Spacer(Modifier.height(4.dp))
+                            Text(icon.label, fontSize = 11.sp,
+                                color = if (active) colors.primary else colors.onSurfaceVariant,
+                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+                        }
                     }
                 }
             }
@@ -363,14 +409,67 @@ private fun Day.withPreviewTitle() = copy(title = title.trim().ifEmpty {
     when (kind) { Kind.COUNTDOWN -> "出发"; Kind.ANNIVERSARY -> "相遇"; Kind.BIRTHDAY -> "生日" }
 })
 
+@Composable private fun TagPickerSheet(current: String, options: List<String>, close: () -> Unit, accept: (String) -> Unit) {
+    var text by rememberSaveable { mutableStateOf(current) }
+    val focus = LocalFocusManager.current
+    Sheet("分组标签", close, footer = {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            OutlinedButton({ accept("") }, Modifier.weight(1f).heightIn(min = 50.dp),
+                shape = RoundedCornerShape(16.dp)) { Text("不分组") }
+            Primary("确定", Modifier.weight(1f)) { accept(text.trim().replace("\n", "").replace("\r", "")) }
+        }
+    }) {
+        Caption("给日子加个轻标签，方便在首页筛选。")
+        Spacer(Modifier.height(12.dp))
+        options.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { item ->
+                    val active = text.trim() == item
+                    Box(Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
+                        .background(if (active) colors.primaryContainer else colors.surfaceVariant)
+                        .then(if (active) Modifier.border(1.5.dp, colors.primary, RoundedCornerShape(14.dp)) else Modifier)
+                        .selectable(active) { text = item; focus.clearFocus() }
+                        .heightIn(min = 44.dp), contentAlignment = Alignment.Center) {
+                        Text(item, fontSize = 14.sp, maxLines = 1,
+                            color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                            fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
+                    }
+                }
+                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp)).background(colors.background)
+            .padding(horizontal = 14.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            BasicTextField(text, { v ->
+                if (v.length <= TAG_LENGTH) text = v.replace("\n", "").replace("\r", "")
+            }, Modifier.weight(1f).heightIn(min = 46.dp).semantics { contentDescription = "自定义标签" },
+                singleLine = true, cursorBrush = SolidColor(colors.primary),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
+                textStyle = TextStyle(color = colors.onSurface, fontSize = 15.sp),
+                decorationBox = { field ->
+                    Box(contentAlignment = Alignment.CenterStart) {
+                        if (text.isEmpty()) Text("或输入自定义标签（最多 $TAG_LENGTH 字）", color = colors.outline, fontSize = 14.sp)
+                        field()
+                    }
+                })
+            if (text.isNotEmpty()) GlyphButton(R.drawable.ic_x, "清空标签", size = 16.dp) { text = "" }
+        }
+    }
+}
+
 @Composable private fun PhotoOptions(day: Day, close: () -> Unit, accept: (PhotoFrame) -> Unit) {
     var zoom by rememberSaveable { mutableFloatStateOf(day.frame.zoom) }
     var x by rememberSaveable { mutableFloatStateOf(day.frame.x) }
     var y by rememberSaveable { mutableFloatStateOf(day.frame.y) }
-    val frame = PhotoFrame(zoom, x, y)
+    var light by rememberSaveable { mutableStateOf(day.frame.light) }
+    val frame = PhotoFrame(zoom, x, y, light)
     Sheet("调整封面照片", close) {
         CoverCard(day.copy(frame = frame).count(LocalToday.current), Modifier.fillMaxWidth(),
             adjust = { pos -> zoom = pos.zoom; x = pos.x; y = pos.y })
+        Spacer(Modifier.height(10.dp))
+        Segments(listOf("深色柔光", "浅色柔光"), if (light) 1 else 0) { light = it == 1 }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Caption("拖动照片调整位置，双指或滑杆缩放。", Modifier.weight(1f))
             TextButton({ zoom = 1f; x = .5f; y = .5f }) { Text("重置") }

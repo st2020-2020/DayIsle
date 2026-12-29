@@ -37,11 +37,18 @@ internal fun Navigator.removedMessage(id: String) {
     val entries = data.removed
     val now = currentMinute().toInstant().toEpochMilli()
     var removeId by rememberSaveable { mutableStateOf<String?>(null) }
+    var confirmClear by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(now, data.nextExpiry) {
         if (now >= data.nextExpiry) withContext(Dispatchers.IO) { nav.store.load() }
     }
     Column(Modifier.fillMaxSize()) {
-        Bar("最近删除", nav::pop)
+        Bar("最近删除", nav::pop) {
+            if (entries.isNotEmpty()) {
+                TextButton({ confirmClear = true }) {
+                    Text("清空", color = colors.error, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                }
+            }
+        }
         LazyColumn(Modifier.padding(horizontal = edge), verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(bottom = 24.dp)) {
             if (entries.isEmpty()) item {
@@ -77,6 +84,15 @@ internal fun Navigator.removedMessage(id: String) {
                         TextButton({ nav.restoreRemoved(d.id) }) { Text("恢复", fontWeight = FontWeight.SemiBold) }
                     }
                 }
+            }
+        }
+    }
+    if (confirmClear) {
+        Confirm("清空最近删除？", "这 ${entries.size} 个日子及独占照片将被永久删除，无法撤销。",
+            "全部清空", { confirmClear = false }, true) {
+            confirmClear = false
+            nav.update({ nav.store.purgeAllRemoved() }) {
+                nav.message("已清空最近删除")
             }
         }
     }

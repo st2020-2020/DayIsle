@@ -51,7 +51,9 @@ import kotlin.math.abs
         val settled = pager.settledPage.coerceIn(0, total - 1)
         val day = covers[current].day
         LaunchedEffect(day, visible) { if (visible) focus(day) }
-        Box(Modifier.fillMaxWidth()) {
+        val dotActive = colors.primary
+        val dotIdle = colors.outline.copy(alpha = .45f)
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             HorizontalPager(pager, pageSpacing = 6.dp, key = { covers[it].day.id }, beyondViewportPageCount = 1,
                 modifier = Modifier.fillMaxWidth().motionFrames(motion.scenes && pager.isScrollInProgress).semantics {
                     contentDescription = "首页封面，左右滑动切换"
@@ -68,13 +70,13 @@ import kotlin.math.abs
                     }
                 }) { card(covers[page], settled == page, offset) }
             }
-            Box(Modifier.align(Alignment.BottomCenter).clip(CircleShape)
+            Box(Modifier.padding(top = 6.dp).clip(CircleShape)
                 .semantics { contentDescription = "管理首页封面"; stateDescription = "第 ${current + 1} 张，共 $total 张" }
                 .clickable(role = Role.Button) { nav.push("covers") }
-                .height(46.dp).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.clip(CircleShape).background(Color(0x7609182C)).padding(horizontal = 8.dp, vertical = 6.dp)) {
+                .height(30.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.clip(CircleShape).background(colors.surfaceVariant).padding(horizontal = 10.dp, vertical = 5.dp)) {
                     if (total > 7) {
-                        Text("${current + 1} / $total", color = Color.White, fontSize = artworkSp(12f),
+                        Text("${current + 1} / $total", color = colors.onSurfaceVariant, fontSize = artworkSp(12f),
                             fontWeight = FontWeight.SemiBold, lineHeight = artworkSp(14f))
                     } else {
                         // Read the gesture in the draw phase. Dot changes must never remeasure the pager.
@@ -83,11 +85,11 @@ import kotlin.math.abs
                             val step = size.width / total
                             val h = size.height
                             repeat(total) { n ->
-                                drawCircle(Color.White.copy(alpha = .55f), h / 2, Offset(step * (n + .5f), h / 2))
+                                drawCircle(dotIdle, h / 2, Offset(step * (n + .5f), h / 2))
                             }
                             val progress = x - kotlin.math.floor(x)
                             val half = step * (.5f + .8f * progress * (1f - progress))
-                            drawRoundRect(Color.White, Offset(step * (x + .5f) - half, 0f),
+                            drawRoundRect(dotActive, Offset(step * (x + .5f) - half, 0f),
                                 Size(2 * half, h), CornerRadius(h / 2))
                         }
                     }

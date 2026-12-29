@@ -131,7 +131,7 @@ import androidx.compose.ui.unit.sp
     val shape = RoundedCornerShape(14.dp)
     Box(modifier.clip(shape).then(if (active) Modifier.border(2.5.dp, colors.primary, shape) else Modifier)) {
         Image(painterResource(cover.thumb), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        if (active) Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(20.dp).background(Blue, CircleShape),
-            contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_check, 14.dp, Color.White) }
+        if (active) Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(20.dp).background(colors.primary, CircleShape),
+            contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_check, 14.dp, colors.onPrimary) }
     }
 }

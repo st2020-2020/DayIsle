@@ -35,7 +35,7 @@ internal class MotionCard private constructor(
     private val face = context.resources.getFont(R.font.outfit_semibold)
     private val medium = Typeface.create("sans-serif-medium", Typeface.NORMAL)
     private val bold = Typeface.create("sans-serif", Typeface.BOLD)
-    private val artInk = if (photo) Color.WHITE else d.cover.ink.toArgb()
+    private val artInk = d.coverInkArgb()
     private val navy = 0xFF162B43.toInt()
     private val muted = 0xFF586C82.toInt()
     private val pigment = if (photo) 0xFF4D7196.toInt() else d.cover.reflection.toArgb()
@@ -46,7 +46,8 @@ internal class MotionCard private constructor(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
     private val frame = if (photo) d.frame else PhotoFrame()
     private val shade = LinearGradient(0f, 0f, 1030f, 0f,
-        intArrayOf(0xCE061127.toInt(), 0x66061127, 0x20061127), null, Shader.TileMode.CLAMP)
+        if (d.frame.light) intArrayOf(0xD8F7FAFF.toInt(), 0x8AF7FAFF.toInt(), 0x1CF7FAFF)
+        else intArrayOf(0xCE061127.toInt(), 0x66061127, 0x20061127), null, Shader.TileMode.CLAMP)
     private val painter = ScenePainter()
     private val titleInk = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
         typeface = bold

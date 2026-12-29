@@ -2,10 +2,12 @@ package app.dayisle.android
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.*
 import android.text.TextPaint
 import android.text.TextUtils
 import androidx.core.graphics.createBitmap
+import java.io.File
 import java.time.LocalDate
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -27,7 +29,25 @@ enum class WidgetStyle(val title: String, val grid: String, val width: Int, val 
 enum class WidgetTone(val label: String, val paper: Int, val ink: Int, val accent: Int, val muted: Int) {
     MILK("云白", 0xFFFEFEFF.toInt(), 0xFF14273C.toInt(), 0xFF236BE0.toInt(), 0xFF536982.toInt()),
     SKY("海盐", 0xFFDBEEFF.toInt(), 0xFF0D335E.toInt(), 0xFF1154B1.toInt(), 0xFF385D81.toInt()),
-    NIGHT("深海", 0xFF142334.toInt(), 0xFFF2F8FF.toInt(), 0xFF8DC4FF.toInt(), 0xFFB5C6DB.toInt())
+    NIGHT("深海", 0xFF142334.toInt(), 0xFFF2F8FF.toInt(), 0xFF8DC4FF.toInt(), 0xFFB5C6DB.toInt()),
+    AUTO("跟随系统", 0xFFFEFEFF.toInt(), 0xFF14273C.toInt(), 0xFF236BE0.toInt(), 0xFF536982.toInt());
+
+    fun resolved(ctx: Context): WidgetTone = if (this != AUTO) this else {
+        val night = ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        if (night) NIGHT else MILK
+    }
+}
+
+enum class AgendaScope(val label: String) {
+    ALL("全部即将到来"),
+    PERSONAL("仅个人日子"),
+    COUNTDOWN("倒数日"),
+    ANNIVERSARY("纪念日"),
+    BIRTHDAY("生日");
+
+    companion object {
+        fun read(value: String?) = entries.find { it.name == value } ?: ALL
+    }
 }
 
 data class WidgetSpec(
@@ -36,16 +56,26 @@ data class WidgetSpec(
     val dayId: String? = null,
     val cover: Cover? = null,
     val motion: WidgetMotion = WidgetMotion.HOME,
+    val scenic: Boolean = false,
+    val agendaScope: AgendaScope = AgendaScope.ALL,
 ) {
-    fun counts(library: Library, today: LocalDate): List<Count> {
+    fun counts(library: Library, today: LocalDate, limit: Int = 3): List<Count> {
         if (style == WidgetStyle.AGENDA) {
-            return library.visible.mapNotNull { day ->
+            val source = when (agendaScope) {
+                AgendaScope.ALL -> library.visible
+                AgendaScope.PERSONAL -> library.visible.filterNot { it.preset }
+                AgendaScope.COUNTDOWN -> library.visible.filter { it.kind == Kind.COUNTDOWN }
+                AgendaScope.ANNIVERSARY -> library.visible.filter { it.kind == Kind.ANNIVERSARY }
+                AgendaScope.BIRTHDAY -> library.visible.filter { it.kind == Kind.BIRTHDAY }
+            }
+            return source.mapNotNull { day ->
                 day.next(today)?.let { day.count(today, it) }
-            }.sortedWith(compareBy<Count> { it.target }.thenBy { it.day.preset }).take(3)
+            }.sortedWith(compareBy<Count> { it.target }.thenBy { it.day.preset }).take(limit)
         }
         val count = (if (dayId == null) library.front(today) else library.visible.find { it.id == dayId }?.count(today))
             ?: return emptyList()
-        if (style != WidgetStyle.SCENE || cover == null) return listOf(count)
+        val allowCover = style == WidgetStyle.SCENE || (style == WidgetStyle.MINI && scenic)
+        if (!allowCover || cover == null) return listOf(count)
         return listOf(count.copy(day = count.day.copy(cover = cover, photo = null)))
     }
 }
@@ -65,7 +95,10 @@ object WidgetArt {
         if (items.isNotEmpty() && spec.style == WidgetStyle.SCENE) {
             return Banner.render(ctx, items.first(), width, height, radius)
         }
-        return Paper(ctx, spec.tone, width, height, radius).apply {
+        if (items.isNotEmpty() && spec.style == WidgetStyle.MINI && spec.scenic) {
+            return miniScenic(ctx, items.first(), width, height, radius)
+        }
+        return Paper(ctx, spec.tone.resolved(ctx), width, height, radius).apply {
             when {
                 items.isEmpty() -> empty(when {
                     spec.style == WidgetStyle.AGENDA -> "暂无即将到来的日子"
@@ -77,6 +110,77 @@ object WidgetArt {
                 else -> agenda(items)
             }
         }.bitmap
+    }
+
+    private fun miniScenic(ctx: Context, c: Count, width: Int, height: Int, radius: Float): Bitmap {
+        val out = createBitmap(width, height)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        val k = min(w / 160f, h / 148f)
+        val canvas = Canvas(out)
+        canvas.clipPath(Path().apply { addRoundRect(0f, 0f, w, h, radius, radius, Path.Direction.CW) })
+        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        val day = c.day
+        val photoFile = day.photo?.let { ctx.photoFile(it) }?.takeIf(File::isFile)
+        val art = if (photoFile != null) BitmapFactory.decodeFile(photoFile.path)
+            else BitmapFactory.decodeResource(ctx.resources, day.cover.art)
+        if (art != null) {
+            canvas.drawFramedPhoto(art, if (photoFile != null) day.frame else PhotoFrame(), w, h, paint)
+            art.recycle()
+        } else {
+            canvas.drawColor(0xFF293B56.toInt())
+        }
+        val ink = day.coverInkArgb()
+        val lightInk = Color.luminance(ink) > .5f
+        val scrim = if (photoFile != null) {
+            if (day.frame.light) intArrayOf(0xD8F7FAFF.toInt(), 0xA0F7FAFF.toInt(), 0x38F7FAFF)
+            else intArrayOf(0xC9061224.toInt(), 0x7A061224, 0x26061224)
+        } else {
+            if (lightInk) intArrayOf(0x99061224.toInt(), 0x45061224, 0x10061224)
+            else intArrayOf(0xB8FFFFFF.toInt(), 0x55FFFFFF, 0x10FFFFFF)
+        }
+        paint.shader = LinearGradient(0f, 0f, 0f, h, scrim, null, Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, 0f, w, h, paint)
+        paint.shader = null
+        val pad = 14f * k
+        val icon = BitmapFactory.decodeResource(ctx.resources, day.sticker.art)
+        paint.color = if (lightInk) 0x70091829 else 0xC8FFFFFF.toInt()
+        val badgeR = 14f * k
+        val bx = w - pad - badgeR
+        val by = pad + badgeR
+        canvas.drawCircle(bx, by, badgeR, paint)
+        val ir = 10.5f * k
+        canvas.drawBitmap(icon, null, RectF(bx - ir, by - ir, bx + ir, by + ir), paint)
+        icon.recycle()
+
+        val face = Typeface.create("sans-serif", Typeface.NORMAL)
+        val bold = Typeface.create("sans-serif", Typeface.BOLD)
+        val numbers = ctx.resources.getFont(R.font.outfit_semibold)
+        fun drawText(value: String, x: Float, y: Float, size: Float, type: Typeface, color: Int, max: Float): Float {
+            paint.textSize = size
+            paint.typeface = type
+            paint.color = color
+            paint.textAlign = Paint.Align.LEFT
+            val shown = TextUtils.ellipsize(value, paint, max.coerceAtLeast(1f), TextUtils.TruncateAt.END).toString()
+            val baseline = y - (paint.ascent() + paint.descent()) * .5f
+            canvas.drawText(shown, x, baseline, paint)
+            return paint.measureText(shown)
+        }
+        drawText(day.title, pad, pad + 14f * k, 14f * k, bold, ink, w - pad * 2 - 32f * k)
+        val middle = h * .55f
+        if (c.isToday) {
+            drawText("就是今天", pad, middle, 26f * k, bold, ink, w - pad * 2)
+        } else {
+            val num = c.number.toString()
+            val sz = (when (num.length) { 5 -> 28; 4 -> 34; 3 -> 41; else -> 49 }) * k
+            val adv = drawText(num, pad, middle, sz, numbers, ink, w - pad * 2 - 22f * k)
+            drawText("天", pad + adv + 4f * k, middle + sz * .20f, 13f * k, bold, ink, 22f * k)
+            drawText(c.prefix, pad, middle - sz * .52f, 11f * k, face, ink, w - pad * 2)
+        }
+        paint.alpha = 224
+        drawText(c.dateLine, pad, h - pad - 7f * k, 11.2f * k, face, ink, w - pad * 2)
+        paint.alpha = 255
+        return out
     }
 
     private class Paper(val ctx: Context, val tone: WidgetTone, width: Int, height: Int, radius: Float) {
@@ -165,23 +269,38 @@ object WidgetArt {
 
         fun strip(c: Count) {
             val k = min(w / 316f, h / 75f)
-            val center = h * .5f
+            val today = c.target.minusDays(c.delta.toLong())
+            val progress = c.progress(today)
+            val center = h * (if (progress != null) .46f else .5f)
             val space = quantity(c, w - 17*k, center, k, if (c.number > 999) 26f else 32f)
             picture(c.day.sticker, 37*k, center, 43*k)
             val max = w - 96*k - space
             text(c.day.title, 70*k, center - 10*k, 16*k, tone.ink, bold, max)
             text(c.dateLine, 70*k, center + 12*k, 12*k, tone.muted, face, max)
+            if (progress != null) {
+                val trackY = h - 9f * k
+                val trackH = 3.5f * k
+                val left = 18f * k
+                val right = w - 18f * k
+                paint.color = tone.muted
+                paint.alpha = 46
+                canvas.drawRoundRect(left, trackY, right, trackY + trackH, trackH / 2f, trackH / 2f, paint)
+                paint.color = tone.accent
+                paint.alpha = 255
+                val fillW = (right - left) * progress.fraction
+                if (fillW > 0f) canvas.drawRoundRect(left, trackY, left + fillW, trackY + trackH, trackH / 2f, trackH / 2f, paint)
+            }
         }
 
         fun agenda(items: List<Count>) {
-            val k = min(w / 320f, h / 156f)
+            val k = min(w / 320f, h / 156f) * if (items.size > 3) (3f / items.size).coerceIn(.72f, 1f) else 1f
             val row = h / items.size
             items.forEachIndexed { i, c ->
                 val y = row * (i + .5f)
                 if (i > 0) {
                     paint.color = tone.muted
                     paint.alpha = 38
-                    paint.strokeWidth = k
+                    paint.strokeWidth = maxOf(1f, k)
                     canvas.drawLine(56*k, row * i, w - 16*k, row*i, paint)
                     paint.alpha = 255
                 }

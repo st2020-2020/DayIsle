@@ -10,5 +10,7 @@
         <TextView android:id="@+id/widgetFirst" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
         <TextView android:id="@+id/widgetSecond" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
         <TextView android:id="@+id/widgetThird" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <TextView android:id="@+id/widgetFourth" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <TextView android:id="@+id/widgetFifth" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
     </LinearLayout>
 </FrameLayout>

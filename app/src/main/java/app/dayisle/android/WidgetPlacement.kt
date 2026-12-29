@@ -30,6 +30,8 @@ internal class WidgetPlacement(private val prefs: SharedPreferences) {
             putString("$key-tone", spec.tone.name)
             putString("$key-cover", spec.cover?.name)
             putString("$key-motion", spec.motion.name)
+            putBoolean("$key-scenic", spec.scenic)
+            putString("$key-scope", spec.agendaScope.name)
             putStringSet("$key-existing", existing.map { it.toString() }.toSet())
         }
     }
@@ -44,6 +46,8 @@ internal class WidgetPlacement(private val prefs: SharedPreferences) {
             remove("$key-tone")
             remove("$key-cover")
             remove("$key-motion")
+            remove("$key-scenic")
+            remove("$key-scope")
             remove("$key-existing")
         }
     }
@@ -61,7 +65,9 @@ internal class WidgetPlacement(private val prefs: SharedPreferences) {
         val tone = WidgetTone.entries.find { it.name == prefs.getString("$key-tone", null) } ?: WidgetTone.MILK
         val name = prefs.getString("$key-cover", null)
         val spec = WidgetSpec(style, tone, prefs.getString("$key-day", null), Cover.entries.find { it.name == name },
-            WidgetMotion.read(prefs.getString("$key-motion", null)))
+            WidgetMotion.read(prefs.getString("$key-motion", null)),
+            prefs.getBoolean("$key-scenic", false),
+            AgendaScope.read(prefs.getString("$key-scope", null)))
         cancel(style)
         return spec
     }

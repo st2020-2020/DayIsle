@@ -19,7 +19,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.graphicsLayer
@@ -120,12 +122,15 @@ val LocalShort = staticCompositionLocalOf { false }
             onLongClick = hold, onLongClickLabel = if (hold != null) "快捷操作" else null, onClick = action)
 }
 
+fun Day.coverInk(): Color = if (photo != null) (if (frame.light) Color(0xFF14283F) else Color.White) else cover.ink
+fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.toInt() else android.graphics.Color.WHITE) else cover.ink.toArgb()
+
 @Composable fun Primary(text: String, modifier: Modifier = Modifier, enabled: Boolean = true,
                         icon: Int? = null, action: () -> Unit) {
     Button(onClick = action, modifier = modifier.heightIn(min = 52.dp), enabled = enabled,
-        shape = RoundedCornerShape(18.dp), colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = Color.White)) {
+        shape = RoundedCornerShape(18.dp), colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary)) {
         if (icon != null) {
-            Glyph(icon, 19.dp, Color.White)
+            Glyph(icon, 19.dp, colors.onPrimary)
             Spacer(Modifier.width(7.dp))
         }
         Text(text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
@@ -265,20 +270,28 @@ val LocalShort = staticCompositionLocalOf { false }
                 action?.invoke(frame)
             }
         }
+        val scrim = if (day.frame.light) {
+            Brush.horizontalGradient(listOf(Color(0xD8F7FAFF), Color(0x8AF7FAFF), Color(0x1CF7FAFF)))
+        } else {
+            Brush.horizontalGradient(listOf(Color(0xC9040D1A), Color(0x64061326), Color(0x25030D20)))
+        }
         Box(modifier.then(gestures).clip(androidx.compose.ui.graphics.RectangleShape)) {
             Canvas(Modifier.fillMaxSize()) {
                 drawIntoCanvas { it.nativeCanvas.drawFramedPhoto(image, day.frame, size.width, size.height, paint) }
             }
-            Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xC9040D1A), Color(0x64061326), Color(0x25030D20)))))
+            Box(Modifier.fillMaxSize().background(scrim))
         }
     } else {
         val fit = if (stretch) ContentScale.FillBounds else ContentScale.Crop
-        if (image != null) {
-            Image(remember(image) { image.asImageBitmap() }, null, modifier, contentScale = fit)
-        } else if (day.photo != null) {
+        if (day.photo != null && image == null) {
             Box(modifier.background(Color(0xFF293B56)))
         } else {
-            Image(painterResource(day.cover.thumb), null, modifier, contentScale = fit)
+            val dim = colors.background.luminance() < .5f && day.cover.ink.luminance() < .5f
+            Box(modifier) {
+                if (image != null) Image(remember(image) { image.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = fit)
+                else Image(painterResource(day.cover.thumb), null, Modifier.fillMaxSize(), contentScale = fit)
+                if (dim) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = .07f)))
+            }
         }
     }
 }

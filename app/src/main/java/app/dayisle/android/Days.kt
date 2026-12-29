@@ -1,5 +1,6 @@
 package app.dayisle.android
 
+import com.nlf.calendar.Lunar
 import com.nlf.calendar.LunarYear
 import java.time.*
 import java.time.format.DateTimeFormatter
@@ -7,6 +8,7 @@ import java.time.temporal.ChronoUnit.DAYS
 import java.util.Locale
 import java.util.UUID
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 enum class Kind(val label: String) { COUNTDOWN("倒数日"), ANNIVERSARY("纪念日"), BIRTHDAY("生日") }
 enum class Cycle(val label: String) { ONCE("不重复"), WEEKLY("每周"), MONTHLY("每月"), YEARLY("每年") }
@@ -60,7 +62,13 @@ const val MIN_YEAR = 1901
 const val MAX_YEAR = 2100
 const val TITLE_LENGTH = 48
 const val NOTE_LENGTH = 500
+const val TAG_LENGTH = 12
+val presetTags = listOf("家人", "伴侣", "旅行", "学习", "生活", "工作")
 val offsets = listOf(-1, 0, 1, 2, 3, 7, 14, 30)
+
+enum class HomeLayout(val label: String) { LIST("列表"), GALLERY("画廊") }
+enum class TimeUnitMode(val label: String) { DAYS("天数"), YMD("年月日"), WEEKS("周数") }
+data class StageProgress(val elapsed: Long, val total: Long, val fraction: Float, val percent: Int)
 
 data class Day(
     val id: String = UUID.randomUUID().toString(),
@@ -84,6 +92,8 @@ data class Day(
     val otherAdvances: Set<Int> = emptySet(),
     val coverOrder: Int = 0,
     val monthDayOnly: Boolean = false,
+    val tag: String = "",
+    val startDate: LocalDate? = null,
 ) {
     val hasReminder get() = advance >= 0
     val reminderOffsets: List<Int> get() = if (!hasReminder) emptyList() else listOf(advance) + otherAdvances.sorted()
@@ -106,7 +116,9 @@ data class Day(
         require(UUID.fromString(id).toString() == id)
         require(title.isNotBlank() && title.length <= TITLE_LENGTH && !title.contains('\n') && !title.contains('\r'))
         require(note.length <= NOTE_LENGTH && minute in 0..1439 && advance in offsets)
+        require(tag.length <= TAG_LENGTH && !tag.contains('\n') && !tag.contains('\r'))
         require(date.year in MIN_YEAR..MAX_YEAR)
+        require(startDate == null || (kind == Kind.COUNTDOWN && startDate.year in MIN_YEAR..MAX_YEAR && startDate < date))
         require(kind != Kind.BIRTHDAY || cycle == Cycle.YEARLY)
         require(!monthDayOnly || kind == Kind.BIRTHDAY && date == date.asBirthdayReference(lunar))
         require(otherAdvances.isEmpty() || (hasReminder && otherAdvances.all { it in offsets && it > advance }))
@@ -168,6 +180,60 @@ data class Count(val day: Day, val target: LocalDate, val delta: Int, val number
     }
     val spoken get() = if (isToday) "就是今天" else "$prefix ${number} 天"
     val dateLine get() = target.dotted() + "  " + target.weekday()
+    val subDateLine: String get() = if (day.lunar) "$dateLine · 农历${LunarDates.of(target).text}" else dateLine
+    val isPastOneOff: Boolean get() = day.kind != Kind.ANNIVERSARY && delta < 0
+
+    fun progress(today: LocalDate): StageProgress? {
+        val start = day.startDate ?: return null
+        if (day.kind != Kind.COUNTDOWN || day.archived || start >= target) return null
+        val total = DAYS.between(start, target).coerceAtLeast(1)
+        val elapsed = DAYS.between(start, today).coerceIn(0, total)
+        val fraction = elapsed.toFloat() / total.toFloat()
+        return StageProgress(elapsed, total, fraction, (fraction * 100f).roundToInt().coerceIn(0, 100))
+    }
+
+    fun breakdown(today: LocalDate, mode: TimeUnitMode): String {
+        if (isToday) return "就是今天"
+        return when (mode) {
+            TimeUnitMode.DAYS -> "$number 天"
+            TimeUnitMode.WEEKS -> if (number < 7) "$number 天" else {
+                val w = number / 7
+                val r = number % 7
+                if (r == 0) "$w 周" else "$w 周 $r 天"
+            }
+            TimeUnitMode.YMD -> {
+                val s = minOf(today, target)
+                val e = maxOf(today, target)
+                val p = Period.between(s, if (ordinal) e.plusDays(1) else e)
+                buildList {
+                    if (p.years > 0) add("${p.years} 年")
+                    if (p.months > 0) add("${p.months} 个月")
+                    if (p.days > 0) add("${p.days} 天")
+                }.joinToString(" ").ifEmpty { "0 天" }
+            }
+        }
+    }
+
+    fun breakdownSummary(today: LocalDate): String? {
+        if (isToday || number < 7) return null
+        if (number < 30) return breakdown(today, TimeUnitMode.WEEKS)
+        return "${breakdown(today, TimeUnitMode.YMD)}  ·  ${breakdown(today, TimeUnitMode.WEEKS)}"
+    }
+}
+
+fun Day.todayCelebration(today: LocalDate): String? {
+    if (archived) return null
+    val c = count(today)
+    return when {
+        kind == Kind.BIRTHDAY && c.isToday -> if (!monthDayOnly) {
+            val n = if (lunar) LunarDates.of(c.target).year - LunarDates.of(date).year else c.target.year - date.year
+            if (n > 0) "今天 ${n} 周岁生日" else "今天生日快乐"
+        } else "今天生日快乐"
+        kind == Kind.ANNIVERSARY && date <= today ->
+            timeMarks(today).firstOrNull { it.date == today }?.let { "今天正好${it.label}" }
+        kind == Kind.COUNTDOWN && c.isToday -> "就是今天"
+        else -> null
+    }
 }
 
 private val dottedFormat = DateTimeFormatter.ofPattern("yyyy.MM.dd", Locale.CHINA)
@@ -201,6 +267,7 @@ fun lunarDay(day: Int): String = when (day) {
 // A Julian day at noon on 1970-01-01 is 2440588. All day arithmetic is zone independent.
 object LunarDates {
     private val cache = mutableMapOf<Int, List<MoonMonth>>()
+    private val termCache = mutableMapOf<Int, Map<LocalDate, String>>()
     @Synchronized fun year(y: Int): List<MoonMonth> = cache.getOrPut(y) {
         LunarYear.fromYear(y).monthsInYear.map {
             MoonMonth(it.month, LocalDate.ofEpochDay(it.firstJulianDay.toLong() - 2440588L), it.dayCount)
@@ -211,6 +278,18 @@ object LunarDates {
         val m = year(y).last { it.first <= date }
         return MoonDate(y, m.code, 1 + DAYS.between(m.first, date).toInt())
     }
+    @Synchronized fun solarTerm(date: LocalDate): String? = termCache.getOrPut(date.year) {
+        buildMap {
+            for (y in (date.year - 1)..(date.year + 1)) {
+                val table = runCatching { Lunar.fromYmd(y, 6, 1).jieQiTable }.getOrNull() ?: continue
+                for ((name, solar) in table) {
+                    if (solar.year == date.year && name.none { it in 'A'..'Z' || it == '_' }) {
+                        put(LocalDate.of(solar.year, solar.month, solar.day), name)
+                    }
+                }
+            }
+        }
+    }[date]
 }
 
 fun visibleCounts(days: List<Day>, today: LocalDate, order: Ordering, showPresets: Boolean): List<Count> {

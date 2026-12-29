@@ -1,0 +1,35 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_day"
+        android:enabled="true"
+        android:icon="@drawable/ic_circle_plus"
+        android:shortcutShortLabel="@string/shortcut_add_short"
+        android:shortcutLongLabel="@string/shortcut_add_long">
+        <intent
+            android:action="app.dayisle.android.SHORTCUT_ADD"
+            android:targetPackage="app.dayisle.android"
+            android:targetClass="app.dayisle.android.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="calendar"
+        android:enabled="true"
+        android:icon="@drawable/ic_calendar_days"
+        android:shortcutShortLabel="@string/shortcut_calendar_short"
+        android:shortcutLongLabel="@string/shortcut_calendar_long">
+        <intent
+            android:action="app.dayisle.android.SHORTCUT_CALENDAR"
+            android:targetPackage="app.dayisle.android"
+            android:targetClass="app.dayisle.android.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="reminders"
+        android:enabled="true"
+        android:icon="@drawable/ic_bell"
+        android:shortcutShortLabel="@string/shortcut_reminders_short"
+        android:shortcutLongLabel="@string/shortcut_reminders_long">
+        <intent
+            android:action="app.dayisle.android.SHORTCUT_REMINDERS"
+            android:targetPackage="app.dayisle.android"
+            android:targetClass="app.dayisle.android.MainActivity" />
+    </shortcut>
+</shortcuts>

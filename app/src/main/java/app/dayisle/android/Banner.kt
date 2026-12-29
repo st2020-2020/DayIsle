@@ -66,7 +66,7 @@ internal object Banner {
             // The original resource stays sharp on dense screens and costs no bitmap IPC.
             if (art == null) setImageViewResource(R.id.widgetCover, count.day.cover.art)
             else setImageViewBitmap(R.id.widgetCover, art)
-            val ink = if (art != null && count.day.photo != null) Color.WHITE else count.day.cover.ink.toArgb()
+            val ink = count.day.coverInkArgb()
             setImageViewBitmap(R.id.widgetBanner, caption(ctx, count, ink, width))
         }
     }
@@ -75,7 +75,7 @@ internal object Banner {
         val day = count.day
         val rendered = backdrop(ctx, day, width.toFloat() / height, max(width, height), false)
         val art = rendered ?: BitmapFactory.decodeResource(ctx.resources, day.cover.art)
-        val ink = if (rendered != null && day.photo != null) Color.WHITE else day.cover.ink.toArgb()
+        val ink = day.coverInkArgb()
         val out = createBitmap(width, height)
         val w = width.toFloat()
         val h = height.toFloat()
@@ -149,8 +149,12 @@ internal object Banner {
         val paint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
         if (photo != null) {
             canvas.drawFramedPhoto(image, day.frame, w, h, paint)
-            paint.shader = LinearGradient(0f, 0f, w, 0f,
-                intArrayOf(0xC9040D1A.toInt(), 0x64061326, 0x25030D20), null, Shader.TileMode.CLAMP)
+            val stops = if (day.frame.light) {
+                intArrayOf(0xD8F7FAFF.toInt(), 0x8AF7FAFF.toInt(), 0x1CF7FAFF)
+            } else {
+                intArrayOf(0xC9040D1A.toInt(), 0x64061326, 0x25030D20)
+            }
+            paint.shader = LinearGradient(0f, 0f, w, 0f, stops, null, Shader.TileMode.CLAMP)
             canvas.drawRect(0f, 0f, w, h, paint)
         } else {
             // Preserve the picture at its original aspect, extending the open sky around it.

@@ -26,19 +26,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.*
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 @Composable fun Search() {
     val nav = LocalNav.current
     val db = LocalLibrary.current
     val today = LocalToday.current
     var term by rememberSaveable { mutableStateOf("") }
+    var shortcuts by rememberSaveable { mutableStateOf<String?>(null) }
     val keyboard = remember { FocusRequester() }
     val days = remember(db, today) { visibleCounts(db.days, today, db.prefs.order, db.prefs.holidays) }
     val found = remember(days, term) {
         val key = term.trim()
         days.filter { it.day.title.contains(key, true) || it.day.note.contains(key, true) ||
+                it.day.tag.contains(key, true) ||
                 it.dateLine.contains(key) || it.target.shortDate().contains(key) ||
                     (if (it.day.monthDayOnly) it.day.birthdayMonthDay else it.day.date.toString()).contains(key) }
     }
@@ -65,10 +71,11 @@ import java.time.LocalDate
         }
         Caption(if (term.isBlank()) "全部日子" else "找到 ${found.size} 个日子", Modifier.padding(start = 4.dp, bottom = 12.dp))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(11.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(found, key = { it.day.id }) { DayRow(it) { nav.detail(it.day.id) } }
+            items(found, key = { it.day.id }) { DayRow(it, hold = { shortcuts = it.day.id }) { nav.detail(it.day.id) } }
             if (found.isEmpty()) item { EmptyView("没有找到日子", "换个关键词，或试试输入月日", Sticker.BOAT) }
         }
     }
+    db[shortcuts]?.let { day -> DayQuickSheet(day, { shortcuts = null }) }
 }
 
 @Composable fun Archive() {
@@ -96,6 +103,19 @@ fun Navigator.notificationSettings() {
     val enabled = LocalNotifications.current
     val prefs = data.prefs
     val today = LocalToday.current
+    val lastBackup by nav.store.lastBackupAt.collectAsStateWithLifecycle()
+    val backupLabel = remember(lastBackup, today) {
+        if (lastBackup <= 0L) "尚未备份"
+        else {
+            val backupDate = Instant.ofEpochMilli(lastBackup).atZone(ZoneId.systemDefault()).toLocalDate()
+            val gap = ChronoUnit.DAYS.between(backupDate, today)
+            when {
+                gap <= 0L -> "今天已备份"
+                gap == 1L -> "昨天"
+                else -> "$gap 天前"
+            }
+        }
+    }
     var panel by rememberSaveable { mutableStateOf("") }
     var uri by rememberSaveable { mutableStateOf<String?>(null) }
     var working by remember { mutableStateOf(false) }
@@ -144,13 +164,15 @@ fun Navigator.notificationSettings() {
                 Rule()
                 ActionRow(R.drawable.ic_panels_top_left, "桌面小组件") { nav.push("widgets") }
                 Rule()
+                ActionRow(R.drawable.ic_calculator, "日期计算") { nav.push("calc") }
+                Rule()
                 ActionRow(R.drawable.ic_archive, "已归档", "${data.days.count { it.archived }} 个") { nav.push("archive") }
                 Rule()
                 ActionRow(R.drawable.ic_trash_2, "最近删除", "${data.removed.size} 个") { nav.push("trash") }
             }
             BlockTitle("备份与恢复")
             Group {
-                ActionRow(R.drawable.ic_file_down, "导出备份", action = if (working) null else ({ panel = "backup" }))
+                ActionRow(R.drawable.ic_file_down, "导出备份", backupLabel, action = if (working) null else ({ panel = "backup" }))
                 Rule()
                 ActionRow(R.drawable.ic_file_up, "导入备份", action = if (working) null else ({
                     input.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream"))

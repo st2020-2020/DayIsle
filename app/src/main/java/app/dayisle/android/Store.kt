@@ -65,7 +65,8 @@ data class Preferences(
     val appearance: Appearance = Appearance.AUTO,
     val holidays: Boolean = true,
     val monday: Boolean = true,
-    val motion: MotionStyle = MotionStyle.LIVE
+    val motion: MotionStyle = MotionStyle.LIVE,
+    val homeLayout: HomeLayout = HomeLayout.LIST
 )
 
 data class RemovedDay(val day: Day, val removedAt: Long) {
@@ -96,8 +97,11 @@ object Codec {
             put("zoom", d.frame.zoom.toDouble())
             put("focusX", d.frame.x.toDouble())
             put("focusY", d.frame.y.toDouble())
+            if (d.frame.light) put("photoLight", true)
         }
         put("note", d.note)
+        if (d.tag.isNotBlank()) put("tag", d.tag)
+        if (d.startDate != null) put("startDate", d.startDate.toString())
         put("advance", d.advance)
         if (d.otherAdvances.isNotEmpty()) put("otherAdvances", JSONArray(d.otherAdvances.sorted()))
         if (d.monthDayOnly) put("monthDayOnly", true)
@@ -125,7 +129,10 @@ object Codec {
         pinned = o.getBoolean("pinned"), archived = o.getBoolean("archived"),
         preset = o.getBoolean("preset"), created = o.getLong("created"),
         frame = PhotoFrame(o.optDouble("zoom", 1.0).toFloat(),
-            o.optDouble("focusX", .5).toFloat(), o.optDouble("focusY", .5).toFloat())
+            o.optDouble("focusX", .5).toFloat(), o.optDouble("focusY", .5).toFloat(),
+            o.optBoolean("photoLight", false)),
+        tag = o.optString("tag", ""),
+        startDate = if (o.has("startDate") && !o.isNull("startDate")) LocalDate.parse(o.getString("startDate")) else null
     )
 
     fun backup(days: List<Day>) = JSONObject().put("dayisle", 2)
@@ -171,6 +178,7 @@ class Store(private val ctx: IsleApp) {
     private val db = DayDb(ctx)
     private val settings = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
     val library = MutableStateFlow<Library?>(null)
+    val lastBackupAt = MutableStateFlow(settings.getLong("lastBackupAt", 0L))
     @OptIn(ExperimentalCoroutinesApi::class)
     private val syncJobs = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
 
@@ -178,7 +186,8 @@ class Store(private val ctx: IsleApp) {
         Ordering.valueOf(settings.getString("order", Ordering.NEAREST.name)!!),
         Appearance.valueOf(settings.getString("appearance", Appearance.AUTO.name)!!),
         settings.getBoolean("holidays", true), settings.getBoolean("monday", true),
-        MotionStyle.entries.firstOrNull { it.name == settings.getString("motion", null) } ?: MotionStyle.LIVE
+        MotionStyle.entries.firstOrNull { it.name == settings.getString("motion", null) } ?: MotionStyle.LIVE,
+        HomeLayout.entries.firstOrNull { it.name == settings.getString("homeLayout", null) } ?: HomeLayout.LIST
     )
 
     @Synchronized fun load(): Library {
@@ -226,6 +235,7 @@ class Store(private val ctx: IsleApp) {
             putBoolean("holidays", new.holidays)
             putBoolean("monday", new.monday)
             putString("motion", new.motion.name)
+            putString("homeLayout", new.homeLayout.name)
         }
         changed()
     }
@@ -300,6 +310,17 @@ class Store(private val ctx: IsleApp) {
         return true
     }
 
+    @Synchronized fun purgeAllRemoved(): Int {
+        val removed = load().removed
+        if (removed.isEmpty()) return 0
+        db.writableDatabase.atomic {
+            removed.forEach { delete("days", "id=?", arrayOf(it.day.id)) }
+        }
+        changed()
+        removed.mapNotNull { it.day.photo }.distinct().forEach { discardIfUnused(it) }
+        return removed.size
+    }
+
     @Synchronized fun delete(id: String) {
         val data = load()
         val old = data[id] ?: data.removed.firstOrNull { it.day.id == id }?.day ?: return
@@ -334,6 +355,9 @@ class Store(private val ctx: IsleApp) {
                 zip.closeEntry()
             }
         }
+        val now = System.currentTimeMillis()
+        settings.edit { putLong("lastBackupAt", now) }
+        lastBackupAt.value = now
     }
 
     // A restore merges missing records. Existing personal edits always win.

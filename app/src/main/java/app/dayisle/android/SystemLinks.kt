@@ -149,7 +149,9 @@ open class DayWidget : AppWidgetProvider() {
         val coverName = intent.getStringExtra("cover")
         val cover = Cover.entries.find { it.name == coverName }
         remember(context, id, WidgetSpec(style, tone, intent.getStringExtra(DAY_ID), cover,
-            WidgetMotion.read(intent.getStringExtra("motion"))))
+            WidgetMotion.read(intent.getStringExtra("motion")),
+            intent.getBooleanExtra("scenic", false),
+            AgendaScope.read(intent.getStringExtra("scope"))))
         finishAutomatic(context, style)
         dispatch(context) { updateAll(context) }
     }
@@ -165,7 +167,10 @@ open class DayWidget : AppWidgetProvider() {
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         (context.applicationContext as IsleApp).widgetPower.forget(appWidgetIds)
         store(context).edit {
-            appWidgetIds.forEach { remove(it.toString()); remove("tone-$it"); remove("cover-$it"); remove("motion-$it") }
+            appWidgetIds.forEach {
+                remove(it.toString()); remove("tone-$it"); remove("cover-$it"); remove("motion-$it")
+                remove("scenic-$it"); remove("scope-$it")
+            }
         }
     }
 
@@ -177,7 +182,12 @@ open class DayWidget : AppWidgetProvider() {
     override fun onRestored(context: Context, oldWidgetIds: IntArray, newWidgetIds: IntArray) {
         val prefs = store(context)
         val specs = oldWidgetIds.map { read(context, it, WidgetStyle.SCENE) }
-        prefs.edit { oldWidgetIds.forEach { remove(it.toString()); remove("tone-$it"); remove("cover-$it"); remove("motion-$it") } }
+        prefs.edit {
+            oldWidgetIds.forEach {
+                remove(it.toString()); remove("tone-$it"); remove("cover-$it"); remove("motion-$it")
+                remove("scenic-$it"); remove("scope-$it")
+            }
+        }
         newWidgetIds.forEachIndexed { i, id -> specs.getOrNull(i)?.let { remember(context, id, it) } }
     }
 
@@ -205,6 +215,8 @@ open class DayWidget : AppWidgetProvider() {
                 putString("tone-$id", spec.tone.name)
                 putString("cover-$id", spec.cover?.name)
                 putString("motion-$id", spec.motion.name)
+                putBoolean("scenic-$id", spec.scenic)
+                putString("scope-$id", spec.agendaScope.name)
             }
         }
 
@@ -215,7 +227,9 @@ open class DayWidget : AppWidgetProvider() {
             val coverName = prefs.getString("cover-$id", null)
             val cover = Cover.entries.find { it.name == coverName }
             return WidgetSpec(style, tone, prefs.getString(id.toString(), null), cover,
-                WidgetMotion.read(prefs.getString("motion-$id", null)))
+                WidgetMotion.read(prefs.getString("motion-$id", null)),
+                prefs.getBoolean("scenic-$id", false),
+                AgendaScope.read(prefs.getString("scope-$id", null)))
         }
 
         fun prepareManual(ctx: Context, spec: WidgetSpec, existing: IntArray) = synchronized(placementLock) {
@@ -244,6 +258,8 @@ open class DayWidget : AppWidgetProvider() {
                 .putExtra(DAY_ID, spec.dayId).putExtra("tone", spec.tone.name)
                 .putExtra("cover", spec.cover?.name)
                 .putExtra("motion", spec.motion.name)
+                .putExtra("scenic", spec.scenic)
+                .putExtra("scope", spec.agendaScope.name)
                 .putExtra("style", spec.style.name).putExtra("existing", existing)
             // The launcher fills in the new widget ID. Only this explicit receiver may consume it, once.
             val mutable = if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
@@ -295,14 +311,14 @@ open class DayWidget : AppWidgetProvider() {
                 RemoteViews(ctx.packageName, layout).apply {
                     val art = WidgetArt.draw(ctx, spec, counts, width, height,
                         compact = compact || id == null)
-                    if (layered) setInt(R.id.widgetBanner, "setBackgroundColor", spec.tone.paper)
+                    if (layered) setInt(R.id.widgetBanner, "setBackgroundColor", spec.tone.resolved(ctx).paper)
                     setImageViewBitmap(R.id.widgetBanner, art)
                 }
             }
             val label = counts.joinToString("，") { "${it.day.title}，${it.spoken}，${it.dateLine}" }.ifEmpty { "打开日屿" }
             if (id == null) return views
             if (scene) views.setWidgetMotion(if (compact) 0 else motion)
-            val cells = listOf(R.id.widgetFirst, R.id.widgetSecond, R.id.widgetThird)
+            val cells = listOf(R.id.widgetFirst, R.id.widgetSecond, R.id.widgetThird, R.id.widgetFourth, R.id.widgetFifth)
             if (!scene && counts.size > 1) {
                 views.setViewVisibility(R.id.widgetLinks, android.view.View.VISIBLE)
                 cells.forEachIndexed { index, view ->
@@ -310,7 +326,7 @@ open class DayWidget : AppWidgetProvider() {
                     views.setViewVisibility(view, if (c == null) android.view.View.GONE else android.view.View.VISIBLE)
                     if (c != null) {
                         views.setContentDescription(view, "${c.day.title}，${c.spoken}，${c.dateLine}")
-                        views.setOnClickPendingIntent(view, ctx.activityFor(c.day.id, id * 4 + index + 1))
+                        views.setOnClickPendingIntent(view, ctx.activityFor(c.day.id, id * 8 + index + 1))
                     }
                 }
             } else {
@@ -318,7 +334,7 @@ open class DayWidget : AppWidgetProvider() {
                 val action = if (spec.dayId != null && counts.isEmpty()) {
                     val setup = Intent(ctx, WidgetSetup::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
                     PendingIntent.getActivity(ctx, id, setup, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-                } else ctx.activityFor(counts.firstOrNull()?.day?.id, id * 4)
+                } else ctx.activityFor(counts.firstOrNull()?.day?.id, id * 8)
                 views.setContentDescription(R.id.widgetBanner, label)
                 views.setOnClickPendingIntent(R.id.widgetBanner, action)
             }
@@ -355,9 +371,10 @@ open class DayWidget : AppWidgetProvider() {
                 for (id in manager.getAppWidgetIds(style.component(ctx))) {
                     any = true
                     val spec = resolve(ctx, id, style)
-                    val counts = spec.counts(library, today)
-                    val selector = if (library.prefs.motion.scenes) spec.selector(counts.firstOrNull()?.day) else 0
                     val (width, height) = widgetSize(manager.getAppWidgetOptions(id), landscape, style)
+                    val limit = if (style == WidgetStyle.AGENDA && height >= 240) 5 else 3
+                    val counts = spec.counts(library, today, limit)
+                    val selector = if (library.prefs.motion.scenes) spec.selector(counts.firstOrNull()?.day) else 0
                     try {
                         manager.updateAppWidget(id, render(ctx, spec, counts, width, height, id,
                             motion = if (selector != 0 && enabled) selector else 0))

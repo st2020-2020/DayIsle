@@ -1,5 +1,6 @@
 import java.util.Properties
 import dayisle.WidgetVectors
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -15,8 +16,8 @@ android {
         applicationId = "app.dayisle.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.3.0"
+        versionCode = 6
+        versionName = "1.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }
@@ -55,6 +56,12 @@ android {
 val widgetVectors = tasks.register<WidgetVectors>("generateWidgetVectors")
 androidComponents.onVariants { variant ->
     variant.sources.res?.addGeneratedSourceDirectory(widgetVectors, WidgetVectors::getOutputDirectory)
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
+    }
 }
 
 dependencies {

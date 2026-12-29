@@ -1,7 +1,7 @@
 package app.dayisle.android
 
 /** Preserve a normalized photographic focal point across different launcher and card shapes. */
-data class PhotoFrame(val zoom: Float = 1f, val x: Float = .5f, val y: Float = .5f) {
+data class PhotoFrame(val zoom: Float = 1f, val x: Float = .5f, val y: Float = .5f, val light: Boolean = false) {
     init { require(zoom in 1f..3f && x in 0f..1f && y in 0f..1f) }
 
     fun placement(sourceW: Int, sourceH: Int, width: Float, height: Float): Placement {

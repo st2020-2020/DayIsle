@@ -49,13 +49,18 @@ import kotlinx.coroutines.*
     var tone by rememberSaveable { mutableStateOf(initial.tone) }
     var cover by rememberSaveable { mutableStateOf(initial.cover) }
     var motion by rememberSaveable { mutableStateOf(initial.motion) }
+    var scenic by rememberSaveable { mutableStateOf(initial.scenic) }
+    var agendaScope by rememberSaveable { mutableStateOf(initial.agendaScope) }
+    var choosingScope by rememberSaveable { mutableStateOf(false) }
     var showCovers by rememberSaveable { mutableStateOf(false) }
     var selecting by rememberSaveable { mutableStateOf(false) }
     var managing by rememberSaveable { mutableStateOf(false) }
     var pinning by remember { mutableStateOf(false) }
     val id = if (kind == WidgetStyle.AGENDA) null else chosen
+    val allowCover = kind == WidgetStyle.SCENE || (kind == WidgetStyle.MINI && scenic)
     // The still image is deliberately independent of playback preferences.
-    val paper = WidgetSpec(kind, tone, id, if (kind == WidgetStyle.SCENE) cover else null)
+    val paper = WidgetSpec(kind, tone, id, if (allowCover) cover else null,
+        scenic = kind == WidgetStyle.MINI && scenic, agendaScope = agendaScope)
     val spec = if (kind == WidgetStyle.SCENE) paper.copy(motion = motion) else paper
     val counts = remember(paper, db, today) { paper.counts(db, today) }
     val illustrated = counts.firstOrNull()?.day?.takeIf { kind == WidgetStyle.SCENE && it.photo == null }
@@ -134,7 +139,11 @@ import kotlinx.coroutines.*
             if (kind != WidgetStyle.AGENDA) {
                 Group {
                     ActionRow(R.drawable.ic_calendar_heart, "显示日子", current) { selecting = true }
-                    if (kind == WidgetStyle.SCENE && counts.isNotEmpty()) {
+                    if (kind == WidgetStyle.MINI) {
+                        Rule()
+                        ActionRow(R.drawable.ic_palette, "使用封面背景", checked = scenic) { scenic = !scenic }
+                    }
+                    if (allowCover && counts.isNotEmpty()) {
                         Rule()
                         ActionRow(R.drawable.ic_palette, "组件封面", cover?.label ?: "跟随日子") { showCovers = true }
                     }
@@ -149,25 +158,33 @@ import kotlinx.coroutines.*
                     }, Modifier.padding(top = 9.dp, start = 4.dp))
                 }
             } else {
-                Group { ActionRow(R.drawable.ic_calendar_days, "即将到来", "最近 3 个日子") }
-                Caption("按日期自动更新，轻点任一行查看详情。", Modifier.padding(start = 4.dp, top = 9.dp))
+                Group { ActionRow(R.drawable.ic_calendar_days, "即将到来", agendaScope.label) { choosingScope = true } }
+                Caption("拉高组件可显示最多 5 个日子，轻点任一行查看详情。", Modifier.padding(start = 4.dp, top = 9.dp))
             }
-            if (kind != WidgetStyle.SCENE) {
+            if (kind != WidgetStyle.SCENE && !(kind == WidgetStyle.MINI && scenic)) {
                 BlockTitle("卡片颜色")
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    WidgetTone.entries.forEach { option ->
-                        val active = tone == option
-                        val shape = RoundedCornerShape(15.dp)
-                        Row(Modifier.weight(1f).clip(shape).background(Color(option.paper))
-                            .border(if (active) 2.dp else 1.dp, if (active) colors.primary else colors.outlineVariant, shape)
-                            .selectable(active, role = Role.RadioButton) { tone = option }
-                            .heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center) {
-                            if (active) {
-                                Glyph(R.drawable.ic_check, 16.dp, Color(option.accent))
-                                Spacer(Modifier.width(4.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    WidgetTone.entries.chunked(2).forEach { row ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            row.forEach { option ->
+                                val active = tone == option
+                                val shape = RoundedCornerShape(15.dp)
+                                val isAuto = option == WidgetTone.AUTO
+                                val swatchPaper = if (isAuto) colors.surface else Color(option.paper)
+                                val swatchInk = if (isAuto) colors.onSurface else Color(option.ink)
+                                val swatchAccent = if (isAuto) colors.primary else Color(option.accent)
+                                Row(Modifier.weight(1f).clip(shape).background(swatchPaper)
+                                    .border(if (active) 2.dp else 1.dp, if (active) colors.primary else colors.outlineVariant, shape)
+                                    .selectable(active, role = Role.RadioButton) { tone = option }
+                                    .heightIn(min = 50.dp), verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center) {
+                                    if (active) {
+                                        Glyph(R.drawable.ic_check, 16.dp, swatchAccent)
+                                        Spacer(Modifier.width(4.dp))
+                                    }
+                                    Text(option.label, fontSize = 14.sp, color = swatchInk, fontWeight = FontWeight.Medium)
+                                }
                             }
-                            Text(option.label, fontSize = 14.sp, color = Color(option.ink), fontWeight = FontWeight.Medium)
                         }
                     }
                 }
@@ -193,6 +210,9 @@ import kotlinx.coroutines.*
             reconfigure.launch(Intent(ctx, WidgetSetup::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widget.id))
         }
     }
+    if (choosingScope) ChoiceSheet("清单范围", AgendaScope.entries, agendaScope, { it.label }, { choosingScope = false }) {
+        agendaScope = it
+    }
     if (selecting) Sheet("显示日子", { selecting = false }) {
         val all = remember(db, today) { visibleCounts(db.days, today, db.prefs.order, db.prefs.holidays) }
         LazyColumn(Modifier.heightIn(max = 405.dp)) {
@@ -207,7 +227,7 @@ import kotlinx.coroutines.*
             }
         }
     }
-    if (showCovers && kind == WidgetStyle.SCENE) {
+    if (showCovers && allowCover) {
         val original = spec.copy(cover = null).counts(db, today).firstOrNull()
         if (original != null) CoverGallery(original, cover, { showCovers = false }, allowFollow = true) {
             cover = it
@@ -298,7 +318,7 @@ import kotlinx.coroutines.*
                             }
                         }
                         val title = when {
-                            style == WidgetStyle.AGENDA -> "即将到来"
+                            style == WidgetStyle.AGENDA -> spec.agendaScope.label
                             spec.dayId == null -> "跟随首页封面"
                             else -> counts.firstOrNull()?.day?.title ?: "重新选择日子"
                         }
@@ -314,12 +334,15 @@ import kotlinx.coroutines.*
                             Column(Modifier.weight(1f)) {
                                 Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                     fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                                val color = if (style == WidgetStyle.SCENE) {
-                                    val day = counts.firstOrNull()?.day
-                                    val art = spec.cover?.let { "  ·  ${it.label}" }.orEmpty()
-                                    if (day != null && day.photo == null) "$art  ·  ${spec.motion.title}" else art
+                                val color = when {
+                                    style == WidgetStyle.SCENE -> {
+                                        val day = counts.firstOrNull()?.day
+                                        val art = spec.cover?.let { "  ·  ${it.label}" }.orEmpty()
+                                        if (day != null && day.photo == null) "$art  ·  ${spec.motion.title}" else art
+                                    }
+                                    style == WidgetStyle.MINI && spec.scenic -> "  ·  封面背景" + spec.cover?.let { " · ${it.label}" }.orEmpty()
+                                    else -> "  ·  ${spec.tone.label}"
                                 }
-                                    else "  ·  ${spec.tone.label}"
                                 Caption("${style.title}  ${style.grid}$color")
                             }
                             Glyph(R.drawable.ic_chevron_right, 18.dp, colors.onSurfaceVariant)
