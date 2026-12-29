@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.*
@@ -197,7 +198,7 @@ private fun Kind.style() = when (this) {
                                     Kind.COUNTDOWN -> "如 8月16日去看海"
                                     Kind.ANNIVERSARY -> "想纪念哪一天？"
                                     Kind.BIRTHDAY -> "谁的生日？"
-                                }, color = colors.outline, fontSize = 18.sp, maxLines = 1)
+                                }, color = colors.outline, fontSize = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 field()
                             }
                         })
@@ -280,14 +281,17 @@ private fun Kind.style() = when (this) {
                     Caption("保存后排在首张，左右滑动可看其他封面。", Modifier.padding(top = 8.dp, start = 4.dp))
                 }
             }
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                BlockTitle("封面")
+            Row(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("封面", Modifier.padding(start = 4.dp), color = colors.onSurfaceVariant,
+                    fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 Spacer(Modifier.weight(1f))
                 if (draft.photo != null) {
-                    TextButton({ show("cover") }, enabled = !busy) { Text("调整照片", fontSize = 14.sp) }
+                    TextButton({ show("cover") }, enabled = !busy, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                        Text("调整照片", fontSize = 14.sp, maxLines = 1)
+                    }
                 }
-                TextButton({ show("gallery") }, enabled = !busy) {
-                    Text("全部 ${gallery.size} 张", fontSize = 14.sp)
+                TextButton({ show("gallery") }, enabled = !busy, contentPadding = PaddingValues(horizontal = 8.dp)) {
+                    Text("全部 ${gallery.size} 张", fontSize = 14.sp, maxLines = 1)
                     Glyph(R.drawable.ic_chevron_right, 16.dp, colors.primary)
                 }
             }
@@ -401,9 +405,10 @@ private fun Kind.style() = when (this) {
                             horizontalAlignment = Alignment.CenterHorizontally) {
                             StickerImage(icon, 44.dp)
                             Spacer(Modifier.height(4.dp))
-                            Text(icon.label, fontSize = 11.sp,
+                            Text(icon.label, Modifier.padding(horizontal = 4.dp), fontSize = 11.sp,
                                 color = if (active) colors.primary else colors.onSurfaceVariant,
-                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
+                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -421,8 +426,10 @@ private fun Day.withPreviewTitle() = copy(title = title.trim().ifEmpty {
     val focus = LocalFocusManager.current
     Sheet("分组标签", close, footer = {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton({ accept("") }, Modifier.weight(1f).heightIn(min = 50.dp),
-                shape = RoundedCornerShape(16.dp)) { Text("不分组") }
+            OutlinedButton({ accept("") }, Modifier.weight(1f).heightIn(min = 52.dp),
+                shape = RoundedCornerShape(18.dp)) {
+                Text("不分组", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+            }
             Primary("确定", Modifier.weight(1f)) { accept(text.trim().replace("\n", "").replace("\r", "")) }
         }
     }) {
@@ -437,7 +444,8 @@ private fun Day.withPreviewTitle() = copy(title = title.trim().ifEmpty {
                         .then(if (active) Modifier.border(1.5.dp, colors.primary, RoundedCornerShape(14.dp)) else Modifier)
                         .selectable(active) { text = item; focus.clearFocus() }
                         .heightIn(min = 44.dp), contentAlignment = Alignment.Center) {
-                        Text(item, fontSize = 14.sp, maxLines = 1,
+                        Text(item, Modifier.padding(horizontal = 8.dp), fontSize = 14.sp, maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                             color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant,
                             fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
                     }
@@ -446,7 +454,7 @@ private fun Day.withPreviewTitle() = copy(title = title.trim().ifEmpty {
             }
         }
         Spacer(Modifier.height(6.dp))
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp)).background(colors.background)
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp)).background(colors.surfaceVariant)
             .padding(horizontal = 14.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             BasicTextField(text, { v ->
                 if (v.length <= TAG_LENGTH) text = v.replace("\n", "").replace("\r", "")
@@ -463,6 +471,7 @@ private fun Day.withPreviewTitle() = copy(title = title.trim().ifEmpty {
                 })
             if (text.isNotEmpty()) GlyphButton(R.drawable.ic_x, "清空标签", size = 16.dp) { text = "" }
         }
+        Spacer(Modifier.height(6.dp))
     }
 }
 
@@ -475,8 +484,9 @@ private fun Day.withPreviewTitle() = copy(title = title.trim().ifEmpty {
     Sheet("调整封面照片", close) {
         CoverCard(day.copy(frame = frame).count(LocalToday.current), Modifier.fillMaxWidth(),
             adjust = { pos -> zoom = pos.zoom; x = pos.x; y = pos.y })
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(12.dp))
         Segments(listOf("深色柔光", "浅色柔光"), if (light) 1 else 0) { light = it == 1 }
+        Spacer(Modifier.height(6.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Caption("拖动照片调整位置，双指或滑杆缩放。", Modifier.weight(1f))
             TextButton({ zoom = 1f; x = .5f; y = .5f }) { Text("重置") }

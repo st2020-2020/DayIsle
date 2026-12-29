@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -73,13 +74,13 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
     val header: @Composable () -> Unit = {
         Row(Modifier.fillMaxWidth().heightIn(min = 72.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("日历", Modifier.weight(1f), fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
-            TextButton(onClick = { jump(today) }) {
+            TextButton(onClick = { jump(today) }, contentPadding = PaddingValues(horizontal = 8.dp)) {
                 Text(if (atToday) "今天" else "回到今天", fontSize = 15.sp,
                     color = if (atToday) colors.onSurfaceVariant else colors.primary,
-                    fontWeight = FontWeight.SemiBold)
+                    fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
-            GlyphButton(R.drawable.ic_calculator, "日期计算", modifier = Modifier.offset(x = 4.dp)) { nav.push("calc") }
-            GlyphButton(R.drawable.ic_search, "搜索日子", modifier = Modifier.offset(x = 8.dp)) { nav.push("search") }
+            GlyphButton(R.drawable.ic_calculator, "日期计算", modifier = Modifier.size(44.dp), size = 22.dp) { nav.push("calc") }
+            GlyphButton(R.drawable.ic_search, "搜索日子", modifier = Modifier.size(44.dp), size = 22.dp) { nav.push("search") }
         }
     }
 
@@ -139,9 +140,10 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
     }
 
     val agendaHeader: @Composable () -> Unit = {
-        Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(active?.let { it.shortDate() + "  " + it.weekday() } ?: "${month.monthValue}月的日子",
-                Modifier.weight(1f), fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Modifier.weight(1f), fontWeight = FontWeight.Bold, fontSize = 18.sp,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (active != null) TextButton({ select(null) }) { Text("查看全月") }
             else Caption("共 ${matches.size} 个")
         }
@@ -241,7 +243,8 @@ private fun entries(days: List<Day>, month: YearMonth, today: LocalDate) =
         verticalArrangement = Arrangement.Center) {
         Text(date.dayOfMonth.toString(), color = ink, fontSize = artworkSp(16f), lineHeight = artworkSp(19f),
             fontWeight = if (today || chosen || events.isNotEmpty()) FontWeight.Bold else FontWeight.Normal)
-        Text(subtitle, color = subInk, fontSize = artworkSp(10f), lineHeight = artworkSp(14f), maxLines = 1)
+        Text(subtitle, color = subInk, fontSize = artworkSp(10f), lineHeight = artworkSp(14f),
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
         Row(Modifier.height(7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             events.take(3).forEach { entry ->
                 val marker = when (entry.day.kind) {

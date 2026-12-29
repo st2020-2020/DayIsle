@@ -248,7 +248,7 @@ val LocalNotifications = compositionLocalOf { true }
                         }
                     }
                     val lift = when (stack.last().substringBefore('/')) {
-                        "main", "widgets", "share", "detail" -> 86.dp
+                        "main", "widgets", "share", "detail", "covers" -> 86.dp
                         else -> 16.dp
                     }
                     SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter)

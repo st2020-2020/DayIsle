@@ -312,7 +312,8 @@ open class DayWidget : AppWidgetProvider() {
                 RemoteViews(ctx.packageName, layout).apply {
                     val art = WidgetArt.draw(ctx, spec, counts, width, height,
                         compact = compact || id == null)
-                    if (layered) setInt(R.id.widgetBanner, "setBackgroundColor", spec.tone.resolved(ctx).paper)
+                    if (layered) setInt(R.id.widgetBanner, "setBackgroundColor",
+                        if (spec.style == WidgetStyle.MINI && spec.scenic) android.graphics.Color.TRANSPARENT else spec.tone.resolved(ctx).paper)
                     setImageViewBitmap(R.id.widgetBanner, art)
                 }
             }

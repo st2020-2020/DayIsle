@@ -7,7 +7,7 @@ import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -27,7 +28,11 @@ import java.time.YearMonth
 import kotlin.math.abs
 
 @Composable fun Segments(values: List<String>, selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
-    val labelSize = if (values.size >= 4 && (LocalSmall.current || LocalDensity.current.fontScale > 1.15f)) 13.sp else 15.sp
+    val labelSize = when {
+        values.size >= 4 && (LocalSmall.current || LocalDensity.current.fontScale > 1.15f) -> 12.sp
+        values.size >= 4 -> 13.5.sp
+        else -> 15.sp
+    }
     Box(modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant).padding(4.dp)) {
         SlidingSelection(selected, values.size)
         Row(Modifier.fillMaxWidth()) {
@@ -38,8 +43,9 @@ import kotlin.math.abs
                     androidx.compose.animation.core.tween(LocalMotion.current.duration(175)), label = "选项颜色")
                 Box(Modifier.weight(1f).heightIn(min = 42.dp).clip(RoundedCornerShape(13.dp))
                     .selectable(active, role = Role.Tab) { onSelect(i) }, contentAlignment = Alignment.Center) {
-                    Text(text, color = tint, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                        fontSize = labelSize, maxLines = 1)
+                    Text(text, Modifier.padding(horizontal = 3.dp), color = tint,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                        fontSize = labelSize, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -129,7 +135,17 @@ import kotlin.math.abs
     }
 
     Sheet("选择日期", close, footer = {
-        Primary("确定", Modifier.fillMaxWidth(), date.year in MIN_YEAR..MAX_YEAR) { accept(date, lunar, only); close() }
+        if (clearLabel != null && onClear != null) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedButton({ onClear(); close() }, Modifier.weight(1f).heightIn(min = 52.dp),
+                    shape = RoundedCornerShape(18.dp)) {
+                    Text(clearLabel, color = colors.error, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                }
+                Primary("确定", Modifier.weight(1f), date.year in MIN_YEAR..MAX_YEAR) { accept(date, lunar, only); close() }
+            }
+        } else {
+            Primary("确定", Modifier.fillMaxWidth(), date.year in MIN_YEAR..MAX_YEAR) { accept(date, lunar, only); close() }
+        }
     }) {
         Segments(listOf("公历", "农历"), if (lunar) 1 else 0) {
             if ((it == 1) != lunar) {
@@ -140,6 +156,7 @@ import kotlin.math.abs
                     else current.coerceIn(LocalDate.of(MIN_YEAR, 1, 1), LocalDate.of(MAX_YEAR, 12, 31))).toEpochDay()
             }
         }
+        if (birthday == null) Spacer(Modifier.height(10.dp))
         if (birthday != null) {
             ActionRow(R.drawable.ic_gift, "只记月日", checked = only) {
                 if (!only) {
@@ -168,11 +185,6 @@ import kotlin.math.abs
                     else if (!valid) "请选择 1901 至 2100 年的日期"
                     else if (lunar) "公历 ${date.longDate()}  ${date.weekday()}"
                     else "农历${moon.text}  ${date.weekday()}", Modifier.weight(1f))
-            if (clearLabel != null && onClear != null) {
-                androidx.compose.material3.TextButton(onClick = { onClear(); close() }) {
-                    Text(clearLabel, color = colors.error)
-                }
-            }
             androidx.compose.material3.TextButton(onClick = { epoch = (if (only) today.asBirthdayReference(lunar) else today).toEpochDay() }) { Text("今天") }
         }
     }

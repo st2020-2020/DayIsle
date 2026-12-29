@@ -111,7 +111,7 @@ fun shiftDate(base: LocalDate, days: Int, forward: Boolean): LocalDate? {
                     }
                 }
                 Spacer(Modifier.height(16.dp))
-                Group(Modifier.padding(20.dp)) {
+                Group(contentPadding = PaddingValues(20.dp)) {
                     Caption(when {
                         start == end -> "同一天"
                         start < end -> "两个日期相隔"
@@ -128,12 +128,12 @@ fun shiftDate(base: LocalDate, days: Int, forward: Boolean): LocalDate? {
                         Spacer(Modifier.height(12.dp))
                         HorizontalDivider(color = colors.outlineVariant)
                         Spacer(Modifier.height(12.dp))
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             StatTile("折合时长", span.breakdown, Modifier.weight(1f))
                             StatTile("按周计算", span.weeks, Modifier.weight(1f))
                         }
                         Spacer(Modifier.height(10.dp))
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             StatTile("工作日", "${span.workdays} 天", Modifier.weight(1f))
                             StatTile("周末", "${span.weekendDays} 天", Modifier.weight(1f))
                         }
@@ -147,10 +147,10 @@ fun shiftDate(base: LocalDate, days: Int, forward: Boolean): LocalDate? {
                 Spacer(Modifier.height(14.dp))
                 Segments(listOf("往后推算", "往前推算"), if (forward) 0 else 1) { forward = it == 0 }
                 Spacer(Modifier.height(14.dp))
-                Group(Modifier.padding(16.dp)) {
-                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.background)
+                Group(contentPadding = PaddingValues(16.dp)) {
+                    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(colors.surfaceVariant)
                         .padding(horizontal = 18.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(if (forward) "向后" else "向前", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text(if (forward) "向后" else "向前", Modifier.widthIn(min = 38.dp), fontSize = 16.sp, fontWeight = FontWeight.Medium)
                         BasicTextField(offsetRaw, { v ->
                             if (v.length <= 5 && v.all { it in '0'..'9' }) offsetRaw = v
                         }, Modifier.weight(1f).heightIn(min = 54.dp).semantics { contentDescription = "推算天数" },
@@ -165,11 +165,11 @@ fun shiftDate(base: LocalDate, days: Int, forward: Boolean): LocalDate? {
                                     field()
                                 }
                             })
-                        Text("天", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        Text("天", Modifier.widthIn(min = 38.dp), fontSize = 16.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)
                     }
                     Spacer(Modifier.height(12.dp))
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        val columns = if (maxWidth.value / LocalDensity.current.fontScale >= 300f) 6 else 3
+                        val columns = if (maxWidth.value / LocalDensity.current.fontScale >= 360f) 6 else 3
                         Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                             presets.chunked(columns).forEach { row ->
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -180,7 +180,8 @@ fun shiftDate(base: LocalDate, days: Int, forward: Boolean): LocalDate? {
                                             .selectable(active) { offsetRaw = n.toString(); focus.clearFocus() }
                                             .heightIn(min = 42.dp), contentAlignment = Alignment.Center) {
                                             Text(n.toString(), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                                                color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant)
+                                                color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                                                maxLines = 1)
                                         }
                                     }
                                 }
@@ -192,10 +193,10 @@ fun shiftDate(base: LocalDate, days: Int, forward: Boolean): LocalDate? {
                 if (shifted != null) {
                     val moon = remember(shifted) { LunarDates.of(shifted) }
                     val term = remember(shifted) { LunarDates.solarTerm(shifted) }
-                    Group(Modifier.padding(20.dp)) {
+                    Group(contentPadding = PaddingValues(20.dp)) {
                         Caption(if (forward) "${base.shortDate()} 之后的第 $offset 天" else "${base.shortDate()} 之前的第 $offset 天")
                         Spacer(Modifier.height(6.dp))
-                        Text("${shifted.longDate()}  ${shifted.weekday()}", fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                        Text("${shifted.longDate()}  ${shifted.weekday()}", fontSize = 23.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold)
                         Spacer(Modifier.height(6.dp))
                         val lunarLine = if (term != null) "农历${moon.year}年${moon.text}  ·  $term" else "农历${moon.year}年${moon.text}"
                         Caption(lunarLine)
@@ -219,7 +220,7 @@ fun shiftDate(base: LocalDate, days: Int, forward: Boolean): LocalDate? {
 }
 
 @Composable private fun StatTile(label: String, value: String, modifier: Modifier) {
-    Column(modifier.clip(RoundedCornerShape(14.dp)).background(colors.surfaceVariant).padding(horizontal = 13.dp, vertical = 10.dp)) {
+    Column(modifier.fillMaxHeight().clip(RoundedCornerShape(14.dp)).background(colors.surfaceVariant).padding(horizontal = 13.dp, vertical = 10.dp)) {
         Text(label, fontSize = 12.sp, color = colors.onSurfaceVariant)
         Spacer(Modifier.height(3.dp))
         Text(value, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)

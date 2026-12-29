@@ -129,8 +129,8 @@ import androidx.compose.ui.unit.sp
                         }
                     } else if (searching) {
                         Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Caption("共 ${options.size} 张", Modifier.weight(1f))
-                            Caption("已选  ${theme?.label ?: "跟随日子"}")
+                            Caption("共 ${options.size} 张", Modifier.weight(1f), maxLines = 1)
+                            Caption("已选  ${theme?.label ?: "跟随日子"}", maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     } else {
                         GalleryTabs(tab, openTopics = { topics = true }) { tab = it }
@@ -183,7 +183,7 @@ import androidx.compose.ui.unit.sp
     val focus = LocalFocusManager.current
     LaunchedEffect(Unit) { requester.requestFocus() }
     Row(modifier.heightIn(min = 46.dp).clip(RoundedCornerShape(15.dp)).background(colors.surfaceVariant)
-        .padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        .padding(start = 12.dp, end = if (query.isEmpty()) 12.dp else 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Glyph(R.drawable.ic_search, 19.dp, colors.onSurfaceVariant)
         Spacer(Modifier.width(9.dp))
         BasicTextField(query, { update(it.take(48)) },
@@ -194,7 +194,8 @@ import androidx.compose.ui.unit.sp
             cursorBrush = SolidColor(colors.primary),
             decorationBox = { input ->
                 Box(Modifier.fillMaxWidth().heightIn(min = 44.dp), contentAlignment = Alignment.CenterStart) {
-                    if (query.isEmpty()) Text("搜名称、场合或画风", color = colors.outline, fontSize = 15.sp, maxLines = 1)
+                    if (query.isEmpty()) Text("搜名称、场合或画风", color = colors.outline, fontSize = 15.sp,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                     input()
                 }
             })
@@ -235,9 +236,10 @@ import androidx.compose.ui.unit.sp
                     .selectable(selected, role = Role.Tab) { choose(name) }.padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         color = if (selected) colors.primary else colors.onSurface)
                     Spacer(Modifier.weight(1f))
-                    Caption("$total 张")
+                    Caption("$total 张", maxLines = 1)
                 }
             }
         }
@@ -255,11 +257,12 @@ import androidx.compose.ui.unit.sp
                     .selectable(selected, role = Role.Tab) { choose(title) },
                     horizontalAlignment = Alignment.CenterHorizontally) {
                     CoverThumbnail(first, selected, Modifier.fillMaxWidth().aspectRatio(1.5f))
-                    Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                    Row(Modifier.padding(top = 4.dp, start = 2.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(title, Modifier.weight(1f, false), fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
                             color = if (selected) colors.primary else colors.onSurface)
                         Spacer(Modifier.width(4.dp))
-                        Caption(covers.size.toString())
+                        Caption(covers.size.toString(), maxLines = 1)
                     }
                 }
             }
@@ -290,8 +293,10 @@ import androidx.compose.ui.unit.sp
                 Column(Modifier.width(tabWidth).heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp))
                     .selectable(active, role = Role.Tab) { choose(item) }.padding(top = 10.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(item, fontSize = textSize, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                        color = if (active) colors.primary else colors.onSurfaceVariant, maxLines = 1)
+                    Text(item, Modifier.padding(horizontal = 4.dp), fontSize = textSize,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                        color = if (active) colors.primary else colors.onSurfaceVariant,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.height(6.dp))
                     Box(Modifier.size(line, 3.dp).background(colors.primary, CircleShape))
                 }

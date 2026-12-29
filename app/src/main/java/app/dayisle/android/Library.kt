@@ -51,7 +51,8 @@ import java.time.temporal.ChronoUnit
     LaunchedEffect(Unit) { keyboard.requestFocus() }
     Column(Modifier.fillMaxSize().padding(horizontal = edge)) {
         Row(Modifier.fillMaxWidth().heightIn(min = 78.dp), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(colors.surface).padding(start = 16.dp),
+            Row(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(colors.surface)
+                .padding(start = 16.dp, end = if (term.isEmpty()) 14.dp else 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Glyph(R.drawable.ic_search, 20.dp, colors.onSurfaceVariant)
                 Spacer(Modifier.width(10.dp))
@@ -84,7 +85,8 @@ import java.time.temporal.ChronoUnit
     val archived = LocalLibrary.current.days.filter { it.archived }.sortedByDescending { if (it.monthDayOnly) it.count(today).target else it.date }
     Column(Modifier.fillMaxSize()) {
         Bar("已归档", nav::pop)
-        LazyColumn(Modifier.padding(horizontal = edge), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyColumn(Modifier.padding(horizontal = edge), verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(bottom = 24.dp)) {
             if (archived.isEmpty()) item { EmptyView("归档里还是空的", "暂时不想在首页看到的日子，可以放在这里。", Sticker.CAT) }
             else item { Caption("已归档的日子会暂停提醒。打开详情可移回首页。", Modifier.padding(bottom = 6.dp)) }
             items(archived, key = { it.id }) { DayRow(it.count(today)) { nav.detail(it.id) } }

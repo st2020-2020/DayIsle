@@ -48,7 +48,6 @@ import java.time.YearMonth
     var sorting by rememberSaveable { mutableStateOf(false) }
     var shortcuts by rememberSaveable { mutableStateOf<String?>(null) }
     val scroll = rememberLazyListState()
-    val scrolled by remember { derivedStateOf { scroll.firstVisibleItemIndex > 0 || scroll.firstVisibleItemScrollOffset > 8 } }
     val scope = rememberCoroutineScope()
     LaunchedEffect(openCalendarTick) { if (openCalendarTick > 0) calendar = true }
     val kind = Kind.entries.getOrNull(filter - 1)
@@ -76,6 +75,12 @@ import java.time.YearMonth
     Column(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             val wide = maxWidth >= 740.dp
+            val headerPinned by remember(wide) {
+                derivedStateOf {
+                    val idx = if (wide) 0 else 1
+                    scroll.firstVisibleItemIndex > idx || (scroll.firstVisibleItemIndex == idx && scroll.firstVisibleItemScrollOffset > 4)
+                }
+            }
             HomeTabs(calendar) { showCalendar ->
                 if (showCalendar) {
                     CalendarPage(calendarDate?.let(LocalDate::parse), YearMonth.parse(calendarMonth),
@@ -126,11 +131,11 @@ import java.time.YearMonth
                             }
                         }
                         Row(Modifier.fillMaxSize().padding(horizontal = edge), horizontalArrangement = Arrangement.spacedBy(edge)) {
-                            if (wide) Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) { hero() }
+                            if (wide) Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) { hero() }
                             LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = scroll, contentPadding = PaddingValues(bottom = 33.dp)) {
                                 if (!wide) item("cover") { hero() }
                                 stickyHeader("filters") {
-                                    FilterRow(filter, prefs.homeLayout, prefs.order != Ordering.NEAREST, scrolled,
+                                    FilterRow(filter, prefs.homeLayout, prefs.order != Ordering.NEAREST, headerPinned,
                                         change = { value ->
                                             filter = value
                                             activeTag = ""
@@ -262,7 +267,7 @@ import java.time.YearMonth
 }
 
 @Composable private fun TagFilterRow(tags: List<String>, selected: String, choose: (String) -> Unit) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(bottom = 11.dp),
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 2.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         (listOf("") + tags).forEach { item ->
             val active = selected == item
@@ -271,8 +276,10 @@ import java.time.YearMonth
                 .background(if (active) colors.primaryContainer else colors.surface)
                 .selectable(active, role = Role.Tab) { choose(item) }
                 .padding(horizontal = 13.dp, vertical = 6.dp)) {
-                Text(label, fontSize = 13.sp, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                    color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant, maxLines = 1)
+                Text(label, Modifier.widthIn(max = 128.dp), fontSize = 13.sp,
+                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                    color = if (active) colors.onPrimaryContainer else colors.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -291,8 +298,8 @@ import java.time.YearMonth
     val beam = animateDpAsState(center, tween(motion.duration(302, 140), easing = Settle), label = "筛选位置")
     val lineAlpha by animateFloatAsState(if (scrolled) 1f else 0f, tween(motion.duration(180)), label = "吸顶分割")
     val accent = colors.primary
-    Column(Modifier.fillMaxWidth().background(colors.background)) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(top = 4.dp),
+    Column(Modifier.fillMaxWidth().background(colors.background.copy(alpha = lineAlpha))) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()).drawBehind {
                 val x = beam.value.toPx()
@@ -308,7 +315,7 @@ import java.time.YearMonth
                         tween(motion.duration(170)), label = "筛选文字")
                     val scale = animateFloatAsState(if (active || !motion.scenes) 1f else .948f,
                         tween(motion.duration(235), easing = Glide), label = "分类强调")
-                    Box(Modifier.width(widths[index]).height(50.dp).clip(RoundedCornerShape(14.dp))
+                    Box(Modifier.width(widths[index]).height(48.dp).clip(RoundedCornerShape(14.dp))
                         .selectable(active, role = Role.Tab) { change(index) }, contentAlignment = Alignment.Center) {
                         Text(label, Modifier.offset(y = (-2).dp).graphicsLayer { scaleX = scale.value; scaleY = scale.value },
                             fontSize = artworkSp(size.value), color = ink, maxLines = 1,
@@ -316,10 +323,11 @@ import java.time.YearMonth
                     }
                 }
             }
+            Spacer(Modifier.width(4.dp))
             GlyphButton(if (layout == HomeLayout.LIST) R.drawable.ic_layout_grid else R.drawable.ic_layout_list,
                 if (layout == HomeLayout.LIST) "切换为画廊视图" else "切换为列表视图",
-                Modifier.size(40.dp).offset(x = 4.dp), tint = colors.onSurfaceVariant, size = 19.dp, action = toggleLayout)
-            Box(Modifier.offset(x = 6.dp), contentAlignment = Alignment.Center) {
+                Modifier.size(40.dp), tint = colors.onSurfaceVariant, size = 19.dp, action = toggleLayout)
+            Box(contentAlignment = Alignment.Center) {
                 GlyphButton(R.drawable.ic_arrow_up_down, "排列方式", Modifier.size(40.dp),
                     tint = if (customOrder) colors.primary else colors.onSurface, size = 19.dp, action = sort)
                 if (customOrder) Box(Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp)
@@ -365,15 +373,15 @@ import java.time.YearMonth
             }
         }
         val fabGradient = if (dark) listOf(Color(0xFF9AC4FF), colors.primary) else listOf(Color(0xFF4998FF), colors.primary)
-        Box(Modifier.offset(y = (-10).dp).size(62.dp)
-            .border(2.5.dp, colors.surface, CircleShape)
+        Box(Modifier.offset(y = (-10).dp).size(64.dp)
             .shadow(if (dark) 6.dp else 10.dp, CircleShape, ambientColor = Color(0x444C8CED), spotColor = Color(0x662A77FF))
+            .clip(CircleShape).background(colors.surface).padding(2.5.dp)
             .clip(CircleShape).background(Brush.verticalGradient(fabGradient))
             .semantics { contentDescription = "添加日子" }.pressable {
                 tap.performHapticFeedback(HapticFeedbackType.LongPress)
                 add()
             }, contentAlignment = Alignment.Center) {
-            Glyph(R.drawable.ic_plus, 31.dp, colors.onPrimary)
+            Glyph(R.drawable.ic_plus, 30.dp, colors.onPrimary)
         }
     }
 }
@@ -418,8 +426,9 @@ import java.time.YearMonth
             if (unitMode != TimeUnitMode.DAYS && !count.isToday) {
                 val formatted = count.breakdown(today, unitMode)
                 val fontSp = when {
-                    formatted.length > 10 -> 24f
-                    formatted.length > 7 -> 29f
+                    formatted.length > 12 -> 22f
+                    formatted.length > 9 -> 25f
+                    formatted.length > 6 -> 29f
                     else -> 36f
                 }
                 val space = count.coverNumberWidth * if (day.photo == null && day.cover.hasCaptionBounds) 1f else 1.15f
@@ -430,7 +439,7 @@ import java.time.YearMonth
                     }, label = "单位切换") { value ->
                         Text(value, color = ink, fontWeight = FontWeight.Bold,
                             fontSize = artworkSp(typeScale * fontSp), lineHeight = artworkSp(typeScale * (fontSp + 7f)),
-                            maxLines = 2)
+                            maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
             } else if ((scene || linked) && motion.moves) {
@@ -495,14 +504,16 @@ import java.time.YearMonth
     val day = count.day
     val today = LocalToday.current
     val ink = day.coverInk()
+    val dark = colors.background.luminance() < .5f
+    val frameBorder = if (dark) Modifier.border(.75.dp, Color.White.copy(alpha = .08f), cardShape) else Modifier
     val progress = count.progress(today)
     val plate = if (ink.luminance() > .5f) Color(0x70091829) else Color.White.copy(alpha = .76f)
-    BoxWithConstraints(modifier.heightIn(min = 124.dp).aspectRatio(1.18f).clip(cardShape)
+    BoxWithConstraints(modifier.heightIn(min = 124.dp).aspectRatio(1.18f).clip(cardShape).then(frameBorder)
         .pressable("查看日子", hold, onClick)) {
         val pad = if (maxWidth < 150.dp) 10.dp else 13.dp
         val room = maxWidth.value * .59f - pad.value
         PhotoOrArt(day, Modifier.fillMaxSize(), stretch = false, tile = true)
-        Column(Modifier.fillMaxSize().padding(pad)) {
+        Column(Modifier.fillMaxSize().padding(start = pad, end = pad, top = pad, bottom = if (progress != null) pad + 4.dp else pad)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(28.dp).clip(CircleShape).background(plate), contentAlignment = Alignment.Center) {
                     StickerImage(day.sticker, 21.dp)
@@ -533,9 +544,9 @@ import java.time.YearMonth
                 }
             }
             Spacer(Modifier.weight(1f))
-            Text(day.title, color = ink, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
+            Text(day.title, color = ink, fontSize = artworkSp(14f), lineHeight = artworkSp(18f), fontWeight = FontWeight.Bold,
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(count.subDateLine, color = ink.copy(alpha = .94f), fontSize = 10.5.sp, lineHeight = 15.sp,
+            Text(count.subDateLine, color = ink.copy(alpha = .94f), fontSize = artworkSp(10.5f), lineHeight = artworkSp(15f),
                 maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (progress != null) {
@@ -584,7 +595,8 @@ import java.time.YearMonth
                     Spacer(Modifier.height(5.dp))
                     Text(celebration, Modifier.clip(CircleShape).background(colors.secondary.copy(alpha = .12f))
                         .padding(horizontal = 8.dp, vertical = 2.dp), color = colors.secondary,
-                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             Spacer(Modifier.width(6.dp))

@@ -19,7 +19,6 @@
     <color name="sky">#86D4FF</color>
     <style name="WidgetContainer">
         <item name="android:background">@drawable/widget_surface</item>
-        <item name="android:clipToOutline">true</item>
     </style>
     <style name="WidgetCaption">
         <item name="android:scaleType">fitCenter</item>

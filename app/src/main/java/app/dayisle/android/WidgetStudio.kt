@@ -142,8 +142,10 @@ import kotlinx.coroutines.*
                             .then(if (active) Modifier.border(1.5.dp, colors.primary, shape) else Modifier)
                             .selectable(active, role = Role.Tab) { kind = item }.padding(vertical = 12.dp),
                             horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(item.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = ink)
-                            Text(item.grid, fontSize = 12.sp, color = if (active) ink else colors.onSurfaceVariant)
+                            Text(item.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = ink,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(item.grid, fontSize = 12.sp, color = if (active) ink else colors.onSurfaceVariant,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -192,13 +194,14 @@ import kotlinx.coroutines.*
                                 Row(Modifier.weight(1f).clip(shape).background(swatchPaper)
                                     .border(if (active) 2.dp else 1.dp, if (active) colors.primary else colors.outlineVariant, shape)
                                     .selectable(active, role = Role.RadioButton) { tone = option }
-                                    .heightIn(min = 50.dp), verticalAlignment = Alignment.CenterVertically,
+                                    .heightIn(min = 50.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.Center) {
                                     if (active) {
                                         Glyph(R.drawable.ic_check, 16.dp, swatchAccent)
                                         Spacer(Modifier.width(4.dp))
                                     }
-                                    Text(option.label, fontSize = 14.sp, color = swatchInk, fontWeight = FontWeight.Medium)
+                                    Text(option.label, fontSize = 14.sp, color = swatchInk, fontWeight = FontWeight.Medium,
+                                        maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                         }

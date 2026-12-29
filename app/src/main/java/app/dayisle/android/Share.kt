@@ -497,7 +497,7 @@ private sealed interface CardPreview {
                     Row(Modifier.padding(bottom = 10.dp).clip(CircleShape)
                         .background(if (includeNote) colors.primaryContainer else colors.surfaceVariant)
                         .toggleable(includeNote, role = Role.Checkbox) { includeNote = it }
-                        .padding(horizontal = 14.dp, vertical = 7.dp),
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically) {
                         Glyph(if (includeNote) R.drawable.ic_check else R.drawable.ic_pencil_line, 14.dp,
                             if (includeNote) colors.onPrimaryContainer else colors.onSurfaceVariant)
@@ -521,7 +521,7 @@ private sealed interface CardPreview {
                         contentPadding = PaddingValues(horizontal = 6.dp), enabled = ready) {
                         Glyph(R.drawable.ic_download, 18.dp, colors.primary)
                         Spacer(Modifier.width(6.dp))
-                        Text(if (isMovie) "保存视频" else "保存图片")
+                        Text(if (isMovie) "保存视频" else "保存图片", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                     }
                     Primary("分享", Modifier.weight(1f), ready, icon = R.drawable.ic_share_2) {
                         if (isMovie) movieAction(false) else shareImage()

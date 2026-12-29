@@ -11,6 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
@@ -73,27 +75,27 @@ fun Navigator.togglePin(day: Day) {
         if (celebration != null) {
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth().clip(cardShape).background(colors.primaryContainer)
-                .padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Glyph(R.drawable.ic_sparkles, 20.dp, colors.onPrimaryContainer)
                 Spacer(Modifier.width(10.dp))
                 Text(celebration, Modifier.weight(1f), color = colors.onPrimaryContainer,
                     fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-                TextButton({ nav.push("share/${day.id}") }) {
+                TextButton({ nav.push("share/${day.id}") }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)) {
                     Text("制作今日日签", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
     }
 
-    val actionsRow: @Composable () -> Unit = {
-        Row(Modifier.fillMaxWidth().padding(horizontal = edge, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    val actionsRow: @Composable (Dp) -> Unit = { horizontal ->
+        Row(Modifier.fillMaxWidth().padding(horizontal = horizontal, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             if (!day.archived) OutlinedButton(
                 onClick = { nav.push("widgets/${day.id}") }, modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                 shape = RoundedCornerShape(18.dp), contentPadding = PaddingValues(8.dp)
             ) {
                 Glyph(R.drawable.ic_panels_top_left, 18.dp, colors.primary)
                 Spacer(Modifier.width(6.dp))
-                Text("添加到桌面", fontSize = 15.sp)
+                Text("添加到桌面", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             }
             Primary("分享日子", Modifier.weight(1f), icon = R.drawable.ic_share_2) { nav.push("share/${day.id}") }
         }
@@ -103,7 +105,7 @@ fun Navigator.togglePin(day: Day) {
         if (day.kind == Kind.ANNIVERSARY && !day.archived && day.date <= today) MilestonePanel(day)
         else Spacer(Modifier.height(16.dp))
         if (progress != null) {
-            Group(Modifier.padding(16.dp)) {
+            Group(contentPadding = PaddingValues(16.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("阶段进度", Modifier.weight(1f), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                     Text("${progress.percent}%", fontFamily = digits, color = colors.primary,
@@ -114,10 +116,11 @@ fun Navigator.togglePin(day: Day) {
                     Box(Modifier.fillMaxWidth(progress.fraction).fillMaxHeight().clip(CircleShape).background(colors.primary))
                 }
                 Spacer(Modifier.height(8.dp))
-                Row(Modifier.fillMaxWidth()) {
-                    Caption(day.startDate?.shortDate().orEmpty(), Modifier.weight(1f))
-                    Caption("第 ${progress.elapsed} / ${progress.total} 天")
-                    Caption(date.shortDate(), Modifier.weight(1f), color = colors.onSurfaceVariant)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Caption(day.startDate?.shortDate().orEmpty(), Modifier.weight(1f), maxLines = 1)
+                    Caption("第 ${progress.elapsed} / ${progress.total} 天", maxLines = 1)
+                    Caption(date.shortDate(), Modifier.weight(1f), color = colors.onSurfaceVariant,
+                        textAlign = TextAlign.End, maxLines = 1)
                 }
             }
             Spacer(Modifier.height(14.dp))
@@ -180,8 +183,8 @@ fun Navigator.togglePin(day: Day) {
     CoverLight(tone)
     Column(Modifier.fillMaxSize()) {
         Bar("日子详情", nav::pop) {
-            TextButton(onClick = { edit() }, contentPadding = PaddingValues(0.dp), modifier = Modifier.width(50.dp)) {
-                Text("编辑", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            TextButton(onClick = { edit() }, contentPadding = PaddingValues(horizontal = 8.dp), modifier = Modifier.widthIn(min = 48.dp)) {
+                Text("编辑", fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1)
             }
             GlyphButton(R.drawable.ic_ellipsis, "更多操作") { menu = "more" }
         }
@@ -189,8 +192,8 @@ fun Navigator.togglePin(day: Day) {
             if (maxWidth >= 740.dp) {
                 Row(Modifier.fillMaxSize().padding(horizontal = edge), horizontalArrangement = Arrangement.spacedBy(edge)) {
                     Column(Modifier.weight(1f).fillMaxHeight()) {
-                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), content = { heroBlock() })
-                        actionsRow()
+                        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 8.dp), content = { heroBlock() })
+                        actionsRow(0.dp)
                     }
                     Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 26.dp),
                         content = detailsBody)
@@ -201,7 +204,7 @@ fun Navigator.togglePin(day: Day) {
                         heroBlock()
                         detailsBody()
                     }
-                    actionsRow()
+                    actionsRow(edge)
                 }
             }
         }

@@ -48,7 +48,7 @@ private fun distance(today: LocalDate, target: LocalDate): String {
     }
     var annualReminder by rememberSaveable(day.id) { mutableStateOf(false) }
     var number by rememberSaveable(day.id) { mutableIntStateOf(0) }
-    Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("里程碑", Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.Bold)
         TextButton({ number = marks.firstNotNullOfOrNull { it.number } ?: 100 }) {
             Text("自定义天数", fontSize = 14.sp)
@@ -138,7 +138,7 @@ private fun distance(today: LocalDate, target: LocalDate): String {
             Text("天", fontSize = 17.sp, fontWeight = FontWeight.Medium)
         }
         BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-            val columns = if (maxWidth.value / LocalDensity.current.fontScale >= 312f) 6 else 3
+            val columns = if (maxWidth.value / LocalDensity.current.fontScale >= 360f) 6 else 3
             Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 presets.chunked(columns).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

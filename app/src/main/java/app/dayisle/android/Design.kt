@@ -138,14 +138,22 @@ fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.to
     }
 }
 
-@Composable fun Caption(text: String, modifier: Modifier = Modifier, color: Color = colors.onSurfaceVariant) {
-    Text(text, modifier, color, fontSize = 13.sp, lineHeight = 20.sp)
+@Composable fun Caption(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = colors.onSurfaceVariant,
+    textAlign: TextAlign? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip
+) {
+    Text(text, modifier, color, fontSize = 13.sp, lineHeight = 20.sp,
+        textAlign = textAlign, maxLines = maxLines, overflow = overflow)
 }
 
 @Composable fun Bar(title: String, back: () -> Unit, trailing: (@Composable RowScope.() -> Unit)? = null) {
     Box(Modifier.fillMaxWidth().heightIn(min = 62.dp).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
         GlyphButton(R.drawable.ic_chevron_left, "返回", Modifier.align(Alignment.CenterStart), size = 28.dp, action = back)
-        Text(title, Modifier.padding(horizontal = 70.dp), fontSize = 18.sp, fontWeight = FontWeight.Bold,
+        Text(title, Modifier.padding(horizontal = if (trailing != null) 96.dp else 56.dp), fontSize = 18.sp, fontWeight = FontWeight.Bold,
             maxLines = 1, overflow = TextOverflow.Ellipsis)
         if (trailing != null) Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically, content = trailing)
     }
@@ -156,8 +164,15 @@ fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.to
         color = colors.onSurfaceVariant, fontSize = 14.sp, fontWeight = FontWeight.Medium)
 }
 
-@Composable fun Group(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().clip(cardShape).background(colors.surface), content = content)
+@Composable fun Group(
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(0.dp),
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier.fillMaxWidth().clip(cardShape).background(colors.surface).padding(contentPadding),
+        content = content
+    )
 }
 
 @Composable fun Rule(start: Dp = 50.dp) {
@@ -168,7 +183,7 @@ fun Day.coverInkArgb(): Int = if (photo != null) (if (frame.light) 0xFF14283F.to
                           tint: Color = colors.onSurface, checked: Boolean? = null, action: (() -> Unit)? = null) {
     val extra = if (action == null) Modifier else if (checked == null) Modifier.clickable(onClick = action)
         else Modifier.toggleable(checked, role = Role.Switch) { action() }
-    Row(Modifier.fillMaxWidth().then(extra).heightIn(min = 59.dp).padding(horizontal = 17.dp, vertical = 6.dp),
+    Row(Modifier.fillMaxWidth().then(extra).heightIn(min = 59.dp).padding(horizontal = 17.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Glyph(icon, 20.dp, if (tint == colors.onSurface) colors.onSurfaceVariant else tint)
         Spacer(Modifier.width(12.dp))

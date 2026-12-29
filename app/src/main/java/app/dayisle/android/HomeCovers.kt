@@ -68,10 +68,10 @@ import kotlin.math.abs
                     }
                 }) { card(covers[page], settled == page, offset) }
             }
-            Box(Modifier.padding(top = 6.dp).clip(CircleShape)
+            Box(Modifier.padding(top = 2.dp).clip(CircleShape)
                 .semantics { contentDescription = "管理首页封面"; stateDescription = "第 ${current + 1} 张，共 $total 张" }
                 .clickable(role = Role.Button) { nav.push("covers") }
-                .height(30.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                .height(38.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
                 Box(Modifier.clip(CircleShape).background(colors.surfaceVariant).padding(horizontal = 10.dp, vertical = 5.dp)) {
                     if (total > 7) {
                         Text("${current + 1} / $total", color = colors.onSurfaceVariant, fontSize = artworkSp(12f),
