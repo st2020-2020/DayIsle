@@ -9,15 +9,46 @@ const sceneMs = 3600
 const previousCollections = ["岁时","潮汐","心愿","造物","城记","森语","跃动","灵境","物候","乘风"]
 // END ATLAS_2 COLLECTIONS
 // BEGIN ATLAS_3 COLLECTIONS
-const newCollections = ["浮梦","江山","明城","观星","花笺","墨趣","机巧","星轨","恋诗","清供","异生","星灵","汐光","行吟","远航","夜谣","琉彩","墨境","幻构","天仪"]
+const thirdCollections = ["浮梦","江山","明城","观星","花笺","墨趣","机巧","星轨","恋诗","清供","异生","星灵","汐光","行吟","远航","夜谣","琉彩","墨境","幻构","天仪"]
 // END ATLAS_3 COLLECTIONS
+// BEGIN ATLAS_4 COLLECTIONS
+const newCollections = ["花事","炉香","绮想","极旅","羽境","匠造","瑞意","驰行","珊海","小家","珍器","海图","微境","欢聚","萌邻","拾趣","舞光","旷野","糖心","巷陌"]
+const solarById = new Map([
+    ['vhscissorlace','立春'],
+    ['vxcrabapple','雨水'],
+    ['vahoneybee','惊蛰'],
+    ['vxwisteria','春分'],
+    ['vxteahill','清明'],
+    ['vahoopoe','谷雨'],
+    ['vawhiteeye','立夏'],
+    ['vasilkworm','小满'],
+    ['vawaterstrider','芒种'],
+    ['vxsilktree','夏至'],
+    ['vaglowworm','小暑'],
+    ['vhjadefan','大暑'],
+    ['vttractor','立秋'],
+    ['vacricket','处暑'],
+    ['vhpearstew','白露'],
+    ['vtricepilot','秋分'],
+    ['vxlotusroot','寒露'],
+    ['vxwish','霜降'],
+    ['vhyarnloop','立冬'],
+    ['vxplumfrost','小雪'],
+    ['vtsnowyak','大雪'],
+    ['vticesail','冬至'],
+    ['vhhawstick','小寒'],
+    ['vticeauger','大寒'],
+])
+// END ATLAS_4 COLLECTIONS
 const styleRoutes = new Map([
+    ['清雅','style-grace'],['锦绣','style-splendor'],['烟火','style-everyday'],
+    ['绮境','style-fantasy'],['漫游','style-world'],
     ['唯美','style-romantic'],['水墨','style-ink'],['科幻','style-scifi'],
     ['星空','style-stars'],['跨界','style-fusion']
 ])
 const originals = ['日屿','光影','东方','手作','画报']
 const firstCollections = ['国韵','生灵','星海','相伴','远行','花间','奇境','食光','趣玩','万象']
-const collectionOrder = ['日屿',...newCollections,...previousCollections,...firstCollections,...originals.slice(1)]
+const collectionOrder = ['日屿',...newCollections,...thirdCollections,...previousCollections,...firstCollections,...originals.slice(1)]
 const series = new Map(collectionOrder.map(key => [key,[]]))
 for (const item of paintings) {
     if (!series.has(item.collection)) series.set(item.collection, [])
@@ -29,6 +60,10 @@ const browse = Array.from({length:Math.max(...groupsByTheme.map(g=>g.length))},
     (_,i) => groupsByTheme.flatMap(g=>g[i] || [])).flat()
 const isNew = item => newCollections.includes(item.collection)
 const latest = browse.filter(isNew)
+const chineseStyles = new Set(['清雅','锦绣','烟火','绮境'])
+const chineseTerms = new Set(['国风','中国','中国风','中式','新中式','东方'])
+const chinesePick = item => isNew(item) && chineseStyles.has(item.style)
+const thirdPaintings = browse.filter(item=>thirdCollections.includes(item.collection))
 const previous = browse.filter(item=>previousCollections.includes(item.collection))
 const sections = new Map(), routes = new Map(), names = new Map()
 function registerSection(name,code,list) {
@@ -39,7 +74,11 @@ function registerSection(name,code,list) {
 }
 registerSection('全部','',browse)
 registerSection('新作','new',latest)
-for(const [style,code] of styleRoutes) registerSection(style,code,latest.filter(p=>p.style===style))
+registerSection('国风','chinese',latest.filter(chinesePick))
+const seasons = Array.from(solarById.keys(),id => latest.find(p=>p.id===id)).filter(Boolean)
+registerSection('节气','terms',seasons)
+for(const [style,code] of styleRoutes) registerSection(style,code,browse.filter(p=>p.style===style))
+registerSection('第三辑','v3',thirdPaintings)
 registerSection('第二辑','v2',previous)
 registerSection('第一辑','v1',browse.filter(p=>firstCollections.includes(p.collection)))
 registerSection('初始画集','originals',browse.filter(p=>originals.includes(p.collection)))
@@ -52,9 +91,12 @@ for(const [theme,list] of series) {
 
 function linkedSelection(hash) {
     const [tab,id] = hash.slice(1).split('/')
-    // Pre-1.7 links to #new/tinbot and friends still identify the old work.
+    // Keep #new/<id> links from both earlier editions scoped to the right list.
     let view = routes.get(tab)
-    if (tab==='new' && id && previous.some(p=>p.id===id)) view=routes.get('v2')
+    if (tab==='new' && id) {
+        if (previous.some(p=>p.id===id)) view=routes.get('v2')
+        else if (thirdPaintings.some(p=>p.id===id)) view=routes.get('v3')
+    }
     if (!view || !tab) return {item:browse.find(p=>p.id===tab),list:browse,name:'全部'}
     return {item:view.list.find(p=>p.id===id) ?? view.list[0],list:view.list,name:view.name}
 }

@@ -21,6 +21,22 @@ function passes(text,paper,alpha) {
     return Math.max(a,b)/Math.min(a,b)>=4.5
 }
 
+// A resource can have the right filename, dimensions and contrast but belong
+// to a different painting. Compare the subject half, where most of the detail
+// is. This intentionally allows for the two lossy WebP encodings.
+async function preview(input) {
+    return input.resize(60,40,{fit:'fill'}).removeAlpha().toColourspace('srgb').raw().toBuffer()
+}
+function checkSubject(png,encoded,label) {
+    assert.equal(png.length,60*40*3)
+    assert.equal(encoded.length,png.length)
+    let error=0
+    for(let y=0;y<40;y++) {
+        for(let i=(y*60+30)*3;i<(y+1)*60*3;i++) error+=Math.abs(png[i]-encoded[i])
+    }
+    const average=error/(30*40*3)
+    assert.ok(average<12,label+' differs from original | mean subject error '+average.toFixed(2))
+}
 async function processImage(group,id,ink,check,quiet=false) {
     assert.match(group,/^[a-z]+$/)
     assert.match(id,/^[a-z][a-z0-9_]*$/)
@@ -41,6 +57,8 @@ async function processImage(group,id,ink,check,quiet=false) {
     }
     const {data,info}=await sharp(cover).removeAlpha().raw().toBuffer({resolveWithObject:true})
     const small=await sharp(thumb).metadata()
+    assert.equal(small.format,'webp',id+' thumbnail')
+    assert.equal((await sharp(cover).metadata()).format,'webp',id+' full size')
     assert.ok(small.width===384 && small.height===256 && info.width===1536 && info.height===1024)
     const get=(x,y)=>{
         const p=(Math.floor(y*info.height)*info.width + Math.floor(x*info.width))*info.channels
@@ -56,6 +74,9 @@ async function processImage(group,id,ink,check,quiet=false) {
         return [Number((valid/total).toFixed(4)),passes(text,get(.2,1/3),1)]
     }
     if(check) {
+        const art=await preview(sharp(original))
+        checkSubject(art,await preview(sharp(cover)),id+' full WebP')
+        checkSubject(art,await preview(sharp(thumb)),id+' thumbnail')
         assert.match(ink,/^[0-9a-fA-F]{6}$/)
         const [ratio,center]=contrast(ink)
         assert.ok(ratio>=.97 && center,id+' text contrast '+ratio)
@@ -87,7 +108,7 @@ if(args[0]==='--check-all') {
         }
         console.log(group,items.length,'covers, minimum text pass rate',floor)
     }
-    if(args.length===1)assert.equal(total,300)
+    if(args.length===1)assert.equal(total,500)
     console.log(total+' covers, originals, thumbnails and contrast verified')
 } else {
     const [group,id,option]=args

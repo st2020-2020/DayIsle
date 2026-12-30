@@ -1,0 +1,118 @@
+{
+  "label": "萌邻",
+  "template": "Use case: illustration-story.\n{scene}\nCreate ONE polished original Chinese picture-book artwork in 3:2 HORIZONTAL landscape, 1536 x 1024 px. The composition is radically asymmetric. All drawing, shadows, animals and props must stay in the RIGHT THIRD, center near x=76%, y=51%. Show one lovable hero, compact but prominent, full body about 26–29% of the image width with room around every ear, foot and tail. Keep each silhouette and moving limb very clearly visible against a seamless quietly textured backdrop. The left 60% must remain pure uninterrupted blank space to all edges, including the bottom. Use very few supporting objects only in that same right third. No horizon line. No typography, labels, calligraphy, letters, numbers, Chinese characters, seals, frames, watermarks, borders, emblems or UI.",
+  "items": [
+    {
+      "id": "vapinepup",
+      "name": "阿黄接球",
+      "tags": "小黄狗中华田园犬狗狗红绣球院子陪伴童年 领养宠物生日到家纪念日",
+      "example": "阿黄到家",
+      "ink": "173138",
+      "accent": "9B4722",
+      "captionRight": 156,
+      "prompt": "A sunlit golden Chinese village puppy (中华田园犬, yellow coat with white socks, triangular floppy-tipped ears, curled-up tail) springing left, with a joyful open mouth and its two forepaws raised. A small round handmade multicoloured Chinese cloth ball with red, golden and turquoise stitched panels floats in the air directly in front of its paws, just out of reach. A short knotted vermilion kerchief trails from the neck. Tiny scattering of three golden ginkgo leaves under the puppy's shadow. Contemporary Chinese animated film concept painting with fluffy brushstrokes, delightfully expressive eyes, caramel sunshine, rich cyan shadows and a warm autumn breeze. Background totally plain pale sky-turquoise paper. No houses, no scenery.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "valioncat",
+      "name": "雪团玉兰",
+      "tags": "山东狮子猫白猫异瞳玉兰春日宋韵可爱 领养猫咪宠物生日",
+      "example": "春日领养纪念",
+      "ink": "2E183B",
+      "accent": "964452",
+      "captionRight": 168,
+      "prompt": "An exceptionally beautiful fluffy white Shandong lion cat with striking heterochromia (one sky-blue eye, one amber eye) sits upright, tail coiled by its feet, pink ears attentive, looking up toward the left, lifting one pink-padded forepaw, trying to catch a single floating ivory magnolia petal. A short, finely drawn woody sprig with just two white and blush-pink magnolia flowers arcs behind the shoulder at far right. Exquisite Song court Chinese gongbi cat painting on finely woven pale powder rose silk, patiently painted strands of pearlescent white fur, graceful vermilion outlines and luminous soft washes. Empty pale pink ground; no other petals or scenery.",
+      "aesthetic": "清雅",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vabamboohoop",
+      "name": "仓鼠转轮",
+      "tags": "仓鼠圆滚滚萌宠竹编风车运动陪伴 宠物生日",
+      "example": "运动满百天",
+      "ink": "291D32",
+      "accent": "814623",
+      "captionRight": 174,
+      "prompt": "A tiny round golden Syrian hamster, cream cheeks, tiny pink feet, pink nose and bright round eyes, RUNNING to the left in the open bottom of a large round wooden exercise wheel handwoven from Chinese bamboo with five slender spokes and a miniature carved bamboo plinth beneath. Seen in a clean side-on view so the wheel is almost a perfect circle. The hamster alone occupies the lower half of the wheel. Three striped sunflower seeds on the ground. A joyful handcrafted Chinese arts-and-crafts miniature, plush needle-felted fur and authentic honey-toned woven bamboo strips. Soft directional daylight. Uninterrupted pale mist-lilac background, no cages or other objects.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vaginger",
+      "name": "橘猫踩奶",
+      "tags": "橘猫踩奶布老虎虎头枕童年中国民间陪伴 领养猫咪宠物生日",
+      "example": "和小橘过冬",
+      "ink": "FFECCE",
+      "accent": "FFD78B",
+      "captionRight": 165,
+      "prompt": "One chubby ginger Chinese tabby cat with eyes squeezed happily shut, sitting facing left with both its white front paws pressing into the back of a much smaller traditional northern Chinese cloth tiger pillow. The pillow is a distinct tiny red folk toy with a square friendly embroidered tiger face looking left, little pointed ears, simple embroidered teal-white-and-yellow flowers. The cat bends its head down and is kneading the pillow; striped tail curls to the right. Warm cozy Chinese New Year story illustration in the vivid painted decorative style of a Shaanxi farmhouse folk painting. Cinnabar, golden orange and peacock blue against a very dark, empty ink-teal ground. No other motifs, lanterns or figures.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vaguinea",
+      "name": "豚豚吃瓜",
+      "tags": "豚鼠荷兰猪吃瓜红瓤西瓜童年夏日萌宠 宠物生日",
+      "example": "夏天第一口瓜",
+      "ink": "1B3143",
+      "accent": "A33642",
+      "captionRight": 174,
+      "prompt": "A very chubby guinea pig with a rich chestnut patch over one eye and a caramel brown patch over a fluffy white coat, seated facing left. It nibbles a small watermelon slice with bright watery red flesh and black seeds held in its two tiny front paws. A little Chinese handwoven palm fan with dark red cotton edging lies behind it and a single fallen seed nearby. Charming summery original Chinese children's book hand painted with thick gouache and coloured pencil, a heart-melting funny expression, textured warm fur contrasted with saturated jade rind and deep red pulp. Pristine very light mint-green paper. No text or other creatures.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vabudgie",
+      "name": "青羽攀梯",
+      "tags": "虎皮鹦鹉小鸟竹梯玩具学说话家养 宠物生日",
+      "example": "小蓝的生日",
+      "ink": "222941",
+      "accent": "575625",
+      "captionRight": 174,
+      "prompt": "A bright turquoise-blue and buttery yellow budgerigar parakeet, white crown, fine black wing stripes, violet cheek dots, dark blue tail. It leans towards a tiny golden spherical bell fastened with a red knot, one claw grasping the top rung of a miniature bamboo ladder with the beak open a little as if reaching to ring the bell. The ladder rests upright, three bamboo rungs, completely visible with the bell knotted to the left post. Compact, lively silhouette, clean side profile facing LEFT. Chinese flower-and-bird painting in a late Qing Shanghai school style, decisive black brushwork, luminous mineral blue pigments, very fine details on feathers against empty pale warm ivory paper. No cage, no other objects.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vamoonbun",
+      "name": "小兔洗脸",
+      "tags": "垂耳兔毛绒白兔桂花中秋温柔相伴 宠物生日中秋节",
+      "example": "小兔生日",
+      "ink": "F3F0DB",
+      "accent": "FFCA7A",
+      "captionRight": 174,
+      "prompt": "An adorable creamy-white dwarf lop rabbit, pink nose, soft drooping ears and a small cotton puff tail, sitting upright in three-quarter view with both forepaws raised to wash its little face. A miniature golden osmanthus twig and two tiny flowers on the ground by the feet. A slim, glowing solid golden moon disk, slightly higher and to the left of its ears, with its full round silhouette visible. Reimagine a quiet Chinese Mid-Autumn evening as a fully original contemporary Chinese fantasy film still. Glowing painterly fur, warm edged light, delicate rim highlights and tender sleepy expression. All on an extremely dark, rich indigo-violet velvety ground. No stars, landscapes, clouds or additional figures.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vaduckling",
+      "name": "搪瓷小浪",
+      "tags": "小黄鸭戏水搪瓷盆童年夏天小鸭子 暑假儿童节",
+      "example": "放暑假",
+      "ink": "222E41",
+      "accent": "904038",
+      "captionRight": 171,
+      "prompt": "A single fluffy little yellow domestic duckling joyfully kicking up tiny droplets in a round traditional Chinese white enamel wash basin. Facing left in three-quarter profile, orange bill open, tiny wings spread, lower body submerged in the clear turquoise water. Basin is compact and shallow, cobalt blue rim, one simple hand-painted red peony with two green leaves on the front, no writing. Nostalgic late-1980s Chinese picture-book gouache painting. Bright golden colour, vivid white splash tips, soft dry brush grain, uncluttered. Blank peachy-pink paper background. No bath fixtures, rubber toys or additional animals.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vapeke",
+      "name": "京巴踏雪",
+      "tags": "北京犬京巴石狮子剪纸冬天过年 宠物生日春节新年",
+      "example": "过年回家",
+      "ink": "FFF4D4",
+      "accent": "FFE179",
+      "captionRight": 160,
+      "prompt": "A cheerful little cream-and-white Pekingese puppy with the breed's characteristic flat black nose, round eyes, flowing feathery mane, plumed tail curling up and short legs, prancing towards the left. It wears a tiny bright jade-green bib with a traditional knotted button. Under its feet a tiny white snowdrift with two paw prints and a short sprig of winter plum buds. Exquisitely hand-cut Chinese multicolour papercut illustration on a plain deep cinnabar-red handmade paper background. Fine curved scissor cuts in the fur, cream, black, jade, blush and subtle highlights of gold foil, visible layered paper edges. No decorative border or snowflakes, no other motifs elsewhere.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vachilla",
+      "name": "龙猫沙浴",
+      "tags": "毛丝鼠龙猫萌宠沙浴青花瓷碗 宠物生日",
+      "example": "团团洗澡日",
+      "ink": "183C3B",
+      "accent": "7D5130",
+      "captionRight": 175,
+      "prompt": "A lovable real grey chinchilla rodent (small mammal, not a cartoon movie character), velvety grey fur, very large round upright ears with soft pink interiors, bright black eyes, white chin and belly and a fluffy curled tail. It rolls onto its back, paws in the air, enjoying a dust bath in a shallow generous Jingdezhen porcelain bowl, filled with fine warm ivory sand. A tiny puff of dust just above the bowl. Bowl with cobalt blue underglaze curling lotus-vine painting; a flat cobalt line on the rim. Cute original hand-painted 3D miniature picture-book still with delicate fur and softly rim-lit lifelike porcelain. Peaceful domestic ritual on a clean very pale celadon background. No table, no other props.",
+      "aesthetic": "烟火"
+    }
+  ]
+}

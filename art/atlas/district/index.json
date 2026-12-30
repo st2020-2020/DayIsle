@@ -1,0 +1,126 @@
+{
+  "label": "巷陌",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original landscape artwork at exactly 1536×1024 pixels, wide 3:2, full bleed. Compose for a beautiful asymmetric panoramic mobile wallpaper. Concentrate ALL storytelling in the RIGHTMOST 40% of the artwork. Keep the whole left 57% from top down to 74% height incredibly quiet in one gently nuanced field of the indicated background color, like open air extending seamlessly across the picture, with no distracting forms there. Keep the complete main silhouette within the right side with room around it. Background detail confined to far right or bottom fifth. Strong readable silhouettes, elegant storytelling, compelling palette, refined craft even at small size. No words, numbers, lettering, brand logos, signatures, visible writing, borders, vignettes or watermark.",
+  "items": [
+    {
+      "id": "vtvespers",
+      "name": "暮钟双卫",
+      "tags": "巷陌布拉格黄昏钟楼屋顶机械骑士报时铜雕旅行",
+      "example": "布拉格之约",
+      "ink": "4B2336",
+      "accent": "A1492F",
+      "captionRight": 171,
+      "prompt": "A burnished copper automaton belfry high among the red roofs of an old Central European town at sundown. Frontal view of one enchanting open-air Gothic tower on the far right. A large radiant golden bronze bell hangs freely from a visible axle in the center of the single open arch high in the tower. Wide empty sky visible immediately around the bell. On the balcony on each side of this bell stands a small verdigris copper armored knight facing the bell in profile, both holding up massive metal hammers poised to strike. Exactly two visible separate clockwork figures and one large flared bronze bell, its clapper in plain sight. Lacy mansard spire, red tiles, brass finials. A few tiny roofs and soft violet hills only at bottom edge. Vast serene softly glowing peach sky with copper-gold light from below. Painterly European fairy book illustration in tempera with subtle broken edges, exceptional atmospheric depth, luminous metallic patina, fanciful yet architecturally coherent.",
+      "actionBelowDate": true,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtshearstreet",
+      "name": "金剪街角",
+      "tags": "巷陌理发店剪刀旋转灯红蓝白条纹美发开业复古",
+      "example": "换一个新发型",
+      "ink": "123847",
+      "accent": "A13B2D",
+      "captionRight": 173,
+      "prompt": "The wonderfully oversized hinged antique brass barber shears sign outside a corner barbershop. A brass bracket projects LEFT from an ornate dark blue tiled shopfront confined to the extreme right, holding a great pair of gleaming OPEN tailoring scissors with ring handles toward the lower right, blade points upper left, single bright brass screw, in silhouette against clear pale aqua sky. A cylindrical glass barber pole with red ivory and cobalt diagonal helix and polished brass endcaps hangs vertically below on a separate bracket. No words or brands. Small clipped boxwood at bottom. Elegant tactile 1930s French stencil print on ivory rag stock with crisp overlapping planes, polished gold linework, clear reflections and beautiful Seafoam afternoon light.",
+      "actionBelowDate": true,
+      "titleRight": 144,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtlaunder",
+      "name": "滚筒派对",
+      "tags": "巷陌洗衣店泡泡滚筒洗衣机衣物周末清洁日常",
+      "example": "周末洗衣日",
+      "ink": "3B2247",
+      "accent": "A62D48",
+      "captionRight": 171,
+      "prompt": "A jewel-like coin laundrette built into a pink wall. The far-right third is a highly detailed front facing stack of TWO mint green retro laundromat machines. Two large, clear, round chrome-rimmed front-loading portholes, one above the other. Bright tomato, cream and azure striped laundry, round soap suds and a few bubbles visible swirling INSIDE the glass of each machine, a separate little yellow tap lever midway up. A small wire basket with folded pink towels at the bottom right floor. A continuous smooth expanse of matte light bubblegum pink plaster wall fills all the rest of the picture. Richly glazed handmade ceramic miniature, individual tiny tile edges, reflective metal, impeccable dollhouse photography, comforting colors, sunny soft studio shadows.",
+      "actionBelowDate": true,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtluckystrike",
+      "name": "深夜全中",
+      "tags": "巷陌保龄球球馆霓虹招牌夜景美式复古开业比赛",
+      "example": "夜场保龄球",
+      "ink": "FFE6CB",
+      "accent": "F98C84",
+      "captionRight": 156,
+      "prompt": "A glowing mid-century bowling alley roadside sign on the right against a nearly solid deep midnight ultramarine evening sky. Luminous stylized sculpture in silhouette, three giant ivory bowling pins with twin red neck stripes standing in a row at the top of a low, wide horizontal neon-trimmed boomerang bracket, one large shiny hot-pink bowling ball with three finger holes on the left side of that bracket farther from the pins, ready to bowl rightward. Clear dark sky behind and between the three pins. Turquoise, fuchsia and electric peach neon tubes, little incandescent bulbs, brushed steel. Part of an old Californian streamline moderne bowling alley with glass facade and palm leaves only in the extreme lower right. Atmospheric dramatic analog film photograph with luminous halation, blue hour, impeccable retro-futurist design. Sign has only the sculpted objects, absolutely no lettering.",
+      "actionBelowDate": true,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtchimney",
+      "name": "烟囱早安",
+      "tags": "巷陌伦敦扫烟囱屋顶清晨劳动新年童话烟囱工人",
+      "example": "大扫除的日子",
+      "ink": "29344A",
+      "accent": "AC4527",
+      "captionRight": 172,
+      "prompt": "An endearing soot-smudged adult chimney sweep in a dented black top hat and red neckerchief stands in full left-facing profile on the roof ridge in the right third of a Victorian neighborhood. A brick chimney with a large round open ochre pot in front of him to the left. His two hands hold one long slender straight black sweeping pole vertically, with stiff black radial bristle brush at its LOWER tip, poised just above the chimney pot. His elbows bent, rolled sleeves, strong boots. The silhouette reads against vast soft ivory mist sky, soot dots only near the pot, distant chimney tops a low frieze along the bottom. Original charming British storybook painting in loose watercolor, lively dip-pen linework, rust brick and smoky blue accents, warm good humor and fine observation.",
+      "actionBelowDate": true,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtbeckon",
+      "name": "招福铺子",
+      "tags": "巷陌日式商店招财猫金铃金币幸运财运开店新年",
+      "example": "小店开张",
+      "ink": "502034",
+      "accent": "B64920",
+      "captionRight": 166,
+      "prompt": "Bring good luck. A huge, adorable glazed white maneki-neko shop mascot on a shallow crimson wooden ledge attached to the right edge of an old wooden sweetshop in Japan. Front view, fully visible complete plump cat with gold spotted ears, curved black smiling eyes, a red silk collar with one round gold bell, a big blank gold oval held with its lowered arm, its other arm on viewer LEFT distinctly raised high beside the head, forepaw curled and facing us with three red stripes. A joint at the shoulder and visible wrist. The cat is isolated against wide pale apricot custard light. A shallow row of tiny red and plum tiled houses and maple trees recede only along the very bottom. A few red cord tassels at far right. Vibrant silk-screen on painted Japanese wood, dimensional highlights and bold warm ink shading, auspicious playful mood. All surfaces unlettered, including the coin and shop.",
+      "actionBelowDate": true,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtspout",
+      "name": "泉边午后",
+      "tags": "巷陌意大利青蛙喷泉流水雕塑欧洲旅途夏日水花",
+      "example": "夏日之旅",
+      "ink": "122E3E",
+      "accent": "B55E34",
+      "captionRight": 176,
+      "prompt": "Quiet Italian piazza on the right, a delightful bronze frog fountain in strict side profile facing left, large patinated hind legs and a tiny crown. A distinct slender arc of clear water emerging from its open mouth lands in a low fluted round travertine basin to its left. One single small bright orange on the water. The frog sits at the far right on a carved pedestal. Behind it a fragment of a dark archway at the extreme right. The rest is a sunlit smooth almost plain pale buttermilk limestone wall. A tiny vine hangs only near the upper right corner. Mediterranean plein air oil painting, smooth thick bristle marks, turquoise reflected light dancing on travertine, quiet sophistication, strong sunny shadows. Generous air on the left, water arc and bowl within the right 42%.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtsundaeroof",
+      "name": "凉棚初开",
+      "tags": "巷陌冰淇淋雪糕小店遮阳棚夏日旅行青少年开业",
+      "example": "夏季限定开售",
+      "ink": "2F334B",
+      "accent": "CB4B32",
+      "captionRight": 168,
+      "prompt": "Fanciful architecture of a seaside ice cream kiosk, centered within the rightmost third against uninterrupted light lavender sky. Charming compact two-storey pistachio and ivory wooden sales hut seen straight on. A very large fully visible colorful model spiral soft-serve cone stands on its rooftop. A partially extended striped strawberry and ivory canvas awning projects from a horizontal top roller above a wide OPEN dark rectangular serving window containing a gleaming steel counter and tiny cones. Scalloped edges, brass hinged arms on the two sides of the awning. No people. Tiled summer plaza only along the bottom and two slim cypresses close beside the hut on the right. A witty contemporary Italian travel print, richly layered cut shapes, joyful saturated tones and delicate riso texture, soft lilac and basil green shadows.",
+      "actionBelowDate": true,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtliftloft",
+      "name": "花梯到家",
+      "tags": "巷陌住宅阳台升降梯花卉家园园艺搬家新居",
+      "example": "新家入伙",
+      "ink": "123435",
+      "accent": "BC5126",
+      "captionRight": 174,
+      "prompt": "A little flower lift outside a bright ochre five-storey Mediterranean apartment block along the extreme right. See the facade frontally and the left edge of it against an uninterrupted pastel light turquoise sky. A large open apple-red slatted wooden crate heaped with lavender, yellow mimosa and pink blossoms hangs in clear air just off the corner of the house on two vertical ropes. The crate is halfway up in the right third, connected by taut ropes to the two large visible pulley wheels on a small horizontal wooden beam projecting left from the top floor. Shuttered green windows and tiny potted geraniums on balconies along the right edge, a few tile roofs near the bottom. Tall clear lift shaft against empty sky. Wonderfully detailed miniature architecture in hand assembled dyed papers and cut card, warm depth and tiny shadows, crisp craft paper relief, sunlit coastal neighborhood.",
+      "actionBelowDate": true,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtsemaphore",
+      "name": "站前慢行",
+      "tags": "巷陌铁路车站道口信号机栏杆火车通勤清晨启程",
+      "example": "新城报到",
+      "ink": "EBF2F8",
+      "accent": "F2B879",
+      "captionRight": 155,
+      "prompt": "A secluded traditional railway crossing at night, in the right third of a Japanese commuter town. Hero object is a fully visible diagonally raised long yellow and black striped crossing barrier with a gleaming little red tip light on a pivot box at lower right. A matching striped signal pole standing BEHIND it to the right, two circular red lenses side by side and a blank black and yellow diagonal X-shaped railway crossbuck. The barrier reaches toward the upper left but its tip stays right of center. Quiet teal-blue night sky above low, warm amber lit wooden railway cottages only along the bottom. The lens glows in the reflections of blue rain puddles on dark pavement. A few cables at far right only. Tender nostalgic anime background painting with crystalline linework, luminous water reflections and subtle cinematic grain. No train and no people, isolated barrier against the dark open blue sky.",
+      "actionBelowDate": false,
+      "aesthetic": "漫游"
+    }
+  ]
+}

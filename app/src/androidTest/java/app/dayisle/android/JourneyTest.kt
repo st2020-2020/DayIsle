@@ -345,6 +345,43 @@ class JourneyTest {
         assertEquals(original, repo.load().days)
     }
 
+    @Test fun selectAChinesePaintingThenKeepItWhileExploringOtherStyles() {
+        awaitDesc("添加日子")
+        val original = repo.load().days
+        desc("添加日子").performClick()
+        awaitText("新建日子")
+        text("全部 ${Cover.entries.size} 张").performScrollTo().performClick()
+        awaitText("封面图库")
+        text("国风").performScrollTo().performClick().assertIsSelected()
+        awaitText("海棠春睡")
+        text("海棠春睡").performScrollTo().performClick()
+        ui.onNode(hasText("海棠春睡") and isSelected()).assertExists()
+        desc("查看所有封面主题").performClick()
+        awaitText("按主题挑选")
+        text("烟火").performScrollTo().performClick()
+        awaitText("封面图库")
+        text("烟火").assertIsSelected()
+        text("使用这张封面").performClick()
+        awaitDesc("海棠春睡")
+        desc("海棠春睡").assertIsSelected()
+        assertEquals(original, repo.load().days)
+    }
+
+    @Test fun chooseAPaintingBySolarTermAndRetainTheOriginalName() {
+        awaitDesc("添加日子")
+        desc("添加日子").performClick()
+        awaitText("新建日子")
+        text("全部 ${Cover.entries.size} 张").performScrollTo().performClick()
+        awaitText("封面图库")
+        text("节气").performScrollTo().performClick().assertIsSelected()
+        awaitText("立春")
+        text("巧手裁春").performClick()
+        ui.onNode(hasText("立春") and isSelected()).assertExists()
+        text("使用这张封面").performClick()
+        awaitDesc("巧手裁春")
+        desc("巧手裁春").assertIsSelected()
+    }
+
     @Test fun aStyleShowsItsNewPaintingsAndReplaysTheChoice() {
         awaitDesc("添加日子")
         val original = repo.load().days
@@ -359,7 +396,7 @@ class JourneyTest {
         ui.onNode(hasText("银河初见") and isSelected()).assertExists()
         desc("查看所有封面主题").performClick()
         awaitText("按主题挑选")
-        text("水墨").performClick()
+        text("水墨").performScrollTo().performClick()
         awaitText("封面图库")
         text("水墨").assertIsSelected()
         text("使用这张封面").performClick()

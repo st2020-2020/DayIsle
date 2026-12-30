@@ -1,0 +1,118 @@
+{
+  "label": "旷野",
+  "template": "Use case: illustration-story.\n{scene}\nAn original expressive wildlife portrait for a horizontal art print, aspect 3:2, exactly 1536 × 1024 px. Strong deliberate asymmetry. Leave the LEFT 60 per cent of the canvas completely EMPTY with the same softly textured background all the way down. Position the one compact and readable animal scene FAR TO THE RIGHT, centred at 76 per cent of canvas width and 53 per cent of height. Aim for a width of just 27 per cent of the canvas. Scale down the animals to leave breathing room all around. Entire figure visible from ears to toes and tail tip. Keep all incidental landscape marks confined to directly below or beside the subject in the right third, and keep a quiet continuous background behind moving limbs. Intentional premium artistry, one coherent artwork edge to edge. No typography, text, border, letters, numerals, seals, captions, logos, frames, panel divisions, watermarks or humans.",
+  "items": [
+    {
+      "id": "vacheetah",
+      "name": "疾影掠金",
+      "tags": "草原猎豹非洲奔跑冲刺速度梦想",
+      "example": "马拉松开跑",
+      "ink": "38211C",
+      "accent": "A53116",
+      "captionRight": 170,
+      "prompt": "Golden hour over the Serengeti. A magnificent adult CHEETAH sprinting left at full speed in perfectly clear side profile. All four paws just off the ground in the extended running phase, both forelegs reaching forward, hind legs firing directly behind, arched long tail flying to the right with bold black rings near the tip. Keep the full pose compact and legible. One small sharp shadow and a little kick of ochre dust below, a tiny flat-topped acacia silhouette far below the animal at right. Bright golden-yellow empty sky, hints of apricot. A radiant modern African limited-edition serigraph in ochre, scarlet, burnished orange and ebony, on warm toothy paper, beautifully irregular registration and fine visible grain. Graphic black spots and intense eyes, warm rim light. No sun disc or other animals.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vawalrus",
+      "name": "冰湾长须",
+      "tags": "北极海象极地冰川胡须冰雪冰海",
+      "example": "北极之约",
+      "ink": "F1F6FF",
+      "accent": "A3EAEB",
+      "captionRight": 161,
+      "prompt": "One round, very russet, endearing Arctic WALRUS sitting with front flippers splayed on a tiny angular white and turquoise iceberg. Three-quarter view, whiskered muzzle tipped up and to left, two luminous long ivory tusks, plump folds of skin and shining little eyes. It is blowing one small visible cloud of pale breath into the cold air. Little ice floe completely isolated against a dark deep midnight sapphire paper ground, a short broken reflection of the ice below and just enough pale blue glints to suggest still water. Paint in thick gouache with expressive wide bristle marks and frosted impasto edged in electric blue. Charming but anatomically realistic. No northern lights, moons or falling snow.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vasentinel",
+      "name": "沙丘哨兵",
+      "tags": "狐獴猫鼬沙漠洞口守望远行冒险",
+      "example": "沙漠探险",
+      "ink": "422225",
+      "accent": "A94715",
+      "captionRight": 183,
+      "prompt": "A watchful little meerkat standing tall upright on hind feet at the edge of a small dark oval burrow on a tiny rust-red sand mound, isolated on pale warm pistachio green. Full-body side three-quarter pose looking left, the two little forepaws lifted adorably in front of its belly, long curved balancing tail lying to the right. Dark eye patches, pointed snout, finely striped back. A single small sprig of desert grass to the right of the mound, nothing else. Tactile miniature papercut theatre with exquisitely layered shapes of fibrous dyed heavyweight paper in apricot, ginger, coffee and warm cream, tiny cast shadows, chiseled fur edges. Made by an expert paper sculptor.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vajoey",
+      "name": "袋里春天",
+      "tags": "澳洲袋鼠育儿袋宝宝亲情陪伴春天",
+      "example": "宝宝第一次出门",
+      "ink": "382638",
+      "accent": "AC4257",
+      "captionRight": 196,
+      "prompt": "One gentle Australian red kangaroo MOTHER standing upright in side view facing left, resting both her forepaws at her pouch. A very tiny joey's head pokes out of the pouch with two small ears and round curious eyes. Whole mother visible including her long powerful tapering tail curving to the right and two enormous sandy feet on a little brushstroke of warm ground. Just two little crimson desert pea blooms at her feet. Exquisite portrait in painterly oil pastels and soft chalk on very light lavender matte paper. Deep russet sienna, ochre, highlights of glowing peach and violet shadows, joyful spring colours. No trees, no landscape, no other animals.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "varhinoceros",
+      "name": "犀角知音",
+      "tags": "犀牛牛椋鸟野生动物共生相依友情",
+      "example": "挚友日",
+      "ink": "EBF7E9",
+      "accent": "FFD383",
+      "captionRight": 168,
+      "prompt": "A broad, strong African white RHINOCEROS walking very slowly to the left in profile, dark eyes soft, head just lowered. A single little red-billed oxpecker bird perched on the tip of its long upward horn, standing proud and alert. Short second horn visible. The two form a very clear compact silhouette. Four sturdy feet, rounded armour folds and a little tufted tail. A small broken silver stroke below its feet. A bold hand-pressed expressionist relief print against a deep, very dark indigo-teal ground. Beautifully carved woodgrain crosshatching in pale bone, pastel steel blue, warm silver and ultramarine ink, a brilliant scarlet tiny accent on the bird. No foliage, mountains or other props.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vapangolin",
+      "name": "松果披风",
+      "tags": "穿山甲鳞片森林苔藓保护自然安静",
+      "example": "森林初遇",
+      "ink": "3C261B",
+      "accent": "75502B",
+      "captionRight": 182,
+      "prompt": "A small PANGOLIN on a tiny cushion of emerald moss in perfect side view facing left. The live animal is curling into a ball, its head tucked down near its front claws, the long tapering scaled tail wraps in a beautiful C around its right side toward the front. Golden caramel scales clearly overlapping like individual pinecone petals. Gentle large dark eye and long little nose, tiny ivory claws. One minute vermilion forest mushroom beside the moss. Original high-end artist's woodcarving, carved from rich polished cherry, honey, maple and walnut woods, satin finish, visible organic grain across every individual scale and subtle tool marks. Small studio miniature photographed against an uninterrupted field of very pale buttercream linen paper. No plinth or additional creatures.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vasloth",
+      "name": "慢慢花开",
+      "tags": "树懒热带雨林粉花树枝治愈放松",
+      "example": "给自己放个假",
+      "ink": "24332F",
+      "accent": "9A4B67",
+      "captionRight": 155,
+      "prompt": "A relaxed three-toed SLOTH hanging upside down by its feet and one hand from a single short, slightly arched mahogany branch in the top right. Its other long furry arm reaches softly down toward a single dangling tropical pink passionflower. Warm taupe woolly fur, unmistakable white face with dark eye mask and a contented smile. Side portrait entirely visible. A pair of broad emerald leaves confined to the far right end of the short branch. Nature-inspired textile illustration made of intricately cut wool felt and miniature needle-punch loops on very pale peach-coloured raw silk. Dimensional fur with fine stitches, tactile floral embroidery, luscious saturated emerald and fuchsia. Clean background, no additional scenery.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vahippo",
+      "name": "水面哈欠",
+      "tags": "河马河流睡莲泡泡午后困倦快乐",
+      "example": "宝宝百日宴",
+      "ink": "F4F9D6",
+      "accent": "FBC77A",
+      "captionRight": 177,
+      "prompt": "In a very dark bottle green pool, one endearing African hippopotamus with a fantastically broad muzzle rising from the water directly toward the viewer, seen at a slight angle looking to the left. Prominent small round ears and protruding eyes, lips slightly open in the first moment of a huge sleepy yawn with a sliver of pink tongue and two blunt ivory lower teeth showing. Shoulders and body submerged in the dark pool, a few turquoise glints. A single pink waterlily and green lily pad floating right beside its head. Masterful original children's illustration in hand-painted tempera on a very dark emerald ground, rounded monumental shapes, lavender and periwinkle reflected light on rich plum-black skin, citrus rim light, brilliant luminous raindrop accents. Living affectionate expression, no threat.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vamuskox",
+      "name": "风雪长衣",
+      "tags": "麝牛极地苔原雪山冬日长毛坚韧",
+      "example": "春暖花开",
+      "ink": "1D3048",
+      "accent": "325579",
+      "captionRight": 169,
+      "prompt": "A shaggy polar musk ox on a tiny drift of blue-white snow, compact full-body three-quarter portrait facing left. Sweeping pale horn bosses curling down and back up over the dark face, heavy fringe above the bright eyes, long dark auburn wool hanging in windblown locks along the belly. The near front hoof is lifted just a little before pawing at snow. A short wisp of kicked-up powder. Exquisite mixed media made of torn indigo and pale blue Japanese washi with hand-combed pastel marks for fur and small silver leaf glints on the snow. Northern winter daylight, very pale turquoise negative space with faint fibres, minimal elegance. No other animals or mountains.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "valemur",
+      "name": "环尾摘果",
+      "tags": "环尾狐猴狐猴热带水果攀爬民俗林间",
+      "example": "第一次采摘",
+      "ink": "FFEDD8",
+      "accent": "FFBA7E",
+      "captionRight": 175,
+      "prompt": "A lively ring-tailed LEMUR on a slim diagonal rainforest branch in the lower right at twilight, bright lemon eyes in a crisp black and white face, long black and white striped tail curving high to the right like a question mark. The animal crouches in side view, looks up left and extends one front paw toward one ripe bright red guava dangling from a thin twig a little way above its nose. Three small glossy leaves. No other branches or fruit. Precious miniature made in vivid traditional Madagascar raffia weaving mixed with contemporary hand embroidery, visible diagonal woven fibres in grey, silver, cream and black with luminous marigold eyes. Deep dark claret red-purple blank linen background. A tender portrait with an exuberant graphic silhouette.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    }
+  ]
+}

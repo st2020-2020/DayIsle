@@ -71,6 +71,12 @@ function updateLinks() {
     }
 }
 
+function showPosition(item) {
+    $('position').textContent = section === '节气'
+        ? solarById.get(item.id) + '  ·  ' + item.collection + '  ·  ' + pad(seasons.indexOf(item)+1) + ' / ' + seasons.length
+        : (item.style ? item.style+'  ·  ' : '') + item.collection + '  ·  ' + pad(position(item)+1) + ' / ' + pad(series.get(item.collection).length)
+}
+
 function show(item, scroll = false) {
     stop()
     paint = null
@@ -80,7 +86,7 @@ function show(item, scroll = false) {
     $('sceneCaption').textContent = item.action || unavailable
     $('source').href = item.group + '/' + item.id + '.png'
     $('title').textContent = item.name
-    $('position').textContent = (item.style ? item.style+'  ·  ' : '') + item.collection + '  ·  ' + pad(position(item)+1) + ' / ' + pad(series.get(item.collection).length)
+    showPosition(item)
     $('cover').style.setProperty('--letter', '#' + item.ink)
     $('stage').style.setProperty('--accent', '#' + item.accent)
     $('event').placeholder = item.example
@@ -123,8 +129,14 @@ function show(item, scroll = false) {
 
 function filter() {
     const words = $('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
-    results = sections.get(section).list.filter(p =>
-        words.every(w => [p.name, p.id, p.collection, p.style || '', p.tags, p.action].some(s => s.includes(w))))
+    const bySeason = words.some(w=>seasonalQueries.has(w) || termNames.has(w))
+    const source = section==='全部' && bySeason ? seasonalSearch : sections.get(section).list
+    results = source.filter(p => words.every(w =>
+        (seasonalQueries.has(w) && solarById.has(p.id)) || solarById.get(p.id)===w ||
+        (chineseTerms.has(w) && chinesePick(p)) ||
+        [p.name, p.id, p.collection, p.style || '', p.tags, p.action].some(s => s.includes(w))))
+    const showTerms=section==='节气' || bySeason
+    $('grid').classList.toggle('showTerms',showTerms)
     $('total').textContent = results.length + ' 幅'
     const topic = !quick.includes(section)
     $('topics').classList.toggle('selected',topic)
@@ -134,22 +146,11 @@ function filter() {
     $('empty').hidden = results.length > 0
     $('prev').disabled = $('next').disabled = results.length < 2
     if (results.length && !results.includes(current)) show(results[0])
-    else updateLinks()
-    for (const btn of $('filters').children) btn.setAttribute('aria-pressed', String(btn.textContent === section))
-    revealFilter()
-}
-
-// Move only the horizontal strip, keeping the illustration and search field
-// in place on narrow screens, including on first open via a direct link.
-function revealFilter() {
-    const bar = $('filters')
-    const active = bar.querySelector('[aria-pressed="true"]')
-    if (!active || bar.scrollWidth <= bar.clientWidth) return
-    const outer = bar.getBoundingClientRect()
-    const inner = active.getBoundingClientRect()
-    if (inner.left < outer.left || inner.right > outer.right) {
-        bar.scrollLeft += (inner.left + inner.right - outer.left - outer.right) / 2
+    else {
+        showPosition(current)
+        updateLinks()
     }
+    for (const btn of $('filters').children) btn.setAttribute('aria-pressed', String(btn.textContent === section))
 }
 
 function stepBy(d) {
@@ -162,29 +163,37 @@ function toggleText(visible) {
     $('toggle').querySelector('span').textContent = visible ? '隐藏文字' : '显示文字'
 }
 
-// Keep the four requested looks one tap away. All 45 themes remain
+// The national selection and each style have direct links. All 65 themes remain
 // reachable in a labelled native dialog with a real painting per theme.
-const quick = ['全部','新作',...styleRoutes.keys()]
+const quick = ['全部','新作','国风','节气',...styleRoutes.keys()]
+const seasonalQueries = new Set(['节气','二十四节气','24节气'])
+const termNames = new Set(solarById.values())
+const seasonalSearch = [...new Set([...seasons,...browse])]
 function chooseSection(value) {
     section=value
     $('search').value=''
     filter()
     if (results.length && current !== results[0]) show(results[0])
-    if (matchMedia('(min-width:861px)').matches && $('grid').getBoundingClientRect().top < 125) {
+    if (matchMedia('(min-width:861px)').matches && $('grid').getBoundingClientRect().top < 162) {
         $('grid').scrollIntoView({block:'start'})
     }
 }
 for (const value of quick) {
     const button = document.createElement('button')
     button.textContent = value
+    if (!styleRoutes.has(value)) {
+        const count=sections.get(value).list.length
+        button.className='collectionTab'
+        button.dataset.count=String(count)
+        button.setAttribute('aria-label',value+'，'+count+' 幅')
+    }
     button.addEventListener('click', () => chooseSection(value))
     $('filters').appendChild(button)
 }
-if ('ResizeObserver' in window) new ResizeObserver(revealFilter).observe($('filters'))
 const dialog=$('topicDialog')
 const topicTiles = new Map()
 const byEdition = [
-    ['第三辑','新作',newCollections], ['第二辑','第二辑',previousCollections],
+    ['第四辑','新作',newCollections], ['第三辑','第三辑',thirdCollections], ['第二辑','第二辑',previousCollections],
     ['第一辑','第一辑',firstCollections], ['初始画集','初始画集',originals]
 ]
 function chooseTopic(value) {
@@ -255,6 +264,12 @@ for (const item of paintings) {
     const label = document.createElement('span')
     label.textContent = item.name
     el.append(img, label)
+    if (solarById.has(item.id)) {
+        const tag=document.createElement('span')
+        tag.className='solarTerm'
+        tag.textContent=solarById.get(item.id)
+        el.appendChild(tag)
+    }
     el.addEventListener('click', () => item === current ? play() : show(item, true))
     tiles.set(item.id, el)
 }

@@ -1,0 +1,125 @@
+{
+  "label": "欢聚",
+  "template": "Use case: illustration-story.\n{scene}\nOne cherished day in the calendar of a family in China, captured as a vivid festive memory. Keep all props, limbs and figures, as well as all high-contrast detail, within the right 39% of the composition. A single original landscape illustration, horizontal 3:2 full bleed, 1536 x 1024 pixels. Art directed composition for a horizontal cover. Everything important is entirely on the RIGHT between x=59% and 96%, centered about 77% across. A complete, large, readable subject with breathing space above and around its silhouette, every extremity inside the canvas. Leave the left 57% of the full canvas through 77% height ONE calm field of gently modulated color, with nothing in it, no detail there. It is continuous negative space, no split. A low, restrained line of distant secondary scenery may trail along the very bottom. No lettering, text, writing, numbers, emblem, logos, signature, watermark, interface, frame or border anywhere.",
+  "items": [
+    {
+      "id": "vhsilkdragon",
+      "name": "龙腾春巷",
+      "tags": "元宵舞龙龙灯舞龙灯庙会春节新年中国年团圆春节家乡祈福 元宵节过年家人",
+      "example": "元宵舞龙会",
+      "ink": "FFF3D5",
+      "accent": "FFC046",
+      "captionRight": 155,
+      "prompt": "Traditional Chinese cloth dragon dance at night in a small southern water town. One ornate handmade parade dragon, not a real dragon. A radiant large vermilion papier-mache dragon head dancing on a narrow bamboo support pole, curled gold horns, joyful bulging eyes, a single hinged open jaw with long swinging golden tassels. Only the first few articulated hoops of its festive red and gold satin fabric body curving down behind it. A smaller flaming red pearl on a stick to its left, no people needed except tiny silhouettes along the very bottom. Deep midnight sapphire blue negative space with a soft pool of warm lantern light under the dragon. Luxurious contemporary Chinese mineral color painting with bright copper leaf, graphic glowing shapes and dramatic festive energy.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhtigerboot",
+      "name": "虎头初步",
+      "tags": "虎头鞋周岁百日百天满月宝宝婴儿第一步孩子成长童年纪念 宝宝生日出生",
+      "example": "宝宝迈出第一步",
+      "ink": "5C2533",
+      "accent": "C92D30",
+      "captionRight": 155,
+      "prompt": "An adorable pair of traditional handmade Chinese tiger-head baby shoes, cloth, without feet, as if about to take their first tiny steps. The shoes point towards the viewer in three quarter view. One is lifted just above a small woven mat and tilted forward, the other rests on the mat. Cherry red cotton embroidered with tiger faces, big kind eyes and ivory fangs, floppy triangular velvet ears and a tuft on the toe. One little gold bell and a loose red silk shoelace. The tiniest pair of tiger paw prints on the mat. Contemporary soft stop motion felt set with visible embroidery, warm window light, creamy apricot background. No character on the forehead, use floral motif only. No people.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsatchel",
+      "name": "书包出发",
+      "tags": "新学期开学入学一年级新书包上学小学启蒙开学季学习 开学第一天儿童节",
+      "example": "第一天上小学",
+      "ink": "243954",
+      "accent": "1F6E95",
+      "captionRight": 158,
+      "prompt": "A mischievous Chinese primary-school satchel with no face, running late to school, fresh green canvas with brass clasps and tiny orange carrot-shaped pull tab. It has two little legs wearing old Chinese white canvas shoes with a single green stripe. The bag is open at the top; an oversized yellow pencil, blue pencil case and a partially open thin red exercise book leap above it. A red triangular neckerchief floats from its side in the breeze. Hint of an old school gate with no signs low on the horizon. Warm Chinese animated picture book in gouache and colored pencils with dynamic foreshortening. Clean light blue field. No characters, words, badges, stars, numbers or brands on any object.",
+      "aesthetic": "绮境",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsnapchain",
+      "name": "爆竹迎岁",
+      "tags": "春节鞭炮爆竹新年元旦除夕过年烟花团圆辞旧迎新家乡 春节过年守岁跨年",
+      "example": "辞旧迎新",
+      "ink": "FFF2D0",
+      "accent": "FFB53D",
+      "captionRight": 186,
+      "prompt": "A single traditional Chinese string of vermilion paper firecrackers and gold edges, about 12 large short red cylinders with elegant gold bands braided into a hanging cluster. A plain red Chinese knot above it and a bright star-shaped burst at the very bottom of the bottom cracker, as if red and gold paper confetti were erupting from within. Include the entire string including top loop. Nothing under the subject except scattered red paper along the floor edge. No people, no packaging. Deep plum midnight purple negative space. Contemporary Chinese linocut and embossed hot foil print with chipped angular paper shapes, sharp color layering, theatrical touches of metallic gold and lilac. No stamped characters.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vhjujubesteam",
+      "name": "枣花开馍",
+      "tags": "山东花饽饽枣花馍蒸馒头花馍丰收满月宴过年家乡年夜饭 腊月春节过年宝宝满月",
+      "example": "腊月一起蒸花馍",
+      "ink": "603B29",
+      "accent": "BF381E",
+      "captionRight": 171,
+      "prompt": "A magical Shandong Chinese celebratory huabobo, a gorgeous white hand-sculpted steamed bun shaped as a blooming peony with shiny red jujubes tucked between the petals. On top two adorable tiny baby swallows also made entirely out of ivory steamed bread dough, red bean eyes, little dough wings with deliberate scissor marks and tiny yellow dough beaks opening to sing. Gold grain stalk behind the bread, sitting on a shallow red lacquer footed plate. A little bit of soft steam. Cozy Chinese miniature crafted in edible dough and tactile paper-cut folk art. Pale warm butter background. No people or hands, no words or stamps.",
+      "aesthetic": "绮境",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhbridalpalanquin",
+      "name": "花轿迎喜",
+      "tags": "迎亲结婚花轿新婚婚礼中式婚礼婚庆结婚纪念日百年好合 古风领证订婚结婚周年",
+      "example": "我们的中式婚礼",
+      "ink": "681428",
+      "accent": "C82227",
+      "captionRight": 164,
+      "prompt": "An ornate traditional Chinese bridal sedan chair in lacquer and embroidered scarlet fabric. A single beautiful miniature palanquin with canopy in silk brocade and four swinging gold tassels, a big round red silk flower above the tiny open front window, curtain split into two folds with knot ties. Two elegant red carrying poles extend a little to either side fully inside the canvas. Ground shadow suggests the chair has just been lifted. Low trailing pink peony petals. A rich Chinese wedding papercraft diorama of layered cut-paper and red silk with lacquer, fine gold filigree and scalloped trim. Background is clear pale blush pink. No bearers, people, hand, bride, characters or calligraphy. Decorate panels solely with flowers and vines.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsplashyear",
+      "name": "泼水迎新",
+      "tags": "云南傣族泼水节傣历新年西双版纳旅游旅行民俗泼水",
+      "example": "一起过泼水节",
+      "ink": "153D4C",
+      "accent": "11806A",
+      "captionRight": 180,
+      "prompt": "A young adult Dai woman from Yunnan at the Water Splashing Festival. Full body in graceful three-quarter profile, smiling, poised on one foot tossing an arc of clear sparkling water from a shallow patterned silver basin towards the upper right like a crescent. Wearing an elegant teal long ankle-length Dai tube skirt woven with vivid geometric bands, ivory short fitted blouse and coral sash, black hair up with a cluster of white and yellow frangipani. Very distant stilt houses, broad banana leaves and water only along the bottom. Contemporary Chinese travel poster in flat layered gouache and woodblock textures, jade blue and cadmium orange, luminous droplets, pale turquoise background. Only one person.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsurnai",
+      "name": "喜乐开场",
+      "tags": "唢呐民乐喜宴婚宴演出登台庆祝乡村戏曲大喜日子 婚礼庆典音乐会",
+      "example": "唢呐首演",
+      "ink": "FFF2CF",
+      "accent": "FAA72F",
+      "captionRight": 161,
+      "prompt": "A Chinese rural festival suona horn, distinct flared polished brass bell, dark rosewood body with a row of finger holes and a narrow double reed, floating diagonally from lower right towards upper left against a dark jade-blue sky. Bell opening faces slightly towards the viewer. A big vivid red silk ribbon is tied into a bow on the narrow shaft, ends fluttering. Two small round traditional brass hand cymbals with red loops leap at opposing angles near the bell, about to clash. Very subtle colorful paper streamers along lower edge. Expressive modern Chinese lacquer painting with burnished metallic surfaces, gold dust, swirling malachite and black, dramatically lit. No hands or people, no musical notes.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhbrassballoon",
+      "name": "百日云车",
+      "tags": "宝宝百日宴满月气球婴儿车成长纪念儿童生日周岁 百天宝宝生日",
+      "example": "小宝贝满百天",
+      "ink": "232442",
+      "accent": "925184",
+      "captionRight": 180,
+      "prompt": "A miniature fantasy Chinese full-moon celebration keepsake, a tiny empty vintage rocking cradle made of pale wicker with a vermilion embroidered Chinese bai-jia patchwork quilt and little cloth rabbit inside. Three big round silk balloons made from the same traditional red, turquoise and saffron Chinese patchwork, with stitches clearly visible, tethered to the cradle by a braided silk cord and lifting it gently into the air. A tiny cluster of white auspicious cloud curls below. Honey sunlight and pink highlights on lavender-blue sky. Contemporary Chinese fantasy in pastel crayons on textured paper, crisp tactile textiles and an innocent sense of wonder. No people, no children, no text or characters.",
+      "aesthetic": "绮境",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhironblossom",
+      "name": "铁花照夜",
+      "tags": "打铁花非遗山西河南新年烟花表演节日庙会春节跨年",
+      "example": "铁花夜游",
+      "ink": "FFEDCF",
+      "accent": "FEA237",
+      "captionRight": 155,
+      "prompt": "Nighttime traditional Chinese datiehua folk festival performance. Below the right third one athletic adult Chinese folk performer seen from behind in a dark long-sleeved indigo work outfit with red waist sash and a straw hat. His two arms swing two short wooden paddles upward. A breathtaking single umbrella-like fountain of fine golden sparks cascades above him as if an enormous willow blossomed in the night. Make the plume a clear fan entirely within the right half. A low distant row of ancient town rooflines and glowing crowd silhouettes. Dramatic Chinese contemporary gouache with an inky blue-black sky, loose sweeping dry-brush marks in scarlet and blazing gold, flecks of real metallic leaf. No stage equipment, banners or words.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    }
+  ]
+}

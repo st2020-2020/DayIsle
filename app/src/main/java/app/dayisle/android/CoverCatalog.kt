@@ -877,6 +877,408 @@ private val library = Cover.entries.associateWith { cover ->
         Cover.STKINTSUGI -> Art(R.drawable.cover_stkintsugi, R.drawable.thumb_stkintsugi, 0xFFFFF0CF, 0xFFDFA978,
             R.drawable.breeze_stkintsugi, R.drawable.breeze_stkintsugi_home, R.drawable.breeze_stkintsugi_tap, R.raw.subject_stkintsugi)
         // END ATLAS_3 ART
+        // BEGIN ATLAS_4 ART
+        Cover.VXCRABAPPLE -> Art(R.drawable.cover_vxcrabapple, R.drawable.thumb_vxcrabapple, 0xFF512E35, 0xFFC35162,
+            R.drawable.breeze_vxcrabapple, R.drawable.breeze_vxcrabapple_home, R.drawable.breeze_vxcrabapple_tap, R.raw.subject_vxcrabapple)
+        Cover.VXRICHES -> Art(R.drawable.cover_vxriches, R.drawable.thumb_vxriches, 0xFFFCE3B9, 0xFFE97659,
+            R.drawable.breeze_vxriches, R.drawable.breeze_vxriches_home, R.drawable.breeze_vxriches_tap, R.raw.subject_vxriches)
+        Cover.VXWISTERIA -> Art(R.drawable.cover_vxwisteria, R.drawable.thumb_vxwisteria, 0xFF322C45, 0xFF8065B3,
+            R.drawable.breeze_vxwisteria, R.drawable.breeze_vxwisteria_home, R.drawable.breeze_vxwisteria_tap, R.raw.subject_vxwisteria)
+        Cover.VXJASMINE -> Art(R.drawable.cover_vxjasmine, R.drawable.thumb_vxjasmine, 0xFF293B36, 0xFF537851,
+            R.drawable.breeze_vxjasmine, R.drawable.breeze_vxjasmine_home, R.drawable.breeze_vxjasmine_tap, R.raw.subject_vxjasmine)
+        Cover.VXSILKTREE -> Art(R.drawable.cover_vxsilktree, R.drawable.thumb_vxsilktree, 0xFFFFE7DD, 0xFFE9929A,
+            R.drawable.breeze_vxsilktree, R.drawable.breeze_vxsilktree_home, R.drawable.breeze_vxsilktree_tap, R.raw.subject_vxsilktree)
+        Cover.VXFENGXIAN -> Art(R.drawable.cover_vxfengxian, R.drawable.thumb_vxfengxian, 0xFF292A3C, 0xFFCA4B4D,
+            R.drawable.breeze_vxfengxian, R.drawable.breeze_vxfengxian_home, R.drawable.breeze_vxfengxian_tap, R.raw.subject_vxfengxian)
+        Cover.VXORCHIDFOX -> Art(R.drawable.cover_vxorchidfox, R.drawable.thumb_vxorchidfox, 0xFFEFEDCB, 0xFFFEAA72,
+            R.drawable.breeze_vxorchidfox, R.drawable.breeze_vxorchidfox_home, R.drawable.breeze_vxorchidfox_tap, R.raw.subject_vxorchidfox)
+        Cover.VXPLUMFROST -> Art(R.drawable.cover_vxplumfrost, R.drawable.thumb_vxplumfrost, 0xFF2B2740, 0xFFBD3746,
+            R.drawable.breeze_vxplumfrost, R.drawable.breeze_vxplumfrost_home, R.drawable.breeze_vxplumfrost_tap, R.raw.subject_vxplumfrost)
+        Cover.VXLOTUSROOT -> Art(R.drawable.cover_vxlotusroot, R.drawable.thumb_vxlotusroot, 0xFF302F30, 0xFF887146,
+            R.drawable.breeze_vxlotusroot, R.drawable.breeze_vxlotusroot_home, R.drawable.breeze_vxlotusroot_tap, R.raw.subject_vxlotusroot)
+        Cover.VXTEAHILL -> Art(R.drawable.cover_vxteahill, R.drawable.thumb_vxteahill, 0xFF1A392F, 0xFF5B7F2F,
+            R.drawable.breeze_vxteahill, R.drawable.breeze_vxteahill_home, R.drawable.breeze_vxteahill_tap, R.raw.subject_vxteahill)
+        Cover.VHHOTPOT -> Art(R.drawable.cover_vhhotpot, R.drawable.thumb_vhhotpot, 0xFFFFF6D4, 0xFFF67C37,
+            R.drawable.breeze_vhhotpot, R.drawable.breeze_vhhotpot_home, R.drawable.breeze_vhhotpot_tap, R.raw.subject_vhhotpot)
+        Cover.VHSTEAMER -> Art(R.drawable.cover_vhsteamer, R.drawable.thumb_vhsteamer, 0xFF493226, 0xFFDF5F39,
+            R.drawable.breeze_vhsteamer, R.drawable.breeze_vhsteamer_home, R.drawable.breeze_vhsteamer_tap, R.raw.subject_vhsteamer)
+        Cover.VHWOK -> Art(R.drawable.cover_vhwok, R.drawable.thumb_vhwok, 0xFFFFF1DA, 0xFFFFB752,
+            R.drawable.breeze_vhwok, R.drawable.breeze_vhwok_home, R.drawable.breeze_vhwok_tap, R.raw.subject_vhwok)
+        Cover.VHLOTUSROOT -> Art(R.drawable.cover_vhlotusroot, R.drawable.thumb_vhlotusroot, 0xFF243F3B, 0xFFC97431,
+            R.drawable.breeze_vhlotusroot, R.drawable.breeze_vhlotusroot_home, R.drawable.breeze_vhlotusroot_tap, R.raw.subject_vhlotusroot)
+        Cover.VHCLAYPOT -> Art(R.drawable.cover_vhclaypot, R.drawable.thumb_vhclaypot, 0xFF2C3944, 0xFFC73820,
+            R.drawable.breeze_vhclaypot, R.drawable.breeze_vhclaypot_home, R.drawable.breeze_vhclaypot_tap, R.raw.subject_vhclaypot)
+        Cover.VHHAWSTICK -> Art(R.drawable.cover_vhhawstick, R.drawable.thumb_vhhawstick, 0xFF312A48, 0xFFD43935,
+            R.drawable.breeze_vhhawstick, R.drawable.breeze_vhhawstick_home, R.drawable.breeze_vhhawstick_tap, R.raw.subject_vhhawstick)
+        Cover.VHNIGHTGRILL -> Art(R.drawable.cover_vhnightgrill, R.drawable.thumb_vhnightgrill, 0xFFFFF2DB, 0xFFF3BC4F,
+            R.drawable.breeze_vhnightgrill, R.drawable.breeze_vhnightgrill_home, R.drawable.breeze_vhnightgrill_tap, R.raw.subject_vhnightgrill)
+        Cover.VHPEARSTEW -> Art(R.drawable.cover_vhpearstew, R.drawable.thumb_vhpearstew, 0xFF3F311E, 0xFFBB4A28,
+            R.drawable.breeze_vhpearstew, R.drawable.breeze_vhpearstew_home, R.drawable.breeze_vhpearstew_tap, R.raw.subject_vhpearstew)
+        Cover.VHWONTONBOAT -> Art(R.drawable.cover_vhwontonboat, R.drawable.thumb_vhwontonboat, 0xFF102E36, 0xFFAD633D,
+            R.drawable.breeze_vhwontonboat, R.drawable.breeze_vhwontonboat_home, R.drawable.breeze_vhwontonboat_tap, R.raw.subject_vhwontonboat)
+        Cover.VHREUNIONTRAY -> Art(R.drawable.cover_vhreuniontray, R.drawable.thumb_vhreuniontray, 0xFFFFF3CD, 0xFFF3BB67,
+            R.drawable.breeze_vhreuniontray, R.drawable.breeze_vhreuniontray_home, R.drawable.breeze_vhreuniontray_tap, R.raw.subject_vhreuniontray)
+        Cover.VXINKRAM -> Art(R.drawable.cover_vxinkram, R.drawable.thumb_vxinkram, 0xFF233646, 0xFFCC6255,
+            R.drawable.breeze_vxinkram, R.drawable.breeze_vxinkram_home, R.drawable.breeze_vxinkram_tap, R.raw.subject_vxinkram)
+        Cover.VXPEARLING -> Art(R.drawable.cover_vxpearling, R.drawable.thumb_vxpearling, 0xFF382A20, 0xFFB76717,
+            R.drawable.breeze_vxpearling, R.drawable.breeze_vxpearling_home, R.drawable.breeze_vxpearling_tap, R.raw.subject_vxpearling)
+        Cover.VXCLOUDMILL -> Art(R.drawable.cover_vxcloudmill, R.drawable.thumb_vxcloudmill, 0xFF392838, 0xFFD16B36,
+            R.drawable.breeze_vxcloudmill, R.drawable.breeze_vxcloudmill_home, R.drawable.breeze_vxcloudmill_tap, R.raw.subject_vxcloudmill)
+        Cover.VXANGLERS -> Art(R.drawable.cover_vxanglers, R.drawable.thumb_vxanglers, 0xFFFFEFC2, 0xFFFACB72,
+            R.drawable.breeze_vxanglers, R.drawable.breeze_vxanglers_home, R.drawable.breeze_vxanglers_tap, R.raw.subject_vxanglers)
+        Cover.VXSAILSHOE -> Art(R.drawable.cover_vxsailshoe, R.drawable.thumb_vxsailshoe, 0xFF293847, 0xFFBF5F31,
+            R.drawable.breeze_vxsailshoe, R.drawable.breeze_vxsailshoe_home, R.drawable.breeze_vxsailshoe_tap, R.raw.subject_vxsailshoe)
+        Cover.VXPEPPER -> Art(R.drawable.cover_vxpepper, R.drawable.thumb_vxpepper, 0xFF421D13, 0xFFAA3D20,
+            R.drawable.breeze_vxpepper, R.drawable.breeze_vxpepper_home, R.drawable.breeze_vxpepper_tap, R.raw.subject_vxpepper)
+        Cover.VXWRITETHEWIND -> Art(R.drawable.cover_vxwritethewind, R.drawable.thumb_vxwritethewind, 0xFFC1F9F5, 0xFF6DE0D9,
+            R.drawable.breeze_vxwritethewind, R.drawable.breeze_vxwritethewind_home, R.drawable.breeze_vxwritethewind_tap, R.raw.subject_vxwritethewind)
+        Cover.VXTEACIRCUS -> Art(R.drawable.cover_vxteacircus, R.drawable.thumb_vxteacircus, 0xFF2A3442, 0xFF386A91,
+            R.drawable.breeze_vxteacircus, R.drawable.breeze_vxteacircus_home, R.drawable.breeze_vxteacircus_tap, R.raw.subject_vxteacircus)
+        Cover.VXSEEDSONG -> Art(R.drawable.cover_vxseedsong, R.drawable.thumb_vxseedsong, 0xFF3D3030, 0xFFAC4D2F,
+            R.drawable.breeze_vxseedsong, R.drawable.breeze_vxseedsong_home, R.drawable.breeze_vxseedsong_tap, R.raw.subject_vxseedsong)
+        Cover.VXGLOWHARE -> Art(R.drawable.cover_vxglowhare, R.drawable.thumb_vxglowhare, 0xFFF6EBBD, 0xFFFFD666,
+            R.drawable.breeze_vxglowhare, R.drawable.breeze_vxglowhare_home, R.drawable.breeze_vxglowhare_tap, R.raw.subject_vxglowhare)
+        Cover.VTPOLARREEL -> Art(R.drawable.cover_vtpolarreel, R.drawable.thumb_vtpolarreel, 0xFF162F42, 0xFFA93723,
+            R.drawable.breeze_vtpolarreel, R.drawable.breeze_vtpolarreel_home, R.drawable.breeze_vtpolarreel_tap, R.raw.subject_vtpolarreel)
+        Cover.VTDUNHUANG -> Art(R.drawable.cover_vtdunhuang, R.drawable.thumb_vtdunhuang, 0xFF432831, 0xFFA64620,
+            R.drawable.breeze_vtdunhuang, R.drawable.breeze_vtdunhuang_home, R.drawable.breeze_vtdunhuang_tap, R.raw.subject_vtdunhuang)
+        Cover.VTSUMMITCAIRN -> Art(R.drawable.cover_vtsummitcairn, R.drawable.thumb_vtsummitcairn, 0xFF18373F, 0xFFA73C25,
+            R.drawable.breeze_vtsummitcairn, R.drawable.breeze_vtsummitcairn_home, R.drawable.breeze_vtsummitcairn_tap, R.raw.subject_vtsummitcairn)
+        Cover.VTLIMECAVE -> Art(R.drawable.cover_vtlimecave, R.drawable.thumb_vtlimecave, 0xFFE7FFF3, 0xFFA5DD6C,
+            R.drawable.breeze_vtlimecave, R.drawable.breeze_vtlimecave_home, R.drawable.breeze_vtlimecave_tap, R.raw.subject_vtlimecave)
+        Cover.VTSNOWYAK -> Art(R.drawable.cover_vtsnowyak, R.drawable.thumb_vtsnowyak, 0xFF273344, 0xFFAC3E30,
+            R.drawable.breeze_vtsnowyak, R.drawable.breeze_vtsnowyak_home, R.drawable.breeze_vtsnowyak_tap, R.raw.subject_vtsnowyak)
+        Cover.VTSALTWIND -> Art(R.drawable.cover_vtsaltwind, R.drawable.thumb_vtsaltwind, 0xFF143348, 0xFFA8521D,
+            R.drawable.breeze_vtsaltwind, R.drawable.breeze_vtsaltwind_home, R.drawable.breeze_vtsaltwind_tap, R.raw.subject_vtsaltwind)
+        Cover.VTLUSHENG -> Art(R.drawable.cover_vtlusheng, R.drawable.thumb_vtlusheng, 0xFF293729, 0xFFBC5320,
+            R.drawable.breeze_vtlusheng, R.drawable.breeze_vtlusheng_home, R.drawable.breeze_vtlusheng_tap, R.raw.subject_vtlusheng)
+        Cover.VTICEAUGER -> Art(R.drawable.cover_vticeauger, R.drawable.thumb_vticeauger, 0xFF102F4A, 0xFFBE4A1D,
+            R.drawable.breeze_vticeauger, R.drawable.breeze_vticeauger_home, R.drawable.breeze_vticeauger_tap, R.raw.subject_vticeauger)
+        Cover.VTGEYSERCAMP -> Art(R.drawable.cover_vtgeysercamp, R.drawable.thumb_vtgeysercamp, 0xFFFCE3CD, 0xFFFFB540,
+            R.drawable.breeze_vtgeysercamp, R.drawable.breeze_vtgeysercamp_home, R.drawable.breeze_vtgeysercamp_tap, R.raw.subject_vtgeysercamp)
+        Cover.VTSTEPPEWHEEL -> Art(R.drawable.cover_vtsteppewheel, R.drawable.thumb_vtsteppewheel, 0xFF402336, 0xFFBA4624,
+            R.drawable.breeze_vtsteppewheel, R.drawable.breeze_vtsteppewheel_home, R.drawable.breeze_vtsteppewheel_tap, R.raw.subject_vtsteppewheel)
+        Cover.VAPHEASANT -> Art(R.drawable.cover_vapheasant, R.drawable.thumb_vapheasant, 0xFF23281E, 0xFFA63A16,
+            R.drawable.breeze_vapheasant, R.drawable.breeze_vapheasant_home, R.drawable.breeze_vapheasant_tap, R.raw.subject_vapheasant)
+        Cover.VAWHITEEYE -> Art(R.drawable.cover_vawhiteeye, R.drawable.thumb_vawhiteeye, 0xFF182D37, 0xFF856110,
+            R.drawable.breeze_vawhiteeye, R.drawable.breeze_vawhiteeye_home, R.drawable.breeze_vawhiteeye_tap, R.raw.subject_vawhiteeye)
+        Cover.VAHOOPOE -> Art(R.drawable.cover_vahoopoe, R.drawable.thumb_vahoopoe, 0xFF34243B, 0xFF9A3341,
+            R.drawable.breeze_vahoopoe, R.drawable.breeze_vahoopoe_home, R.drawable.breeze_vahoopoe_tap, R.raw.subject_vahoopoe)
+        Cover.VAPARADISE -> Art(R.drawable.cover_vaparadise, R.drawable.thumb_vaparadise, 0xFFFFF3D5, 0xFFFFDA83,
+            R.drawable.breeze_vaparadise, R.drawable.breeze_vaparadise_home, R.drawable.breeze_vaparadise_tap, R.raw.subject_vaparadise)
+        Cover.VAPECKER -> Art(R.drawable.cover_vapecker, R.drawable.thumb_vapecker, 0xFF203650, 0xFFA62B1B,
+            R.drawable.breeze_vapecker, R.drawable.breeze_vapecker_home, R.drawable.breeze_vapecker_tap, R.raw.subject_vapecker)
+        Cover.VAIBIS -> Art(R.drawable.cover_vaibis, R.drawable.thumb_vaibis, 0xFFF9EDDB, 0xFFFFD593,
+            R.drawable.breeze_vaibis, R.drawable.breeze_vaibis_home, R.drawable.breeze_vaibis_tap, R.raw.subject_vaibis)
+        Cover.VAWAXWING -> Art(R.drawable.cover_vawaxwing, R.drawable.thumb_vawaxwing, 0xFFEAF6FF, 0xFFFFCE71,
+            R.drawable.breeze_vawaxwing, R.drawable.breeze_vawaxwing_home, R.drawable.breeze_vawaxwing_tap, R.raw.subject_vawaxwing)
+        Cover.VABULBUL -> Art(R.drawable.cover_vabulbul, R.drawable.thumb_vabulbul, 0xFF1A2A21, 0xFF316749,
+            R.drawable.breeze_vabulbul, R.drawable.breeze_vabulbul_home, R.drawable.breeze_vabulbul_tap, R.raw.subject_vabulbul)
+        Cover.VAHWAMEI -> Art(R.drawable.cover_vahwamei, R.drawable.thumb_vahwamei, 0xFF2B2536, 0xFFA54522,
+            R.drawable.breeze_vahwamei, R.drawable.breeze_vahwamei_home, R.drawable.breeze_vahwamei_tap, R.raw.subject_vahwamei)
+        Cover.VAQINGNIAO -> Art(R.drawable.cover_vaqingniao, R.drawable.thumb_vaqingniao, 0xFFFEF1D6, 0xFFFFC0A4,
+            R.drawable.breeze_vaqingniao, R.drawable.breeze_vaqingniao_home, R.drawable.breeze_vaqingniao_tap, R.raw.subject_vaqingniao)
+        Cover.VHCATSTITCH -> Art(R.drawable.cover_vhcatstitch, R.drawable.thumb_vhcatstitch, 0xFF45354B, 0xFFCE7651,
+            R.drawable.breeze_vhcatstitch, R.drawable.breeze_vhcatstitch_home, R.drawable.breeze_vhcatstitch_tap, R.raw.subject_vhcatstitch)
+        Cover.VHSCISSORLACE -> Art(R.drawable.cover_vhscissorlace, R.drawable.thumb_vhscissorlace, 0xFF5D2318, 0xFFD33222,
+            R.drawable.breeze_vhscissorlace, R.drawable.breeze_vhscissorlace_home, R.drawable.breeze_vhscissorlace_tap, R.raw.subject_vhscissorlace)
+        Cover.VHWIREWING -> Art(R.drawable.cover_vhwirewing, R.drawable.thumb_vhwirewing, 0xFFFFEEC1, 0xFF75D6BF,
+            R.drawable.breeze_vhwirewing, R.drawable.breeze_vhwirewing_home, R.drawable.breeze_vhwirewing_tap, R.raw.subject_vhwirewing)
+        Cover.VHWOODCURL -> Art(R.drawable.cover_vhwoodcurl, R.drawable.thumb_vhwoodcurl, 0xFF493224, 0xFFB26A22,
+            R.drawable.breeze_vhwoodcurl, R.drawable.breeze_vhwoodcurl_home, R.drawable.breeze_vhwoodcurl_tap, R.raw.subject_vhwoodcurl)
+        Cover.VHSILKVELVET -> Art(R.drawable.cover_vhsilkvelvet, R.drawable.thumb_vhsilkvelvet, 0xFF54374B, 0xFFA94552,
+            R.drawable.breeze_vhsilkvelvet, R.drawable.breeze_vhsilkvelvet_home, R.drawable.breeze_vhsilkvelvet_tap, R.raw.subject_vhsilkvelvet)
+        Cover.VHINDIGOVAT -> Art(R.drawable.cover_vhindigovat, R.drawable.thumb_vhindigovat, 0xFF123949, 0xFF296BB0,
+            R.drawable.breeze_vhindigovat, R.drawable.breeze_vhindigovat_home, R.drawable.breeze_vhindigovat_tap, R.raw.subject_vhindigovat)
+        Cover.VHPALMFIGHTER -> Art(R.drawable.cover_vhpalmfighter, R.drawable.thumb_vhpalmfighter, 0xFFFFF0CC, 0xFFFDAC4C,
+            R.drawable.breeze_vhpalmfighter, R.drawable.breeze_vhpalmfighter_home, R.drawable.breeze_vhpalmfighter_tap, R.raw.subject_vhpalmfighter)
+        Cover.VHBAMBOOSTRAND -> Art(R.drawable.cover_vhbamboostrand, R.drawable.thumb_vhbamboostrand, 0xFF2A443D, 0xFFB16F29,
+            R.drawable.breeze_vhbamboostrand, R.drawable.breeze_vhbamboostrand_home, R.drawable.breeze_vhbamboostrand_tap, R.raw.subject_vhbamboostrand)
+        Cover.VHINKCAKE -> Art(R.drawable.cover_vhinkcake, R.drawable.thumb_vhinkcake, 0xFFFCF2D6, 0xFFDEAD56,
+            R.drawable.breeze_vhinkcake, R.drawable.breeze_vhinkcake_home, R.drawable.breeze_vhinkcake_tap, R.raw.subject_vhinkcake)
+        Cover.VHCOPPERMALLET -> Art(R.drawable.cover_vhcoppermallet, R.drawable.thumb_vhcoppermallet, 0xFFFFE8CB, 0xFFF79546,
+            R.drawable.breeze_vhcoppermallet, R.drawable.breeze_vhcoppermallet_home, R.drawable.breeze_vhcoppermallet_tap, R.raw.subject_vhcoppermallet)
+        Cover.VXGUARD -> Art(R.drawable.cover_vxguard, R.drawable.thumb_vxguard, 0xFF421910, 0xFFC63316,
+            R.drawable.breeze_vxguard, R.drawable.breeze_vxguard_home, R.drawable.breeze_vxguard_tap, R.raw.subject_vxguard)
+        Cover.VXWISH -> Art(R.drawable.cover_vxwish, R.drawable.thumb_vxwish, 0xFF3A2A1D, 0xFFBB4728,
+            R.drawable.breeze_vxwish, R.drawable.breeze_vxwish_home, R.drawable.breeze_vxwish_tap, R.raw.subject_vxwish)
+        Cover.VXFRAGRANCE -> Art(R.drawable.cover_vxfragrance, R.drawable.thumb_vxfragrance, 0xFFFAF3D4, 0xFFF09667,
+            R.drawable.breeze_vxfragrance, R.drawable.breeze_vxfragrance_home, R.drawable.breeze_vxfragrance_tap, R.raw.subject_vxfragrance)
+        Cover.VXFIVEFOLD -> Art(R.drawable.cover_vxfivefold, R.drawable.thumb_vxfivefold, 0xFF532117, 0xFFBA261D,
+            R.drawable.breeze_vxfivefold, R.drawable.breeze_vxfivefold_home, R.drawable.breeze_vxfivefold_tap, R.raw.subject_vxfivefold)
+        Cover.VXCALABASH -> Art(R.drawable.cover_vxcalabash, R.drawable.thumb_vxcalabash, 0xFF312615, 0xFFB77021,
+            R.drawable.breeze_vxcalabash, R.drawable.breeze_vxcalabash_home, R.drawable.breeze_vxcalabash_tap, R.raw.subject_vxcalabash)
+        Cover.VXFISHLANTERN -> Art(R.drawable.cover_vxfishlantern, R.drawable.thumb_vxfishlantern, 0xFFFFEECF, 0xFFFF9254,
+            R.drawable.breeze_vxfishlantern, R.drawable.breeze_vxfishlantern_home, R.drawable.breeze_vxfishlantern_tap, R.raw.subject_vxfishlantern)
+        Cover.VXLONGEVITY -> Art(R.drawable.cover_vxlongevity, R.drawable.thumb_vxlongevity, 0xFF513134, 0xFFCC4C48,
+            R.drawable.breeze_vxlongevity, R.drawable.breeze_vxlongevity_home, R.drawable.breeze_vxlongevity_tap, R.raw.subject_vxlongevity)
+        Cover.VXSILVERLOCK -> Art(R.drawable.cover_vxsilverlock, R.drawable.thumb_vxsilverlock, 0xFFF3EBFA, 0xFF94C8CC,
+            R.drawable.breeze_vxsilverlock, R.drawable.breeze_vxsilverlock_home, R.drawable.breeze_vxsilverlock_tap, R.raw.subject_vxsilverlock)
+        Cover.VXGATE -> Art(R.drawable.cover_vxgate, R.drawable.thumb_vxgate, 0xFFFAE9BB, 0xFFF6B344,
+            R.drawable.breeze_vxgate, R.drawable.breeze_vxgate_home, R.drawable.breeze_vxgate_tap, R.raw.subject_vxgate)
+        Cover.VXTWINLOTUS -> Art(R.drawable.cover_vxtwinlotus, R.drawable.thumb_vxtwinlotus, 0xFF402538, 0xFFBC4163,
+            R.drawable.breeze_vxtwinlotus, R.drawable.breeze_vxtwinlotus_home, R.drawable.breeze_vxtwinlotus_tap, R.raw.subject_vxtwinlotus)
+        Cover.VTLIONKART -> Art(R.drawable.cover_vtlionkart, R.drawable.thumb_vtlionkart, 0xFFFFF0D8, 0xFFFFC15A,
+            R.drawable.breeze_vtlionkart, R.drawable.breeze_vtlionkart_home, R.drawable.breeze_vtlionkart_tap, R.raw.subject_vtlionkart)
+        Cover.VTTRACTOR -> Art(R.drawable.cover_vttractor, R.drawable.thumb_vttractor, 0xFF1B3732, 0xFFBA4827,
+            R.drawable.breeze_vttractor, R.drawable.breeze_vttractor_home, R.drawable.breeze_vttractor_tap, R.raw.subject_vttractor)
+        Cover.VTWOODOX -> Art(R.drawable.cover_vtwoodox, R.drawable.thumb_vtwoodox, 0xFF282D2C, 0xFFA8552B,
+            R.drawable.breeze_vtwoodox, R.drawable.breeze_vtwoodox_home, R.drawable.breeze_vtwoodox_tap, R.raw.subject_vtwoodox)
+        Cover.VTICESAIL -> Art(R.drawable.cover_vticesail, R.drawable.thumb_vticesail, 0xFF2C3548, 0xFFC24835,
+            R.drawable.breeze_vticesail, R.drawable.breeze_vticesail_home, R.drawable.breeze_vticesail_tap, R.raw.subject_vticesail)
+        Cover.VTZIPPY -> Art(R.drawable.cover_vtzippy, R.drawable.thumb_vtzippy, 0xFF15343D, 0xFF9F412A,
+            R.drawable.breeze_vtzippy, R.drawable.breeze_vtzippy_home, R.drawable.breeze_vtzippy_tap, R.raw.subject_vtzippy)
+        Cover.VTFIRETRAIN -> Art(R.drawable.cover_vtfiretrain, R.drawable.thumb_vtfiretrain, 0xFFF5F7FF, 0xFF69E3C5,
+            R.drawable.breeze_vtfiretrain, R.drawable.breeze_vtfiretrain_home, R.drawable.breeze_vtfiretrain_tap, R.raw.subject_vtfiretrain)
+        Cover.VTCRANKBIRD -> Art(R.drawable.cover_vtcrankbird, R.drawable.thumb_vtcrankbird, 0xFF342E3F, 0xFFB94026,
+            R.drawable.breeze_vtcrankbird, R.drawable.breeze_vtcrankbird_home, R.drawable.breeze_vtcrankbird_tap, R.raw.subject_vtcrankbird)
+        Cover.VTSANDBUGGY -> Art(R.drawable.cover_vtsandbuggy, R.drawable.thumb_vtsandbuggy, 0xFF352823, 0xFFA84218,
+            R.drawable.breeze_vtsandbuggy, R.drawable.breeze_vtsandbuggy_home, R.drawable.breeze_vtsandbuggy_tap, R.raw.subject_vtsandbuggy)
+        Cover.VTCHARIOT -> Art(R.drawable.cover_vtchariot, R.drawable.thumb_vtchariot, 0xFFFCE3B0, 0xFFFB773D,
+            R.drawable.breeze_vtchariot, R.drawable.breeze_vtchariot_home, R.drawable.breeze_vtchariot_tap, R.raw.subject_vtchariot)
+        Cover.VTRICEPILOT -> Art(R.drawable.cover_vtricepilot, R.drawable.thumb_vtricepilot, 0xFF143846, 0xFFAC5120,
+            R.drawable.breeze_vtricepilot, R.drawable.breeze_vtricepilot_home, R.drawable.breeze_vtricepilot_tap, R.raw.subject_vtricepilot)
+        Cover.VADRAGONET -> Art(R.drawable.cover_vadragonet, R.drawable.thumb_vadragonet, 0xFFF0F6ED, 0xFFFFCF72,
+            R.drawable.breeze_vadragonet, R.drawable.breeze_vadragonet_home, R.drawable.breeze_vadragonet_tap, R.raw.subject_vadragonet)
+        Cover.VAPORPOISES -> Art(R.drawable.cover_vaporpoises, R.drawable.thumb_vaporpoises, 0xFF192643, 0xFF824D36,
+            R.drawable.breeze_vaporpoises, R.drawable.breeze_vaporpoises_home, R.drawable.breeze_vaporpoises_tap, R.raw.subject_vaporpoises)
+        Cover.VAMUDSKIPPER -> Art(R.drawable.cover_vamudskipper, R.drawable.thumb_vamudskipper, 0xFF24311D, 0xFF8E4433,
+            R.drawable.breeze_vamudskipper, R.drawable.breeze_vamudskipper_home, R.drawable.breeze_vamudskipper_tap, R.raw.subject_vamudskipper)
+        Cover.VAPUFFER -> Art(R.drawable.cover_vapuffer, R.drawable.thumb_vapuffer, 0xFF3F2230, 0xFF9E4821,
+            R.drawable.breeze_vapuffer, R.drawable.breeze_vapuffer_home, R.drawable.breeze_vapuffer_tap, R.raw.subject_vapuffer)
+        Cover.VASTURGEON -> Art(R.drawable.cover_vasturgeon, R.drawable.thumb_vasturgeon, 0xFFF5EFD6, 0xFFF5C765,
+            R.drawable.breeze_vasturgeon, R.drawable.breeze_vasturgeon_home, R.drawable.breeze_vasturgeon_tap, R.raw.subject_vasturgeon)
+        Cover.VASALAMANDER -> Art(R.drawable.cover_vasalamander, R.drawable.thumb_vasalamander, 0xFF223027, 0xFF59552E,
+            R.drawable.breeze_vasalamander, R.drawable.breeze_vasalamander_home, R.drawable.breeze_vasalamander_tap, R.raw.subject_vasalamander)
+        Cover.VACUTTLE -> Art(R.drawable.cover_vacuttle, R.drawable.thumb_vacuttle, 0xFFF6E9D5, 0xFF99E6E0,
+            R.drawable.breeze_vacuttle, R.drawable.breeze_vacuttle_home, R.drawable.breeze_vacuttle_tap, R.raw.subject_vacuttle)
+        Cover.VAHORSESHOE -> Art(R.drawable.cover_vahorseshoe, R.drawable.thumb_vahorseshoe, 0xFF2A2343, 0xFF744327,
+            R.drawable.breeze_vahorseshoe, R.drawable.breeze_vahorseshoe_home, R.drawable.breeze_vahorseshoe_tap, R.raw.subject_vahorseshoe)
+        Cover.VACROAKER -> Art(R.drawable.cover_vacroaker, R.drawable.thumb_vacroaker, 0xFFFFF2D6, 0xFFFFC661,
+            R.drawable.breeze_vacroaker, R.drawable.breeze_vacroaker_home, R.drawable.breeze_vacroaker_tap, R.raw.subject_vacroaker)
+        Cover.VABUTTERFLYFISH -> Art(R.drawable.cover_vabutterflyfish, R.drawable.thumb_vabutterflyfish, 0xFF20294D, 0xFF324C85,
+            R.drawable.breeze_vabutterflyfish, R.drawable.breeze_vabutterflyfish_home, R.drawable.breeze_vabutterflyfish_tap, R.raw.subject_vabutterflyfish)
+        Cover.VHSLIPPERPUP -> Art(R.drawable.cover_vhslipperpup, R.drawable.thumb_vhslipperpup, 0xFF43261F, 0xFFC4422B,
+            R.drawable.breeze_vhslipperpup, R.drawable.breeze_vhslipperpup_home, R.drawable.breeze_vhslipperpup_tap, R.raw.subject_vhslipperpup)
+        Cover.VHJADEFAN -> Art(R.drawable.cover_vhjadefan, R.drawable.thumb_vhjadefan, 0xFF1F4040, 0xFF118678,
+            R.drawable.breeze_vhjadefan, R.drawable.breeze_vhjadefan_home, R.drawable.breeze_vhjadefan_tap, R.raw.subject_vhjadefan)
+        Cover.VHWASHEDSUN -> Art(R.drawable.cover_vhwashedsun, R.drawable.thumb_vhwashedsun, 0xFF203C51, 0xFF17688A,
+            R.drawable.breeze_vhwashedsun, R.drawable.breeze_vhwashedsun_home, R.drawable.breeze_vhwashedsun_tap, R.raw.subject_vhwashedsun)
+        Cover.VHCIRCLETILES -> Art(R.drawable.cover_vhcircletiles, R.drawable.thumb_vhcircletiles, 0xFFFFF0CD, 0xFFF7AD57,
+            R.drawable.breeze_vhcircletiles, R.drawable.breeze_vhcircletiles_home, R.drawable.breeze_vhcircletiles_tap, R.raw.subject_vhcircletiles)
+        Cover.VHCANECHAIR -> Art(R.drawable.cover_vhcanechair, R.drawable.thumb_vhcanechair, 0xFF4B3541, 0xFF8D5362,
+            R.drawable.breeze_vhcanechair, R.drawable.breeze_vhcanechair_home, R.drawable.breeze_vhcanechair_tap, R.raw.subject_vhcanechair)
+        Cover.VHREDFLASK -> Art(R.drawable.cover_vhredflask, R.drawable.thumb_vhredflask, 0xFF481D2F, 0xFFB33335,
+            R.drawable.breeze_vhredflask, R.drawable.breeze_vhredflask_home, R.drawable.breeze_vhredflask_tap, R.raw.subject_vhredflask)
+        Cover.VHALLEYMARBLE -> Art(R.drawable.cover_vhalleymarble, R.drawable.thumb_vhalleymarble, 0xFFFEF6D5, 0xFFA4E9EB,
+            R.drawable.breeze_vhalleymarble, R.drawable.breeze_vhalleymarble_home, R.drawable.breeze_vhalleymarble_tap, R.raw.subject_vhalleymarble)
+        Cover.VHPECKHEN -> Art(R.drawable.cover_vhpeckhen, R.drawable.thumb_vhpeckhen, 0xFF363027, 0xFFA64017,
+            R.drawable.breeze_vhpeckhen, R.drawable.breeze_vhpeckhen_home, R.drawable.breeze_vhpeckhen_tap, R.raw.subject_vhpeckhen)
+        Cover.VHYARNLOOP -> Art(R.drawable.cover_vhyarnloop, R.drawable.thumb_vhyarnloop, 0xFFFDF2D4, 0xFFFFA073,
+            R.drawable.breeze_vhyarnloop, R.drawable.breeze_vhyarnloop_home, R.drawable.breeze_vhyarnloop_tap, R.raw.subject_vhyarnloop)
+        Cover.VHHANDPUMP -> Art(R.drawable.cover_vhhandpump, R.drawable.thumb_vhhandpump, 0xFF224637, 0xFF396E47,
+            R.drawable.breeze_vhhandpump, R.drawable.breeze_vhhandpump_home, R.drawable.breeze_vhhandpump_tap, R.raw.subject_vhhandpump)
+        Cover.VXROUNDABOUT -> Art(R.drawable.cover_vxroundabout, R.drawable.thumb_vxroundabout, 0xFFFFEABD, 0xFFED9041,
+            R.drawable.breeze_vxroundabout, R.drawable.breeze_vxroundabout_home, R.drawable.breeze_vxroundabout_tap, R.raw.subject_vxroundabout)
+        Cover.VXBRONZE -> Art(R.drawable.cover_vxbronze, R.drawable.thumb_vxbronze, 0xFFF1FDDF, 0xFFD5B373,
+            R.drawable.breeze_vxbronze, R.drawable.breeze_vxbronze_home, R.drawable.breeze_vxbronze_tap, R.raw.subject_vxbronze)
+        Cover.VXJOINERY -> Art(R.drawable.cover_vxjoinery, R.drawable.thumb_vxjoinery, 0xFF342919, 0xFF966337,
+            R.drawable.breeze_vxjoinery, R.drawable.breeze_vxjoinery_home, R.drawable.breeze_vxjoinery_tap, R.raw.subject_vxjoinery)
+        Cover.VXCLEPSYDRA -> Art(R.drawable.cover_vxclepsydra, R.drawable.thumb_vxclepsydra, 0xFFF9E8B7, 0xFFDFAC63,
+            R.drawable.breeze_vxclepsydra, R.drawable.breeze_vxclepsydra_home, R.drawable.breeze_vxclepsydra_tap, R.raw.subject_vxclepsydra)
+        Cover.VXCORONET -> Art(R.drawable.cover_vxcoronet, R.drawable.thumb_vxcoronet, 0xFFFFE9CC, 0xFFFED285,
+            R.drawable.breeze_vxcoronet, R.drawable.breeze_vxcoronet_home, R.drawable.breeze_vxcoronet_tap, R.raw.subject_vxcoronet)
+        Cover.VXQIN -> Art(R.drawable.cover_vxqin, R.drawable.thumb_vxqin, 0xFF2D3B34, 0xFF967042,
+            R.drawable.breeze_vxqin, R.drawable.breeze_vxqin_home, R.drawable.breeze_vxqin_tap, R.raw.subject_vxqin)
+        Cover.VXJADEBOWL -> Art(R.drawable.cover_vxjadebowl, R.drawable.thumb_vxjadebowl, 0xFF283036, 0xFFBD5936,
+            R.drawable.breeze_vxjadebowl, R.drawable.breeze_vxjadebowl_home, R.drawable.breeze_vxjadebowl_tap, R.raw.subject_vxjadebowl)
+        Cover.VXABACUS -> Art(R.drawable.cover_vxabacus, R.drawable.thumb_vxabacus, 0xFF3F261D, 0xFF97523D,
+            R.drawable.breeze_vxabacus, R.drawable.breeze_vxabacus_home, R.drawable.breeze_vxabacus_tap, R.raw.subject_vxabacus)
+        Cover.VXCASKET -> Art(R.drawable.cover_vxcasket, R.drawable.thumb_vxcasket, 0xFFF6E7D7, 0xFFF2A679,
+            R.drawable.breeze_vxcasket, R.drawable.breeze_vxcasket_home, R.drawable.breeze_vxcasket_tap, R.raw.subject_vxcasket)
+        Cover.VXCHIME -> Art(R.drawable.cover_vxchime, R.drawable.thumb_vxchime, 0xFFFFECB7, 0xFFD29A38,
+            R.drawable.breeze_vxchime, R.drawable.breeze_vxchime_home, R.drawable.breeze_vxchime_tap, R.raw.subject_vxchime)
+        Cover.VTHARBORLION -> Art(R.drawable.cover_vtharborlion, R.drawable.thumb_vtharborlion, 0xFFFFF1CD, 0xFFFFB936,
+            R.drawable.breeze_vtharborlion, R.drawable.breeze_vtharborlion_home, R.drawable.breeze_vtharborlion_tap, R.raw.subject_vtharborlion)
+        Cover.VTXUNPU -> Art(R.drawable.cover_vtxunpu, R.drawable.thumb_vtxunpu, 0xFF422632, 0xFFAC3B31,
+            R.drawable.breeze_vtxunpu, R.drawable.breeze_vtxunpu_home, R.drawable.breeze_vtxunpu_tap, R.raw.subject_vtxunpu)
+        Cover.VTDOCKLIFT -> Art(R.drawable.cover_vtdocklift, R.drawable.thumb_vtdocklift, 0xFFDBF9FF, 0xFF56D6DF,
+            R.drawable.breeze_vtdocklift, R.drawable.breeze_vtdocklift_home, R.drawable.breeze_vtdocklift_tap, R.raw.subject_vtdocklift)
+        Cover.VTKELP -> Art(R.drawable.cover_vtkelp, R.drawable.thumb_vtkelp, 0xFF273C2D, 0xFF9D5425,
+            R.drawable.breeze_vtkelp, R.drawable.breeze_vtkelp_home, R.drawable.breeze_vtkelp_tap, R.raw.subject_vtkelp)
+        Cover.VTHKTENDER -> Art(R.drawable.cover_vthktender, R.drawable.thumb_vthktender, 0xFFFDEDDD, 0xFFFFAA59,
+            R.drawable.breeze_vthktender, R.drawable.breeze_vthktender_home, R.drawable.breeze_vthktender_tap, R.raw.subject_vthktender)
+        Cover.VTSALTPAN -> Art(R.drawable.cover_vtsaltpan, R.drawable.thumb_vtsaltpan, 0xFF193847, 0xFFA45327,
+            R.drawable.breeze_vtsaltpan, R.drawable.breeze_vtsaltpan_home, R.drawable.breeze_vtsaltpan_tap, R.raw.subject_vtsaltpan)
+        Cover.VTSEARESCUE -> Art(R.drawable.cover_vtsearescue, R.drawable.thumb_vtsearescue, 0xFFF5F6FD, 0xFFFFA639,
+            R.drawable.breeze_vtsearescue, R.drawable.breeze_vtsearescue_home, R.drawable.breeze_vtsearescue_tap, R.raw.subject_vtsearescue)
+        Cover.VTSHELLGOURD -> Art(R.drawable.cover_vtshellgourd, R.drawable.thumb_vtshellgourd, 0xFF2A3932, 0xFFA84C1D,
+            R.drawable.breeze_vtshellgourd, R.drawable.breeze_vtshellgourd_home, R.drawable.breeze_vtshellgourd_tap, R.raw.subject_vtshellgourd)
+        Cover.VTCORALBARGE -> Art(R.drawable.cover_vtcoralbarge, R.drawable.thumb_vtcoralbarge, 0xFF203546, 0xFFA44E30,
+            R.drawable.breeze_vtcoralbarge, R.drawable.breeze_vtcoralbarge_home, R.drawable.breeze_vtcoralbarge_tap, R.raw.subject_vtcoralbarge)
+        Cover.VTSEAGUARD -> Art(R.drawable.cover_vtseaguard, R.drawable.thumb_vtseaguard, 0xFFFFF3C9, 0xFFF7AB53,
+            R.drawable.breeze_vtseaguard, R.drawable.breeze_vtseaguard_home, R.drawable.breeze_vtseaguard_tap, R.raw.subject_vtseaguard)
+        Cover.VAGLOWWORM -> Art(R.drawable.cover_vaglowworm, R.drawable.thumb_vaglowworm, 0xFFFBF1CE, 0xFFFFC959,
+            R.drawable.breeze_vaglowworm, R.drawable.breeze_vaglowworm_home, R.drawable.breeze_vaglowworm_tap, R.raw.subject_vaglowworm)
+        Cover.VASILKWORM -> Art(R.drawable.cover_vasilkworm, R.drawable.thumb_vasilkworm, 0xFF162B30, 0xFF8D3D3A,
+            R.drawable.breeze_vasilkworm, R.drawable.breeze_vasilkworm_home, R.drawable.breeze_vasilkworm_tap, R.raw.subject_vasilkworm)
+        Cover.VACRICKET -> Art(R.drawable.cover_vacricket, R.drawable.thumb_vacricket, 0xFFF8EDD4, 0xFFF19A5A,
+            R.drawable.breeze_vacricket, R.drawable.breeze_vacricket_home, R.drawable.breeze_vacricket_tap, R.raw.subject_vacricket)
+        Cover.VASTRAWHOPPER -> Art(R.drawable.cover_vastrawhopper, R.drawable.thumb_vastrawhopper, 0xFF1B2534, 0xFF994928,
+            R.drawable.breeze_vastrawhopper, R.drawable.breeze_vastrawhopper_home, R.drawable.breeze_vastrawhopper_tap, R.raw.subject_vastrawhopper)
+        Cover.VABEETLE -> Art(R.drawable.cover_vabeetle, R.drawable.thumb_vabeetle, 0xFFF7EFD5, 0xFFFCB384,
+            R.drawable.breeze_vabeetle, R.drawable.breeze_vabeetle_home, R.drawable.breeze_vabeetle_tap, R.raw.subject_vabeetle)
+        Cover.VAHONEYBEE -> Art(R.drawable.cover_vahoneybee, R.drawable.thumb_vahoneybee, 0xFF24331C, 0xFF864336,
+            R.drawable.breeze_vahoneybee, R.drawable.breeze_vahoneybee_home, R.drawable.breeze_vahoneybee_tap, R.raw.subject_vahoneybee)
+        Cover.VAANT -> Art(R.drawable.cover_vaant, R.drawable.thumb_vaant, 0xFF381B2B, 0xFF983712,
+            R.drawable.breeze_vaant, R.drawable.breeze_vaant_home, R.drawable.breeze_vaant_tap, R.raw.subject_vaant)
+        Cover.VAWATERSTRIDER -> Art(R.drawable.cover_vawaterstrider, R.drawable.thumb_vawaterstrider, 0xFF122C40, 0xFF426873,
+            R.drawable.breeze_vawaterstrider, R.drawable.breeze_vawaterstrider_home, R.drawable.breeze_vawaterstrider_tap, R.raw.subject_vawaterstrider)
+        Cover.VALONGHORN -> Art(R.drawable.cover_valonghorn, R.drawable.thumb_valonghorn, 0xFFF8EBCB, 0xFF80DCCE,
+            R.drawable.breeze_valonghorn, R.drawable.breeze_valonghorn_home, R.drawable.breeze_valonghorn_tap, R.raw.subject_valonghorn)
+        Cover.VAJUMPINGSPIDER -> Art(R.drawable.cover_vajumpingspider, R.drawable.thumb_vajumpingspider, 0xFF34203C, 0xFF854055,
+            R.drawable.breeze_vajumpingspider, R.drawable.breeze_vajumpingspider_home, R.drawable.breeze_vajumpingspider_tap, R.raw.subject_vajumpingspider)
+        Cover.VHSILKDRAGON -> Art(R.drawable.cover_vhsilkdragon, R.drawable.thumb_vhsilkdragon, 0xFFFFF3D5, 0xFFFFC046,
+            R.drawable.breeze_vhsilkdragon, R.drawable.breeze_vhsilkdragon_home, R.drawable.breeze_vhsilkdragon_tap, R.raw.subject_vhsilkdragon)
+        Cover.VHTIGERBOOT -> Art(R.drawable.cover_vhtigerboot, R.drawable.thumb_vhtigerboot, 0xFF5C2533, 0xFFC92D30,
+            R.drawable.breeze_vhtigerboot, R.drawable.breeze_vhtigerboot_home, R.drawable.breeze_vhtigerboot_tap, R.raw.subject_vhtigerboot)
+        Cover.VHSATCHEL -> Art(R.drawable.cover_vhsatchel, R.drawable.thumb_vhsatchel, 0xFF243954, 0xFF1F6E95,
+            R.drawable.breeze_vhsatchel, R.drawable.breeze_vhsatchel_home, R.drawable.breeze_vhsatchel_tap, R.raw.subject_vhsatchel)
+        Cover.VHSNAPCHAIN -> Art(R.drawable.cover_vhsnapchain, R.drawable.thumb_vhsnapchain, 0xFFFFF2D0, 0xFFFFB53D,
+            R.drawable.breeze_vhsnapchain, R.drawable.breeze_vhsnapchain_home, R.drawable.breeze_vhsnapchain_tap, R.raw.subject_vhsnapchain)
+        Cover.VHJUJUBESTEAM -> Art(R.drawable.cover_vhjujubesteam, R.drawable.thumb_vhjujubesteam, 0xFF603B29, 0xFFBF381E,
+            R.drawable.breeze_vhjujubesteam, R.drawable.breeze_vhjujubesteam_home, R.drawable.breeze_vhjujubesteam_tap, R.raw.subject_vhjujubesteam)
+        Cover.VHBRIDALPALANQUIN -> Art(R.drawable.cover_vhbridalpalanquin, R.drawable.thumb_vhbridalpalanquin, 0xFF681428, 0xFFC82227,
+            R.drawable.breeze_vhbridalpalanquin, R.drawable.breeze_vhbridalpalanquin_home, R.drawable.breeze_vhbridalpalanquin_tap, R.raw.subject_vhbridalpalanquin)
+        Cover.VHSPLASHYEAR -> Art(R.drawable.cover_vhsplashyear, R.drawable.thumb_vhsplashyear, 0xFF153D4C, 0xFF11806A,
+            R.drawable.breeze_vhsplashyear, R.drawable.breeze_vhsplashyear_home, R.drawable.breeze_vhsplashyear_tap, R.raw.subject_vhsplashyear)
+        Cover.VHSURNAI -> Art(R.drawable.cover_vhsurnai, R.drawable.thumb_vhsurnai, 0xFFFFF2CF, 0xFFFAA72F,
+            R.drawable.breeze_vhsurnai, R.drawable.breeze_vhsurnai_home, R.drawable.breeze_vhsurnai_tap, R.raw.subject_vhsurnai)
+        Cover.VHBRASSBALLOON -> Art(R.drawable.cover_vhbrassballoon, R.drawable.thumb_vhbrassballoon, 0xFF232442, 0xFF925184,
+            R.drawable.breeze_vhbrassballoon, R.drawable.breeze_vhbrassballoon_home, R.drawable.breeze_vhbrassballoon_tap, R.raw.subject_vhbrassballoon)
+        Cover.VHIRONBLOSSOM -> Art(R.drawable.cover_vhironblossom, R.drawable.thumb_vhironblossom, 0xFFFFEDCF, 0xFFFEA237,
+            R.drawable.breeze_vhironblossom, R.drawable.breeze_vhironblossom_home, R.drawable.breeze_vhironblossom_tap, R.raw.subject_vhironblossom)
+        Cover.VAPINEPUP -> Art(R.drawable.cover_vapinepup, R.drawable.thumb_vapinepup, 0xFF173138, 0xFF9B4722,
+            R.drawable.breeze_vapinepup, R.drawable.breeze_vapinepup_home, R.drawable.breeze_vapinepup_tap, R.raw.subject_vapinepup)
+        Cover.VALIONCAT -> Art(R.drawable.cover_valioncat, R.drawable.thumb_valioncat, 0xFF2E183B, 0xFF964452,
+            R.drawable.breeze_valioncat, R.drawable.breeze_valioncat_home, R.drawable.breeze_valioncat_tap, R.raw.subject_valioncat)
+        Cover.VABAMBOOHOOP -> Art(R.drawable.cover_vabamboohoop, R.drawable.thumb_vabamboohoop, 0xFF291D32, 0xFF814623,
+            R.drawable.breeze_vabamboohoop, R.drawable.breeze_vabamboohoop_home, R.drawable.breeze_vabamboohoop_tap, R.raw.subject_vabamboohoop)
+        Cover.VAGINGER -> Art(R.drawable.cover_vaginger, R.drawable.thumb_vaginger, 0xFFFFECCE, 0xFFFFD78B,
+            R.drawable.breeze_vaginger, R.drawable.breeze_vaginger_home, R.drawable.breeze_vaginger_tap, R.raw.subject_vaginger)
+        Cover.VAGUINEA -> Art(R.drawable.cover_vaguinea, R.drawable.thumb_vaguinea, 0xFF1B3143, 0xFFA33642,
+            R.drawable.breeze_vaguinea, R.drawable.breeze_vaguinea_home, R.drawable.breeze_vaguinea_tap, R.raw.subject_vaguinea)
+        Cover.VABUDGIE -> Art(R.drawable.cover_vabudgie, R.drawable.thumb_vabudgie, 0xFF222941, 0xFF575625,
+            R.drawable.breeze_vabudgie, R.drawable.breeze_vabudgie_home, R.drawable.breeze_vabudgie_tap, R.raw.subject_vabudgie)
+        Cover.VAMOONBUN -> Art(R.drawable.cover_vamoonbun, R.drawable.thumb_vamoonbun, 0xFFF3F0DB, 0xFFFFCA7A,
+            R.drawable.breeze_vamoonbun, R.drawable.breeze_vamoonbun_home, R.drawable.breeze_vamoonbun_tap, R.raw.subject_vamoonbun)
+        Cover.VADUCKLING -> Art(R.drawable.cover_vaduckling, R.drawable.thumb_vaduckling, 0xFF222E41, 0xFF904038,
+            R.drawable.breeze_vaduckling, R.drawable.breeze_vaduckling_home, R.drawable.breeze_vaduckling_tap, R.raw.subject_vaduckling)
+        Cover.VAPEKE -> Art(R.drawable.cover_vapeke, R.drawable.thumb_vapeke, 0xFFFFF4D4, 0xFFFFE179,
+            R.drawable.breeze_vapeke, R.drawable.breeze_vapeke_home, R.drawable.breeze_vapeke_tap, R.raw.subject_vapeke)
+        Cover.VACHILLA -> Art(R.drawable.cover_vachilla, R.drawable.thumb_vachilla, 0xFF183C3B, 0xFF7D5130,
+            R.drawable.breeze_vachilla, R.drawable.breeze_vachilla_home, R.drawable.breeze_vachilla_tap, R.raw.subject_vachilla)
+        Cover.VTTOSSVASE -> Art(R.drawable.cover_vttossvase, R.drawable.thumb_vttossvase, 0xFF492237, 0xFFB32934,
+            R.drawable.breeze_vttossvase, R.drawable.breeze_vttossvase_home, R.drawable.breeze_vttossvase_tap, R.raw.subject_vttossvase)
+        Cover.VTHOOPRUN -> Art(R.drawable.cover_vthooprun, R.drawable.thumb_vthooprun, 0xFF15343C, 0xFFBD391E,
+            R.drawable.breeze_vthooprun, R.drawable.breeze_vthooprun_home, R.drawable.breeze_vthooprun_tap, R.raw.subject_vthooprun)
+        Cover.VTPINGPONG -> Art(R.drawable.cover_vtpingpong, R.drawable.thumb_vtpingpong, 0xFFFFEDBD, 0xFFFF9634,
+            R.drawable.breeze_vtpingpong, R.drawable.breeze_vtpingpong_home, R.drawable.breeze_vtpingpong_tap, R.raw.subject_vtpingpong)
+        Cover.VTBAMBOOFLY -> Art(R.drawable.cover_vtbamboofly, R.drawable.thumb_vtbamboofly, 0xFF373D24, 0xFFA2401A,
+            R.drawable.breeze_vtbamboofly, R.drawable.breeze_vtbamboofly_home, R.drawable.breeze_vtbamboofly_tap, R.raw.subject_vtbamboofly)
+        Cover.VTCUJU -> Art(R.drawable.cover_vtcuju, R.drawable.thumb_vtcuju, 0xFFFFF0D1, 0xFFEEA74F,
+            R.drawable.breeze_vtcuju, R.drawable.breeze_vtcuju_home, R.drawable.breeze_vtcuju_tap, R.raw.subject_vtcuju)
+        Cover.VTRUBBERTWIST -> Art(R.drawable.cover_vtrubbertwist, R.drawable.thumb_vtrubbertwist, 0xFF4D2931, 0xFFAB2C45,
+            R.drawable.breeze_vtrubbertwist, R.drawable.breeze_vtrubbertwist_home, R.drawable.breeze_vtrubbertwist_tap, R.raw.subject_vtrubbertwist)
+        Cover.VTICETOP -> Art(R.drawable.cover_vticetop, R.drawable.thumb_vticetop, 0xFF222D38, 0xFFAA3930,
+            R.drawable.breeze_vticetop, R.drawable.breeze_vticetop_home, R.drawable.breeze_vticetop_tap, R.raw.subject_vticetop)
+        Cover.VTFLOWERBALL -> Art(R.drawable.cover_vtflowerball, R.drawable.thumb_vtflowerball, 0xFF292C3D, 0xFF982D35,
+            R.drawable.breeze_vtflowerball, R.drawable.breeze_vtflowerball_home, R.drawable.breeze_vtflowerball_tap, R.raw.subject_vtflowerball)
+        Cover.VTHOPFIELD -> Art(R.drawable.cover_vthopfield, R.drawable.thumb_vthopfield, 0xFFFFF7CD, 0xFFFCA552,
+            R.drawable.breeze_vthopfield, R.drawable.breeze_vthopfield_home, R.drawable.breeze_vthopfield_tap, R.raw.subject_vthopfield)
+        Cover.VTPOLESDANCE -> Art(R.drawable.cover_vtpolesdance, R.drawable.thumb_vtpolesdance, 0xFF203E32, 0xFFB34D20,
+            R.drawable.breeze_vtpolesdance, R.drawable.breeze_vtpolesdance_home, R.drawable.breeze_vtpolesdance_tap, R.raw.subject_vtpolesdance)
+        Cover.VXCARMINE -> Art(R.drawable.cover_vxcarmine, R.drawable.thumb_vxcarmine, 0xFFFFECD5, 0xFFEF6346,
+            R.drawable.breeze_vxcarmine, R.drawable.breeze_vxcarmine_home, R.drawable.breeze_vxcarmine_tap, R.raw.subject_vxcarmine)
+        Cover.VXMIME -> Art(R.drawable.cover_vxmime, R.drawable.thumb_vxmime, 0xFF242F4A, 0xFFCC5142,
+            R.drawable.breeze_vxmime, R.drawable.breeze_vxmime_home, R.drawable.breeze_vxmime_tap, R.raw.subject_vxmime)
+        Cover.VXODISSI -> Art(R.drawable.cover_vxodissi, R.drawable.thumb_vxodissi, 0xFFFCECC1, 0xFFE1B459,
+            R.drawable.breeze_vxodissi, R.drawable.breeze_vxodissi_home, R.drawable.breeze_vxodissi_tap, R.raw.subject_vxodissi)
+        Cover.VXPARASOL -> Art(R.drawable.cover_vxparasol, R.drawable.thumb_vxparasol, 0xFF372A2D, 0xFFC34831,
+            R.drawable.breeze_vxparasol, R.drawable.breeze_vxparasol_home, R.drawable.breeze_vxparasol_tap, R.raw.subject_vxparasol)
+        Cover.VXWINDMILL -> Art(R.drawable.cover_vxwindmill, R.drawable.thumb_vxwindmill, 0xFFEFFFEF, 0xFF76EE67,
+            R.drawable.breeze_vxwindmill, R.drawable.breeze_vxwindmill_home, R.drawable.breeze_vxwindmill_tap, R.raw.subject_vxwindmill)
+        Cover.VXCONDUCTOR -> Art(R.drawable.cover_vxconductor, R.drawable.thumb_vxconductor, 0xFF282432, 0xFFA67C39,
+            R.drawable.breeze_vxconductor, R.drawable.breeze_vxconductor_home, R.drawable.breeze_vxconductor_tap, R.raw.subject_vxconductor)
+        Cover.VXSTILTS -> Art(R.drawable.cover_vxstilts, R.drawable.thumb_vxstilts, 0xFF162C40, 0xFFD54A53,
+            R.drawable.breeze_vxstilts, R.drawable.breeze_vxstilts_home, R.drawable.breeze_vxstilts_tap, R.raw.subject_vxstilts)
+        Cover.VXSHAMISEN -> Art(R.drawable.cover_vxshamisen, R.drawable.thumb_vxshamisen, 0xFFFCEAC8, 0xFFE0AD53,
+            R.drawable.breeze_vxshamisen, R.drawable.breeze_vxshamisen_home, R.drawable.breeze_vxshamisen_tap, R.raw.subject_vxshamisen)
+        Cover.VXTANGO -> Art(R.drawable.cover_vxtango, R.drawable.thumb_vxtango, 0xFF35192B, 0xFFAA3836,
+            R.drawable.breeze_vxtango, R.drawable.breeze_vxtango_home, R.drawable.breeze_vxtango_tap, R.raw.subject_vxtango)
+        Cover.VXEQUILIBRE -> Art(R.drawable.cover_vxequilibre, R.drawable.thumb_vxequilibre, 0xFFF4F8FE, 0xFFE5B163,
+            R.drawable.breeze_vxequilibre, R.drawable.breeze_vxequilibre_home, R.drawable.breeze_vxequilibre_tap, R.raw.subject_vxequilibre)
+        Cover.VACHEETAH -> Art(R.drawable.cover_vacheetah, R.drawable.thumb_vacheetah, 0xFF38211C, 0xFFA53116,
+            R.drawable.breeze_vacheetah, R.drawable.breeze_vacheetah_home, R.drawable.breeze_vacheetah_tap, R.raw.subject_vacheetah)
+        Cover.VAWALRUS -> Art(R.drawable.cover_vawalrus, R.drawable.thumb_vawalrus, 0xFFF1F6FF, 0xFFA3EAEB,
+            R.drawable.breeze_vawalrus, R.drawable.breeze_vawalrus_home, R.drawable.breeze_vawalrus_tap, R.raw.subject_vawalrus)
+        Cover.VASENTINEL -> Art(R.drawable.cover_vasentinel, R.drawable.thumb_vasentinel, 0xFF422225, 0xFFA94715,
+            R.drawable.breeze_vasentinel, R.drawable.breeze_vasentinel_home, R.drawable.breeze_vasentinel_tap, R.raw.subject_vasentinel)
+        Cover.VAJOEY -> Art(R.drawable.cover_vajoey, R.drawable.thumb_vajoey, 0xFF382638, 0xFFAC4257,
+            R.drawable.breeze_vajoey, R.drawable.breeze_vajoey_home, R.drawable.breeze_vajoey_tap, R.raw.subject_vajoey)
+        Cover.VARHINOCEROS -> Art(R.drawable.cover_varhinoceros, R.drawable.thumb_varhinoceros, 0xFFEBF7E9, 0xFFFFD383,
+            R.drawable.breeze_varhinoceros, R.drawable.breeze_varhinoceros_home, R.drawable.breeze_varhinoceros_tap, R.raw.subject_varhinoceros)
+        Cover.VAPANGOLIN -> Art(R.drawable.cover_vapangolin, R.drawable.thumb_vapangolin, 0xFF3C261B, 0xFF75502B,
+            R.drawable.breeze_vapangolin, R.drawable.breeze_vapangolin_home, R.drawable.breeze_vapangolin_tap, R.raw.subject_vapangolin)
+        Cover.VASLOTH -> Art(R.drawable.cover_vasloth, R.drawable.thumb_vasloth, 0xFF24332F, 0xFF9A4B67,
+            R.drawable.breeze_vasloth, R.drawable.breeze_vasloth_home, R.drawable.breeze_vasloth_tap, R.raw.subject_vasloth)
+        Cover.VAHIPPO -> Art(R.drawable.cover_vahippo, R.drawable.thumb_vahippo, 0xFFF4F9D6, 0xFFFBC77A,
+            R.drawable.breeze_vahippo, R.drawable.breeze_vahippo_home, R.drawable.breeze_vahippo_tap, R.raw.subject_vahippo)
+        Cover.VAMUSKOX -> Art(R.drawable.cover_vamuskox, R.drawable.thumb_vamuskox, 0xFF1D3048, 0xFF325579,
+            R.drawable.breeze_vamuskox, R.drawable.breeze_vamuskox_home, R.drawable.breeze_vamuskox_tap, R.raw.subject_vamuskox)
+        Cover.VALEMUR -> Art(R.drawable.cover_valemur, R.drawable.thumb_valemur, 0xFFFFEDD8, 0xFFFFBA7E,
+            R.drawable.breeze_valemur, R.drawable.breeze_valemur_home, R.drawable.breeze_valemur_tap, R.raw.subject_valemur)
+        Cover.VHJIGGLE -> Art(R.drawable.cover_vhjiggle, R.drawable.thumb_vhjiggle, 0xFF473443, 0xFFF4634D,
+            R.drawable.breeze_vhjiggle, R.drawable.breeze_vhjiggle_home, R.drawable.breeze_vhjiggle_tap, R.raw.subject_vhjiggle)
+        Cover.VHICECREAMCART -> Art(R.drawable.cover_vhicecreamcart, R.drawable.thumb_vhicecreamcart, 0xFF1F3840, 0xFFF58B42,
+            R.drawable.breeze_vhicecreamcart, R.drawable.breeze_vhicecreamcart_home, R.drawable.breeze_vhicecreamcart_tap, R.raw.subject_vhicecreamcart)
+        Cover.VHCHOCOFALLS -> Art(R.drawable.cover_vhchocofalls, R.drawable.thumb_vhchocofalls, 0xFFFFE7C3, 0xFFFFC46A,
+            R.drawable.breeze_vhchocofalls, R.drawable.breeze_vhchocofalls_home, R.drawable.breeze_vhchocofalls_tap, R.raw.subject_vhchocofalls)
+        Cover.VHMACAROON -> Art(R.drawable.cover_vhmacaroon, R.drawable.thumb_vhmacaroon, 0xFF362854, 0xFFA155EE,
+            R.drawable.breeze_vhmacaroon, R.drawable.breeze_vhmacaroon_home, R.drawable.breeze_vhmacaroon_tap, R.raw.subject_vhmacaroon)
+        Cover.VHSUGARKEEP -> Art(R.drawable.cover_vhsugarkeep, R.drawable.thumb_vhsugarkeep, 0xFFFBF3FF, 0xFFF8AA9D,
+            R.drawable.breeze_vhsugarkeep, R.drawable.breeze_vhsugarkeep_home, R.drawable.breeze_vhsugarkeep_tap, R.raw.subject_vhsugarkeep)
+        Cover.VHSNOWCONE -> Art(R.drawable.cover_vhsnowcone, R.drawable.thumb_vhsnowcone, 0xFF25354C, 0xFFD94661,
+            R.drawable.breeze_vhsnowcone, R.drawable.breeze_vhsnowcone_home, R.drawable.breeze_vhsnowcone_tap, R.raw.subject_vhsnowcone)
+        Cover.VHGUMBALL -> Art(R.drawable.cover_vhgumball, R.drawable.thumb_vhgumball, 0xFFFCF6DD, 0xFF41E7D6,
+            R.drawable.breeze_vhgumball, R.drawable.breeze_vhgumball_home, R.drawable.breeze_vhgumball_tap, R.raw.subject_vhgumball)
+        Cover.VHPUFFRAIL -> Art(R.drawable.cover_vhpuffrail, R.drawable.thumb_vhpuffrail, 0xFF4F2D22, 0xFFE74C26,
+            R.drawable.breeze_vhpuffrail, R.drawable.breeze_vhpuffrail_home, R.drawable.breeze_vhpuffrail_tap, R.raw.subject_vhpuffrail)
+        Cover.VHMALTPULL -> Art(R.drawable.cover_vhmaltpull, R.drawable.thumb_vhmaltpull, 0xFF462621, 0xFFD86A28,
+            R.drawable.breeze_vhmaltpull, R.drawable.breeze_vhmaltpull_home, R.drawable.breeze_vhmaltpull_tap, R.raw.subject_vhmaltpull)
+        Cover.VHMOONCUP -> Art(R.drawable.cover_vhmooncup, R.drawable.thumb_vhmooncup, 0xFFFFF6D4, 0xFFF7BB5E,
+            R.drawable.breeze_vhmooncup, R.drawable.breeze_vhmooncup_home, R.drawable.breeze_vhmooncup_tap, R.raw.subject_vhmooncup)
+        Cover.VTVESPERS -> Art(R.drawable.cover_vtvespers, R.drawable.thumb_vtvespers, 0xFF4B2336, 0xFFA1492F,
+            R.drawable.breeze_vtvespers, R.drawable.breeze_vtvespers_home, R.drawable.breeze_vtvespers_tap, R.raw.subject_vtvespers)
+        Cover.VTSHEARSTREET -> Art(R.drawable.cover_vtshearstreet, R.drawable.thumb_vtshearstreet, 0xFF123847, 0xFFA13B2D,
+            R.drawable.breeze_vtshearstreet, R.drawable.breeze_vtshearstreet_home, R.drawable.breeze_vtshearstreet_tap, R.raw.subject_vtshearstreet)
+        Cover.VTLAUNDER -> Art(R.drawable.cover_vtlaunder, R.drawable.thumb_vtlaunder, 0xFF3B2247, 0xFFA62D48,
+            R.drawable.breeze_vtlaunder, R.drawable.breeze_vtlaunder_home, R.drawable.breeze_vtlaunder_tap, R.raw.subject_vtlaunder)
+        Cover.VTLUCKYSTRIKE -> Art(R.drawable.cover_vtluckystrike, R.drawable.thumb_vtluckystrike, 0xFFFFE6CB, 0xFFF98C84,
+            R.drawable.breeze_vtluckystrike, R.drawable.breeze_vtluckystrike_home, R.drawable.breeze_vtluckystrike_tap, R.raw.subject_vtluckystrike)
+        Cover.VTCHIMNEY -> Art(R.drawable.cover_vtchimney, R.drawable.thumb_vtchimney, 0xFF29344A, 0xFFAC4527,
+            R.drawable.breeze_vtchimney, R.drawable.breeze_vtchimney_home, R.drawable.breeze_vtchimney_tap, R.raw.subject_vtchimney)
+        Cover.VTBECKON -> Art(R.drawable.cover_vtbeckon, R.drawable.thumb_vtbeckon, 0xFF502034, 0xFFB64920,
+            R.drawable.breeze_vtbeckon, R.drawable.breeze_vtbeckon_home, R.drawable.breeze_vtbeckon_tap, R.raw.subject_vtbeckon)
+        Cover.VTSPOUT -> Art(R.drawable.cover_vtspout, R.drawable.thumb_vtspout, 0xFF122E3E, 0xFFB55E34,
+            R.drawable.breeze_vtspout, R.drawable.breeze_vtspout_home, R.drawable.breeze_vtspout_tap, R.raw.subject_vtspout)
+        Cover.VTSUNDAEROOF -> Art(R.drawable.cover_vtsundaeroof, R.drawable.thumb_vtsundaeroof, 0xFF2F334B, 0xFFCB4B32,
+            R.drawable.breeze_vtsundaeroof, R.drawable.breeze_vtsundaeroof_home, R.drawable.breeze_vtsundaeroof_tap, R.raw.subject_vtsundaeroof)
+        Cover.VTLIFTLOFT -> Art(R.drawable.cover_vtliftloft, R.drawable.thumb_vtliftloft, 0xFF123435, 0xFFBC5126,
+            R.drawable.breeze_vtliftloft, R.drawable.breeze_vtliftloft_home, R.drawable.breeze_vtliftloft_tap, R.raw.subject_vtliftloft)
+        Cover.VTSEMAPHORE -> Art(R.drawable.cover_vtsemaphore, R.drawable.thumb_vtsemaphore, 0xFFEBF2F8, 0xFFF2B879,
+            R.drawable.breeze_vtsemaphore, R.drawable.breeze_vtsemaphore_home, R.drawable.breeze_vtsemaphore_tap, R.raw.subject_vtsemaphore)
+        // END ATLAS_4 ART
     }
 }
 

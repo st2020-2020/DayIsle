@@ -1,0 +1,45 @@
+{
+  "label": "花事",
+  "template": "Use case: illustration-story. \n{scene}\nCreate a single exquisitely crafted image, free of all text, seals, calligraphy, stamps, glyphs, logos, costumes with text or labels. HORIZONTAL landscape, 3:2 aspect ratio, 1536 by 1024 pixels. Classical Chinese asymmetrical composition and poetic negative space. The whole LEFT 58 percent and upper middle must be low contrast and free of objects, a calm continuous expanse of the described color with fine natural texture. Subject ONLY on the RIGHT at 78% of the width. Its silhouette is clear and distinct, about one third the width of the whole image, with comfortable space to breathe on all sides. A thin grounding detail may extend along the bottom 10%. Every gesture and detail should feel alive, specific, original. Full-bleed background, no borders, no panel, no frame, no collage, no known people or existing characters.",
+  "items": [
+    {
+      "id": "vxcrabapple",
+      "name": "海棠春睡",
+      "tags": "海棠春天花枝雨滴宋画工笔粉色花瓣苏州庭院",
+      "example": "苏州之约",
+      "ink": "512E35",
+      "accent": "C35162",
+      "captionRight": 165,
+      "titleRight": 179,
+      "actionBelowDate": true,
+      "prompt": "One slender dark flowering branch of Chinese weeping crabapple, gracefully descending diagonally down-left from just inside the upper right edge. A loose cluster of two fully open soft pink and ivory blossoms, each with FIVE rounded petals and a brushed tuft of golden pollen, one side-facing blossom and a pendant bud of pomegranate pink. Delicate pink stalks, unfurling miniature olive leaves with minuscule serrated edges, a suspended rain drop on the lowest petal. Song dynasty Chinese court flower study on warm pale almond raw silk, luminous restrained layering of mineral pigments, hairline outlines in pale cinnabar and tea brown, gentle washes, the fine grain of silk almost invisible, subtle aging. Singular contemplative beauty in the stillness after spring rain.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vxjasmine",
+      "name": "茉莉穿串",
+      "tags": "茉莉栀子花街边老上海花串弄堂白兰花竹篮江南夏天",
+      "example": "茉莉花市",
+      "ink": "293B36",
+      "accent": "537851",
+      "captionRight": 166,
+      "titleRight": 172,
+      "actionBelowDate": true,
+      "prompt": "A nostalgic summer afternoon in a Jiangnan alley, in a lyrical finely worked Chinese contemporary gouache illustration. Close view of an elegant adult woman's hand in a pale blue cotton sleeve entering from the upper right only. Held delicately between thumb and forefinger is one brilliant ivory jasmine flower garland bracelet, forming an open oval ring with each tiny jasmine bud threaded in order, dangling from a coral cotton thread with a small green jade bead and a thin red tassel just underneath. Below it on a stone sill in the bottom right corner is a small shallow woven bamboo basket with a few white jasmine blooms, dark green leaves on top. Velvety dappled summer light, leaf shadows confined to the right, warm pale pale yellow limewash in background. Human, intimate, painterly.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vxfengxian",
+      "name": "凤仙弹珠",
+      "tags": "凤仙花指甲花花荚种子绿色夏天植物科学绘本",
+      "example": "春日播种",
+      "ink": "292A3C",
+      "accent": "CA4B4D",
+      "captionRight": 156,
+      "titleRight": 170,
+      "actionBelowDate": true,
+      "prompt": "Chinese garden balsam, Impatiens balsamina, seen from very near, a charming colored-pencil and gouache botanical plate on smooth pale stone-blue paper. A fleshy pale green stalk arching from below right with two double peach-scarlet irregularly ruffled balsam flowers clinging to it and two tapered serrated slender green leaves, new bud. Focus on a distinct plump pale green oval seed capsule projecting to the left, very close up. The capsule is attached to the stalk by a slender stem and contained within the far right third. It is just beginning to part along one side, the tiny spherical brown seeds still completely tucked inside its shell. Nothing floating outside this capsule. Absolutely no detached objects, no falling or flying seeds or petals. Crop the scene such that the entire plant is in the RIGHT 38% only. A moment of anticipation in a Beijing courtyard garden, fine autumn light, no scientific markings.",
+      "aesthetic": "清雅"
+    }
+  ]
+}

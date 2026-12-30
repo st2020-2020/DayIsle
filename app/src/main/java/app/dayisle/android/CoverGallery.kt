@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.sp
     val options = remember(tab, searching, query) {
         if (searching) galleryMatches(ALL_COVERS, query) else galleryMatches(tab, "")
     }
+    val showTerms = remember(tab, searching, query) { showingSolarTerms(tab, query, searching) }
     val state = rememberLazyGridState(initialFirstVisibleItemIndex = options.indexOf(initial).coerceAtLeast(0))
     LaunchedEffect(tab, searching, query) {
         if (options.isNotEmpty()) state.scrollToItem(
@@ -163,7 +164,8 @@ import androidx.compose.ui.unit.sp
                                     focus.clearFocus()
                                     if (active) replay++ else chosen = option
                                 }, horizontalAlignment = Alignment.CenterHorizontally) {
-                                    CoverThumbnail(option, active, Modifier.fillMaxWidth().aspectRatio(1.5f))
+                                    val term = if (showTerms) solarTermsByCover[option] else null
+                                    CoverThumbnail(option, active, Modifier.fillMaxWidth().aspectRatio(1.5f), term)
                                     Text(option.label, Modifier.padding(top = 5.dp), fontSize = 13.sp,
                                         fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
                                         color = if (active) colors.primary else colors.onSurfaceVariant,
@@ -272,42 +274,58 @@ import androidx.compose.ui.unit.sp
     }
 }
 
-@Composable private fun TopicShortcuts(active: String, choose: (String) -> Unit) {
-    val density = LocalDensity.current
-    val styleWidth = maxOf(48.dp, with(density) { 14.sp.toDp() * 2 + 14.dp })
-    Column {
-        Row(Modifier.fillMaxWidth().padding(bottom = 12.dp).selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            for ((name, total) in listOf(ALL_COVERS to gallery.size, NEW_COVERS to recentPaintings.size)) {
-                val selected = name == active
-                Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(16.dp))
-                    .background(if (selected) colors.primaryContainer else colors.surfaceVariant)
-                    .selectable(selected, role = Role.Tab) { choose(name) }.padding(horizontal = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        color = if (selected) colors.primary else colors.onSurface)
-                    Spacer(Modifier.weight(1f))
-                    Caption("$total 张", maxLines = 1)
+@Composable private fun CollectionShortcuts(active: String, choose: (String) -> Unit) {
+    val width = with(LocalDensity.current) { maxOf(56.dp, 14.sp.toDp() * 3.2f + 12.dp) }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // At large font scales the counts need a second row to stay legible.
+        val columns = if (maxWidth < width * galleryShortcuts.size + 24.dp) 2 else galleryShortcuts.size
+        Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (names in galleryShortcuts.chunked(columns)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (name in names) {
+                        val selected = name == active
+                        Column(Modifier.weight(1f).heightIn(min = 60.dp).clip(RoundedCornerShape(16.dp))
+                            .background(if (selected) colors.primaryContainer else colors.surfaceVariant)
+                            .selectable(selected, role = Role.Tab) { choose(name) }.padding(vertical = 6.dp),
+                            verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                                color = if (selected) colors.primary else colors.onSurface)
+                            Caption("${galleryMatches(name, "").size} 张", maxLines = 1)
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable private fun TopicShortcuts(active: String, choose: (String) -> Unit) {
+    val density = LocalDensity.current
+    val styleWidth = maxOf(48.dp, with(density) { maxOf(14.sp.toDp() * 2, 11.sp.toDp() * 3) + 12.dp })
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        CollectionShortcuts(active, choose)
+        // Keep all ten styles visible on typical portrait screens. Large text
+        // and split screen share one scroll position across both rows.
         BoxWithConstraints(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
             .background(colors.surfaceVariant).padding(4.dp)) {
-            val compact = maxWidth < styleWidth * galleryStyles.size
-            val row = if (compact) Modifier.horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth()
-            Row(row.selectableGroup()) {
-                for (style in galleryStyles) {
-                    val selected = style == active
-                    val cell = if (compact) Modifier.width(styleWidth) else Modifier.weight(1f)
-                    Column(cell.clip(RoundedCornerShape(12.dp))
-                        .then(if (selected) Modifier.background(colors.surface) else Modifier)
-                        .selectable(selected, role = Role.Tab) { choose(style) }.heightIn(min = 52.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                        Text(style, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-                            color = if (selected) colors.primary else colors.onSurface)
-                        Text("${galleryMatches(style, "").size} 张", fontSize = 11.sp, maxLines = 1,
-                            color = colors.onSurfaceVariant)
+            val compact = maxWidth < styleWidth * galleryStyleRows.maxOf { it.size }
+            val scroll = if (compact) Modifier.horizontalScroll(rememberScrollState()) else Modifier.fillMaxWidth()
+            Column(scroll.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (styles in galleryStyleRows) {
+                    Row {
+                        for (style in styles) {
+                            val selected = style == active
+                            val cell = if (compact) Modifier.width(styleWidth) else Modifier.weight(1f)
+                            Column(cell.clip(RoundedCornerShape(12.dp))
+                                .then(if (selected) Modifier.background(colors.surface) else Modifier)
+                                .selectable(selected, role = Role.Tab) { choose(style) }.heightIn(min = 52.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                Text(style, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                                    color = if (selected) colors.primary else colors.onSurface)
+                                Text("${galleryMatches(style, "").size} 张", fontSize = 11.sp, maxLines = 1,
+                                    color = colors.onSurfaceVariant)
+                            }
+                        }
                     }
                 }
             }
@@ -362,10 +380,17 @@ import androidx.compose.ui.unit.sp
     }
 }
 
-@Composable fun CoverThumbnail(cover: Cover, active: Boolean, modifier: Modifier) {
+@Composable fun CoverThumbnail(cover: Cover, active: Boolean, modifier: Modifier, term: String? = null) {
     val shape = RoundedCornerShape(14.dp)
     Box(modifier.clip(shape).then(if (active) Modifier.border(2.5.dp, colors.primary, shape) else Modifier)) {
         ThumbnailArt(cover, Modifier.fillMaxSize())
+        if (term != null) {
+            Text(term, Modifier.align(Alignment.TopStart).padding(6.dp)
+                .background(colors.surface.copy(alpha = .92f), RoundedCornerShape(7.dp))
+                .padding(horizontal = 6.dp, vertical = 2.dp), color = colors.onSurface,
+                fontWeight = FontWeight.SemiBold, fontSize = 11.sp, lineHeight = 14.sp,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
         if (active) Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(20.dp).background(colors.primary, CircleShape),
             contentAlignment = Alignment.Center) { Glyph(R.drawable.ic_check, 14.dp, colors.onPrimary) }
     }

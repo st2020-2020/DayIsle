@@ -85,7 +85,8 @@ class CoverCatalogTest {
         for (cover in listOf(Cover.CAMERA, Cover.CANDLES, Cover.MAGPIES, Cover.PORCH,
             Cover.TINBOT, Cover.LIONDANCE, Cover.TURTLE, Cover.SQUEEZEBOX,
             Cover.WMSAILFISH, Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STPEGASUS,
-            Cover.STKINTSUGI, Cover.STMIDNIGHT, Cover.STSILKKITE, Cover.STACROBAT)) {
+            Cover.STKINTSUGI, Cover.STMIDNIGHT, Cover.STSILKKITE, Cover.STACROBAT,
+            Cover.VXROUNDABOUT, Cover.VAPHEASANT, Cover.VHHOTPOT, Cover.VTLIONKART, Cover.VXFISHLANTERN)) {
             for (days in listOf(0L, 12L, 345L, -40000L)) {
                 val day = Day(title = "我们一起看过的海", date = today.plusDays(days), cover = cover)
                 val frame = WidgetArt.draw(ctx, spec, listOf(day.count(today)))
@@ -104,7 +105,7 @@ class CoverCatalogTest {
     @Test fun renderAllCoversWithRealDatesAndCounts() {
         val today = LocalDate.of(2026, 12, 27)
         // Render and verify the whole library on every run. Only save the
-        // 425 PNGs when someone explicitly asks for a visual review.
+        // 625 PNGs when someone explicitly asks for a visual review.
         val export = InstrumentationRegistry.getArguments().getString("coverGallery") == "true"
         val directory = File(ctx.cacheDir, "previews/covers")
         if (export) directory.mkdirs()
@@ -121,6 +122,10 @@ class CoverCatalogTest {
             Cover.CITRUS to ("暑假" to 188L), Cover.SPORT to ("决赛" to 16L),
             Cover.WMSAILFISH to ("去海边" to 16L), Cover.MOSWORD to ("舞台初演" to 0L),
             Cover.SFSNOWSENTINEL to ("第一次遇见你" to -1314L),
+            Cover.VXFISHLANTERN to ("一起逛灯会" to 345L), Cover.VXROUNDABOUT to ("除夕" to 12L),
+            Cover.VXCRABAPPLE to ("外婆生日" to 0L), Cover.VXGATE to ("考试" to 111L),
+            Cover.VHHOTPOT to ("团聚" to 12345L), Cover.VAPHEASANT to ("去看花" to -1314L),
+            Cover.VTLIONKART to ("百公里" to 2L),
             Cover.STPEGASUS to ("逐梦之旅" to 345L), Cover.STKINTSUGI to ("再见面的日子" to 728L),
         )
         for (cover in gallery) {

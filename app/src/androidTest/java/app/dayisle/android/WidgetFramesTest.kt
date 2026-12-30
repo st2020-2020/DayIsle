@@ -51,13 +51,18 @@ class WidgetFramesTest {
         val covers = when (gallery) {
             "true", "all" -> Cover.entries
             "new" -> recentPaintings
+            "third" -> thirdPaintings
+            "chinese" -> galleryMatches(CHINESE_COVERS, "")
+            "terms" -> galleryMatches(SEASONAL_COVERS, "")
             "previous" -> galleryMatches(PREVIOUS_COVERS, "")
             null, "false", "" -> if (square) {
                 listOf(Cover.CANDLES, Cover.KOI, Cover.TINBOT, Cover.TURTLE,
-                    Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STKINTSUGI, Cover.STSILKKITE)
+                    Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STKINTSUGI, Cover.STSILKKITE,
+                    Cover.VXROUNDABOUT, Cover.VAPHEASANT, Cover.VHHOTPOT, Cover.VTLIONKART)
             } else {
                 listOf(Cover.SPRING, Cover.CRANE, Cover.KOI, Cover.LIONDANCE, Cover.LADYBUG,
-                    Cover.WMSAILFISH, Cover.STPEGASUS, Cover.STACROBAT)
+                    Cover.WMSAILFISH, Cover.STPEGASUS, Cover.STACROBAT,
+                    Cover.VXFISHLANTERN, Cover.VXCRABAPPLE, Cover.VHCATSTITCH, Cover.VTHARBORLION)
             }
             else -> {
                 val styleFilter = CoverStyle.entries.firstOrNull { it.name.lowercase() == gallery }

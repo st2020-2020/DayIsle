@@ -1,0 +1,123 @@
+{
+  "label": "海图",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original landscape artwork at exactly 1536×1024 pixels, wide 3:2, full bleed. Compose for a beautiful asymmetric panoramic mobile wallpaper. Concentrate ALL storytelling in the RIGHTMOST 40% of the artwork. Keep the whole left 57% from top down to 74% height incredibly quiet in one gently nuanced field of the indicated background color, like open air extending seamlessly across the picture, with no distracting forms there. Keep the complete main silhouette within the right side with room around it. Background detail confined to far right or bottom fifth. Strong readable silhouettes, elegant storytelling, compelling palette, refined craft even at small size. No words, numbers, lettering, brand logos, signatures, visible writing, borders, vignettes or watermark.",
+  "items": [
+    {
+      "id": "vtharborlion",
+      "name": "南海启锚",
+      "tags": "锦绣海图泉州刺桐古港海上丝路福船船首铁锚非遗木雕青金远航 出海启程毕业旅行",
+      "example": "泉州之行",
+      "ink": "FFF1CD",
+      "accent": "FFB936",
+      "captionRight": 155,
+      "prompt": "In the night harbor of ancient Quanzhou, southern China, close side view of ONE spectacular wooden prow of a traditional Chinese Fujian merchant ship entering from the extreme RIGHT, its elaborately painted upturned carved prow juts to the LEFT, beautiful gilded concentric ship eye on turquoise lacquer and vermilion scroll ornaments. The unmistakable focus is a huge two-fluked crescent-shaped cast iron anchor with an oval ring and distinct two curved arms, hanging OUTSIDE the prow in open space on a heavy hemp rope taken over a beautifully prominent golden spoked pulley and a little horizontal wooden crane beam. Above the anchor on the prow a deck with a short upright red and gold pennant on a bamboo staff. No sails visible, no people. Ship fittings and swinging anchor unobstructed in perfect side profile. A few curving indigo waves crested in delicate gold foam along bottom edge, tiny orange points of harbor lights far below. Deep almost-black petroleum blue night sky, exquisitely luxurious Chinese mineral-pigment painting on black silk with burnished gold leaf, seductive fine metal and hand-painted grain, refined, museum-quality.",
+      "actionBelowDate": true,
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vtxunpu",
+      "name": "蟳埔花海",
+      "tags": "烟火海图福建泉州蟳埔女簪花围牡蛎蚝壳开蚝闽南春日 簪花旅行非遗民俗",
+      "example": "一起去簪花",
+      "ink": "422632",
+      "accent": "AC3B31",
+      "captionRight": 175,
+      "prompt": "A candid moment in Xunpu, Quanzhou, Fujian on the southeastern China coast. A young adult Chinese oyster seller in left-facing profile seated at a low wooden table. Brightly colored floral wreath surrounding her coiled hair in the traditional Xunpu style, a dark patterned bright blue blouse and red checked apron, a relaxed smile. BOTH hands clearly in view just above tabletop, one wearing a thick cotton glove holding a huge open oyster shell, the other wielding a short oyster shucking tool. A basket full of oysters under her elbow. Just a hint of a pale harbor and coral-colored oyster-shell houses on the far lower right. The rest a luminous light lychee pink sky. Charming contemporary Chinese graphic novel cover art in translucent watercolors and precise umber brush pen, lively natural gestures and elegant detail. No other people.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtdocklift",
+      "name": "洋山夜班",
+      "tags": "烟火海图上海洋山港口集装箱起重机自动化工作夜景物流 入职开工工作周年",
+      "example": "第一天上夜班",
+      "ink": "DBF9FF",
+      "accent": "56D6DF",
+      "captionRight": 173,
+      "prompt": "Yangshan deepwater port off the east coast of Shanghai, China. At far right, exactly ONE magnificent large coral red container port gantry crane, like a monumental L-shaped bridge. A horizontal overhead crane boom cantilevers leftwards out over the dark water and a small visible cargo ship deck at the bottom. A tiny wheeled trolley on its projecting girder suspends a single bright mint shipping container by two long slender taut parallel vertical steel cables. Entire container isolated in mid air and readable as a big clear silhouette. Deep indigo blue sky in all the rest of frame. A handful of warm cargo lights at bottom and long broken reflections on the sea. Modern Chinese industrial illustration with an architectural perspective and limited edition metallic ink on indigo print, midcentury graphic geometric lines and nuanced halftone shadows, cinematic and epic. No markings, letters or numbers anywhere on cargo.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtkelp",
+      "name": "海带晾晴",
+      "tags": "清雅海图荣成山东海带收获晒场春日海风海藻农忙渔村",
+      "example": "春日赶海",
+      "ink": "273C2D",
+      "accent": "9D5425",
+      "captionRight": 179,
+      "prompt": "The first sunny day of kelp season in Rongcheng, Shandong, northern China. One rustic drying rack made of rough bamboo poles above the seashore at the far right, tied with an old piece of red cloth. From a simple horizontal bamboo bar hang seven long individual single uncut strips of harvested giant kelp. Each strip is rich golden olive-green, glossy translucent against sunlight, dangling in a long curved wavy ribbon, separated by visible empty air. One empty wicker basket under them, a few kelp leaves inside. An oriental scallop shell lies on one low rock. Tiny hints of blue fishing boats and rounded islands only low at far right. Expansive pale lemon morning sky. Intimate modern Chinese fine-line painting with rich translucent mineral watercolors on handmade xuan rice paper, extraordinary delicate surface detail and soft color layering. Calm, clean, evocative of the sea. No people.",
+      "aesthetic": "清雅",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vthktender",
+      "name": "维港靠岸",
+      "tags": "烟火海图中国香港维多利亚港天星小轮渡轮靠岸舷梯旅行夜归 重逢异地恋恋爱纪念日",
+      "example": "维港重逢",
+      "ink": "FDEDDD",
+      "accent": "FFAA59",
+      "captionRight": 168,
+      "prompt": "Blue hour at Victoria Harbour, Hong Kong, China. One charming green and ivory historic double-ended passenger ferry, iconic twin rows of evenly spaced rectangular glowing warm windows, dark green low rounded hull, ivory upper deck, little smokestack, white lifebuoy. Large three-quarter view on the RIGHT coming alongside a dark wooden pier at the extreme right, with a single clearly articulated wooden passenger gangway slanted up to the right suspended by slim cables over the berth. A few individual hanging black rubber tire fenders on the pier. A scatter of gold window reflections in the water and sparse highrises and Hong Kong hills in the distant bottom right. Left and middle is muted very dark purple plum night air. Hand painted Chinese animation background with subtle neon-luminous gouache, nostalgic warm glow of a homecoming. No people, no legible signs, no writing on the boat.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtsaltpan",
+      "name": "长芦晒盐",
+      "tags": "烟火海图天津长芦盐场海边盐工丰收劳动夏日海盐",
+      "example": "看见蓝色盐田",
+      "ink": "193847",
+      "accent": "A45327",
+      "captionRight": 174,
+      "prompt": "A summer day at the Changlu sea salt fields near Tianjin in China. Right side, a lone strong male Chinese salt worker in his 40s, in faded indigo trousers rolled up to the knee, short-sleeved white cotton shirt, folded straw hat. Standing and leaning forward in left-facing profile with separated bent knees and both arms extended, pulling a long wooden T-shaped salt rake. Rake head on sparkling pink salt crystals, handle at a rising diagonal and hands clearly holding it. Bright small white conical piles of sea salt behind him, shallow mineral turquoise brine reflecting his bare feet and a narrow band of salt flats separating the expansive sky from the low horizon. Very light powder-blue sky. Contemporary interpretation of 1930s Chinese calendar illustration in the style of a hand-coloured photograph, sunlit porcelain gradients, gentle film grain and lovely small tactile details. No writing.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtsearescue",
+      "name": "橙翼归航",
+      "tags": "烟火海图东海海上救援直升机救生吊篮飞行平安台风工作 团聚归来",
+      "example": "海上归航",
+      "ink": "F5F6FD",
+      "accent": "FFA639",
+      "captionRight": 155,
+      "prompt": "A Chinese coast rescue helicopter pulls a rescue basket up from the water off Zhoushan on the East China Sea at stormy blue hour. One distinctive red and white twin engine rescue helicopter in strict side profile, cockpit at LEFT and rear tail rotor at right, nose-mounted searchlight, a large main rotor overhead with individual blades clearly visible, side sliding rescue door open. One bright yellow metal rescue basket being hoisted by a distinguishable long straight steel cable, lifebuoy inside. A white streak of spray over deep teal water along bottom and tiny far island with one warm light. All machinery and basket isolated and entirely within the right half. Detailed Chinese realist aviation art in glistening thick oil paint, dramatic cold light on aluminium and red lacquer, blue-black storm sky on the left with a seamless subtly brushed texture. No letters, no insignia, no other people.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtshellgourd",
+      "name": "椰香午后",
+      "tags": "烟火海图海南文昌海滩椰子摊果汁小店清凉夏日度假 夏日旅行暑假",
+      "example": "去海边喝椰子",
+      "ink": "2A3932",
+      "accent": "A84C1D",
+      "captionRight": 171,
+      "prompt": "Lazy tropical day on Wenchang beach, Hainan, southern China. The star is an open-air wooden table at a rustic seaside coconut juice stand on the right, with a tall traditional shiny cast iron emerald-green mechanical citrus and coconut press made with an upright toothed rack, very visible separate circular spoked handwheel on its side, a clear metal plunger and strainer cup, a ripe opened green coconut half, a tall glass with a little white milky coconut juice beneath the spout. Another sliced green coconut with white flesh and a red striped straw next to it. Blurred tiled roof, hanging bamboo shade, palm fronds only far right. Intimate still life. Turquoise sea and ivory sand glimpsed at bottom right. Huge smooth pale cream yellow sky. Vintage hand-painted Chinese summertime advertisement illustration in vibrant dry pastel and wax crayon, delicious warm texture, mint and orange contrast, sun-dappled. No writing. No people.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtcoralbarge",
+      "name": "蚝排穿梭",
+      "tags": "清雅海图广西北海钦州蚝排养殖海湾竹排渔人摇橹划船南方 古风旅行水墨",
+      "example": "北海之旅",
+      "ink": "203546",
+      "accent": "A44E30",
+      "captionRight": 175,
+      "prompt": "At dawn on the tranquil coastal oyster farms of Qinzhou bay, Guangxi in southern China. Side view of a narrow raft of long silver bamboo spars floating in a blue-green sea on the right. One solitary local oyster farmer in a faded brick red shirt, loose dark trousers, conical bamboo hat, stands on the raft near its right end facing LEFT leaning back. He holds with TWO visible outstretched hands a long single dark wooden sculling oar pivoting in a simple upright peg on the side of the raft, the distinct flat paddle blade dipping into the sea. Two rope baskets aboard tied down on the bow, a line of pale blue oyster floats in the far distance near a very low karst headland. Pearl white sky, airy mist. Elegant Chinese monochrome ink painting with delicate red and malachite details and soft brush wash on paper, the marks expressive and spare. The clean side profile silhouette of raft, boatman and paddle is essential.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vtseaguard",
+      "name": "精卫衔石",
+      "tags": "绮境海图炎帝精卫填海中国神话山海经神鸟东海金箔国潮 古风坚持考试",
+      "example": "坚持一百天",
+      "ink": "FFF3C9",
+      "accent": "F7AB53",
+      "captionRight": 168,
+      "prompt": "An original image of Jingwei, the little mythic bird of ancient Chinese Shanhaijing mythology, carrying a bright round scarlet pebble IN ITS BEAK to fill the East Sea. In profile facing LEFT, a fierce little bird resembling a crow with a white pointed beak, striped golden crown, a white face, short fan of long midnight iridescent indigo and copper tail feathers, tiny curled red feet, two very visible outspread wings in opposite directions in the middle of a great wingbeat, richly layered flight feathers. An enormous dark malachite sky of a stormy sea with a sliver of gigantic golden curled waves rolling down along the bottom right, simple clean air left. The bird is highly detailed and completely isolated against this calm dark sky. Astonishing Chinese fantasy art in hand inlaid turquoise and gold cloisonné, individual textured burnished feather cells, gold glimmer and artful sculptural highlights. Intense, brave, beautiful. No people, no letters.",
+      "actionBelowDate": true,
+      "aesthetic": "绮境"
+    }
+  ]
+}

@@ -124,7 +124,7 @@ export function covers() {
 }
 async function generate() {
     const list=covers().filter(c=>c.id!=='crane')
-    assert.equal(list.length,424)
+    assert.equal(list.length,624)
     const modules=new Map()
     const data=[]
     let joints=0,shapes=0

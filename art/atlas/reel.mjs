@@ -1,6 +1,6 @@
 // Local release preview. Paint four cropped Android backgrounds through the
 // same motion renderer as the gallery. Keep one composited frame in memory.
-// node --expose-gc art/atlas/reel.mjs --write
+// node --expose-gc art/atlas/reel.mjs --volume 4 --write
 // node art/atlas/reel.mjs --still .43 prints one JPEG as Base64
 import {createRequire} from 'node:module'
 import {fileURLToPath} from 'node:url'
@@ -11,7 +11,10 @@ import assert from 'node:assert/strict'
 import {author,loadCollection} from './sync-subjects.mjs'
 import SubjectMotion from './subject.js'
 
-const [action,phase]=process.argv.slice(2)
+const args=process.argv.slice(2)
+const volume=args[0]==='--volume'?args.splice(0,2)[1]:'4'
+assert.ok(volume==='3'||volume==='4','Use --volume 3 or --volume 4')
+const [action,phase]=args
 assert.ok(action==='--write'||action==='--still','Use --write or --still [0..1]')
 const {createCanvas,loadImage,Path2D,DOMMatrix}=createRequire(import.meta.url)('@napi-rs/canvas')
 Object.assign(globalThis,{Path2D,DOMMatrix})
@@ -22,10 +25,14 @@ const out=grid.getContext('2d')
 const overlay=createCanvas(width,size)
 const layer=overlay.getContext('2d')
 const scenes=[]
-for (const [group,id] of [
+const samples=volume==='3' ? [
     ['wandering','mosword'],['mecha','sfsnowsentinel'],
     ['starfolk','stpegasus'],['coastlight','wmsailfish']
-]) {
+] : [
+    ['plumes','vaparadise'],['coastline','vtxunpu'],
+    ['parables','vxteacircus'],['pantry','vhhotpot']
+]
+for (const [group,id] of samples) {
     const source=await loadImage(resolve(dir,'../../app/src/main/res/drawable-nodpi/cover_'+id+'.webp'))
     const scene=SubjectMotion.decode(author(id,(await loadCollection(group))[id]))
     const draw=SubjectMotion.renderer(layer,scene,source)
@@ -81,7 +88,7 @@ if(action==='--still'){
     paint(t)
     process.stdout.write(grid.toBuffer('image/jpeg',94).toString('base64'))
 }else{
-    assert.equal(process.argv.length,3)
+    assert.equal(args.length,1)
     const data=[
         Buffer.from('WEBP'),
         chunk('VP8X',Buffer.concat([Buffer.from([2,0,0,0]),u24(side-1),u24(side-1)])),
@@ -96,6 +103,6 @@ if(action==='--still'){
         await pause(12)
     }
     const content=chunk('RIFF',Buffer.concat(data))
-    writeFileSync(resolve(dir,'volume-three.webp'),content)
+    writeFileSync(resolve(dir,volume==='3'?'volume-three.webp':'volume-four.webp'),content)
     console.log(side+' × '+side,frames+1,'frames,',content.length,'bytes')
 }

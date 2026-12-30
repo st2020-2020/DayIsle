@@ -195,9 +195,10 @@ function choose() {
     photo.hidden = true
     el('error').textContent = ''
     const info = motionInfo(item)
-    document.title = item.name + ' · 日屿'
+    const preface = sequence === seasons ? solarById.get(item.id) + ' · ' : ''
+    document.title = preface + item.name + ' · 日屿'
     el('heading').textContent = item.name
-    el('caption').textContent = info?.caption ?? unavailable
+    el('caption').textContent = preface + (info?.caption ?? unavailable)
     el('back').href = 'index.html' + hashFor(item,sequence)
     el('original').href = item.group + '/' + item.id + '.png'
     if (info) el('art').style.setProperty('--focus', focus(item))

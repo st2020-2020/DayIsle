@@ -1,0 +1,124 @@
+{
+  "label": "糖心",
+  "template": "Use case: illustration-story.\n{scene}\nAn imaginative dessert world. Look closely at the textures of sugar and fruit, the unexpected scale, fine craft and playful detail. Rich, sophisticated colors. Eye-catching as a small painting. A single original landscape illustration, horizontal 3:2 full bleed, 1536 x 1024 pixels. Art directed composition for a horizontal cover. Everything important is entirely on the RIGHT between x=59% and 96%, centered about 77% across. A complete, large, readable subject with breathing space above and around its silhouette, every extremity inside the canvas. Leave the left 57% of the full canvas through 77% height ONE calm field of gently modulated color, with nothing in it, no detail there. It is continuous negative space, no split. A low, restrained line of distant secondary scenery may trail along the very bottom. No lettering, text, writing, numbers, emblem, logos, signature, watermark, interface, frame or border anywhere.",
+  "items": [
+    {
+      "id": "vhjiggle",
+      "name": "焦糖弹跳",
+      "tags": "法式布丁樱桃焦糖甜点生日快乐小确幸奖励儿童节",
+      "example": "甜点约会",
+      "ink": "473443",
+      "accent": "F4634D",
+      "captionRight": 157,
+      "prompt": "A plump little flan prince with amber caramel sauce on his head, simple shiny dot eyes, rosy cheeks and a tiny happy smile. His whole body IS a single fluted creme caramel custard with jelly translucency and plump scalloped base. One big glossy scarlet cherry with a sweeping stem balances perfectly on top. No hat or crown. Two tiny golden custard arms, one raised on the right holding a small separate golden teaspoon upright in the air. He sits on a low bone-white porcelain saucer with delicate turquoise rim and a puddle of caramel. In the far distance at the very bottom, soft tiers of lemon and apricot cream hills. A luminous hand-painted confectionery advertising illustration on a gently creamy buttery yellow background. Rim-lit, exuberant studio still life, masterful highlights, deep golden subsurface glow and subtle brush marks. Eye-level three-quarter view, fully visible outline, tender personality.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhicecreamcart",
+      "name": "甜筒假日",
+      "tags": "冰淇淋推车棉花糖海滨冰激凌周末亲子童年夏日开张",
+      "example": "我的小店开业",
+      "ink": "1F3840",
+      "accent": "F58B42",
+      "captionRight": 168,
+      "prompt": "A seaside gelato pushcart in nostalgic Mediterranean sunshine. Near side view with one large butter-yellow spoked wheel and a much smaller front caster, mint enamel body, rose-and-cream striped canvas canopy on slim poles. A leaning giant plastic ice cream cone sign with a soft swirl of lemon gelato is fixed above the canopy. An open glass counter holds pistachio and raspberry gelato, no people. Sparse row of sunlit umbrella tops and a low distant sea, just at the bottom. A gentle, sun-washed pale aqua sky. Vintage Italian travel poster made of matte gouache shapes on textured paper, crisp hard-edged shadows, slightly uneven brush borders and vivid red accents. The whole wheeled cart stands on the right with open ground to its left.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhchocofalls",
+      "name": "可可流泉",
+      "tags": "巧克力喷泉棉花糖草莓黑巧克力派对甜品聚会约会晚宴",
+      "example": "巧克力派对",
+      "ink": "FFE7C3",
+      "accent": "FFC46A",
+      "captionRight": 173,
+      "prompt": "A hypnotic chocolate fondue fountain with three shiny umbrellalike cascades of liquid dark chocolate pouring smoothly into a gold-edged black bowl on a pedestal. One ripe red strawberry on a very thin long golden fork hovers diagonally ABOVE and to the right of the cascading fountain, not touching it. An isolated elegant silhouette. A trace of warm glimmer on the glossy tabletop, plain deep espresso background. The right edge of the bowl holds a few white marshmallows. Dramatic Baroque chiaroscuro, rich dark still life painted with deep impasto oil, luminous gold rim lights and amber reflections. No hands, no people, no second fork.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhmacaroon",
+      "name": "杏仁怪兽",
+      "tags": "马卡龙杏仁坚果饼干小怪兽可爱治愈甜品法式甜食",
+      "example": "周五下午茶",
+      "ink": "362854",
+      "accent": "A155EE",
+      "captionRight": 173,
+      "prompt": "A delightful little monsters bestiary: one giant round raspberry macaron with an open smiling mouth of vanilla buttercream, just two stubby pearly white fangs, two different-size round protruding eyes on short stalks on top, stubby folded front paws and three tiny translucent spikes on its back. It faces the left and already has two thin almond slices balanced on its creamy tongue as a tasty snack. A single large, clean silhouette, no other objects or crumbs in the air or on its left. The picture is zoomed out enough that both feet and eyestalks are fully visible and this entire character is contained within the rightmost 40% of the picture, with wide empty space on its left. Flat pale lilac background with a tiny spray of crumbs under its feet. High-end stop-motion look made from needle felt, colored wool, tufted loop-knit textures and beadwork stitched eyes. Soft, round, cuddly, playful, gentle contact shadows.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsugarkeep",
+      "name": "糖霜古堡",
+      "tags": "糖果城堡姜饼屋薄荷糖糖霜城门童话乐园旅行小朋友",
+      "example": "第一次去乐园",
+      "ink": "FBF3FF",
+      "accent": "F8AA9D",
+      "captionRight": 168,
+      "prompt": "One fairy-tale candy castle built from gingerbread, frosted rooftops and striped raspberry peppermint sticks. A central round, arched CLOSED wooden drawbridge gate seen from slightly above, straight-on, with two dangling gold chains. Two tall spun-sugar towers and a little waving cherry-red flag on the tallest tower. Frosted gumdrop shrubs and a turquoise moat glint at the base. The castle has warm lit windows and rests on a floating frosted biscuit island. Midnight sapphire sky to deep violet at the horizon. Enchanting hand-painted storybook watercolor with tiny golden details, snowdrift icing and magical candlelight. Clean arched front gate clearly visible and large enough to be the centre of interest.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsnowcone",
+      "name": "莓雪入夏",
+      "tags": "覆盆子刨冰夏日冰沙碎冰草莓甜品店解暑约会",
+      "example": "盛夏的第一碗冰",
+      "ink": "25354C",
+      "accent": "D94661",
+      "captionRight": 179,
+      "prompt": "A tall, conical heap of airy finely shaved snow ice in a clear fluted cobalt glass dessert bowl with a foot. Thin streams of dark red berry syrup have just started to trickle down the snow. A little tipped silver pitcher of glistening ruby syrup floats in mid-air to its upper right, spout pointing diagonally down-left at the snowy summit, a single droplet about to fall from the spout. Two raspberries cling to the edge of the ice. A bright pearl gray background with a sunlit reflection of water at the very bottom. Refined Japanese summer food watercolor, the translucent ice drawn with gouache stippling, organic graphite contours and fresh ink bleeds. No straw, spoon or hands.",
+      "aesthetic": "漫游",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhgumball",
+      "name": "彩豆幸运",
+      "tags": "口香糖扭蛋机糖果彩虹抽奖幸运愿望童年奖励惊喜生日",
+      "example": "新品开售",
+      "ink": "FCF6DD",
+      "accent": "41E7D6",
+      "captionRight": 190,
+      "prompt": "An ornate antique red enamel gumball machine: a perfectly round transparent glass globe half-filled with small vivid hard candy balls in every color. An old fashioned shiny red cap tops the globe. The solid vermilion base has a large brass crank handle facing the viewer and just below it a little open black delivery chute. Front view, the whole vending machine sits upright on a narrow strip of polished checkerboard at the bottom. Saturated very deep teal background. Beautiful 1950s airbrush illustration with precise brass reflections, glass caustics and subtle warm paper grain. No symbols or labels, absolutely no text, no prices and no signs.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vhpuffrail",
+      "name": "泡芙快线",
+      "tags": "泡芙咖啡蒸汽火车小车巧克力奶油下午茶复古蒸汽机车",
+      "example": "和你去远方",
+      "ink": "4F2D22",
+      "accent": "E74C26",
+      "captionRight": 162,
+      "prompt": "One tiny whimsical steam locomotive constructed entirely out of crisp choux pastry, vanilla icing and dark chocolate wheels. A plump round profiterole boiler, a single short dark chocolate chimney with a tiny curl of cream smoke, an engineer cab with a caramel roof, two or three visible round sandwich cookie wheels with cream hubs and a slim metallic connecting rod. Side profile, facing left, perfect complete silhouette, no rails crossing its body. On a low napkin with a few crumbs. Coffee-beige background, softly diffused warm ivory. Detailed editorial colored-pencil drawing, sepia hatching, warm sienna, russet, cinnamon. Very tactile pastry pores. No train tracks into the distance, no humans.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vhmaltpull",
+      "name": "琥珀拔丝",
+      "tags": "中国传统麦芽糖拔丝小吃糖画儿时记忆手作市集庙会",
+      "example": "童年市集",
+      "ink": "462621",
+      "accent": "D86A28",
+      "captionRight": 161,
+      "prompt": "Two slender pale bamboo sticks with a beautiful, thick, gleaming amber malt-sugar rope wound between their tips in a short twisted loop, traditional hand-pulled candy from China. Sticks point upward from the lower right quadrant in a wide V and remain completely within the painting, their wrapped tips are well above a small round red lacquer saucer below; the ends are not held. One long translucent gold thread drips down to the plate, coiling into a tiny spiral. Caramel-colored honey and sunlight against a pale warm rice-paper background. Contemporary Chinese fine brush gongbi, fine earth red contour, pale cinnabar and gold leaf highlights, a few sesame grains and delicate shadows. No hands or figures.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhmooncup",
+      "name": "桂魄盈盏",
+      "tags": "苏式桂花酒酿圆子甜羹莲子玉兔中秋团圆宋韵桂花月宫",
+      "example": "中秋家宴",
+      "ink": "FFF6D4",
+      "accent": "F7BB5E",
+      "captionRight": 173,
+      "aesthetic": "绮境",
+      "prompt": "Chinese osmanthus sweet rice wine dumplings become a mythical pond on the moon. A large moon-white celadon footed bowl full of translucent golden rice wine, ivory glutinous pearl tangyuan and tiny yellow osmanthus florets. Sitting on the far rim is one tiny white moon rabbit with very long ears, an apricot silk ribbon around its neck, holding a long jade ladle in both little paws. The ladle cradles a single glowing golden moon dumpling above the liquid. A wisp of luminous steam coils up. Deep blue-green mineral-pigment sky and a low bank of tiny gold-lined auspicious clouds at the bottom. Enchanting original contemporary Chinese mythological story art, fine Song dynasty brush contours and mineral blues over dark silk, soft glints of real gold leaf. Tender, whimsical and exquisitely detailed. No moon in the sky, no other animals, no people.",
+      "actionBelowDate": true
+    }
+  ]
+}

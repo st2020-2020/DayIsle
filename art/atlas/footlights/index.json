@@ -1,0 +1,127 @@
+{
+  "label": "舞光",
+  "template": "Use case: illustration-story.\n{scene}\nA single extraordinary original full-bleed artwork. HORIZONTAL 3:2 landscape, 1536 by 1024 pixels. Strongly asymmetrical composition. Leave the entire LEFT 59 PERCENT and upper middle totally empty and low contrast with softly textured continuous ground. Confine the whole clear subject to the RIGHT, near 77% of the width. Keep it fully in frame with real margins, about one third of the canvas width. Keep the upper right corner empty where possible. If indicated, a distant ground strip can extend along the very bottom 12%. The surroundings must feel finished, the empty space a deliberate part of the story. Readable when small but reward a close look with lovingly rendered details, rich surface variation, delicate contours, expressive lighting. No letters, captions, human writing, symbols resembling text, UI, signage, number, watermark, frame, or collage. No recognizable people, no franchise references.",
+  "items": [
+    {
+      "id": "vxcarmine",
+      "name": "石榴红裙",
+      "tags": "舞蹈弗拉明戈西班牙裙摆红色热情演出油画 旅行舞蹈演出登台",
+      "example": "第一次演出",
+      "ink": "FFECD5",
+      "accent": "EF6346",
+      "captionRight": 169,
+      "titleRight": 180,
+      "actionBelowDate": true,
+      "prompt": "A spectacular Spanish flamenco solo, luminous oil impasto painting, theatrical and emotionally alive. A beautiful adult woman, full length, seen in sharp left-facing profile, chin high. An elegant black fitted bodice, a single red camellia tucked into a glossy hair bun. Her right arm curves in a high arc over her head and delicate fingers snap. The other arm is extended left, lifting the very edge of her vermilion ruffled skirt. A tremendous fan of swirling red skirts suspended in the moment sweeping up to the right in a great spiral, many distinct layers of flame-colored satin folds, black lace underskirts. One red heeled shoe stomps a dark umber floor, the other bends behind. Creamy golden rim light. Small horizontal reflection on the dark wood below her heels. The entire rest of the background is almost black burgundy stage darkness with faint burnished brush texture, no decorations. Bold and sophisticated, wide captivating graphic silhouette.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxmime",
+      "name": "风的把戏",
+      "tags": "街头默剧泡泡水彩童话泡沫轻盈治愈演出",
+      "example": "默剧首演",
+      "ink": "242F4A",
+      "accent": "CC5142",
+      "captionRight": 172,
+      "actionBelowDate": true,
+      "prompt": "A playful cutout watercolor and graphite drawing like an award-winning French picture book. An adult male mime in an oversized striped French sailor shirt and baggy charcoal trousers, soft red beret, pointy nose, wearing white gloves. Full length, standing on tiptoe in left-facing profile, one hand blowing an iridescent soap bubble from a little metal loop, the other holding a little turquoise bottle at his hip, alert eyes. Three luminous soap bubbles of different sizes float above his hand; make them big, clearly separated and confined to his side. Hand-cut white edges, grainy ink marks, red shoes, small blue-gray shadow. Warm very pale butter yellow background. Absolutely nothing else in the scene.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxodissi",
+      "name": "青铜舞步",
+      "tags": "舞蹈壁画印度古典金饰舞步蓝绿艺术",
+      "example": "舞剧开场",
+      "ink": "FCECC1",
+      "accent": "E1B459",
+      "captionRight": 169,
+      "actionBelowDate": true,
+      "prompt": "Jewel-like Indian miniature painting with shimmering metal leaf on richly textured midnight teal silk. One graceful adult Indian classical dancer, full length, dark warm brown skin, side-facing Odissi dance pose in perfect bent-knee tribhanga, elegant white flowers in hair and crown, intricate gold jewelry and ankle bells, luminous saffron pleated sari with an emerald and lapis sash. Right hand raised as if cradling the moon, her left arm extended, fingers pinched in a precise mudra, feet apart on an almost invisible golden line. Very refined harmonious expression, distinct arms and legs, clearly separated wrists. A few floating marigold petals solely circling her feet. No scenery. Rich dark blue teal negative space.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxparasol",
+      "name": "伞尖小戏",
+      "tags": "纸伞杂技女艺人滚彩球日本套色版画庆典",
+      "example": "杂技首演",
+      "ink": "372A2D",
+      "accent": "C34831",
+      "captionRight": 171,
+      "actionBelowDate": true,
+      "prompt": "A vintage Japanese shin-hanga woodblock print with clean saturated flat colors, deep black carved lines and tactile rice paper grain. An adult Japanese street acrobat in a flowing short navy indigo kimono with tiny pale wave pattern, a wide saffron obi, white socks and red geta, balancing one big vermilion ball on the outer dome of a wide radially striped rice-paper parasol above her head. The parasol is mostly cream with a brilliant persimmon orange rim and bamboo spokes, seen almost edge-on, slightly tilted left. One arm holds the long bamboo center pole, her free arm out to the side with silk sleeve; face in profile looking up at the ball. Full-length silhouette on very pale blush peach empty paper. A tiny shadow at the feet, no other objects.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxwindmill",
+      "name": "掌上旋风",
+      "tags": "街舞霹雳舞倒立运动青春动感潮流街头嘻哈",
+      "example": "街舞比赛",
+      "ink": "EFFFEF",
+      "accent": "76EE67",
+      "captionRight": 163,
+      "actionBelowDate": true,
+      "prompt": "Street sport editorial graphic for a colorful original underground dance festival. A young adult male breakdancer balancing upside-down in a spectacular one-handed freeze. Close small full figure, one palm pressed flat against the very bottom of a night cobalt blue stage, head above the hand, legs flying up in opposite angular directions, one crooked and one extended. Chunky chartreuse sneakers, oversized bright lime cargo trousers, oversized violet hoodie, orange cap and headphones. Sharp expressive silhouette outlined by electric mint highlights. Screen printed coarse shadows, halftones and two very short lime and cyan spray brush streaks right near his feet. Scratchy purple floor shadow. All the rest solid very dark midnight cobalt blue, beautiful negative space. No lettering or graffiti.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxconductor",
+      "name": "无声序曲",
+      "tags": "乐团指挥音乐会舞台礼服演出古典黑白炭笔",
+      "example": "第一场音乐会",
+      "ink": "282432",
+      "accent": "A67C39",
+      "captionRight": 166,
+      "actionBelowDate": true,
+      "prompt": "Elegant black charcoal and soft graphite portrait sketch on warm light grey cotton paper. One orchestra conductor seen from behind, in sharp black split-tail coat, shock of flyaway silver hair. Upper body with coat tails dissolving into charcoal strokes at the waist. One arm holds up a clearly visible long fine dark baton pointing up and to the left into empty air and the other hand is a little lower, fingers splayed shaping a crescendo, both palms in three-quarter view, two crisp white cuffs emerging from the black sleeves. The hint of movement in translated pencil hatchings, a fine circle of floating gold dust crosses behind the raised baton, mostly on the right. Strong, legible, economical. No musical notation, orchestra or audience. Entire silhouette kept in right third on luminous warm light grey.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxstilts",
+      "name": "云上长腿",
+      "tags": "高跷小丑嘉年华马戏团彩带孩子童年节日庆典",
+      "example": "嘉年华之约",
+      "ink": "162C40",
+      "accent": "D54A53",
+      "captionRight": 178,
+      "actionBelowDate": true,
+      "prompt": "Bright charming folk-art whittled-wood assemblage, unmistakable tall carnival stilt walker, miniature toy photo of a completely original fairytale circus clown on tall red and cream striped wooden stilts, mid stride, seen from a little to the left. A tiny mint green pointed cap with coral red pom, rounded pale carved wooden face, red ball nose, broad round painted smile, three bold yellow buttons on turquoise puffed coat, marigold short trousers, little red shoes resting on the stilt tops just below knee, two very long tapered painted stilts ending in two tiny round feet. Outstretched jointed arms balancing two small signal pennants, with two ribbons fluttering rearward. Isolated against beautiful perfectly bright pastel powder blue studio background, faint warm shadow at the two tips, tactile wood grain, sunlight.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxshamisen",
+      "name": "弦月和风",
+      "tags": "三味线和服月色日本琴弦乐曲金粉莳绘黑金",
+      "example": "开始学琴",
+      "ink": "FCEAC8",
+      "accent": "E0AD53",
+      "captionRight": 166,
+      "actionBelowDate": true,
+      "prompt": "Lacquerware artwork in the style of gold and colored maki-e with individually placed flakes of nacre. An adult woman in a gorgeous layered plum and black kimono seated gracefully on folded legs, head bowed in concentration, silver decorated updo. She is playing the Japanese shamisen with a distinct little square ivory body in her lap, three strings, a very long slender dark gold outlined neck angling up toward the left and three tuning pegs. The right hand holds a distinct ivory triangular plectrum over the strings. The other hand pinches the strings on the long neck. A finely incised pale pearl crescent moon partially behind the woman's head at top right. A few tiny trailing gold blossoms on the hem, elegant and believable anatomical posture. Deep nearly black plum lacquer background. Full figurine framed on right only.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxtango",
+      "name": "探戈一步",
+      "tags": "双人舞爱情婚礼纪念日舞伴探戈插画复古",
+      "example": "相恋纪念日",
+      "ink": "35192B",
+      "accent": "AA3836",
+      "captionRight": 166,
+      "actionBelowDate": true,
+      "prompt": "Vintage Argentine tango cover art without type. Exquisite 1930s Art Deco pochoir illustration with soft airbrushed shading and bronze geometric accents. One close dancing couple of adults on the right in a dramatic lunge. The man in a midnight-blue tail suit turns toward the woman, he stands to her right, supporting her upper back and holding her hand high and to their left. The woman wears an elegant ankle-length coral red satin dress, graceful low sweeping dip leaning to the left, one extended leg in a red dancing shoe. Both dancers' refined profiles visible, both pairs of feet complete. Their articulated silhouette is crystal clear against a clean pale apricot atmosphere. A hard, small angled shadow in pale terracotta at their feet. A few fine bronze rays immediately behind their heads. No room details.",
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vxequilibre",
+      "name": "走过一线风",
+      "tags": "走钢丝平衡马戏云朵天空艺术拼贴勇气挑战",
+      "example": "高空挑战",
+      "ink": "F4F8FE",
+      "accent": "E5B163",
+      "captionRight": 171,
+      "actionBelowDate": true,
+      "prompt": "Pure dreamlike paper collage with granulated gouache surfaces. A tiny fearless adult tightrope walker crosses the star-blue air, seen in profile to the left. Full body in a mustard yellow cropped jacket, indigo narrow trousers, red boots, golden brown skin, curly hair and an extra-long vermilion scarf flying toward the right edge. Arms outstretched balancing one long pale bamboo pole horizontally, its ends curved very slightly down. His left foot touching a taut white thread stretched gently toward the left over cloud peaks, right leg lifted behind him. Cut paper cumulus clouds and a faint glistening sunrise confined to the very bottom 12%. Keep the wire at 80% height or lower. Breathtaking great expanse of deep blue evening sky. No stars or clouds higher on the left.",
+      "aesthetic": "漫游"
+    }
+  ]
+}

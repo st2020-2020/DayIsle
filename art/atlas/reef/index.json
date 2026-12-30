@@ -1,0 +1,118 @@
+{
+  "label": "珊海",
+  "template": "Use case: illustration-story.\n{scene}\nCreate a luxurious, original Chinese artwork in a horizontal 3:2 format, 1536 × 1024 pixels. Strongly asymmetric composition on continuous subtly textured plain ground. The LEFT 60 percent must remain completely EMPTY all the way down. The whole single compact scene belongs in the RIGHT THIRD. Centre the animal at 76% width and 50% height. Keep the main subject roughly 28% picture width with breathing room, NEVER crop it or its fins, tail or limbs. Articulate the figure crisply against clean ground. Only a handful of tiny incidental details below or beside the animal on the far right. One coherent artwork edge to edge. No text, calligraphy, seals, letters, numbers, coins, characters, humans, frames, UI, watermarks, signatures or borders. No busy particles.",
+  "items": [
+    {
+      "id": "vadragonet",
+      "name": "海底锦衣",
+      "tags": "麒麟鱼珊瑚南海海洋景泰蓝非遗蓝金 度假海岛旅行",
+      "example": "海岛假期",
+      "ink": "F0F6ED",
+      "accent": "FFCF72",
+      "captionRight": 158,
+      "prompt": "A radiant mandarin dragonet (Synchiropus splendidus, the Chinese qílín yú). ONE accurately shaped tropical fish in side profile facing LEFT. Its entire rounded blue body, individually scalloped fan fins and rounded tail are patterned with gorgeous labyrinths of orange filigree, lime and malachite bands. A small luminous orange eye high on the forehead. One tiny elegant red branching coral sprig and two little gold bubbles below its tail. Reimagine the fish as a masterpiece of hand-polished Chinese Beijing cloisonné enamel art, fine gilded wires creating cells of translucent sapphire, azurite and turquoise, glossy pinprick highlights. Against empty, very dark blue-green enamel ground. No vase, no container, no sea floor.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vaporpoises",
+      "name": "江豚逐浪",
+      "tags": "江豚长江武汉母子亲情淡水江浪 家庭母亲节亲子旅行",
+      "example": "一起去看长江",
+      "ink": "192643",
+      "accent": "824D36",
+      "captionRight": 172,
+      "prompt": "One playful YANGTZE FINLESS PORPOISE mother and her small calf, swimming up towards the upper LEFT together in a graceful curved pose. Round domed forehead, tiny bright dark round eyes, smiling mouth, no projecting beak, no dorsal fin, blue-grey skin, round flippers. Full bodies silhouetted separately with a little clear sky-coloured space between them, calf below mother. A tiny patch of silver-grey rippling water below them with sparse curls of white river foam. A modern poetic Chinese fine-line painting with soft dry ink washes and hints of iridescent silver leaf on blank very pale powder blue silk. Tender and spacious, like a modern Song album leaf. No mountains or buildings.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vamudskipper",
+      "name": "弹涂赶潮",
+      "tags": "弹涂鱼大弹涂福建赶海滩涂渔村潮汐 暑假亲子旅行",
+      "example": "赶海第一天",
+      "ink": "24311D",
+      "accent": "8E4433",
+      "captionRight": 168,
+      "prompt": "A humorous blue-spotted mudskipper of the Fujian coast perched on a tiny patch of wet tawny mud, ready to hop to a second tiny stone to its LEFT. Large expressive paired eyes sticking up above a broad smiling mouth, hand-like pectoral fins planted wide apart, fish body tapering off toward a curved tail on the right, blue iridescent spots, a slender upright blue dorsal fin. One tiny green cordgrass tuft, three miniature droplets at right. Cheerful contemporary hand-gouached Chinese animation character with natural animal proportions, round and warm, using bold saturated teal, lilac, sienna and vermilion. Quiet pale warm shell pink handmade paper. Omit all beach scenery or additional animals.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vapuffer",
+      "name": "河豚鼓鼓",
+      "tags": "河豚海洋圆滚滚气泡国漫萌物快乐",
+      "example": "好友生日",
+      "ink": "3F2230",
+      "accent": "9E4821",
+      "captionRight": 170,
+      "prompt": "A single adorable speckled pufferfish facing LEFT in side view, small and chubby but only partly inflated, round ivory belly, soft butter yellow cheeks, jade green arched back, tiny dark dots, two small wing-like fans near the cheeks, short little orange tail and a tiny puckered mouth forming one round floating bubble. A little group of broad wavy emerald seaweed leaves just underneath, nothing else. An original handcrafted Chinese Wuxi Huishan painted clay figurine given life, chubby and full of good cheer, smooth velvety clay with hand-painted curved folk floral motifs on its upper flank and a hint of real gold, delicate rouge blush. Warm pale cream paper background, no cast shadow underneath the fish, no plinth, no people or scenery.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vasturgeon",
+      "name": "鲟归大江",
+      "tags": "中华鲟长江洄游江水青绿山河 返乡团圆",
+      "example": "故乡的约定",
+      "ink": "F5EFD6",
+      "accent": "F5C765",
+      "captionRight": 160,
+      "prompt": "A majestic Chinese sturgeon (Acipenser sinensis) ascending a current toward the upper left, in side profile, slender pointed snout with delicate trailing barbels underneath, dark malachite-blue back, neat rows of five-pointed pale bony scutes, silver belly and a long sharklike upper tail lobe. Body arcs diagonally upward, compact overall. Far below the fish a minute cluster of stylized green-blue mountain peaks and two tiny gold lines suggesting a long winding Chinese river. As if painted onto a Song dynasty blue-and-green landscape scroll at night. Refined mineral pigments, fine gold linework, silvery highlights, deliberate silken textures on an empty VERY DARK blue-indigo silk ground. Omit other fish, lettering or scenery.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vasalamander",
+      "name": "溪石娃娃",
+      "tags": "娃娃鱼大鲵山涧溪流珍稀动物苔石 亲子研学",
+      "example": "山间散步",
+      "ink": "223027",
+      "accent": "59552E",
+      "captionRight": 155,
+      "prompt": "A gentle Chinese giant salamander (Andrias davidianus, the beloved wawa yu) in three-quarter view looking LEFT, slowly walking across one small rounded green river stone. Wide very flat head, tiny round eyes, broad line of a smiling mouth, soft folded chocolate and amber mottled skin flecked with gold, four short webbed feet, broad paddle tail curling up to the right. One tiny sprig of delicate maidenhair fern at the far right of the stone and a faint patch of clear water ripple below. Chinese wet ink and watercolour naturalist study on plain very pale green rice paper. Quick expressive strokes of burnt umber, forest green, mineral olive and ink black with detailed eyes and speckling. No other creatures or scenery.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vacuttle",
+      "name": "墨裙变彩",
+      "tags": "乌贼墨鱼海洋变色夜光灯幻想",
+      "example": "潜水初体验",
+      "ink": "F6E9D5",
+      "accent": "99E6E0",
+      "captionRight": 155,
+      "prompt": "A stunningly beautiful cuttlefish (Sepia) of the East China Sea drifting left. Its large silver eye has a curved W-shaped pupil. Compact oval mantle with a delicate undulating frilled fin around its edge, changing waves of turquoise, peacock blue, plum and coral across its back, little curled arms in front pointing toward the lower LEFT. One ethereal wisp of pale gold cloud behind its tail. Envision an enchanted creature swimming through a Chinese dragon palace at midnight, exquisitely painted contemporary Chinese fantasy illustration in layered glowing mineral colours, streaks of magic light along the skin like bands of silk brocade. Background rich, extremely dark black-purple, with barely visible soft gradients. No palace, architecture or scenery.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vahorseshoe",
+      "name": "鲎影沉沙",
+      "tags": "中华鲎海洋活化石广西古海滩涂",
+      "example": "海洋研学课",
+      "ink": "2A2343",
+      "accent": "744327",
+      "captionRight": 161,
+      "prompt": "A single living Chinese horseshoe crab (Tachypleus tridentatus) viewed from slightly above and in front. Its large rounded olive-bronze domed shield points toward the lower left, smaller articulated trapezoid back plate with a row of little lateral spines and a single long spear-like straight tail tilting toward the upper right. Several pairs of delicate little feet visible below its front rim. Tiny separate undulations in fine sand under it, one small shell low to the right. Tactile Chinese bronze artisan miniature inspired by ancient wave-patterned bronze vessels, detailed hammered metal, verdigris reliefs, thin archaic cloud-scroll motifs etched across armour and restrained gold lines. Silhouette compact on uninterrupted pale flax sand-coloured matte background. No objects behind, no other creatures.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vacroaker",
+      "name": "金鳞灯会",
+      "tags": "大黄鱼宁德海边鱼灯灯会福建家乡 元宵节灯笼家人",
+      "example": "回家看花灯",
+      "ink": "FFF2D6",
+      "accent": "FFC661",
+      "captionRight": 167,
+      "prompt": "One brilliant luminous golden yellow croaker FISH LANTERN, the beloved fish of the Fujian fishing coast. Suspended by a single fine red silk thread entering from directly overhead near the RIGHT edge of the canvas. Three-dimensional handmade silk lantern with pale golden translucent scales hand-painted individually in orange and vermilion on bamboo ribs, glowing from inside. Long red fringed tassel on its belly. Fish in clear profile facing left, recognisable yellow croaker with short triangular fins, dark eye, gently curved outline and a shallow forked tail. Tiny handprinted wave motif on fins. A very quiet domestic lantern-festival night, cinematic warm light contrasting with a dark, uninterrupted, midnight ultramarine backdrop. No poles, people, secondary lanterns, stars, buildings, letters or seals.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vabutterflyfish",
+      "name": "双鱼戏礁",
+      "tags": "蝶鱼珊瑚珊海相伴双鱼海底瓷板 恋爱纪念日结婚纪念日爱情情侣",
+      "example": "牵手纪念日",
+      "ink": "20294D",
+      "accent": "324C85",
+      "captionRight": 169,
+      "prompt": "Two lovely yellow butterflyfish with disk-shaped bodies and pointed snouts on either side of one tiny red coral. One faces left and the other faces right, a complementary diagonal arrangement one above the other with a clear space between; they do not overlap. White porcelain bodies with bright yellow fin margins, bold symmetrical cobalt-blue stripes through the eye and blue trailing threads. Hand-painted as exquisite Jingdezhen doucai porcelain with delicate underglaze cobalt-blue drawing, translucent top glazes of gardenia yellow, cinnabar red and sea green, sharp vivid brushstrokes and a smooth lustrous ground. Plain warm porcelain white background extending to all edges. No visible plate edge, vase, water surface or shore.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    }
+  ]
+}

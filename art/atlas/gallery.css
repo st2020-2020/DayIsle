@@ -60,19 +60,28 @@ summary{padding:18px 0;color:var(--muted);font-weight:500}
 .collection{min-width:0}
 @media(min-width:861px) and (min-height:460px){
     .directoryTools{position:sticky;top:0;z-index:1;background:var(--paper);padding-top:14px;margin-top:-14px}
-    #grid,#grid .tile{scroll-margin-top:136px}
+    #grid,#grid .tile{scroll-margin-top:170px}
 }
-.findrow{gap:16px;justify-content:space-between}
-.search{min-width:0;gap:10px;padding:0 14px;border-radius:15px;background:var(--white);border:1px solid var(--line);max-width:385px;flex:1;color:var(--muted)}
+.directoryTools{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}
+.findrow{min-width:0;gap:14px;justify-content:space-between}
+.search{min-width:0;gap:10px;padding:0 14px;border-radius:15px;background:var(--white);border:1px solid var(--line);flex:1;color:var(--muted)}
 .search:focus-within{border-color:var(--active)}
 #search{border:0;background:none;outline:0;width:100%;min-width:0;height:44px;color:var(--ink);font-size:15px}
 #search::placeholder{color:var(--muted)}
 #total{white-space:nowrap}
-.navigation{display:flex;align-items:center;gap:6px}
-#filters{display:flex;flex:1;min-width:0;gap:3px;padding:13px 0 18px;overflow-x:auto;scrollbar-width:none}
+.navigation{display:contents}
+/* Four collections and two rows of five styles. Let the reader see the
+   full selection without scrolling a second strip above the painting grid. */
+#filters{grid-area:2/1/3/3;display:grid;grid-template-columns:repeat(4,1.14fr) repeat(5,1fr);
+    min-width:0;gap:2px;padding:12px 0 16px}
+#filters button.collectionTab{grid-row:span 2;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:4px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+#filters button.collectionTab::after{content:attr(data-count);font:500 12px/1.2 Outfit,system-ui,sans-serif;
+    font-variant-numeric:tabular-nums}
+#filters button.collectionTab[aria-pressed="true"]{border-color:transparent;background:var(--chip)}
 #filters button:focus-visible{outline-offset:-3px}
 #topics{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
-    padding:0 9px;min-height:39px;margin-bottom:5px;font-size:14px;font-weight:550;
+    grid-area:1/2;padding:0 12px;min-height:46px;font-size:14px;font-weight:550;
     border-radius:13px;border:1px solid var(--line);background:var(--white)}
 #topics.selected,#topics:hover{color:var(--active);border-color:var(--active)}
 #topics svg{width:16px;height:16px;stroke-width:1.7}
@@ -98,13 +107,18 @@ body:has(#topicDialog[open]){overflow:hidden}
     #topicDialog[open]{animation:reveal .22s cubic-bezier(.24,.67,.3,1)}
     @keyframes reveal{from{transform:translateY(10px) scale(.99);opacity:.2}to{transform:none;opacity:1}}
 }
-#filters button,#reset{font-size:14px;font-weight:500;background:none;border-radius:18px;color:var(--muted);min-width:47px;padding:9px 10px;line-height:20px;white-space:nowrap}
+#filters button,#reset{font-size:14px;font-weight:500;background:none;border-radius:18px;color:var(--muted);min-width:0;padding:10px 2px;line-height:20px;white-space:nowrap}
 #filters button[aria-pressed="true"],#reset{background:var(--chip);color:var(--active);font-weight:650}
 #filters button:hover{color:var(--active)}
+#reset{padding:10px 17px}
 #grid{display:grid;padding-top:5px;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
 .tile{text-align:left;overflow:visible;position:relative;min-width:0}
 .tile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--line);border-radius:14px;transition:transform .21s}
 .tile span{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 1px 0}
+#grid .solarTerm{display:none}
+#grid.showTerms .solarTerm{display:block;position:absolute;top:6px;left:6px;margin:0;padding:3px 7px;
+    border-radius:7px;font-size:12px;line-height:1.25;font-weight:600;color:var(--ink);
+    background:var(--white);background:color-mix(in srgb,var(--white) 92%,transparent)}
 .tile[aria-pressed="true"] img{outline:2.5px solid var(--active);outline-offset:2px}
 .tile[aria-pressed="true"] span{color:var(--active);font-weight:650}
 #empty{text-align:center;padding:50px 0;color:var(--muted)}
@@ -133,21 +147,22 @@ body:has(#topicDialog[open]){overflow:hidden}
     #edit summary{padding:11px 0}
     #edit p{margin-bottom:10px}
     .collection{padding-top:15px}
-    #filters{padding:10px 0 14px;gap:1px}
-    #filters button{min-width:45px;padding:10px 8px}
-    #topics{min-height:40px;margin-bottom:4px}
+    #filters{padding:10px 0 14px}
+    #filters button{padding:12px 1px}
     #grid{gap:15px 9px}.tile img{border-radius:10px}.tile span{font-size:13px;text-align:center}
     .fields input,#search{font-size:16px}
     #stage:has(details[open]){position:relative}
 }
 @media(max-width:470px),(min-width:861px) and (max-width:1040px){
-    .directoryTools{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
-    .findrow{min-width:0;gap:10px}
-    .navigation{display:contents}
-    #topics{grid-area:1/2;margin:0;min-height:44px}
-    #filters{grid-area:2/1/3/3;justify-content:space-between;gap:1px;padding:9px 0 12px}
-    #filters button{min-width:39px;flex:1;padding:12px 4px}
+    .directoryTools{column-gap:10px}
+    .findrow{gap:10px}
+    #topics{padding:0 9px}
     #search{text-overflow:ellipsis}
+}
+@media(max-width:439px){
+    #filters{grid-template-columns:repeat(20,minmax(0,1fr));row-gap:3px}
+    #filters button{grid-column:span 4}
+    #filters button.collectionTab{grid-column:span 5;grid-row:auto;flex-direction:row;gap:6px}
 }
 @media(max-width:365px){
     .search{padding:0 9px;gap:6px}

@@ -1,8 +1,8 @@
 # 日屿百景
 
-[打开本地画册](index.html)　·　[只看新作](index.html#new)　·　[细看动画](flight.html#style-stars/stpegasus)　·　[逐幅索引](volume-three.md)　·　[动作源码](subjects/)
+[打开本地画册](index.html)　·　[只看新作](index.html#new)　·　[国风精选](index.html#chinese)　·　[逐幅索引](volume-four.md)　·　[制作手册](../../skills/dayisle-animated-covers/SKILL.md)　·　[动作源码](subjects/)
 
-画册收录 45 个主题的 425 幅横版原画。最早的 25 幅来自日屿、光影、东方、手作、画报。第一辑和第二辑各有 100 幅，第三辑有 200 幅。每幅画都有自己的动作和停顿。
+画册收录 65 个主题的 625 幅横版原画。最早的 25 幅来自日屿、光影、东方、手作、画报。第一辑和第二辑各有 100 幅，第三辑和第四辑各有 200 幅。每幅画都有自己的动作和停顿。
 
 ## 看画与试播
 
@@ -18,7 +18,7 @@
 
 在[凌空灌篮](flight.html#v2/dunk)里，切到「4×2 风景」，从「扣进篮圈」缓慢拖到篮球触地。星光在日期下方，能完整看见落球轨迹。换到「2×2 方卡」，缩小的星光位于篮圈上方。
 
-[早期作品局部回放](subject-motion.webp)、[第二辑局部回放](volume-two.webp)、[第三辑局部回放](volume-three.webp)和下面的仙鹤动图仅供画册展示。
+[早期作品局部回放](subject-motion.webp)、[第二辑局部回放](volume-two.webp)、[第三辑局部回放](volume-three.webp)、[第四辑局部回放](volume-four.webp)和下面的仙鹤动图仅供画册展示。
 
 ### [云鹤流金 · 细看展翅](flight.html#crane)
 
@@ -28,9 +28,25 @@
 
 画册和应用沿用原画的珠母与金线纹理。桌面端用矢量路径勾勒羽片和釉色。[CraneArt](../../motion/src/main/java/dayisle/motion/CraneArt.java) 记录各层轮廓、转轴和底色，[CraneFlight](../../motion/src/main/java/dayisle/motion/CraneFlight.java) 计算身体、颈、足、尾羽和两翼的姿态。调整这两份源码后，在项目根目录运行 `node art/atlas/sync-crane.mjs` 更新画册，追加 `--check` 可检查两端是否同步。循环动图只用于展示，应用和小组件均不加载它。
 
+## 第四辑 · 1.8.0
+
+[第四辑画册](index.html#new)共 20 个主题，每组十幅。点[国风](index.html#chinese)可连看清雅、锦绣、烟火和绮境共 161 幅。点[逐幅索引](volume-four.md)可查看画作、创作指令和编排动作的源码。
+
+[二十四节气](index.html#terms)从立春的窗花排到大寒的冰面，每个节气一幅。选择「节气」或搜索具体的节气名时，画册会在对应的缩略图上标注节气。看[小满](flight.html#terms/vasilkworm)、[夏至](flight.html#terms/vxsilktree)或[霜降](flight.html#terms/vxwish)时，左右翻页会停留在这组作品里。配对是本辑的选画构思，节气顺序参考[中国非物质文化遗产网](https://www.ihchina.cn/art/detail/id/10348.html)。
+
+| 入口 | 选画线索 | 试播 |
+| --- | --- | --- |
+| [清雅 · 33 幅](index.html#style-grace) | 花鸟、庭院与案头清供 | [并蒂长相守](flight.html#style-grace/vxtwinlotus) · 双莲相顾，露珠滚下荷叶 |
+| [锦绣 · 46 幅](index.html#style-splendor) | 节庆、剪纸、刺绣与金工 | [香囊寄意](flight.html#style-splendor/vxfragrance) · 艾叶迎风，绣燕掠翅 |
+| [烟火 · 48 幅](index.html#style-everyday) | 家宴、街巷、劳作和童年 | [游鱼探巷](flight.html#style-everyday/vxfishlantern) · 灯杆推起，鱼尾拂过马头墙 |
+| [绮境 · 34 幅](index.html#style-fantasy) | 民间故事和器物里的异想 | [跃过春闱](flight.html#style-fantasy/vxgate) · 锦鲤循着金弧跃向龙门 |
+| [漫游 · 39 幅](index.html#style-world) | 远方街角、舞台和旷野 | [石榴红裙](flight.html#style-world/vxcarmine) · 踏步旋身，裙边层层展开 |
+
+“国风”标签展示本辑的精选。搜索「中国」「新中式」「国风」时也会查找往期画名和关键词。旧的单幅地址如 `#new/stpegasus` 会自动定位到第三辑，翻页时仍在同一辑中。
+
 ## 第三辑 · 1.7.0
 
-[第三辑画册](index.html#new)收录 20 个主题，每组十幅。点画风可直接进入相应的选集，在选集内翻页或试播。点主题可查看 PNG 原画、配色和逐幅提示词。[逐幅索引](volume-three.md)中每张图都有三个可停看的姿态。
+[第三辑画册](index.html#v3)收录 20 个主题，每组十幅。点画风可直接进入相应的选集，在选集内翻页或试播。点主题可查看 PNG 原画、配色和逐幅提示词。[逐幅索引](volume-three.md)中每张图都有三个可停看的姿态。
 
 | 画风 | 主题 | 动作示例 |
 | --- | --- | --- |
@@ -89,7 +105,7 @@
 - `cover_*.webp` 在原画分辨率编码，质量 90。`thumb_*.webp` 为 384 × 256，质量 84。两者位于 [drawable-nodpi](../../app/src/main/res/drawable-nodpi/)。原画和这个浏览页留在仓库中，应用只引用 Android 资源。
 - 仙鹤沿用独立的金线羽翼模型。其余作品在 [subjects](subjects/) 逐幅描述动作、关节、遮挡、笔触和桌面填色。用 [sync-subjects.mjs](sync-subjects.mjs) 生成 [动作表](subject-book.js)。[Subject.java](../../motion/src/main/java/dayisle/motion/Subject.java) 解析单幅数据，用保形三次插值算出局部位姿。
 - App 和动态日签用原画作为局部纹理，把被挡的部分画在下面，再依次绘制转动的关节。桌面使用 [SubjectVector.java](../../buildSrc/src/main/java/dayisle/SubjectVector.java) 转出的同一组父子关系和矢量细节，按视觉误差压缩关键帧。两端都在动作结束后隐藏整层，保留原始高清图。
-- 第二、三辑的每个主题都有一份 `index.json`。调整标签、名称、文字留白或配色后运行 `node art/atlas/sync-collection.mjs`，同步 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js` 和 `player.js` 中的标记区域，并更新逐幅索引。
+- 第二至四辑的每个主题都有一份 `index.json`。调整标签、名称、文字留白或配色后运行 `node art/atlas/sync-collection.mjs`，同步 `Covers.kt`、`CoverCatalog.kt`、`GalleryIndex.kt`、`paintings.js` 和 `player.js` 中的标记区域，并更新逐幅索引。
 - `titleRight` 和 `captionRight` 分别为标题和数字的右边界，单位与风景卡的 350 单位画幅一致。动作经过右上角的画面可设置 `actionBelowDate` 为 `true`，横版封面和风景组件会将按钮与点击区一起放到日期下方。
 - 专用 Android 环境构建时，`WidgetVectors` 按资源表逐项核对每幅画的动作，生成原生数据和矢量动画。手机端不执行 JavaScript。
 
@@ -102,7 +118,7 @@ node art/atlas/sync-crane.mjs --check
 node art/atlas/check-subjects.mjs
 ```
 
-还可以做两项离线抽检。第一项需要本机已有的 `sharp`，串行检查第二、三辑 300 套 PNG、WebP 的尺寸和文字区对比度。第二项用 `@napi-rs/canvas` 按每批六幅的上限绘制 425 幅画，比较原画和桌面矢量模式的动作、回放一致性、留白和首尾复位。需要时可用 `NODE_PATH` 指向已有模块目录。两项均不向项目写入图片。
+还可以做两项离线抽检。第一项需要本机已有的 `sharp`，串行检查第二至四辑 500 套 PNG、WebP 的尺寸和文字区对比度。第二项用 `@napi-rs/canvas` 按每批六幅的上限绘制 625 幅画，比较原画和桌面矢量模式的动作、回放一致性、留白和首尾复位。需要时可用 `NODE_PATH` 指向已有模块目录。两项均不向项目写入图片。
 
 ```sh
 node --expose-gc art/atlas/encode-cover.mjs --check-all
@@ -112,4 +128,4 @@ node art/atlas/check-frames.mjs
 只检查一幅时可运行 `node art/atlas/check-frames.mjs tinbot`，检查单个主题时可运行 `node art/atlas/check-frames.mjs --series sidereal`。脚本按 4×2 风景的居中裁切检查标题、数字、分享和重播按钮的避让，也把动效投影到三种 2×2 方卡尺寸，检查数字底色和主体可见性。在专用 Android 环境中，`WidgetMotionTest` 还会检查组件缩放、换图和省电切换前后的触摸位置，`WidgetFramesTest` 检查实际播放与重播。
 
 
-需要重新生成第三辑的局部回放时，准备好 `@napi-rs/canvas` 后从项目根目录执行 `node --expose-gc art/atlas/reel.mjs --write`。脚本按每秒 30 帧合成 [volume-three.webp](volume-three.webp)，每轮播放后停留 0.85 秒。动图留在画册中，应用和桌面组件不加载它。
+需要重新生成第四辑的局部回放时，准备好 `@napi-rs/canvas` 后从项目根目录执行 `node --expose-gc art/atlas/reel.mjs --volume 4 --write`。脚本按每秒 30 帧合成 [volume-four.webp](volume-four.webp)，每轮播放后停留 0.85 秒。传入 `--volume 3` 可重新生成第三辑回放。动图留在画册中，应用和桌面组件不加载它。

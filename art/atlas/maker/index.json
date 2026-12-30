@@ -1,0 +1,125 @@
+{
+  "label": "匠造",
+  "template": "Use case: illustration-story.\n{scene}\nA complete and readable composition for an art anthology of Chinese handcraft. Give the unique moving tools and their materials ample visual importance, show the whole object. A single original landscape illustration, horizontal 3:2 full bleed, 1536 x 1024 pixels. Art directed composition for a horizontal cover. Everything important is entirely on the RIGHT between x=59% and 96%, centered about 77% across. A complete, large, readable subject with breathing space above and around its silhouette, every extremity inside the canvas. Leave the left 57% of the full canvas through 77% height ONE calm field of gently modulated color, with nothing in it, no detail there. It is continuous negative space, no split. A low, restrained line of distant secondary scenery may trail along the very bottom. No lettering, text, writing, numbers, emblem, logos, signature, watermark, interface, frame or border anywhere.",
+  "items": [
+    {
+      "id": "vhcatstitch",
+      "name": "绣里藏猫",
+      "tags": "苏州苏绣双面绣猫咪白猫刺绣丝缎绣绷手工礼物非遗 母亲节妈妈生日",
+      "example": "妈妈的生日",
+      "ink": "45354B",
+      "accent": "CE7651",
+      "captionRight": 190,
+      "prompt": "Extraordinary Suzhou embroidery artwork. A large round polished bamboo embroidery hoop, front view, propped upright on a small dark rosewood stand. Stretched in the hoop is warm off-white satin silk with an exquisite lifelike long-haired white Chinese kitten embroidered in silver threads. Its little head and one raised front paw emerge in relief, reaching for a loose red silk thread hanging in a U-shaped curve from a gold needle pinned near the upper right rim. A small red spool rests at the foot. Clean pale celadon green silk background. Captivating fine embroidery illustration, jewel-like green eyes with perfect tiny highlights, luminous directional stitching, realistic thread sheen and cast shadow. One cat only, no extra paws or people around the hoop.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vhscissorlace",
+      "name": "巧手裁春",
+      "tags": "剪纸窗花红纸剪刀陕北民俗新春年画传统非遗娃娃 春节过年除夕家庭",
+      "example": "新春剪纸课",
+      "ink": "5D2318",
+      "accent": "D33222",
+      "captionRight": 158,
+      "prompt": "Traditional Chinese paper-cutting craft in progress, viewed from above. One beautifully patinated bronze pair of craft scissors fully open, handles in the upper right. Its two blades point down-left straight at the folded edge of a single large vermilion red openwork paper cutting of three identical joyful folk dolls holding hands in a row, with lotus leaf shapes and diamond cutouts in their aprons. A few red crescent-shaped paper scraps at the base. The dolls and scissors together form one vertical group on the right. Luminous pale straw yellow deckled handmade paper as background. Charming Chinese northwestern folk art, strong symmetrical silhouettes, cut edges and tiny natural shadows. No symbols or writing. No real people or hands.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhwirewing",
+      "name": "花丝振翅",
+      "tags": "北京花丝镶嵌金工蝴蝶金丝珠宝珍珠首饰传统手艺 情人节七夕订婚周年纪念日礼物",
+      "example": "送你胸针",
+      "ink": "FFEEC1",
+      "accent": "75D6BF",
+      "captionRight": 175,
+      "prompt": "A Chinese gold filigree workshop in a dream. A single large butterfly brooch made entirely of fine twisted gold-wire cloisonnement spirals, a narrow body of luminous pearls and exactly four open wings with pale turquoise stones. The brooch appears to perch just above a dark green velvet cushion. A tiny spool of golden wire with a free coiling end lies below the butterfly, and a pair of slender metal jewelers tweezers holds one loose teardrop-shaped turquoise stone in midair directly over the nearer wing, ready to set. Magnificent midnight peacock-green background. Museum jewelry plate illustration, highly detailed Chinese filigree, fine dark contours and luminous grazing light, gold dust, very luxurious. No ornate frames, people, hands or lettering.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhwoodcurl",
+      "name": "木香卷云",
+      "tags": "木工刨子刨花木匠手作工坊老家家具新家 搬家乔迁爸爸父亲节",
+      "example": "木工初体验",
+      "ink": "493224",
+      "accent": "B26A22",
+      "captionRight": 155,
+      "prompt": "Side view of a traditional Chinese hand plane with golden hardwood body, a centered black steel blade angled up and a simple transverse wooden handle, resting on a short unfinished plank of honey-colored elm. The exciting focus is a broad ribbon of pale translucent wood shaving emerging from the blade opening and curling upward into a huge loose fragrant spiral like a Chinese cloud. Two smaller shavings lie below. Quiet, warm creamy background. Contemporary Chinese illustrated craft manual in hand-colored woodblock style, fine engraved hatching, tactile wood pores, amber sunlight, elegant and graphic. Thin low tabletop. No labels, hands or people.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsilkvelvet",
+      "name": "丝绒海棠",
+      "tags": "南京绒花海棠春天绢花非遗绒制手工礼物工艺 古风汉服妇女节",
+      "example": "绒花手作课",
+      "ink": "54374B",
+      "accent": "A94552",
+      "captionRight": 161,
+      "prompt": "A single exquisite sprig of traditional Nanjing ronghua silk velvet blossom, upright at a slight angle. A big half-open blush-pink crabapple flower of soft fuzzy handmade velvet petals, luminous yellow silk stamens, two small round buds, and three pointed silk leaves on thin twisted green wire. A tiny brass coil of silk thread and a narrow ivory spindle at the bottom. Show the tactile thread ends. Background is quiet pale powder blue. Tangible hand-crafted miniature stop-motion still with delicate soft fabric textures, dreamy macro lighting, silk velvet catching a golden rim against cool shadows. No jars or vases, no human figures.",
+      "aesthetic": "清雅",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhindigovat",
+      "name": "苍山染蓝",
+      "tags": "云南大理白族扎染靛蓝棉布蓝染非遗手作洱海旅行 研学毕业旅行",
+      "example": "大理的蓝染课",
+      "ink": "123949",
+      "accent": "296BB0",
+      "captionRight": 155,
+      "prompt": "Bai tie-dye fabric in a village near Dali in Yunnan. A short half-unfurled piece of indigo-dyed cotton with white resist-dyed radiating flower motifs rises and ripples like a lively breeze above a wide low wooden dyeing vat with a dark blue liquid. One loose corner is dipping into the indigo surface. Two drops of deep blue dye fall from the left corner. The textile is fully in the picture, including the top edge. Subtle low bands of Cangshan mountains and Erhai lake, pale warm-grey sky. Modern Chinese watercolor travel illustration in a limited palette of vivid indigo, slate and raw linen, rippling cloth folds, gorgeous tactile dye diffusion. No poles, no people, no hands.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhpalmfighter",
+      "name": "掌中武将",
+      "tags": "福建漳州布袋木偶戏掌中戏武将戏曲民俗表演非遗戏台 登台演出儿童节传统戏剧",
+      "example": "第一出掌中戏",
+      "ink": "FFF0CC",
+      "accent": "FDAC4C",
+      "captionRight": 155,
+      "prompt": "A lively Fujian Chinese glove puppet performance on a tiny low red lacquer stage. Just one proud Chinese opera warrior glove puppet in a crimson embroidered robe with wide sleeves, ornate small gold helmet and two long curved pheasant feathers. Carved wooden face with fine expressive eyebrows and a long flowing black beard. He holds a short crescent-bladed Chinese polearm across his front in both tiny carved hands. Fully contained silhouette along the right side of the picture; puppet has no visible legs, hands hidden inside the puppet are not visible, no marionette strings. Contemporary Chinese theatrical illustration in saturated poster colors and intricate linework. Golden spotlight, deep warm maroon background with one folded curtain at the far right.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhbamboostrand",
+      "name": "竹篾编晴",
+      "tags": "四川竹编传统竹篮篮子篾匠手工工坊家乡非遗夏天 爷爷生日长辈重阳节",
+      "example": "跟爷爷学竹编",
+      "ink": "2A443D",
+      "accent": "B16F29",
+      "captionRight": 157,
+      "prompt": "One partly woven Chinese bamboo basket standing on a low workshop bench. The upper rim is unfinished and has six flat golden bamboo strips that rise, elegantly curving up and out, working loose like a living flower. A single broad horizontal fresh green reed curls around these vertical ribs in an over-under pattern. A simple spool of narrow bamboo splints lies to the right. Make the silhouette legible and the basket large. Background is very light yellow-green morning mist with a few low hints of a Sichuan bamboo grove along the very bottom edge. Graceful contemporary gongbi on handmade paper, fine brown contour, translucent sap green, every tiny knot and overlap painted. No hands or people.",
+      "aesthetic": "清雅",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhinkcake",
+      "name": "松烟入砚",
+      "tags": "徽墨端砚松烟制墨研墨文房四宝山水读书考试 开学考研高考读书古风",
+      "example": "书法考级",
+      "ink": "FCF2D6",
+      "accent": "DEAD56",
+      "captionRight": 165,
+      "prompt": "An elegant oblong duan inkstone in perspective filled with a pool of liquid black ink, leaning above it a cylindrical Chinese ink stick adorned only with a gold relief of pines, its lower end touching the wet ink. An impossible small Chinese landscape unfurls out of the ink in a rising scroll of smoky blue-grey mist, a few jagged granite peaks and a wind-shaped Huangshan pine silhouetted on the highest peak. One distant pavilion. Dark inky blue silk background. Song dynasty style mist landscape transformed into contemporary poetic Chinese fantasy miniature, ink-wash contours and very fine gold mineral powder. The ink stick is a solid black column with NO engravings of characters or script, no letters, no text, no seal. No hands.",
+      "aesthetic": "绮境",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhcoppermallet",
+      "name": "铜花叮咚",
+      "tags": "云南斑铜锻铜金工小锤手艺匠人手作工坊礼物非遗 纪念日手作礼物",
+      "example": "铜器工坊之约",
+      "ink": "FFE8CB",
+      "accent": "F79546",
+      "captionRight": 175,
+      "prompt": "A traditional Chinese metalsmith’s workshop. A low half-finished round copper bowl, hammered flower pattern visible inside it and fine stippled hammer marks on the outside. It sits at a slight angle on a small black forging stake with an oak stump below. A single elegant light chasing hammer with a narrow polished black steel rounded head and long rosewood handle hovers just above the bowl rim, handle extending to the upper right. Both ends of the hammer clearly visible. A few copper flakes and a coiled fine wire on the stump. Powerful Chinese contemporary oil study in rich burnt orange and blue-black, warm forge light reflecting in hammered copper, loose expressive bristle strokes, extremely dark slate-green atmospheric background. No people, hands or fire.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    }
+  ]
+}

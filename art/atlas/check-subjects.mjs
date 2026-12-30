@@ -14,11 +14,11 @@ const kotlin = android+'java/app/dayisle/android/'
 const catalog = read(kotlin+'CoverCatalog.kt')
 const assets = android+'res/drawable-nodpi/'
 const list = covers()
-const {paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,previousCollections,previous,styleRoutes,sections,routes,linkedSelection,hashFor} = runInNewContext(
+const {paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,thirdCollections,thirdPaintings,previousCollections,previous,chinesePick,styleRoutes,sections,routes,linkedSelection,hashFor,captionMetrics} = runInNewContext(
     ['paintings.js','subject-book.js','player.js'].map(read).join('\n') +
-    '\n;({paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,previousCollections,previous,styleRoutes,sections,routes,linkedSelection,hashFor})', {SubjectMotion}
+    '\n;({paintings,subjectBook,motionInfo,browse,sceneMs,newCollections,latest,thirdCollections,thirdPaintings,previousCollections,previous,chinesePick,styleRoutes,sections,routes,linkedSelection,hashFor,captionMetrics})', {SubjectMotion}
 )
-assert.equal(list.length,425)
+assert.equal(list.length,625)
 assert.equal(browse.length, list.length)
 assert.equal(new Set(paintings.map(item=>item.id)).size,list.length)
 assert.equal(new Set(paintings.map(item=>item.name)).size,list.length)
@@ -26,7 +26,7 @@ assert.equal(Object.keys(subjectBook).length,list.length-1)
 const entries = Array.from(read(kotlin+'Covers.kt').matchAll(/^    (\w+)\("([^"]+)", CoverEdition\.(\w+)\),/gm),
     ([,key,label,edition])=>[key.toLowerCase(),{label,edition}])
 const themes = new Map(entries)
-assert.equal(themes.size,45)
+assert.equal(themes.size,65)
 assert.equal(new Set(entries.map(([,t])=>t.label)).size,themes.size)
 const groups = Array.from(read(kotlin+'GalleryIndex.kt').matchAll(/CoverGroup\.(\w+)/g), m => m[1].toLowerCase())
 assert.deepEqual(groups.slice().sort(),[...themes.keys()].sort(),'theme order')
@@ -34,8 +34,16 @@ const second = groups.map(k=>themes.get(k)).filter(t=>t.edition==='ATLAS_2')
 assert.equal(second.length,10)
 const third = groups.map(k=>themes.get(k)).filter(t=>t.edition==='ATLAS_3')
 assert.equal(third.length,20)
+const fourth = groups.map(k=>themes.get(k)).filter(t=>t.edition==='ATLAS_4')
+assert.equal(fourth.length,20)
 assert.deepEqual(Array.from(previousCollections),second.map(t=>t.label),'volume two')
-assert.deepEqual(Array.from(newCollections),third.map(t=>t.label),'new filter')
+assert.deepEqual(Array.from(thirdCollections),third.map(t=>t.label),'volume three')
+assert.deepEqual(Array.from(newCollections),fourth.map(t=>t.label),'new filter')
+assert.equal(thirdPaintings.length,200)
+assert.deepEqual(thirdPaintings,browse.filter(p=>thirdCollections.includes(p.collection)))
+assert.equal(list[424].id,'stkintsugi')
+assert.equal(list[425].id,'vxcrabapple')
+assert.deepEqual(new Set(list.slice(425).map(c=>c.id)),new Set(latest.map(p=>p.id)))
 assert.equal(previous.length,100)
 assert.equal(latest.length,200)
 assert.deepEqual(latest,browse.filter(p=>newCollections.includes(p.collection)))
@@ -43,18 +51,40 @@ assert.equal(linkedSelection('#new').item,latest[0])
 assert.equal(linkedSelection('#new/crane').item,latest[0])
 const definitions = read(kotlin+'Covers.kt')
 const styles = new Map(Array.from(definitions.matchAll(/\b([A-Z]+)\("([^"]+)"\)/g),m=>[m[1],m[2]]))
-assert.deepEqual([...styles.values()],['唯美','水墨','科幻','星空','跨界'])
+assert.deepEqual([...styles.values()],['唯美','水墨','科幻','星空','跨界','清雅','锦绣','烟火','绮境','漫游'])
 const indexedStyles = new Map(Array.from(definitions.matchAll(/^    (\w+)\("[^\n]*style = CoverStyle\.(\w+)/gm),
     m=>[m[1].toLowerCase(),styles.get(m[2])]))
-assert.equal(indexedStyles.size,200)
+assert.equal(indexedStyles.size,400)
 for(const item of paintings) assert.equal(indexedStyles.get(item.id),item.style,item.id+' style')
-assert.deepEqual(Array.from(styleRoutes.keys()),[...styles.values()])
+assert.deepEqual(new Set(styleRoutes.keys()),new Set(styles.values()))
+const picks=linkedSelection('#chinese').list
+assert.deepEqual(picks,latest.filter(chinesePick))
+assert.deepEqual(picks,latest.filter(p=>p.style!=='漫游'))
+assert.ok(picks.length>latest.length/2 && picks.length<latest.length)
+assert.equal(linkedSelection('#chinese/vxroundabout').item.name,'灯里跑马')
 for(const [style,code] of styleRoutes){
     const items = linkedSelection('#'+code).list
-    assert.deepEqual(items,latest.filter(p=>p.style===style),style)
-    assert.equal(items.length,style==='跨界'?20:45,style)
+    assert.deepEqual(items,browse.filter(p=>p.style===style),style)
+    if (thirdPaintings.includes(items[0])) {
+        assert.equal(items.length,style==='跨界'?20:45,style)
+        assert.ok(items.every(p=>thirdPaintings.includes(p)),style)
+    } else assert.ok(items.every(p=>latest.includes(p)),style)
 }
-assert.equal(routes.size,themes.size+styleRoutes.size+5,'unique hashes')
+const terms=linkedSelection('#terms')
+assert.equal(terms.name,'节气')
+assert.equal(terms.list.length,24)
+assert.equal(new Set(terms.list).size,24)
+assert.ok(terms.list.every(p=>picks.includes(p)))
+assert.equal(terms.item.id,'vhscissorlace')
+assert.equal(terms.list.at(-1).id,'vticeauger')
+assert.equal(terms.list[7].id,'vasilkworm')
+const termsForAndroid=Array.from(read(kotlin+'GalleryIndex.kt').matchAll(/^    Cover\.(\w+) to "([^"]+)",$/gm),
+    m=>[m[1].toLowerCase(),m[2]])
+const termsForGallery=Array.from(read('player.js').matchAll(/^    \['(\w+)','([^']+)'\],$/gm),m=>[m[1],m[2]])
+assert.deepEqual(termsForGallery,termsForAndroid)
+assert.deepEqual(termsForAndroid.map(([key])=>key),Array.from(terms.list,p=>p.id))
+assert.equal(new Set(termsForAndroid.map(([,term])=>term)).size,24)
+assert.equal(routes.size,themes.size+styleRoutes.size+8,'unique hashes')
 assert.equal(sections.size,routes.size,'unique sections')
 for (const {name,list:sequence} of sections.values()) {
     assert.ok(sequence.length,name+' empty section')
@@ -65,10 +95,10 @@ for (const {name,list:sequence} of sections.values()) {
         assert.equal(selection.name,name,item.id+' section')
     }
 }
-for (const item of previous) {
+for (const volume of [previous,thirdPaintings]) for (const item of volume) {
     const legacy=linkedSelection('#new/'+item.id)
     assert.equal(legacy.item,item,item.id+' old link')
-    assert.equal(legacy.list,previous)
+    assert.equal(legacy.list,volume)
 }
 const expected = groups.map(k=>list.filter(c=>c.collection===k))
 for (const [i,group] of groups.entries())
@@ -87,6 +117,11 @@ for (const cover of list) {
     const item=paintings.find(p=>p.id===id)
     assert.ok(item && item.name===name && item.tags===tags, id+' gallery entry')
     assert.equal(item.collection,themes.get(cover.collection).label,id+' theme')
+    // Every built-in example should read in full at 345 days in all three
+    // previews. User-entered longer titles keep their separate truncation rules.
+    const {heading,space,font}=captionMetrics(item,item.example,345,'还有')
+    assert.ok(Array.from(item.example).length<=7,id+' example too long for 2×2')
+    assert.ok(Array.from(heading).length<=Math.floor(space/(font*1.022))-2,id+' example too long for 4×2')
     assert.equal(item.actionBelowDate??false,cover.actionBelowDate,id+' action position')
     if (item.group.startsWith('..')) {
         assert.equal(item.captionRight,item.collection==='日屿'?213:id==='vinyl'?178:196,id+' original layout')
@@ -141,5 +176,7 @@ for (const cover of list) {
     paths+=rig.shapes.length
 }
 for(const t of [0,1]) assert.equal(SubjectMotion.opacity(t),0)
+console.log(latest.length+' latest · '+picks.length+' Chinese selections · '+
+    [...styleRoutes.keys()].map(k=>k+' '+sections.get(k).list.length).join(' · '))
 console.log(list.length+' covers, '+actions.size+' distinct scenes, '+designs.size+
     ' joint programs + crane, '+joints+' joints, '+paths+' paths, longest path '+longest+' bytes')

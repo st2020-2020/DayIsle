@@ -2,11 +2,23 @@
 
 日屿是一款原生 Android 纪念日应用。记下生日、旅行和相遇的日子，在首页、日历和桌面上查看还有几天，或已经一起走过多久。应用不需要账号，不申请网络权限。个人日子、备注和封面照片都保存在本机。
 
-源码版本为 1.7.0，versionCode 为 10，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
+源码版本为 1.8.0，versionCode 为 11，正式包名为 `app.dayisle.android`。最低 API 26，编译和目标 API 36。界面使用 Kotlin、Jetpack Compose 和 Material 3，数据保存在应用私有 SQLite 数据库。
 
 ## 会动的日屿百景
 
-[翻阅 425 幅画](art/atlas/index.html)　·　[200 幅新作](art/atlas/volume-three.md)　·　[细看天马](art/atlas/flight.html#style-stars/stpegasus)　·　[桌面动效](art/atlas/README.md)
+[翻阅 625 幅画](art/atlas/index.html)　·　[国风精选](art/atlas/index.html#chinese)　·　[二十四节气](art/atlas/index.html#terms)　·　[第四辑 200 幅](art/atlas/volume-four.md)　·　[桌面动效](art/atlas/README.md)　·　[封面制作 Skill](skills/dayisle-animated-covers/SKILL.md)
+
+### 1.8.0 第四辑
+
+![寿带流云、蟳埔花海、仙壶乘风、山城沸腾的局部回放](art/atlas/volume-four.webp)
+
+打开「封面图库 → 国风」可直接挑选这一辑的 161 幅作品。喜欢安静的画面，可以看[海棠春睡](art/atlas/flight.html#style-grace/vxcrabapple)。花瓣上的水珠坠落，枝头的花苞还在轻轻摆动。想给元宵节选一盏灯，可以看[灯里跑马](art/atlas/flight.html#style-splendor/vxroundabout)。四匹剪纸马从灯背后轮流跑出来，最下方的穗子随风晃动。
+
+「节气」把本辑中的 24 幅按立春到大寒排列，缩略图上标有对应节气。点[小满](art/atlas/flight.html#terms/vasilkworm)看蚕宝宝一点点吃掉桑叶，或在搜索里输入「霜降 柿子」。这些标记只在选图时显示，保存后仍用你写的标题和日期。
+
+「新作」包含第四辑的全部 200 幅，分为清雅、锦绣、烟火、绮境和漫游。点主题网格可以快速跳转。搜索支持组合词，比如「中式 珍器」「烟火 鱼灯」。手动重播和回到桌面沿用现有的小组件设置。
+
+[制作手册](skills/dayisle-animated-covers/SKILL.md)附有分镜模板、真实清单、动作示例和只读检查工具。仓库中的原画与演示动图供创作和预览使用，Android 应用直接读取编码后的 WebP 和原生动画资源。
 
 ### 1.7.0 第三辑
 
@@ -14,7 +26,7 @@
 
 [飞红一剑](art/atlas/flight.html#style-ink/mosword)里，剑锋先回转，双袖和发带慢半拍追上。[瓷雪守望](art/atlas/flight.html#style-scifi/sfsnowsentinel)里的雪豹抬头追着萤火看，长尾从根部卷向尾尖。[天马行空](art/atlas/flight.html#style-stars/stpegasus)里，白马蹬离山脊，银翼从肩到翼尖依次下拍。[破浪鎏蓝](art/atlas/flight.html#style-romantic/wmsailfish)里的旗鱼甩尾跃出水面，背上的蓝帆一片片张开。
 
-在「封面图库 → 新作」里可以翻到这 200 幅画。按画风挑选时，[唯美](art/atlas/index.html#style-romantic)、[水墨](art/atlas/index.html#style-ink)、[科幻](art/atlas/index.html#style-scifi)、[星空](art/atlas/index.html#style-stars)各有 45 幅，[跨界](art/atlas/index.html#style-fusion)收录 20 幅。点右侧网格图标，按画集浏览全部 45 个主题。已经保存的日子和小组件沿用原来的封面。
+「封面图库 → 三辑」收录[第三辑 200 幅](art/atlas/volume-three.md)。按画风挑选时，[唯美](art/atlas/index.html#style-romantic)、[水墨](art/atlas/index.html#style-ink)、[科幻](art/atlas/index.html#style-scifi)、[星空](art/atlas/index.html#style-stars)各有 45 幅，[跨界](art/atlas/index.html#style-fusion)收录 20 幅。点右侧网格图标，按画集浏览全部 65 个主题。已经保存的日子和小组件沿用原来的封面。
 
 ### 1.6.0 第二辑
 
@@ -103,7 +115,7 @@ App、动态日签和桌面共用动作时间轴。这里的局部演示循环�
 
 ## 封面与桌面
 
-- 新建或编辑日子时，点「封面」旁的「全部 425 张」即可预览。用「按主题挑选」跳转到任意一组。搜索框下可以点选「生日」「水彩」「羊毛毡」等关键词，或组合搜索「刺绣 狐狸」「羊毛毡 春天」。
+- 新建或编辑日子时，点「封面」旁的「全部 625 张」即可预览。用「按主题挑选」跳转到任意一组。搜索框下可以点选「生日」「水彩」「羊毛毡」等关键词，或组合搜索「刺绣 狐狸」「羊毛毡 春天」。
 - 插画小组件将画面、动效和文字分开绘制，底图与动画等比缩放，共用对齐方式。标题和天数分别预留空间，长标题会先省去可选的「距离」。方卡也按原画中主体的位置调整数字宽度和底色渐变。
 - 每张风景组件可单独选择封面。同签名覆盖安装后已有的日子、卡片和配色继续有效。应用或系统桌面重新加载后会刷新组件。
 
@@ -184,10 +196,13 @@ adb -s "$ANDROID_SERIAL" shell pm grant app.dayisle.android.debug android.permis
 
 | 参数值 | 测试范围 | 保存截图 |
 | --- | --- | --- |
-| `new` / `previous` | 第三辑 200 幅 / 第二辑 100 幅 | 否 |
+| `new` / `third` / `previous` | 第四辑 200 幅 / 第三辑 200 幅 / 第二辑 100 幅 | 否 |
+| `chinese` | 第四辑国风精选 161 幅 | 否 |
+| `terms` | 二十四节气精选 24 幅 | 否 |
+| `grace` / `splendor` / `everyday` / `fantasy` / `world` | 清雅、锦绣、烟火、绮境或漫游 | 否 |
 | `romantic` / `ink` / `scifi` / `stars` / `fusion` | 唯美、水墨、科幻、星空或跨界 | 否 |
-| `all` | 全部 425 幅 | 否 |
-| `true` | 全部 425 幅 | 是 |
+| `all` | 全部 625 幅 | 否 |
+| `true` | 全部 625 幅 | 是 |
 
 仅在需要导出时选 `true`，静止帧和播放帧会写入调试包的 `cache/widget-frames` 与 `cache/square-frames`。
 

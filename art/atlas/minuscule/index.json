@@ -1,0 +1,118 @@
+{
+  "label": "微境",
+  "template": "Use case: illustration-story.\n{scene}\nOne original Chinese nature illustration in horizontal landscape 3:2 proportions, 1536 × 1024 pixels. A single artist's coherent, rich full-bleed work. The LEFT 61% of the entire canvas must be totally plain empty negative space, no scenery there. Centre the one miniature scene around 76% width and 50% height. Show the single featured animal with beautifully readable profile, all legs and antennae clearly articulated against the otherwise completely unbroken, subtly textured background field. Keep it about 26% canvas width, completely inside the right third with breathing room around it; no crop. Very few carefully chosen props. No typography, Chinese characters, numbers, seals, labels, signatures, watermarks, graphic frames, borders, or UI.",
+  "items": [
+    {
+      "id": "vaglowworm",
+      "name": "萤灯照夜",
+      "tags": "萤火虫仲夏童年荷塘江南月夜 夏夜约会七夕恋爱",
+      "example": "仲夏之约",
+      "ink": "FBF1CE",
+      "accent": "FFC959",
+      "captionRight": 168,
+      "prompt": "A lone firefly dancing in the air high over a tiny tightly rolled young lotus leaf. One large bead of liquid dew balanced on its edge holds the minuscule reflection of a golden crescent moon. Delicate firefly side profile with black and amber body dipping down to the right, warm luminous lemon abdomen, two orange-tipped armoured wing cases and two clear gold-veined wings lifted, fine legs hanging freely. A poetic fantasy deep in a Jiangnan lotus pool imagined as a contemporary Chinese animation film still. Luminous brush-painted gouache, exquisitely subtle chartreuse halo, hints of cyan on the leaf. Uniform empty extremely dark peacock-green twilight all around, no moon or stars in the sky, no other lights.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vasilkworm",
+      "name": "蚕宝尝桑",
+      "tags": "养蚕桑叶蚕宝宝童年春日丝绸江南 亲子儿童节研学",
+      "example": "亲子养蚕课",
+      "ink": "162B30",
+      "accent": "8D3D3A",
+      "captionRight": 171,
+      "prompt": "One plump pearl-white Chinese silkworm greedily taking a tiny bite out of a single emerald-green mulberry leaf. In left-facing side profile with its head and first two segments curled up, little horn at the very end, faintly translucent segmented skin, tiny dotted breathing holes. The leaf with a few chewed bites at one edge curves compactly from lower right to upper left under its body. One small silky white silkworm cocoon peeks out below. An intimate spring Chinese Suzhou embroidery study worked in lustrous pale thread over a warm pale robin's-egg-blue silk background. Thousands of fine hand stitches, delicate gold edge, no border, no embroidery hoop, no needle.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vacricket",
+      "name": "瓦罐鸣秋",
+      "tags": "蟋蟀蛐蛐童年北京胡同瓦罐秋鸣 秋天回忆童年",
+      "example": "老街秋游",
+      "ink": "F8EDD4",
+      "accent": "F19A5A",
+      "captionRight": 155,
+      "prompt": "A single chirping black field cricket with lacquer-brown armoured body, powerful folded hind legs, two long curved antennae and a pair of short golden-brown forewings half lifted. Facing left, perched on the rim of a small fully visible old round unglazed shallow terracotta traditional Chinese cricket pot with a carved vent near the foot. The circular lattice lid in pale bamboo leans casually against the side. Copper light of a Beijing hutong evening. Charming hand-coloured Chinese children's woodblock print with audacious cut lines, graphic orange and ochre, deep black highlights; very dark velvety ink-indigo ground uninterrupted behind it. No scenery elsewhere.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vastrawhopper",
+      "name": "草编蚱蜢",
+      "tags": "蚱蜢蝈蝈草编棕榈叶非遗童年玩具 儿童节暑假",
+      "example": "夏日手作课",
+      "ink": "1B2534",
+      "accent": "994928",
+      "captionRight": 167,
+      "prompt": "A charming Chinese folk toy, ONE life-size grasshopper intricately hand-woven out of fresh narrow jade-green and straw-yellow palm leaf strips, poised to leap from a small arch of grass. Broad head high on left, two dark eyes, two slim curling antennae, long geometric folded hind legs with angular knees, perfectly faceted woven abdomen tapering to the right, like the palm-leaf animal toys made by Chinese market artisans. Tactile little sculpture in clear natural light, delicate veins on the folded strips, precise sharp edges, very pale peach handmade paper as the seamless background. A tiny diagonal hand-cut grass blade under the paws. No table or tools.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vabeetle",
+      "name": "角逐松风",
+      "tags": "独角仙甲虫青铜松针森林昆虫",
+      "example": "森林夏令营",
+      "ink": "F7EFD5",
+      "accent": "FCB384",
+      "captionRight": 158,
+      "prompt": "A magnificent male Chinese rhinoceros beetle shown from the side with its spectacular long forked horn proudly reared to the UPPER LEFT and curved golden claws. An enchanted insect carved from green-black jade with vermilion and gold, minute Chinese ancient bronze thunder patterns around the base of the horn and folded elytra. Stands on a single short gnarled pine twig with one cluster of long needles, evoking a tiny sacred mountain of immortal beasts. Highly refined contemporary Chinese fantasy concept art, painterly warm rim light, deep glowing translucent malachite veins; against an uninterrupted very dark burgundy lacquer background. No pedestal, scenery or mist.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vahoneybee",
+      "name": "油菜花田",
+      "tags": "中华蜜蜂采蜜油菜花徽州婺源春游 踏青春天旅行",
+      "example": "春游婺源",
+      "ink": "24331C",
+      "accent": "864336",
+      "captionRight": 174,
+      "prompt": "One fluffy Chinese honeybee, Apis cerana, hovering on the right above a short sprig of rich yellow rapeseed blossom at left. It faces LEFT towards one flower, with two transparent wings extending diagonally above the back, little black legs curled underneath and vivid orange pollen baskets, striped abdomen. A tiny faded suggestion of a couple of white Huizhou village houses with black tiled roofs beneath the flower at the far bottom right. Warm spring in Wuyuan painted in joyous airy transparent watercolour over seamless misty very pale sky blue paper, gentle granulation, thin natural hairline detail. No other flowers or bees.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vaant",
+      "name": "红蚁搬粮",
+      "tags": "蚂蚁搬家米粒劳动互助儿童记忆",
+      "example": "攒下第一桶金",
+      "ink": "381B2B",
+      "accent": "983712",
+      "captionRight": 174,
+      "prompt": "One endearing industrious red-orange ant on its six legs leaning back to balance a single oversized white rice grain it has just lifted over its head. Side view facing left, large expressive eyes, bright red silk scarf fluttering behind its neck. Below the ant, two short tufts of grass and two tiny spilled grains of rice beside a small round basket made of woven bamboo. A hand-painted still from an original, beautifully designed mid-century Chinese cel-animated children's film with dimensional gouache shading, soft funny rounded forms, bold inky red and moss. The ground is velvety light buttery cream with a faint warm shadow. Nothing else.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vawaterstrider",
+      "name": "水黾寻波",
+      "tags": "水黾水面细浪浮萍蜻蜓点水夏日 散步夏天",
+      "example": "湖畔之约",
+      "ink": "122C40",
+      "accent": "426873",
+      "captionRight": 158,
+      "prompt": "A single long elegant Chinese water strider seen from above in foreshortened three-quarter profile, narrow bronze-black body pointing upper left, six legs consisting of two short grasping forelegs, two very long bent mid legs and two trailing thin hind legs, small spherical silver dimples and concentric wavelets where they touch water. Just three tiny duckweed leaves on the lower right. Poetic Song dynasty Chinese meticulous silk album painting. Refined ink lines, finely ground mineral pigments and restrained touches of silver leaf; pristine pale celadon-green water forms a seamless plain field. No horizon, rain, rocks, other insects or plants.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "valonghorn",
+      "name": "星斑天牛",
+      "tags": "天牛甲虫螺钿漆艺白星桑树",
+      "example": "自然观察课",
+      "ink": "F8EBCB",
+      "accent": "80DCCE",
+      "captionRight": 155,
+      "prompt": "A single Asian long-horned beetle in top-side three-quarter view crawling diagonally up one small curling mulberry twig toward the upper left. Glossy blue-black wing cases with an irregular scattering of mother-of-pearl white spots, six jointed legs and TWO very long black and pearly white striped segmented antennae arching gracefully in opposite curves like theatrical pheasant plumes. Reimagined in the ancient Chinese mother-of-pearl inlay technique luodian on a seamless very dark midnight aubergine lacquer ground. Deep mint, gleaming silver, shimmering lilac and turquoise abalone fragments, sparse gold wire accents, fully articulated silhouette. No other creatures or plants.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vajumpingspider",
+      "name": "跳蛛看花",
+      "tags": "跳蛛小蜘蛛海棠花瓣春风微观可爱",
+      "example": "第一次相遇",
+      "ink": "34203C",
+      "accent": "854055",
+      "captionRight": 174,
+      "prompt": "An irresistibly adorable tiny fuzzy Chinese jumping spider with two very large glossy dark round forward-facing eyes and a pair of smaller shining eyes on either side of them. Delicate cinnamon-beige, black and pearly white bands on its eight short furry legs. The little spider sits high on a single gracefully curled deep rose pink petal of a Chinese flowering crabapple, peering up at a tiny pale floating stamen. A highly detailed Chinese gongbi insect study, lovingly rendered in thin hairline strokes with gentle smoky pink and lilac wash, against plain light pearly shell-pink silk. The negative space should feel as elegant as a Chinese album leaf. No web, no background plants.",
+      "aesthetic": "清雅"
+    }
+  ]
+}

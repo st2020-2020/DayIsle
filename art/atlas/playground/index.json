@@ -1,0 +1,123 @@
+{
+  "label": "拾趣",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original landscape artwork at exactly 1536×1024 pixels, wide 3:2, full bleed. Compose for a beautiful asymmetric panoramic mobile wallpaper. Concentrate ALL storytelling in the RIGHTMOST 40% of the artwork. Keep the whole left 57% from top down to 74% height incredibly quiet in one gently nuanced field of the indicated background color, like open air extending seamlessly across the picture, with no distracting forms there. Keep the complete main silhouette within the right side with room around it. Background detail confined to far right or bottom fifth. Strong readable silhouettes, elegant storytelling, compelling palette, refined craft even at small size. No words, numbers, lettering, brand logos, signatures, visible writing, borders, vignettes or watermark.",
+  "items": [
+    {
+      "id": "vttossvase",
+      "name": "玉壶飞矢",
+      "tags": "清雅拾趣投壶古代运动礼射新中式宋韵国风庭院礼仪 古风汉服园游会",
+      "example": "园游雅集",
+      "ink": "492237",
+      "accent": "B32934",
+      "captionRight": 171,
+      "prompt": "A traditional Chinese game of touhu, throwing one unstrung throwing dart into a bronze pot. One elegant young adult Chinese noblewoman in a richly embroidered poppy red and ivory Song dynasty hanfu, sleeves tucked up, black hair wound with jade combs, on the far right facing left in graceful side profile. Full length standing. Her right elbow bent in front, fingers lifted at shoulder height clearly holding the midpoint of one slim blunt gold tipped red bamboo rod about her forearm length, no bow. Her other hand rests at her belt. Include one detailed dark green patinated bronze touhu vase with two small tubes and a very distinct open long neck, fully visible and sitting on the ground in front of her, in the middle-right at 60 percent across the width. A large open gap of air separates her hand from the vase. Faint low rocks and the tip of a plum branch at far right only. The rest of the picture is serene pale almond silk. Exquisite contemporary Chinese gongbi in silk pigment and thin gold thread painting, luminous porcelain skin, beautiful textile, meticulous hands, very restrained spatial rhythm. Absolutely no lettering or calligraphic marks.",
+      "actionBelowDate": true,
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vthooprun",
+      "name": "铁环滚夏",
+      "tags": "烟火拾趣老街铁环儿童游戏童年弄堂暑假运动奔跑 儿童节暑假",
+      "example": "发小聚会",
+      "ink": "15343C",
+      "accent": "BD391E",
+      "captionRight": 172,
+      "prompt": "A nostalgic Chinese summer. One laughing school-age Chinese boy in a white short-sleeved T-shirt and indigo shorts and white sneakers is RUNNING left, his arm extended as he rolls a large narrow bare iron hoop with a long hooked metal rod. Rear leg tucked high, legs fully visible, clear profile silhouette, red kerchief tied at neck with long tails flying. Very important the hoop is a single empty thin circular hoop on the ground IN FRONT of him, knee to hip high. The fingers and rod lead to the hoop. At very bottom right old Chinese grey brick tiled eaves and pomegranate bush, sunlit cracks on chalky pavement, cool blue shadows. Warm and happy Chinese 1980s children’s story book illustration hand-painted in vivid gouache on rough paper, light spring mint sky. No other people.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtpingpong",
+      "name": "巷口发球",
+      "tags": "烟火拾趣中国乒乓球发球红双拍里弄校园体育竞技比赛周末 运动会夺冠",
+      "example": "乒乓初赛",
+      "ink": "FFEDBD",
+      "accent": "FF9634",
+      "captionRight": 160,
+      "prompt": "A Chinese woman table tennis player in her early twenties in a bright red unbranded short sleeve jersey, navy shorts, dark swinging high ponytail and white sweatband, bent forward facing LEFT serving a tiny white ping-pong ball with a red round rubber bat at a blue outdoor table tennis table, in a small urban alleyway in Chengdu at night under one overhead warm street light. Upper body close, from the waist up, protagonist fully in view in three-quarter profile. Both arms bent: her near hand clearly gripping the short dark wood handle of her raised paddle, her other hand open and flat in front of her serving the ball above her palm. A blue table only low in picture. The background is deep dark indigo blue, hints of far apartment windows only along right edge. Dynamic contemporary Chinese comic line art printed in fluorescent vermilion orange, royal blue and ivory screenprint, crisp shape design, bold dramatic lighting. No lettering or logos. No other people.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtbamboofly",
+      "name": "竹翼向阳",
+      "tags": "绮境拾趣竹蜻蜓竹林孩子玩具竹艺夏日亲子国漫童年 儿童节生日成长",
+      "example": "宝贝生日",
+      "ink": "373D24",
+      "accent": "A2401A",
+      "captionRight": 168,
+      "prompt": "Midsummer in a Southern Chinese bamboo grove. A Chinese girl with two tiny buns tied with red gingham ribbons and a little pale embroidered cotton smock over a mint long sleeve shirt, fully clothed, waist up, standing on the far right facing LEFT. Bright eager gaze lifted at a bamboo dragonfly TOY in her hands. It must be a single real traditional bamboo flying toy with only TWO flat wooden propeller blades long like a horizontal bar mounted to the tip of a straight upright slim bamboo stick. The lower stick held vertically BETWEEN her two open flat palms close together at chest height, about to roll it off her palms and send it high into the air. Leave open empty space above the propeller. A few oversized soft green bamboo leaves framing the far right, low distant blue hills and tiny white and grey tiled cottages below. Beautiful imaginative rural Chinese children’s animation painting, dappled luminous watercolor, tender yellow spring air like pale creamy lime, expressive face, clear anatomy, warm natural textures, soft magic. No actual insect or insects.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vtcuju",
+      "name": "蹴鞠踏云",
+      "tags": "锦绣拾趣蹴鞠宋朝足球中国古代体育彩绣织锦唐宋国潮 运动会古风比赛",
+      "example": "蹴鞠比赛",
+      "ink": "FFF0D1",
+      "accent": "EEA74F",
+      "captionRight": 165,
+      "prompt": "An acrobatic young adult Chinese cuju player in a fitted cobalt blue and red brocade ancient Song dynasty sports tunic with sleeves tied at wrists, high black boots, narrow trousers, hair in a high ponytail, red belt with long embroidered silk ends. Full body visible on right, facing LEFT in side profile. He balances on one grounded leg with the other knee raised, foot extended forward and toe up ready to kick ONE small traditional pale gold leather cuju ball exactly above that boot. Arms spread to balance. All limbs visible and generous space around ball. No other players. Silhouette like elegant Chinese dance. Curved small golden swirling cloud motifs around the bottom edges, no ground clutter. Deep oxblood-red silk sky. Museum-quality Suzhou silk embroidery picture, individual lustrous silk threads, cinnabar red to amber and brilliant kingfisher-blue shading, fine stitched gold filigree, delicate craftsman details. No borders.",
+      "actionBelowDate": true,
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vtrubbertwist",
+      "name": "皮筋小调",
+      "tags": "烟火拾趣童年小学皮筋跳格子跳皮筋女孩八十年代校园 儿童节开学毕业",
+      "example": "校园运动会",
+      "ink": "4D2931",
+      "accent": "AB2C45",
+      "captionRight": 170,
+      "prompt": "Skipping the elastic band after school, a classic Chinese childhood game. A Chinese schoolgirl in neat navy tracksuit pants with two white stripes, white cloth shoes, green zip jacket and a yellow scarf, dark hair in two short plaits, jumping in profile facing LEFT, LOOKING DOWN at her toes with a delighted expression. Her whole body visible, knees bent, one leg crossed behind the other foot, arms stretched to the sides. Two separate thin taut parallel pink rubber band strings crossing through her ankles pass between two short wooden pegs placed on the ground in front and behind her, both pegs fully visible on the right. She hooks a line under one foot. Chalk ground only at the very bottom, a low red-brick Chinese primary school and leafy trees tiny and indistinct on far right. Endless soft strawberry cream peach sky. Nostalgic contemporary Chinese watercolor book illustration, pink and turquoise accents, pastel pencil hatching, diffused sunlight. No other people.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vticetop",
+      "name": "冰猴破晓",
+      "tags": "烟火拾趣北京什刹海抽陀螺冰猴大爷冬日春节雪地",
+      "example": "冰上迎春",
+      "ink": "222D38",
+      "accent": "AA3930",
+      "captionRight": 174,
+      "prompt": "A beloved Beijing winter pastime on snow-covered Shichahai, in a delicate and masterfully painted contemporary Chinese ink wash painting. All action is tight together on the far right, with a huge unbroken pale silver paper sky. A charming elderly Chinese gentleman with rosy cheeks, an earflap fur hat and a white moustache, in a dark indigo padded winter jacket, dark trousers, cloth boots and a vibrant flowing vermilion scarf. Full body on the right facing left, a lifelong player with a gleam in his eye, leaning over his toy with one arm bent holding a short slender wooden handle, a single fine brown cord hanging from the tip of the handle. The cord is very short, curved into a compact hook pointing DOWN and staying close to his front foot. Directly beside him at 67% across the picture, close to his feet, one beautiful clearly visible spinning conical wooden toy top striped in golden ochre and bright red on a pointed tip. The ice top is as tall as his lower leg. It casts a softly broken reflection in the clear ice. The toy and the man occupy the rightmost third of the composition, with all of the cord to the RIGHT of the top. Only very faint Beijing rooflines and a grey stone bridge visible low on the extreme right in silvery fog. Pure off-white grey air elsewhere. Calligraphic brushwork and delicate textures. Joyful and quietly nostalgic. No writing, no emblems.",
+      "aesthetic": "烟火",
+      "titleRight": 174
+    },
+    {
+      "id": "vtflowerball",
+      "name": "绣球牵春",
+      "tags": "锦绣拾趣三月三壮族广西抛绣球铜鼓服饰非遗七夕情人节 情侣纪念日相爱",
+      "example": "三月三歌会",
+      "ink": "292C3D",
+      "accent": "982D35",
+      "captionRight": 162,
+      "prompt": "A traditional festival of the Zhuang people in Guangxi China. One young adult Zhuang woman in a carefully observed richly embroidered indigo and rose traditional festive costume and blue woven head wrap with distinctive silver ornaments, smiling in three-quarter profile facing LEFT. Waist up to hips. Her near hand holds the end of a short red loop cord of ONE elaborate bright handmade Zhuang embroidered ball swinging below her wrist to the left of her figure. A fist-sized patchwork red, yellow, green and blue silk ball with multiple long colorful dangling tassels freely swinging in open air with plenty of space. Her other hand is slightly raised. Low tiny karst hills and river soft at lower right, pale turquoise cool sky elsewhere. Fresh modern Chinese festival illustration in detailed flat gouache and shimmery colorful paper cutwork texture with subtle silver foil edges. Fine stitching and distinct silhouette. No other people.",
+      "actionBelowDate": true,
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vthopfield",
+      "name": "格子跳跳",
+      "tags": "绮境拾趣儿童游戏跳房子胡同拾子放学旧时光中国动画 开学儿童节",
+      "example": "开学的第一天",
+      "ink": "FFF7CD",
+      "accent": "FCA552",
+      "captionRight": 170,
+      "prompt": "A child playing Chinese hopscotch in the warm glow on the cobbled lane of a traditional red brick house in southern Fujian after sunset. An expressive Chinese schoolboy wearing a little sea-green satchel, striped cream and ochre short-sleeved shirt and dark blue shorts, white shoes. Full length seen in three-quarter side view facing LEFT. He hops on ONE foot with one knee bent back, leans his body forward balancing with arms stretched. A small flat bright vermilion beanbag square on the ground in the adjacent chalk square. A narrow path of simple connected rectangular hopscotch chalk outlines recedes towards the bottom right on warm lit paving. A sleepy cream kitten watches from a low doorstep at far right. One warm lit paper lantern with no writing hanging only over the threshold. Moody richly dark aubergine sky above the lane. Original charming Chinese stop-motion animation character design, immersive handmade wooden theatre miniature, wool and clay texture, beautifully lit rim light on face and body, quiet cinematic magic. Absolutely no numbers, text or symbols inside the chalk shapes. Children fully clothed.",
+      "actionBelowDate": true,
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vtpolesdance",
+      "name": "竹竿和鸣",
+      "tags": "锦绣拾趣海南黎族竹竿舞打柴舞三月三少数民族非遗歌舞 旅行舞蹈演出",
+      "example": "跳一支竹竿舞",
+      "ink": "203E32",
+      "accent": "B34D20",
+      "captionRight": 170,
+      "prompt": "Traditional Li nationality bamboo pole dance in Hainan, southern China. On the far right a single young adult Chinese woman dancer, full length dancing in a deep indigo fitted blouse and a colorful knee-length Li brocade skirt with scarlet, cream and emerald geometric woven bands and red headscarf, silver jewellery. Graceful dancer in left-facing profile springing straight upward in a small leap, both hands lifted expressively, bare feet clearly separated directly ABOVE two long pale gold bamboo poles laid on the ground. Her lifted heel and curved toes are in open air. Two parallel bamboo poles on low cross supports point towards viewer across the lower right, with just a cropped pair of hands visible at the very right, close to the ground, moving them together and apart. Fine white sand below. A glimpse of palm fronds and the small rim of a boat-shaped thatched roof low on the far right. Wide pale warm mint sky. Contemporary reinterpretation of Hainan Li brocade using layered cut wood screenprinting, hand painted thread-like line details, silhouette and color contrasts, luminous shadows. Festive and sophisticated.",
+      "actionBelowDate": true,
+      "aesthetic": "锦绣"
+    }
+  ]
+}

@@ -11,12 +11,17 @@ class AtlasTest {
     @Test fun allEditionsHaveDistinctNamesAndSearchTerms() {
         val fresh = galleryMatches(NEW_COVERS, "")
         assertEquals(200, fresh.size)
-        assertEquals(425, gallery.size)
-        assertEquals(45, gallery.map { it.group }.distinct().size)
+        assertEquals(625, gallery.size)
+        assertEquals(65, gallery.map { it.group }.distinct().size)
         assertEquals(Cover.entries.toSet(), gallery.toSet())
-        assertEquals(CoverEdition.ATLAS_3, fresh.map { it.group.edition }.distinct().single())
+        assertEquals(CoverEdition.ATLAS_4, fresh.map { it.group.edition }.distinct().single())
         assertEquals(20, fresh.map { it.group }.distinct().size)
         assertEquals(20, fresh.take(20).map { it.group }.distinct().size)
+        val third = galleryMatches(THIRD_COVERS, "")
+        assertEquals(200, third.size)
+        assertEquals(thirdPaintings, third)
+        assertTrue(third.all { it.group.edition == CoverEdition.ATLAS_3 })
+        assertTrue(third.none { it in fresh })
         val previous = galleryMatches(PREVIOUS_COVERS, "")
         assertEquals(100, previous.size)
         assertTrue(previous.all { it.group.edition == CoverEdition.ATLAS_2 })
@@ -56,31 +61,77 @@ class AtlasTest {
     }
 
     @Test fun newStylesPartitionAllNewCoversWithoutRenamingSavedOnes() {
-        assertEquals(listOf("唯美", "水墨", "科幻", "星空", "跨界"), galleryStyles)
+        assertEquals(listOf("清雅", "锦绣", "烟火", "绮境", "漫游"), galleryStyleRows.first())
+        assertEquals(listOf("唯美", "水墨", "科幻", "星空", "跨界"), galleryStyleRows.last())
+        assertEquals(CoverStyle.entries.map { it.label }.toSet(), galleryStyles.toSet())
         val seen = mutableSetOf<Cover>()
         for (style in CoverStyle.entries) {
             val covers = galleryMatches(style.label, "")
-            assertEquals(if (style == CoverStyle.FUSION) 20 else 45, covers.size)
-            assertEquals(recentPaintings.filter { it.style == style }, covers)
+            val newest = style.label in galleryStyleRows.first()
+            val scope = if (newest) NEW_COVERS else THIRD_COVERS
+            if (!newest) assertEquals(if (style == CoverStyle.FUSION) 20 else 45, covers.size)
+            assertEquals(galleryMatches(scope, "").filter { it.style == style }, covers)
             for (item in covers) {
                 assertTrue(seen.add(item))
                 assertTrue(item in galleryMatches(item.group.label, style.label))
-                assertTrue(item in galleryMatches(NEW_COVERS, style.label + " " + item.label))
+                assertTrue(item in galleryMatches(scope, style.label + " " + item.label))
             }
         }
-        assertEquals(recentPaintings.toSet(), seen)
-        assertEquals(listOf(20, 10, 10, 5), topicSections.map { it.second.size })
+        assertEquals((recentPaintings + thirdPaintings).toSet(), seen)
+        assertEquals(listOf(20, 20, 10, 10, 5), topicSections.map { it.second.size })
         val indexed = topicSections.flatMap { it.second }.flatten()
         assertEquals(gallery.size, indexed.size)
         assertEquals(gallery.toSet(), indexed.toSet())
-        assertEquals(CoverStyle.entries.take(4), recentPaintings.take(4).map { it.style })
+        assertEquals(CoverStyle.entries.take(4), thirdPaintings.take(4).map { it.style })
         assertTrue(galleryTabs.all { galleryMatches(it, "").isNotEmpty() })
         assertTrue(Cover.entries.take(225).all { it.style == null })
         assertEquals(Cover.HELICOPTER, Cover.entries[224])
+        assertEquals(Cover.STKINTSUGI, Cover.entries[424])
+        assertEquals(Cover.VXCRABAPPLE, Cover.entries[425])
+        assertEquals(recentPaintings.toSet(), Cover.entries.drop(425).toSet())
         assertEquals(listOf(Cover.STSCOPE), galleryMatches("星空", "观星 STSCOPE"))
         assertTrue(galleryMatches("水墨", "STSCOPE").isEmpty())
         assertTrue(Cover.STKINTSUGI in galleryMatches("跨界", "天仪 金缮"))
         assertTrue(Cover.STKINTSUGI !in galleryMatches("星空", "金缮"))
+    }
+
+    @Test fun chineseSelectionIsAvailableFromThemesAndAcrossSearchTerms() {
+        val picks = galleryMatches(CHINESE_COVERS, "")
+        assertEquals(recentPaintings.filter { it.style != CoverStyle.WORLD }, picks)
+        assertTrue(picks.size > recentPaintings.size / 2)
+        assertTrue(Cover.VXCRABAPPLE in picks)
+        assertTrue(Cover.VXCARMINE !in picks)
+        assertEquals(listOf(Cover.VXGUARD), galleryMatches("锦绣", "年画 开门见喜"))
+        assertEquals(listOf(Cover.VXFISHLANTERN), galleryMatches("烟火", "徽州 鱼灯"))
+        assertEquals(listOf(Cover.VXGATE), galleryMatches("绮境", "春闱"))
+        assertEquals(listOf(Cover.VXTWINLOTUS), galleryMatches("清雅", "并蒂长相守"))
+        for (name in listOf("国风", "中国", "中国风", "新中式", "中式", "东方")) {
+            assertTrue(galleryMatches(ALL_COVERS, name).containsAll(picks))
+            assertTrue(Cover.VXROUNDABOUT in galleryMatches(ALL_COVERS, "$name 珍器 灯里跑马"))
+        }
+        assertTrue(Cover.STBRUSHRIVER in galleryMatches(ALL_COVERS, "国风"))
+    }
+
+    @Test fun seasonalShortcutUsesExistingIdsAndPreservesCalendarOrder() {
+        val seasons = galleryMatches(SEASONAL_COVERS, "")
+        assertEquals(24, seasons.distinct().size)
+        assertEquals(Cover.VHSCISSORLACE, seasons.first())
+        assertEquals(Cover.VTICEAUGER, seasons.last())
+        assertTrue(galleryMatches(CHINESE_COVERS, "").containsAll(seasons))
+        for (query in listOf("二十四节气", "24节气")) {
+            assertEquals(seasons, galleryMatches(ALL_COVERS, query))
+            assertTrue(showingSolarTerms(ALL_COVERS, query, true))
+        }
+        val allTerms = galleryMatches(ALL_COVERS, "节气")
+        assertEquals(seasons, allTerms.take(24))
+        assertTrue(Cover.PERSIMMON in allTerms)
+        assertEquals(listOf(Cover.VXWISH, Cover.PERSIMMON), galleryMatches(ALL_COVERS, "霜降 柿子"))
+        assertEquals(listOf(Cover.VASILKWORM), galleryMatches(ALL_COVERS, "小满 节气"))
+        assertEquals(listOf(Cover.VXWISH), galleryMatches(CHINESE_COVERS, "霜降 柿子"))
+        assertEquals(listOf(Cover.VXCRABAPPLE), galleryMatches("清雅", "节气 雨水"))
+        assertTrue(galleryMatches(THIRD_COVERS, "节气").isEmpty())
+        assertTrue(showingSolarTerms(SEASONAL_COVERS, "", false))
+        assertFalse(showingSolarTerms(SEASONAL_COVERS, "生日", true))
     }
 
     @Test fun titlesAndNumbersHaveSeparateMarginsAsTheSubjectMoves() {

@@ -1,0 +1,123 @@
+{
+  "label": "小家",
+  "template": "Use case: illustration-story.\n{scene}\nTen little memories of growing up in China. Visually distinctive editorial illustrations, emotionally immediate and composed with care. Do not generate a collection, just this single intimate scene. A single original landscape illustration, horizontal 3:2 full bleed, 1536 x 1024 pixels. Art directed composition for a horizontal cover. Everything important is entirely on the RIGHT between x=59% and 96%, centered about 77% across. A complete, large, readable subject with breathing space above and around its silhouette, every extremity inside the canvas. Leave the left 57% of the full canvas through 77% height ONE calm field of gently modulated color, with nothing in it, no detail there. It is continuous negative space, no split. A low, restrained line of distant secondary scenery may trail along the very bottom. No lettering, text, writing, numbers, emblem, logos, signature, watermark, interface, frame or border anywhere.",
+  "items": [
+    {
+      "id": "vhslipperpup",
+      "name": "拖鞋小跑",
+      "tags": "小狗中华田园犬小黄狗棉拖鞋回家领养宠物陪伴家人 狗狗生日到家纪念日",
+      "example": "毛孩子到家",
+      "ink": "43261F",
+      "accent": "C4422B",
+      "captionRight": 158,
+      "prompt": "A heartwarming portrait of a golden Chinese rural puppy bringing its favorite slipper home, in the middle of an eager, bouncy trot. Puppy is fully visible from ears to paws, fluffy curved tail swishing high on right, lively kind eyes, one floppy and one perked ear. It carries one tiny vermilion Chinese quilted cotton slipper by the heel in its mouth, the slipper with embroidered yellow daisies hangs to its left, tongue peeking out. No collar. Worn stone courtyard floor with sparse osmanthus petals confined to the bottom. Warm apricot background. Contemporary healing Chinese storybook visual in opaque gouache and jewel-bright color pencil. Golden rim on soft lively fur, gently curved silhouette, warm red cheeks.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhjadefan",
+      "name": "绿扇生风",
+      "tags": "电风扇夏日红领巾西瓜童年暑假放学居家纳凉旧物 夏天童年回忆",
+      "example": "暑假的第一天",
+      "ink": "1F4040",
+      "accent": "118678",
+      "captionRight": 185,
+      "prompt": "One vintage jade-green Chinese electric table fan facing almost directly out, a perfectly circular fine copper wire guard with concentric rings and three broad jade-green blades. A single loose short red satin ribbon attached to the guard at its right streams to the right. Fan is shown whole with a curved cast-metal base on a low wooden table, beside a small triangular slice of watermelon. Faint distant shapes of old Shanghai lilong roofs far below, no people, no extra fans. Fresh summer afternoon air and bright pale lemon yellow field. Nostalgic Chinese mid-century silk screen poster, elegant bold shapes, subtle grain, crisp linework and vivid interplay of turquoise, coral and ochre. No brand or lettering.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhwashedsun",
+      "name": "晾一院晴",
+      "tags": "江南院子晒衣服蓝印花布衬衫新家洗衣田园婚后同居 乔迁搬家结婚纪念日",
+      "example": "搬进小院",
+      "ink": "203C51",
+      "accent": "17688A",
+      "captionRight": 174,
+      "prompt": "A sunlit bamboo clothes rack holding a large billowy white Chinese side-button short-sleeved linen shirt and a smaller indigo calico kerchief printed with little white flowers. Both lift in a gentle breeze; use two weathered bamboo A-frame side supports and a single light pole running between them. No extra garments, no clothesline across the frame. Below, a wide shallow wooden laundry tub with suds, a low grey tiled courtyard wall of Jiangnan, very few wildflowers. Distant water-town rooftops only in bottom fifth. Chinese ink wash combined with transparent watercolor in crisp shades of cerulean, white and peacock blue. A cool powder blue sky.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vhcircletiles",
+      "name": "小桌和气",
+      "tags": "成都川麻麻将筒子四川周末假日休闲团聚朋友茶楼好运 春节亲朋聚会",
+      "example": "周末牌局",
+      "ink": "FFF0CD",
+      "accent": "F7AD57",
+      "captionRight": 155,
+      "prompt": "A wildly expressive close-up of four tactile chunky mahjong tiles with jade green backs and polished ivory faces meeting on a low green felt Chinese card table. Show just the round colored concentric circles suit, no characters, letters, words, numerals or brands. On the right, a large animated upright tile with red and blue circle pips rocks on one corner, and a blank-backed tile falls over behind; two smaller tiles scattered face up below. One realistic small red ivory die in midair just left of them, and husks of roasted sunflower seeds on the rim. Deep teal green softly graded background with amber shafts of afternoon light. Contemporary editorial 3D still life with realistic bone material and hard caustics.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhcanechair",
+      "name": "竹椅摇梦",
+      "tags": "猫咪奶牛猫阳台藤椅摇椅纳凉睡觉午休周末老家 在一起恋爱纪念日",
+      "example": "午后约会",
+      "ink": "4B3541",
+      "accent": "8D5362",
+      "captionRight": 174,
+      "prompt": "On a covered balcony an extremely contented plump black-and-white cat sleeping belly-up on a classic Chinese handwoven rattan rocking chair, white paws curled toward its chest. Side view. Black tail hangs over the near arm-rest. The whole chair is visible, the wicker back curves high to the right, with two distinct curved runners gently touching the floor. Lavender-pink dusk with hints of a Shanghai neighborhood far below the floor level. Low hazy skyline, lots of quiet space, no people, no windows behind the chair. Dreamy soft pastel and chalk with fine pencil weave, glowing peach highlights, violet shadows, simple endearing shapes.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhredflask",
+      "name": "暖瓶一盏",
+      "tags": "红色热水瓶搪瓷杯牡丹花喝水旧物老家怀旧温暖 爸爸妈妈家庭回家",
+      "example": "回家喝杯热水",
+      "ink": "481D2F",
+      "accent": "B33335",
+      "captionRight": 164,
+      "prompt": "A thermal flask and an old enamel cup like the ones in ordinary Chinese homes in the 1970s. A red metal thermos with a golden peony print tilting diagonally down to its left, its spout pours one slim sparkling stream of boiling water into a white enamel mug with a blue rim and a peach blossom. A cork stopper lies on a small wooden stool at the bottom. Both objects entirely visible, no hands or people. Soft warm cream paper backdrop. Chinese vintage painted poster aesthetic, opaque traditional colors, confident vermilion forms, screen-printed flat shadows with delicate halftone and gold details. Nothing written on objects or background, no Chinese characters.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhalleymarble",
+      "name": "巷里弹珠",
+      "tags": "儿童节玻璃弹珠跳棋胡同老房子童年游戏朋友 六一儿童节同学会",
+      "example": "和发小的约定",
+      "ink": "FEF6D5",
+      "accent": "A4E9EB",
+      "captionRight": 178,
+      "prompt": "On the blue stone threshold of a traditional Beijing hutong courtyard, an imaginative miniature fantasy: one giant crystal-clear glass playing marble poised on the lip of a shallow groove. Inside the marble is a tiny soaring Chinese crimson swallow kite with delicate long ribbon tails, lit from within by the honey light of late summer. Outside, two smaller striped cat-eye marbles nearby, cast multicolored caustic patches. A tiny tiled hutong roof and an old leaf on the ledge low down. Deep petrol blue quiet backdrop. Contemporary Chinese 3D fantasy illustration with elegant physically convincing refraction, glowing edges, tactile worn blue brick, reds and blues. No people.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vhpeckhen",
+      "name": "铁皮小鸡",
+      "tags": "童年铁皮玩具上发条啄米母鸡小鸡陪伴玩耍成长儿童节 六一儿童节宝宝生日",
+      "example": "学会上发条",
+      "ink": "363027",
+      "accent": "A64017",
+      "captionRight": 178,
+      "prompt": "A tiny wind-up tin pecking hen toy from a Chinese childhood and her even tinier yellow tin chick. A COMPLETE compact composition. The entire hen, chick, and all seeds are SMALL and ENTIRELY in the rightmost third between 64% and 92% of the width, centered vertically. Show the hen facing left in true side view with a hinged head held high with a yellow beak and prominent red comb, round enamel body decorated with scalloped jade, red and gold feather patterns, little painted legs and metal feet, oversized silver winding key on the flank. Three little millet seeds directly underneath the hen. Warm cheerful straw yellow studio setting with a little low wooden block, no horizon. Lively Chinese picture-book illustration with hand painted metal highlights, expressive brush lining and stipple. Empty left TWO THIRDS. No people, symbols, writing, packaging or brand.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vhyarnloop",
+      "name": "一针暖冬",
+      "tags": "毛衣毛线棒针织围巾冬天妈妈母亲节礼物亲情温暖 妈妈生日围巾礼物",
+      "example": "母亲节",
+      "ink": "FDF2D4",
+      "accent": "FFA073",
+      "captionRight": 161,
+      "prompt": "An unfinished deep vermilion chunky knitted scarf on two long bamboo knitting needles crossed like scissors, over a round shallow Jiangnan bamboo workbasket. A loose red ball of yarn has rolled to the left of the basket, a single curly strand connects it to the knitted scarf above. Fine details of knitting in progress, traditional repeating Chinese diamond-pattern border with golden and ivory yarn. Tiny blue-and-white porcelain thimble on the floor. Intimate contemporary Chinese illustration in colored drypoint on dark blue paper. Bright warm firelit yarn fibers against midnight indigo. No people, hands, symbols or lettering.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhhandpump",
+      "name": "井水沁凉",
+      "tags": "压水井抽水机老家搪瓷盆乡村夏日回老家童年避暑 外婆暑假回家",
+      "example": "回外婆家过夏天",
+      "ink": "224637",
+      "accent": "396E47",
+      "captionRight": 167,
+      "prompt": "An iconic jade-green cast iron hand-operated water pump in a rural Chinese courtyard in August. Clear side view of the whole pump with a graceful long curved hinged handle extending to the right, a spout to the left with fresh water tumbling into a round low white enamel basin with red rim, cooling three green cucumbers. Fixed to a smooth wet limestone plinth. A few squash leaves way below; a strip of paddy fields along the base of the distant horizon, pale mist-green sunlight in the sky. Luminous Chinese rural realist painting with deft tempera, small flecks of reflected summer gold, wet glints, cool shadows. No people or hands.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    }
+  ]
+}

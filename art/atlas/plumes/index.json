@@ -1,0 +1,119 @@
+{
+  "label": "羽境",
+  "template": "Use case: illustration-story.\n{scene}\nBespoke bird artwork, Chinese in mood and material. Compose ONE asymmetrical wide horizontal illustration, exactly 1536 × 1024 px, 3:2 ratio. Keep a LARGE negative space at LEFT, absolutely EMPTY throughout the left 60 percent of this image, the softly textured ground extends continuously to all edges. Place ONE bird and its compact vignette far to the RIGHT, centre at 76% width, 53% height. It should occupy ONLY A QUARTER of the image width and about half the height. Entire animal visible with plenty of air all around, including beak, crest, wing and tail tips. Keep the region behind the bird a plain quiet colour. Keep any small supporting elements within the right third. No writing of any kind, no numbers, no red seal, no calligraphy, no captions, no stamps, no logos, no watermarks, no decorative frames, no border, no panels, no UI, no other birds.",
+  "items": [
+    {
+      "id": "vapheasant",
+      "name": "锦鸡映山",
+      "tags": "红腹锦鸡山茶花工笔宋画山野吉祥 国画花鸟古风毕业高考前程似锦",
+      "example": "毕业典礼",
+      "ink": "23281E",
+      "accent": "A63A16",
+      "captionRight": 186,
+      "prompt": "A magnificent Chinese golden pheasant (Chrysolophus pictus) in profile looking back toward its long cinnamon spotted tail while perched atop one tiny weathered blue scholar's rock with a single blooming red camellia growing beside it low down. Both feet visible. Pale GOLDEN crest, striking orange cape exquisitely striped in jet black, a brilliant ruby breast, malachite green and lapis shoulder feathers with thin gold highlights. The elegant long tail slopes diagonally toward the lower RIGHT. A museum-quality Northern Song Chinese bird-and-flower gongbi painting on pale ivory antique silk. Extraordinary fineness of individual feather brushstrokes and soft layered transparent mineral colours, naturalistic proportions. No trees, no scenery.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vawhiteeye",
+      "name": "绣眼枇杷",
+      "tags": "暗绿绣眼鸟枇杷初夏果香写意金黄 花鸟国画果实",
+      "example": "枇杷上市",
+      "ink": "182D37",
+      "accent": "856110",
+      "captionRight": 177,
+      "prompt": "A round little Chinese WHITE-EYE songbird, brilliant lime-olive crown, snowy white ring surrounding a tiny jet black eye and creamy fluffy belly. It hangs upside down from a slim short twig by both feet to taste the ripe loquats below, beak nearly touches one luminous golden fruit. Only two ripe orange loquats and two dark broad serrated olive leaves on the same sprig. A charming intimate Chinese boneless flower-and-bird watercolour using semi-transparent ink washes, stains from real pigment, virtuoso fine eye detail, warm subtle filaments of paper. Uninterrupted very pale celadon green xuan paper. No other plants or scenery.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vahoopoe",
+      "name": "戴胜举扇",
+      "tags": "戴胜鸟春日扇面剪纸非遗田野 古风花鸟踏青",
+      "example": "春游出发",
+      "ink": "34243B",
+      "accent": "9A3341",
+      "captionRight": 184,
+      "prompt": "A single Chinese Eurasian HOOPOE standing upright facing left, black tipped cinnamon fan crest on its head half raised, slim downward curving dark beak, folded zebra-striped wings and slim black tail, simple tiny clump of grass directly below its feet. Clear profile. Exquisite multicolour Chinese Yuxian paper cutting hand-dyed in bright persimmon orange, fine black ink, white, vermilion, indigo and emerald cloud motifs decorating the body as cut out shapes, feather holes precisely hand pierced, slight layered shadows. Warm pale apricot paper ground. Never frame the scene.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vaparadise",
+      "name": "寿带流云",
+      "tags": "白寿带鸟长尾白羽蓝眼漆艺如意 祝寿生日长辈花鸟古风",
+      "example": "爷爷寿宴",
+      "ink": "FFF3D5",
+      "accent": "FFDA83",
+      "captionRight": 162,
+      "prompt": "A single white Chinese paradise flycatcher (Terpsiphone incei) in elegant hovering flight facing upper left, with a glossy blue-black crested head, bright blue eye ring, two pure white wings spread and lifted. Two very long separate white ribbon-like tail feathers cascade in an S curve toward the bottom right like trailing silk. Whole bird including tail visible, isolated. A couple of tiny gold curling auspicious clouds far below at the lower right corner. Sumptuous Chinese Fuzhou black lacquer with luminous ivory and iridescent mother-of-pearl inlay and hairline gold outlines, majestic minimalist movement, very dark pomegranate lacquer red background. No branch, no scenery.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vapecker",
+      "name": "空山笃笃",
+      "tags": "大斑啄木鸟山林森林啄树冬天自然 冬日山林观鸟",
+      "example": "观鸟初体验",
+      "ink": "203650",
+      "accent": "A62B1B",
+      "captionRight": 195,
+      "prompt": "A boldly marked great spotted woodpecker clings vertically to the LEFT side of a short crooked pine trunk rising in the lower right. The bird is seen crisply in full side profile facing RIGHT toward a small dark round woodpecker hole just ahead of its beak. Show an unmistakable crimson patch on the nape and scarlet undertail coverts with a graphic black back and white spotted feathers. Little claws grip bark. A tuft of pine needles capped with snow just at the top. Modern Chinese woodcut with blue overprinting and real wood-grain marks, in the restrained palette of winter in the Great Khingan Mountains, cold azure, dark ink blue, scarlet. Background very pale grey-blue handmade paper.",
+      "aesthetic": "清雅",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vaibis",
+      "name": "朱鹮照水",
+      "tags": "朱鹮湿地归来国宝珍禽彩陶汉中 重逢回乡团圆",
+      "example": "故乡重逢日",
+      "ink": "F9EDDB",
+      "accent": "FFD593",
+      "captionRight": 172,
+      "prompt": "A lone elegant crested ibis from Hanzhong taking a small step to the LEFT through shallow water. Profile portrait, long black down-curved bill, vermilion skin around its eye, a soft loose ivory crest, folded pearl white wings with the faintest rose pink feathers underneath and long thin coral legs. A small reflection poised just below its feet, a few fine blue-green and gold ripples. A masterpiece in the aesthetic of Chinese Dunhuang murals. Luminous ivory mineral pigments softly weathered, oxblood contours, malachite and azurite glints on a very dark and richly pigmented blue-green mineral plaster ground. Quiet, meditative, no other reeds or scenery.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vawaxwing",
+      "name": "太平衔珠",
+      "tags": "太平鸟山楂红果冬日平安团圆 花鸟春节新年平安夜",
+      "example": "新年团圆",
+      "ink": "EAF6FF",
+      "accent": "FFCE71",
+      "captionRight": 193,
+      "prompt": "A lovely plump Bohemian waxwing perched on a very short frosty hawthorn twig, facing left, pinkish cinnamon crest, dramatic black band across eyes, orange wing markings, yellow tipped tail. Bird has just tossed a single bright red round hawthorn berry a tiny way into the air above its open beak. Two more red berries still on the twig. Exquisite Chinese Suzhou silk embroidery, split silk thread in countless radiant colours, individually stitched layers of warm grey plumage and white embroidered ice, lifelike highlights, on blank deep midnight blue silk. No snowflakes or other distractions.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vabulbul",
+      "name": "白头听竹",
+      "tags": "白头鹎白头翁江南竹叶竹笛院子 结婚纪念日金婚银婚婚礼相爱白头偕老",
+      "example": "金婚纪念日",
+      "ink": "1A2A21",
+      "accent": "316749",
+      "captionRight": 182,
+      "prompt": "A Chinese light-vented bulbul swaying on the bending tip of a very short green bamboo branch, head lifted in song toward the upper left. Small bird with black eye band and cap, distinctive white nape patch, white throat, olive wing and long slim grey tail. Just a few angular leaves below the bird, bare stem starts at the far right. Graceful Chinese ink brush painting mingled with transparent green pigments on cool very pale spring green rice paper. Strong calligraphic dark ink for the sparing strokes of the wing, splashed soft pale grey belly, emerald bamboo, intimate garden feeling.",
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vahwamei",
+      "name": "山里画眉",
+      "tags": "画眉鸟山野歌声风铃山路中国民俗 旅行花鸟",
+      "example": "山间音乐会",
+      "ink": "2B2536",
+      "accent": "A54522",
+      "captionRight": 185,
+      "prompt": "A delightful chubby little Chinese hwamei thrush with very distinctive long sweeping white eyebrow stripes around each eye, amber eyes, a warm cinnamon and chestnut speckled breast. It sings toward the LEFT from a small old curved blue-grey ceramic Chinese roof tile sprouting a tiny tuft of moss and two white daisies. Slightly puffed-out chest. Contemporary Chinese animated feature background style, hand-painted gouache and soft luminous pastel, a few stylized little tufts of feathers, warm rim-lit edges, a bright joyful beak, sweet and natural proportions. The nostalgia of a sunny rural Chinese courtyard. Absolutely blank light honey yellow colour field behind the tiny bird and broken tile. No cage, no branches or buildings.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vaqingniao",
+      "name": "青鸟传信",
+      "tags": "青鸟传书信笺祥云神话七夕思念 异地恋恋爱纪念日情人节七夕节",
+      "example": "异地重逢",
+      "ink": "FEF1D6",
+      "accent": "FFC0A4",
+      "captionRight": 167,
+      "prompt": "A heavenly blue messenger bird, the qingniao of Chinese mythology, a completely original fantasy songbird in mid flight headed left. Brilliant turquoise feathers shifting to malachite, opalescent head with three curling gold-tipped plumes, two wings raised, two lovely flowing cyan tail feathers streaming to the lower right. A tiny tightly rolled ivory letter tied with scarlet silk dangles from its beak. A single glowing peach-pink blossom drifts below. Beautiful contemporary Chinese animated fantasy art with finely brushed celestial cloud patterns painted directly onto its wings and glimmering gold along feather edges. Entire bird and scroll visible against a plain very dark violet twilight ground with subtle painterly texture. No stars or moon.",
+      "aesthetic": "绮境",
+      "actionBelowDate": true
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "label": "炉香",
+  "template": "Use case: illustration-story.\n{scene}\nChinese regional food storytelling with authentic ingredients and tableware, painterly, never clip an important prop. A single original landscape illustration, horizontal 3:2 full bleed, 1536 x 1024 pixels. Art directed composition for a horizontal cover. Everything important is entirely on the RIGHT between x=59% and 96%, centered about 77% across. A complete, large, readable subject with breathing space above and around its silhouette, every extremity inside the canvas. Leave the left 57% of the full canvas through 77% height ONE calm field of gently modulated color, with nothing in it, no detail there. It is continuous negative space, no split. A low, restrained line of distant secondary scenery may trail along the very bottom. No lettering, text, writing, numbers, emblem, logos, signature, watermark, interface, frame or border anywhere.",
+  "items": [
+    {
+      "id": "vhhotpot",
+      "name": "山城沸腾",
+      "tags": "重庆火锅九宫格麻辣毛肚辣椒山城夜景朋友聚餐四川 周末朋友聚会生日聚餐同学会",
+      "example": "火锅局",
+      "ink": "FFF6D4",
+      "accent": "F67C37",
+      "captionRight": 159,
+      "prompt": "Glorious Chongqing at night. One large, round two-handled copper hotpot of spicy crimson broth with a nine-compartment square brass grid inside. A few red chili peppers, green scallions, tofu puffs and lotus root wheels peek out. A pair of straight black lacquer chopsticks, both ends fully inside the painting, reach diagonally in from the upper right lifting a large fan-shaped pleated slice of delicate beef tripe high above the pot, a glowing bead of red chili oil dripping down. Curling wisps of pale steam, reflected bridge lights at the very bottom, deep indigo night. Contemporary hand-painted Chinese animation key art, jewel-rich ultramarine shadows and a delicious orange glow coming from under the pot, painterly depth. The pot takes the bottom right two-fifths and the upright composition of the lifted food takes the top right. No hands.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhsteamer",
+      "name": "早茶开笼",
+      "tags": "广东早茶广州虾饺竹蒸笼粤菜广式点心周末家人 亲情爸爸妈妈父亲节母亲节家庭聚会",
+      "example": "和爸妈叹早茶",
+      "ink": "493226",
+      "accent": "DF5F39",
+      "captionRight": 177,
+      "prompt": "A very finely woven tawny bamboo steamer basket of four plump translucent Cantonese crystal har gow shrimp dumplings with intricate pearly folds glowing peach-pink inside. A single matching woven domed bamboo lid with a little bent bamboo loop is floating just above, tilted, half revealing the dumplings and thin white steam, both basket and lid fully visible. A small cobalt and white porcelain dish of vinegar nearby. Pale apricot ambient background. A subtle shadow of a Guangzhou teahouse stained-glass window hugging the bottom right corner. Crisp sinuous contours, subtle dry brush textures and warm flat colors of a Chinese 1930s lithographic food poster. No people, hands or chopsticks.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhwok",
+      "name": "一勺镬气",
+      "tags": "扬州炒饭铁锅颠勺火苗大厨做饭餐厅手艺淮扬菜 第一次下厨餐馆开业新家",
+      "example": "第一次下厨",
+      "ink": "FFF1DA",
+      "accent": "FFB752",
+      "captionRight": 156,
+      "prompt": "A cinematic action still of a Chinese black iron wok balanced on a small traditional blue-flame stove. A single wooden handle rises diagonally on its right and is fully visible. A curved wave of Yangzhou egg fried rice, tiny sweet peas, vividly orange diced carrots, little prawns and golden egg, suspended in a beautiful arc above the wok an instant after the cook tosses it. Powerful, spare, delicious. Low three-quarter view. Deep warm plum-black background with fierce orange fire licking only around the base. Chinese contemporary ink painting on dark rough paper, dramatic calligraphic dry-brush silhouettes, scraped and spattered mineral pigments, quick highlights. No hands or people.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhlotusroot",
+      "name": "桂香糯藕",
+      "tags": "杭州西湖桂花糯米藕江南甜品莲藕水乡秋日家乡 约会秋游家乡味",
+      "example": "西湖之约",
+      "ink": "243F3B",
+      "accent": "C97431",
+      "captionRight": 158,
+      "prompt": "A graceful Song-inspired Chinese still life of Hangzhou osmanthus glazed lotus root. A short log of red-amber honey lotus root partly sliced into four large round rosettes, each very clearly displaying its iconic blossom of holes filled with ivory sticky rice. They lie on a translucent celadon leaf plate. At the top right, a single clean white porcelain spoon is raised over the slices, about to pour a tiny golden thread of syrup with osmanthus flowers. One pale pink lotus bud and a folded lotus leaf low by the plate. Quiet pale mist-green silk ground, distant tiny West Lake mountains low down. Very refined Southern Song gongbi with fine brown contours, highly detailed powdery pigments and delicate glazed washes. Everything fully visible.",
+      "aesthetic": "清雅",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhclaypot",
+      "name": "煲仔饭香",
+      "tags": "广州煲仔饭广式烧腊腊肠荷包蛋生抽油菜广东晚饭 两个人晚餐相聚同居",
+      "example": "两人晚餐",
+      "ink": "2C3944",
+      "accent": "C73820",
+      "captionRight": 155,
+      "prompt": "An open single clay pot of Cantonese lap cheong rice on a little tabletop charcoal brazier. Slice fan of shiny red Chinese sausage, golden yolk fried egg, baby bok choy and crispy browned rice edges all clearly visible. Its stout traditional warm terracotta lid leans against the far right side of the brazier. A tiny adorable smiling round rice-ball chef made from white rice grains wearing a red neckerchief stands on the far rim of the pot, holding a broad, long wooden rice paddle between two tiny arms. Playful contemporary Chinese animated storybook illustration, hand-painted opaque gouache in rich vermilion, deep clay and moss green. Plain pale bluish-grey paper with a gingham cloth only at the very bottom. No other figures or people.",
+      "aesthetic": "绮境",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhhawstick",
+      "name": "雪里山楂",
+      "tags": "北京胡同冬天冰糖葫芦山楂糖人风车童年雪景 约会恋爱初见北京旅行",
+      "example": "糖葫芦约会",
+      "ink": "312A48",
+      "accent": "D43935",
+      "captionRight": 179,
+      "prompt": "An old Beijing street candy seller’s tall straw carrier, packed with five bamboo skewers of glossy red candied hawthorn balls, each separated by its sparkling clear hardened sugar crust. A single large five-bladed paper pinwheel in vermilion and yellow is attached at the very top on a stick, seen face-on against the snowy sky. Tiny red ribbons at its hub. Hand-carved Chinese folk New Year print on warm cream mulberry paper, rich ink outlines, joyful flat vermilion with broken white snow highlights, low blue-grey hutong rooftops only at the bottom. Show all the sweets, stalk and pinwheel in full, neither a person nor hands nor cart.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhnightgrill",
+      "name": "天山夜串",
+      "tags": "新疆羊肉串烤肉夜市孜然炭火美食乌鲁木齐聚会 旅行假期毕业旅行",
+      "example": "新疆之旅",
+      "ink": "FFF2DB",
+      "accent": "F3BC4F",
+      "captionRight": 155,
+      "prompt": "A narrow Xinjiang charcoal grill seen from a slightly elevated three-quarter front view with three stainless steel sword skewers of charred golden cumin lamb kebab cubes, alternating golden fat and succulent reddish meat. Two skewers rest across the glowing coals, one is lifted well above them with its handle at the top right and aromatic smoke rising. A beautifully hand-painted Uyghur blue flower ceramic plate and one small half naan flatbread at the bottom right. Almost-black petrol blue background with a few tiny blurred market lights right at the bottom. Saturated contemporary Chinese travel gouache poster, powerful turquoise-orange contrast, luminous edge light on cumin grains and grease. Neither hands nor human figures.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhpearstew",
+      "name": "一梨知秋",
+      "tags": "冰糖雪梨银耳红枣枸杞秋日滋养甜汤秋天家里 母亲节妈妈生日亲情",
+      "example": "回家喝甜汤",
+      "ink": "3F311E",
+      "accent": "BB4A28",
+      "captionRight": 157,
+      "prompt": "One golden Asian snow pear carved as a little hollow pot filled with translucent tremella fungus, goji berries, a single glossy red date and crystal rock sugar, in a wide white Chinese porcelain saucer. Its neatly cut-off cap with curled brown stem and an elegant pair of green leaves hovers just above the warm pear. Soft white steam. A few rock sugar gems and a tiny carved osmanthus blossom lie below. Warm pale raw silk background. Luminous Chinese boneless flower painting, superb translucent colors without black outlines, contrasting granulated yellow skin and jade foliage. Soft light from a southern courtyard. No spoons, no figures.",
+      "aesthetic": "清雅",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhwontonboat",
+      "name": "馄饨小舟",
+      "tags": "江南鲜肉小馄饨紫菜虾皮早餐乌篷船水乡家乡 家人早晨江南旅行",
+      "example": "老街早餐会",
+      "ink": "102E36",
+      "accent": "AD633D",
+      "captionRight": 155,
+      "prompt": "An impossible tiny Jiangnan river scene in one open blue-and-white porcelain bowl of clear broth. A huge beautiful folded golden Chinese wonton, unmistakably a translucent folded dumpling, is a little boat afloat between real small wontons and emerald scallions. A tiny charming Chinese boatman in a conical bamboo hat and indigo coat rides the wonton boat, paddling with one long bamboo oar. A thin pale plume of steam rises to form a low white stone arch bridge above the boat. Celadon mist-turquoise atmospheric background. Original warm, contemporary Chinese children’s animation, layered ink washes with delicately printed rice-paper textures and crisp expressive character. No writing, no lanterns.",
+      "aesthetic": "绮境",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vhreuniontray",
+      "name": "家宴上桌",
+      "tags": "家宴年夜饭中餐团圆拼盘春卷八宝饭烤鸭虾团聚过年 春节除夕过年家庭聚餐团圆饭回家",
+      "example": "除夕家宴",
+      "ink": "FFF3CD",
+      "accent": "F3BB67",
+      "captionRight": 155,
+      "prompt": "Top-down view, almost orthographic. A single round scarlet lacquer rotating Chinese banquet lazy Susan with fine gold auspicious cloud inlay on the rim. The whole round tray fits on the right against a dark mulberry-burgundy tablecloth. Four individual porcelain dishes arranged neatly in a ring, each equally distant from the centre, with a smaller central bowl of cherry-topped eight treasure rice. Distinct colorful delicacies including a platter of bright red prawns, crispy golden spring rolls, jade green pak choi, and sliced Peking duck. One pair of black lacquer chopsticks with golden tips rests elegantly to the right of the tray. Refined artisanal Chinese layered cut-paper art, deep red and turquoise, intricate gilded edges with soft shadows between paper layers. No extra dishes, hands or people.",
+      "aesthetic": "锦绣",
+      "actionBelowDate": true
+    }
+  ]
+}

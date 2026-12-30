@@ -1,0 +1,121 @@
+{
+  "label": "驰行",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original landscape artwork at exactly 1536×1024 pixels, wide 3:2, full bleed. Compose for a beautiful asymmetric panoramic mobile wallpaper. Concentrate ALL storytelling in the RIGHTMOST 40% of the artwork. Keep the whole left 57% from top down to 74% height incredibly quiet in one gently nuanced field of the indicated background color, like open air extending seamlessly across the picture, with no distracting forms there. Keep the complete main silhouette within the right side with room around it. Background detail confined to far right or bottom fifth. Strong readable silhouettes, elegant storytelling, compelling palette, refined craft even at small size. No words, numbers, lettering, brand logos, signatures, visible writing, borders, vignettes or watermark.",
+  "items": [
+    {
+      "id": "vtlionkart",
+      "name": "醒狮冲线",
+      "tags": "绮境驰行广东南海龙狮竞速卡丁车国潮赛车大赛冲刺比赛 运动会醒狮夺冠",
+      "example": "决赛开场",
+      "ink": "FFF0D8",
+      "accent": "FFC15A",
+      "captionRight": 156,
+      "prompt": "An extraordinary original race car designed as a Guangdong Chinese Southern Lion Dance puppet. One very sporty compact Chinese custom go-kart, fully visible on the right, facing LEFT in exact side profile. Its lacquered vermilion chassis wears a golden and pearl white traditional southern lion dance head as its nose, with a single large expressive blinking eye visible in profile, fuzzy white wool cheek, ear tassel, a visibly separate hinged red lower jaw and bright orange painted flourishes. Two large fully visible circular rubber tires with handsome golden spoked alloy hubs, one smaller tire in front and a big rear wheel; distinctly exposed wishbone suspension, exhaust, one little triangular racing pennon and blue silk streamer behind. No people. Turns a corner of the road above rain-slicked reflections, distant Cantonese arcade buildings with warm lanterns only on the lower right horizon. The whole empty left is a rich deep aubergine burgundy night. Premium Chinese commercial guochao illustration with exquisite lacquer, iridescent foil, crisp edges, printed gold gradients, tiny vivid sparks directly at the wheels. High energy, tasteful and meticulously polished. Absolutely no text, banners with symbols, racing number or logo.",
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vttractor",
+      "name": "瓜甜一路",
+      "tags": "烟火驰行河南西瓜拖拉机农忙夏天乡村童年赶集丰收 暑假老家",
+      "example": "今年第一口西瓜",
+      "ink": "1B3732",
+      "accent": "BA4827",
+      "captionRight": 159,
+      "prompt": "Watermelons to market in rural Henan, China. A tiny antique orange-red Chinese two wheeled walking tractor, one exposed vertical engine exhaust, visible side flywheel with belt, one big lugged tire, connected to a short blue open trailer with one rear wheel visible and a stack of fat green-striped watermelons. A middle aged Chinese farmer wearing a broad bamboo straw hat and off-white shirt, seated on the trailer, holds two long steering handles. Strict side profile, the vehicle facing left and the wheels unobstructed. A narrow rutted ocher earth road, just a low fringe of corn and trees and clay tile farmhouses at the far lower right. Dry expansive wheat cream sky. Chinese Huxian farmer painting in richly pigmented gouache, exuberant pattern, simple expressive forms and sunshine, delicate details.",
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtwoodox",
+      "name": "木牛入蜀",
+      "tags": "锦绣驰行四川蜀道三国非遗木雕机关木牛流马发明物流山道 古风四川旅行",
+      "example": "走一趟蜀道",
+      "ink": "282D2C",
+      "accent": "A8552B",
+      "captionRight": 155,
+      "prompt": "A traditional wooden mechanical ox pack carrier from the legend of Zhuge Liang in ancient China. An ingenious articulated bovine pedestrian machine made entirely of exquisitely cut polished honey-colored Chinese wood. Carved horned ox head, outward ears, recessed ebony eye, two woven grain panniers strapped to the back, a small visible circular cam wheel by the flank driving connecting rods to four distinct rectangular articulated legs in a walking stride. FULL BODY, facing left against pale warm smoky stone white air. A few sheer limestone mountains and an ancient wooden plank road of Sichuan at bottom right above soft swirling clouds. Museum-quality miniature of finely fitted mortise and tenon joinery, carved ornament, fine bronze rivets, traditional Chinese artisan workshop photography. Hairline scratches, warm precise light, real wood grain.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vticesail",
+      "name": "冰帆逐日",
+      "tags": "清雅驰行京城颐和园冰嬉冰帆帆车宫廷冬日滑冰冬至旅行 冬天寒假",
+      "example": "冬季帆船赛",
+      "ink": "2C3548",
+      "accent": "C24835",
+      "captionRight": 169,
+      "prompt": "The frozen Kunming Lake in the Summer Palace, Beijing, early winter. One graceful sailing ice sled is the sole subject in the right third. A long low traditional Chinese wooden ice boat on two slender metal skate blades, in exact side view facing left. A single elegant high fan-shaped amber triangular sail with segmented ribs mounted to a pivoting dark wood mast, a single long soft red pennon, and a slim boom held by a traditional Chinese ice sailor wearing a sable edged blue winter coat, hands and face visible. A little plume of powdered ice behind the skates. A few graceful silhouettes of a stone arch bridge and distant tiled Chinese pavilion low on the far right horizon. Expansive pearl grey blue sky. Classical Chinese fine-line gongbi painting on silver flecked silk, faded vermilion details, pure gentle atmosphere. No writing or calligraphy.",
+      "actionBelowDate": true,
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vtzippy",
+      "name": "横过怒江",
+      "tags": "烟火驰行云南怒江峡谷溜索山民滑轮高空索渡旅行出行",
+      "example": "怒江之行",
+      "ink": "15343D",
+      "accent": "9F412A",
+      "captionRight": 175,
+      "prompt": "A thrilling traditional ropeway crossing over the Nujiang river valley in Yunnan, China. On the right one adult Lisu man in a dark indigo outfit with colorful traditional woven shoulder sash, a traditional bamboo backpack basket, a little red cap and simple work shoes. In clear left-facing side profile in the AIR, securely seated in a substantial rope and leather harness that hangs from a distinct big bronze grooved wheel pulley trolley on a single taut, dark overhead cable that climbs up to the right edge. Both arms held high gripping the hanging straps, two knees bent, legs separated. Isolated silhouette. The cable itself only extends to the upper left edge at the very top 7% of the image, leaving open space. Far below at the bottom a thin jade river coils in a deep blue and green gorge, faint distant terraced roofs. Elegant contemporary Chinese landscape in watercolor and ink, pale mint sky, delicate mist bands, crisp figure details.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtfiretrain",
+      "name": "隧道初光",
+      "tags": "烟火驰行重庆山城轨道穿楼轻轨列车山城夜雨通勤出发 入职上班回家重逢",
+      "example": "上班第一天",
+      "ink": "F5F7FF",
+      "accent": "69E3C5",
+      "captionRight": 163,
+      "prompt": "Chongqing monorail through the building. A futuristic real Chinese urban straddle monorail train with emerald green, ivory stripes and rounded front windshield, three short articulated cars connected, emerging LEFT diagonally from a dark station hole high inside an immense residential building placed on the far right. The leading train nose and small warm windows on the side fully visible over a single curved pale concrete monorail beam, with the point of the nose about two thirds from the left edge. A few small glowing apartment balconies, air conditioners, windows and laundry only high up on far right. Far below tiny layered silhouettes of the river city and warm orange reflections. Midnight dark inky teal misty sky fills the rest of the frame. Cinematic painterly Chinese city concept art, deep atmosphere, glistening wet concrete, tiny details of ordinary city life. No numbers, signs, letters or logo.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtcrankbird",
+      "name": "木鸢青云",
+      "tags": "绮境驰行鲁班木鸢木鸟机关滑翔中国古代发明飞行国漫天空 毕业旅行起飞",
+      "example": "追着云去旅行",
+      "ink": "342E3F",
+      "accent": "B94026",
+      "captionRight": 159,
+      "prompt": "A wonderfully imaginative wooden flying machine in the form of an ancient Chinese red-billed swallow automaton soaring far above layers of jade hills. Graceful birdlike body made of multiple carved wooden plates seen in three-quarter left profile facing LEFT, polished wood head and black bead eye, two distinct broad sweeping articulated wings with bamboo spars and translucent red and gold paper flight feathers painted with graceful Chinese cloud patterns. One wing arcs up, the other extends down. A human pilot in ancient Chinese teal artisan robes and dark head wrap sits upright on a tiny saddle at the root of its wings holding two wooden control levers. Very clear wings and separate forked tail. An airy peach cream sky, distant ancient city rooftops and misty peaks only at the bottom. Spectacular Chinese fantasy invention concept painting, hand-rendered luminous rice paper and brass inlays, soaring emotional liberation. Entire wing tips comfortably inside frame.",
+      "actionBelowDate": true,
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vtsandbuggy",
+      "name": "大漠飞沙",
+      "tags": "烟火驰行腾格里沙漠越野比赛沙丘赛车户外自驾露营宁夏",
+      "example": "第一次沙漠越野",
+      "ink": "352823",
+      "accent": "A84218",
+      "captionRight": 156,
+      "prompt": "A thrilling Tenger desert rally in northwest China. One vivid cobalt blue lightweight off-road dune buggy in mid air above a crest of orange dunes, facing left in perfect side view, fully visible. Two big isolated black knobby tires with red spoke hubs, gold shock absorber springs and exposed wishbone suspension arms clearly visible, blue tubular roll bars and an adult helmeted pilot inside, white roof, one tall flexible safety pole ending in a triangular orange racing flag. Vehicle unbranded and distinct from any commercial car. Small plume of orange sand behind the rear wheel, a distant line of tiny poplars and a faint rammed earth watchtower along the very bottom. Expansive buttery golden sky. Dynamic Chinese sports graphic art in hand-pulled coarse woodblock inks, cobalt, lava orange, ochre, indigo accents, light catching dust, decisive shadow shapes, strong diagonals, minimalism.",
+      "aesthetic": "烟火",
+      "actionBelowDate": true
+    },
+    {
+      "id": "vtchariot",
+      "name": "漆轮奔月",
+      "tags": "锦绣驰行秦汉铜车马马车战车非遗漆器金漆黑底历史马术丝路 古风西安旅行",
+      "example": "长安秋行",
+      "ink": "FCE3B0",
+      "accent": "FB773D",
+      "captionRight": 155,
+      "prompt": "A single fleet Chinese horse drawing a Qin dynasty ceremonial carriage toward the left. Complete isolated side profile in the RIGHT THIRD. The horse is a galloping russet chestnut with flying mane, attached reins and all four legs visibly separate. Behind it a compact ochre wooden carriage with one great round gilt spoked wheel, small domed sun canopy and one standing Chinese charioteer in Han dynasty robes guiding the horses reins. Detailed bronze fittings. Composition like an exquisite antique Chinese black lacquer painted object, hand-painted finely etched gold linework, cinnabar red and warm rose ornament, inlaid mother-of-pearl moon and swirling cloud scrolls only as a low narrow strip around the hooves. The entire field around is plain almost black warm lacquer darkness. No border, no writing. Intimate museum lighting highlights polished finish.",
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vtricepilot",
+      "name": "稻浪飞手",
+      "tags": "烟火驰行中国农业无人机稻田丰收乡村无人驾驶飞行江南 丰收节秋日",
+      "example": "秋收节",
+      "ink": "143846",
+      "accent": "AC5120",
+      "captionRight": 155,
+      "prompt": "In the rice country of Jiangnan, a single white agricultural quadcopter tending the fields. Clear large side three quarter view of its pearl colored central tank below a dark green frame, tall landing skids, four fully visible separated rotor poles each with a broad propeller, two articulated spray booms trailing a short delicate dew mist straight down toward ripening rice. Hovering near a few beautifully detailed heavy rice ears at the lower right. Narrow strips of reflective bright green paddies, a white-walled village with black tiled eaves and clear distant hills low along the bottom right. Huge cloudless pale spring jade sky to the left. Fresh modern Chinese editorial illustration in luminous gouache and colored pencil, airy soft light, poetic calm with a careful dose of mechanical precision.",
+      "aesthetic": "烟火"
+    }
+  ]
+}

@@ -152,11 +152,12 @@ class WidgetMotionTest {
                 }
                 return touched
             }
-            for (cover in listOf(Cover.DUNK, Cover.TINBOT, Cover.CRANE, Cover.SFSNOWSENTINEL, Cover.STPEGASUS)) {
+            for (cover in listOf(Cover.DUNK, Cover.TINBOT, Cover.CRANE, Cover.SFSNOWSENTINEL, Cover.STPEGASUS,
+                Cover.VAPHEASANT, Cover.VXROUNDABOUT)) {
                 val full = widget(cover)
                 val effect = WidgetEffect(full, cover.widgetDrawing.tap)
                 full.reapply(ctx, host)
-                val below = !square && cover != Cover.TINBOT && cover != Cover.SFSNOWSENTINEL
+                val below = !square && cover.actionBelowDate
                 val icon = host.findViewById<ImageView>(if (below) R.id.sparkBelowDate else R.id.sparkUpper)
                 val hidden = host.findViewById<View>(if (below) R.id.sparkUpper else R.id.sparkLower)
                 assertEquals(View.GONE, hidden.visibility)
@@ -208,7 +209,8 @@ class WidgetMotionTest {
     @Test fun eachSubjectFitsItsStillAtEveryAspectAndReleasesTheReplayAreaWhenPaused() {
         for (cover in listOf(Cover.CRANE, Cover.WHALE, Cover.SPRING, Cover.MAGPIES, Cover.CANDLES,
             Cover.TINBOT, Cover.LIONDANCE, Cover.SQUEEZEBOX, Cover.TURTLE,
-            Cover.WMSAILFISH, Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STPEGASUS, Cover.STKINTSUGI)) {
+            Cover.WMSAILFISH, Cover.MOSWORD, Cover.SFSNOWSENTINEL, Cover.STPEGASUS, Cover.STKINTSUGI,
+            Cover.VXGUARD, Cover.VAPHEASANT, Cover.VHHOTPOT, Cover.VTLIONKART)) {
             for (base in listOf(scene, WidgetSpec(WidgetStyle.MINI, scenic = true))) {
                 onMain { checkPlacement(cover, base.copy(motion = WidgetMotion.TAP)) }
             }

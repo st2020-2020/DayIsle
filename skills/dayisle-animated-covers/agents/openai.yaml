@@ -1,0 +1,4 @@
+interface:
+  display_name: "日屿动态封面工坊"
+  short_description: "从单幅原画到成套插画，编排主体动作并检验倒计时和桌面小组件"
+  default_prompt: "用 $dayisle-animated-covers 设计一组原创动态封面，保持文字留白，为每幅画独立编排主体动作，并验证应用和桌面布局。"

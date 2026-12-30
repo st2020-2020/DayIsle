@@ -1,6 +1,6 @@
 # 日屿百景 · 第二辑
 
-[打开本辑画册](index.html#v2)　·　[四幅局部回放](volume-two.webp)　·　[全部 425 幅](README.md)
+[打开本辑画册](index.html#v2)　·　[四幅局部回放](volume-two.webp)　·　[全部 625 幅](README.md)
 
 点缩略图可看 1536 × 1024 原画。把仓库保留在同一目录，用浏览器打开本地画册或表中的画名，可以拖动时间轴、半速播放，或在同一姿态切换原画、桌面矢量、4×2 风景和 2×2 方卡。
 
@@ -81,7 +81,7 @@
 | 原画 | 回放与记录示例 | 画面动作 |
 | --- | --- | --- |
 | [<img width="138" alt="海峡蓝眸" src="../../app/src/main/res/drawable-nodpi/thumb_istanbul.webp">](cityscape/istanbul.png) | [海峡蓝眸](flight.html#v2/istanbul)<br>第一次去土耳其 | 拨珠 · 收爪 · 甩尾<br>码头上的橘猫拨动蓝玻璃，爪子稍稍收回。视线追着护符，尾梢又扫了一下。 |
-| [<img width="138" alt="蒙马琴声" src="../../app/src/main/res/drawable-nodpi/thumb_montmartre.webp">](cityscape/montmartre.png) | [蒙马琴声](flight.html#v2/montmartre)<br>去巴黎听一场音乐会 | 合琴 · 舒展 · 第二拍<br>左手压低风箱，折页从肩带边依次收紧。右手在琴键间跳跃，两次长音之间轻轻换气。 |
+| [<img width="138" alt="蒙马琴声" src="../../app/src/main/res/drawable-nodpi/thumb_montmartre.webp">](cityscape/montmartre.png) | [蒙马琴声](flight.html#v2/montmartre)<br>巴黎音乐会 | 合琴 · 舒展 · 第二拍<br>左手压低风箱，折页从肩带边依次收紧。右手在琴键间跳跃，两次长音之间轻轻换气。 |
 | [<img width="138" alt="浪花蟹灯" src="../../app/src/main/res/drawable-nodpi/thumb_osaka.webp">](cityscape/osaka.png) | [浪花蟹灯](flight.html#v2/osaka)<br>关西游记 | 开步 · 合钳 · 挥螯<br>小店屋檐上的机关蟹睁开眼，六条腿轮流抬起。两只大螯张开又咔哒合拢。 |
 | [<img width="138" alt="薄荷茶瀑" src="../../app/src/main/res/drawable-nodpi/thumb_marrakech.webp">](cityscape/marrakech.png) | [薄荷茶瀑](flight.html#v2/marrakech)<br>相约喝茶 | 低斟 · 提壶 · 翻沫<br>手腕先压低壶嘴，再提壶拉起长长的茶线。薄荷被水柱打得轻颤，泡沫在杯口散开。 |
 | [<img width="138" alt="运河开桥" src="../../app/src/main/res/drawable-nodpi/thumb_amsterdam.webp">](cityscape/amsterdam.png) | [运河开桥](flight.html#v2/amsterdam)<br>一起逛运河 | 牵链 · 过桥 · 落桥<br>配重下沉，铁链牵着桥面抬起。红船从桥下穿过，船尾的浪花还未散去，桥面已轻轻落定。 |

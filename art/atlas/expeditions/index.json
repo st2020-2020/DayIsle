@@ -1,0 +1,125 @@
+{
+  "label": "极旅",
+  "template": "Use case: illustration-story.\n{scene}\nMake one original landscape artwork at exactly 1536×1024 pixels, wide 3:2, full bleed. Compose for a beautiful asymmetric panoramic mobile wallpaper. Concentrate ALL storytelling in the RIGHTMOST 40% of the artwork. Keep the whole left 57% from top down to 74% height incredibly quiet in one gently nuanced field of the indicated background color, like open air extending seamlessly across the picture, with no distracting forms there. Keep the complete main silhouette within the right side with room around it. Background detail confined to far right or bottom fifth. Strong readable silhouettes, elegant storytelling, compelling palette, refined craft even at small size. No words, numbers, lettering, brand logos, signatures, visible writing, borders, vignettes or watermark.",
+  "items": [
+    {
+      "id": "vtpolarreel",
+      "name": "冰湖上钩",
+      "tags": "极旅冰钓探险极地北欧冰湖冬季钓鱼旅行鱼竿",
+      "example": "今年第一竿",
+      "ink": "162F42",
+      "accent": "A93723",
+      "captionRight": 158,
+      "prompt": "An Arctic adventure story in the low winter sun. A bundled-up adult fisher in vivid burnt vermilion down parka with a pale fur trim, warm navy trousers, striped mittens and huge tan snow boots is squatting at the far right, facing left over a small dark elliptical fishing hole cut into translucent glacial blue ice. The fisher extends a short, clearly visible supple fishing rod from their right hand to the left, a metal reel attached. The thin line hangs straight into the hole. A small wooden bait bucket and snowshoe beside them. Distant pale blue icebergs break the very bottom edge of the scene. Great expanse of calm almost white aqua daylight sky on the left. Exquisitely observed Nordic gouache illustration with confident shapes, luminous ice, fluffy fur, crisp painted details and a celebratory spirit.",
+      "actionBelowDate": false,
+      "aesthetic": "漫游"
+    },
+    {
+      "id": "vtdunhuang",
+      "name": "沙海拓色",
+      "tags": "锦绣极旅甘肃敦煌壁画临摹画笔沙漠美术非遗画家 旅行丝路壁画艺术研学",
+      "example": "敦煌写生",
+      "ink": "432831",
+      "accent": "A64620",
+      "captionRight": 171,
+      "prompt": "A contemporary young Chinese woman art conservation researcher, hair in a loose low bun and wearing a vermilion head scarf against the desert breeze, olive work jacket and indigo rolled trousers, sits on a low wooden stool high in the dunes of Dunhuang. Strict side profile facing LEFT, poised with a long thin paintbrush held out delicately in one upraised hand. In front of her on a light wooden easel is an angled vertical rectangular painting with a large, clear, stylized S-curved turquoise and red ribbon inspired by ancient Chinese Dunhuang murals, in progress, no words or characters at all. Little ceramic pigment pots by her boots. All figures unobscured against pale apricot Silk Road haze, tiny silhouette of the Mogao Grottos Nine-Storey Pavilion and layered desert cliffs on the bottom edge. A reverent Chinese heavy-color mineral pigment painting, sandstone plaster grain, fine brush outlines, cinnabar, malachite green, azurite and brilliant gold traces. Quiet contemporary Chinese sensibility.",
+      "actionBelowDate": true,
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vtsummitcairn",
+      "name": "雪口经轮",
+      "tags": "锦绣极旅藏地高原转经筒雪山川西旅行祈福平安 心愿毕业旅行",
+      "example": "去高原看雪",
+      "ink": "18373F",
+      "accent": "A73C25",
+      "captionRight": 174,
+      "prompt": "A weathered little stone wayside shrine at a high pass of western Sichuan, China, in the Kham Tibetan region with a row of three large ornate cylindrical prayer wheels on exposed vertical axles inside a wooden open frame. Three wheels seen straight on, embossed in hammered copper, painted red, turquoise and gold, with abstract floral lotus motifs and smooth bands, NO writing, no symbols resembling script. A taut short cord of small red yellow green blue and white plain cloth flags flutters from the roof at top right. Snow dusting the roof, rough low wall. The immense sky is a pale, luminous icy jade, distant pale sunlit peaks barely rise above the lower border. A superb contemporary Chinese oil painting in thick brushstrokes with gilded copper and traditional Tibetan decorative details, vivid alpine sunlight, tangible strong shadows. Keep the complete structure to the right of center.",
+      "actionBelowDate": true,
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vtlimecave",
+      "name": "探入天坑",
+      "tags": "绮境极旅中国广西天坑喀斯特地心探险绳降岩壁秘境国漫 旅行探险出发",
+      "example": "天坑探险",
+      "ink": "E7FFF3",
+      "accent": "A5DD6C",
+      "captionRight": 167,
+      "prompt": "Inside a monumental karst sinkhole at Leye, Guangxi, China, an underground world of chartreuse ferns and glittering ancient flowstone, a tiny but clearly articulated expedition caver descending a single taut vertical orange rope against deep dark petrol blue open air, in the right third. Full side view, boots braced out in front toward the right wall, gloved hands clearly separated gripping the rope above and below a metal descender, yellow hard hat, one bright headlamp, turquoise jacket, red climbing harness, orange cargo trousers and a small rucksack. Suspended midway down a deep shaft. Flowstone columns and dazzling tiny ancient stalactites only at far right edge and a deep blue cave pool only along the bottom. Very dark open ultramarine negative space everywhere on the left. Epic contemporary Chinese guoman animation key art for an original adventure inspired by the karst mountains of Guangxi, crisp lighting on wet rock and equipment, aquamarine ripples and refracted shafts of light confined to right.",
+      "actionBelowDate": true,
+      "aesthetic": "绮境"
+    },
+    {
+      "id": "vtsnowyak",
+      "name": "牦牛驮春",
+      "tags": "清雅极旅藏地青藏高原雪山牦牛旅途藏毯春游 旅行西藏远行",
+      "example": "雪山登顶",
+      "ink": "273344",
+      "accent": "AC3E30",
+      "captionRight": 155,
+      "prompt": "A majestic single dark yak carrying two rolls of deep orange and turquoise woven Tibetan rugs, walking on the Tibetan Plateau in China. FULL BODY facing left, side view, ears, glistening eye, two creamy upturned horns, broad forehead adorned with a single red wool tassel and throat bell, heavy brushed black winter coat trailing below its belly, a high swishing tail with long cream tuft. Clear walking silhouette with one front hoof lifted, all four short powerful legs clearly distinct. Folded saddle blanket over the back, gorgeous rich embroidery close up. Bright pale rice paper sky, distant extremely low drifting mist and a minimal ridge of snow peaks along the very bottom. Elegant contemporary Chinese ink and light color painting, lively and dexterous dry brush fur, refined restraint, a palpable sense of high altitude, subtle warm grey paper grain. No calligraphy or seals.",
+      "actionBelowDate": false,
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vtsaltwind",
+      "name": "盐湖测风",
+      "tags": "清雅极旅青海茶卡盐湖天空之镜气象站风向标风杯蓝色科考 毕业旅行蓝天",
+      "example": "穿过天空之镜",
+      "ink": "143348",
+      "accent": "A8521D",
+      "captionRight": 178,
+      "prompt": "A lone field meteorology station at the far right on an immense mirrored salt lake at Chaka, Qinghai, China. A lovely slender aluminum lattice mast with one bright orange and ivory striped conical windsock flying out horizontally to the left at the very top, and a separate shiny three-cup rotating anemometer on an offset bracket at mid-height. A small tilted blue solar panel, orange instrument boxes and tripod base resting on damp salt crystals by their pale reflections. Low purple ridges of distant snow mountains and thin white salt crust only along bottom fifth. Utterly serene expansive uninterrupted pastel robins egg aqua sky with no clouds. A luminous contemporary Chinese landscape in the elegant restrained gongbi technique on translucent silk with delicate mineral pigment and white gouache highlights. Fully visible, leave space around the mast.",
+      "actionBelowDate": true,
+      "aesthetic": "清雅"
+    },
+    {
+      "id": "vtlusheng",
+      "name": "苗岭笙歌",
+      "tags": "锦绣极旅贵州苗族芦笙音乐节庆民族服饰银饰苗寨 旅行歌舞演出音乐节",
+      "example": "去苗寨听芦笙",
+      "ink": "293729",
+      "accent": "BC5320",
+      "captionRight": 167,
+      "prompt": "The Lusheng festival in the high karst hills of Guizhou, China. At the right, a single smiling young adult Miao man in a traditional ink indigo short jacket richly embroidered with coral red brocade, silver neck rings, a wrapped black headcloth, knee-length dark trousers, puttees and straw shoes. He dances and plays a real Chinese Miao lusheng mouth organ. Strict left-facing profile, full body with one knee lifted, pursed lips on a wooden horizontal mouthpiece which he holds in BOTH hands. Exactly six long vertical bamboo pipes of staggered lengths tied together through an oblong wooden wind chest, rising up in front of him, very distinctive defined silhouette against the sky. A few small dark timber stilt houses in terraces far below, visible only along the bottom. Warm pale green rice paper sky. Stunning Guizhou batik textile art with wax crackle, crisp hand-patterned indigo, reds and white, copper gold thread details, spontaneous rhythmic linework and deeply Chinese folk design.",
+      "actionBelowDate": true,
+      "aesthetic": "锦绣"
+    },
+    {
+      "id": "vticeauger",
+      "name": "松江凿冰",
+      "tags": "烟火极旅黑龙江松花江冰面冬季钻冰东北冰城日常科考 旅行寒假",
+      "example": "哈尔滨之行",
+      "ink": "102F4A",
+      "accent": "BE4A1D",
+      "captionRight": 176,
+      "prompt": "Songhua River winter in Harbin, Northeast China. A Chinese ice sculptor starting a cut in the ice by drilling a hole. One small snow-covered red riverside pavilion on the very low horizon. At the right a hand-cranked glacial core drill, a slim vertical steel upright with clearly separate bright reflective spiral auger flighting below, and a bright yellow asymmetrical Z-shaped crank handle at the top. A sturdy young Chinese man in cobalt blue work bib overalls, a golden quilted coat, a grey fur trapper hat and leather gloves, stands alongside in left-facing profile, leaning over to work the handles with both hands. Open space around the drill, feet slightly apart. Small red toolbox on ice nearby. Bright yet muted pale butter yellow sky with a far low cyan frozen riverbank near bottom. Bold Chinese Beidahuang School of color woodblock print with nuanced shadow hatching, vivid sunshine, physical and grounded. No lettering.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtgeysercamp",
+      "name": "山火暖茶",
+      "tags": "烟火极旅川藏线高原自驾露营山野茶壶篝火取暖冬日 旅行公路朋友",
+      "example": "川藏线露营",
+      "ink": "FCE3CD",
+      "accent": "FFB540",
+      "captionRight": 175,
+      "prompt": "On a windswept Chinese mountain meadow high on the winding Sichuan to Tibet road at Yading in blue hour, the main subject at the right is a highly detailed old burnt orange enamel kettle suspended by a tall curved dark iron handle from a hook under a rustic tripod of three long birch poles above a small orange camp fire in a stone ring. Big round removable lid with little black knob. Spout aiming left. A tiny metal cup low beside it. A low camp made of black felt yak tents with prayer flags below a distant snow mountain, only in the lower right behind the fire. Smooth deep dark muted ink blue sky filling the left and center, a sliver of mossy ground only across the bottom edge. A gorgeous painterly contemporary Chinese illustrated travel journal in rich gouache with dramatic warm reflections on enamel, wet slate rocks glistening, and tiny highlights of copper, a romantic Chinese wilderness evening with a feeling of human warmth and tactile hand-painted brush texture. Fully visible tripod, no human figure.",
+      "actionBelowDate": true,
+      "aesthetic": "烟火"
+    },
+    {
+      "id": "vtsteppewheel",
+      "name": "毡房初立",
+      "tags": "烟火极旅内蒙古草原呼伦贝尔牧民搭建蒙古包帐篷毡房旅行非遗",
+      "example": "草原露营",
+      "ink": "402336",
+      "accent": "BA4624",
+      "captionRight": 171,
+      "prompt": "A circular felt yurt is being set up in the grasslands of Hulunbuir, Inner Mongolia, China. One small partly finished yurt on the right, cylindrical lower wall with a clearly exposed accordion lattice of red wooden criss-cross slats and a short rectangular orange open door. The conical roof is only a fan of slender red and ochre rafters radiating from the exposed round smoke crown. Soft white felt roofing partly rolled up on the right slope ready to be spread over the frame. Thin blue ties. Uncluttered view of the architecture, standing alone, side view slightly from above. A very low line of far hills and tiny dry grass flowers near bottom edge. A wide sky of pale apricot dawn mist. Colorful atmospheric layered cut-and-stitched felt appliqué panorama, hand-embroidered golden fine details, rich and tactile. No people.",
+      "aesthetic": "烟火"
+    }
+  ]
+}
