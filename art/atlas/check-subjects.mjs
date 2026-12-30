@@ -129,6 +129,14 @@ for (const cover of list) {
         assert.equal(item.captionRight,cover.captionRight,id+' caption width')
         assert.equal(item.titleRight??item.captionRight,cover.titleRight,id+' headline width')
     }
+    if (!item.group.startsWith('..') || item.id==='vinyl') {
+        for (const days of [345,8888,40000,73000]) {
+            const {number}=captionMetrics(item,item.example,days,'还有')
+            const extra=String(days).length-1
+            const advance=number*(.61+.665*extra)-1.8*extra
+            assert.ok(.068*350+advance+5+19<=item.captionRight,id+' day unit overlaps the painting')
+        }
+    }
     const itemText=catalog.split('Cover.'+id.toUpperCase()+' -> Art(')[1]?.split(')')[0]
     for(const ref of ['cover_'+id,'thumb_'+id,'breeze_'+id,'breeze_'+id+'_home','breeze_'+id+'_tap']) {
         assert.ok(itemText?.split(/[\s,]+/).includes('R.drawable.'+ref),id+' missing '+ref)

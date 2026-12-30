@@ -58,6 +58,26 @@ class CoverCatalogTest {
         }
     }
 
+    @Test fun vinylDayUnitStaysOffTheRecordInTheWideWidget() {
+        val today = LocalDate.of(2026, 12, 27)
+        for (days in listOf(345L, 8888L, -40000L)) {
+            val count = Day(title = "经典唱片发行", date = today.plusDays(days), cover = Cover.VINYL).count(today)
+            val layer = Banner.caption(ctx, count, Color.WHITE, 700)
+            try {
+                // Read only the number row. The date and title use independent widths.
+                val row = IntArray(layer.width * 150)
+                layer.getPixels(row, 0, layer.width, 0, 114, layer.width, 150)
+                var right = -1
+                for (index in row.indices) {
+                    if (Color.alpha(row[index]) > 24) right = maxOf(right, index % layer.width)
+                }
+                assertTrue("$days days, rightmost x=$right", right in 180..356)
+            } finally {
+                layer.recycle()
+            }
+        }
+    }
+
     @Test fun squareWidgetKeepsTheCountInsideEachPaintingsInsetCaptionArea() {
         for (cover in gallery.filter { it.hasCaptionBounds }) {
             for ((w, h) in listOf(160f to 166f, 132f to 174f, 220f to 148f, 105f to 90f, 148f to 148f)) {
@@ -118,7 +138,7 @@ class CoverCatalogTest {
             Cover.KOI to ("高考" to 162L), Cover.OSMANTHUS to ("团圆" to 263L), Cover.LOTUS to ("毕业" to 183L),
             Cover.CAKE to ("我的生日" to 33L), Cover.WHALE to ("去水族馆" to 7L), Cover.MAIL to ("在一起" to -1314L),
             Cover.WOOL to ("小猫到家" to -365L), Cover.ORBIT to ("流星雨" to 17L),
-            Cover.PIXEL to ("见面" to 3L), Cover.CANYON to ("自驾游" to 21L), Cover.VINYL to ("演唱会" to 99L),
+            Cover.PIXEL to ("见面" to 3L), Cover.CANYON to ("自驾游" to 21L), Cover.VINYL to ("经典唱片发行" to -40000L),
             Cover.CITRUS to ("暑假" to 188L), Cover.SPORT to ("决赛" to 16L),
             Cover.WMSAILFISH to ("去海边" to 16L), Cover.MOSWORD to ("舞台初演" to 0L),
             Cover.SFSNOWSENTINEL to ("第一次遇见你" to -1314L),

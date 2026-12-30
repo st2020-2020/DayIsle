@@ -176,10 +176,11 @@ object Postcard {
             amount.length >= 4 -> 182f
             else -> 225f
         }
-        val size = if (photo == null && !count.isToday && d.cover.hasCaptionBounds) {
+        val numberEdge = d.cover.numberEdge
+        val size = if (photo == null && !count.isToday && numberEdge != null) {
             paint.typeface = number
             paint.textSize = preferred
-            val available = d.cover.captionRight * w / COVER_WIDTH - 152f
+            val available = numberEdge * w / COVER_WIDTH - 152f
             preferred * (available / paint.measureText(amount)).coerceAtMost(1f)
         } else preferred
         val end = text(amount, 69f, 395f, size, ink, if (count.isToday) bold else number)

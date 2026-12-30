@@ -53,6 +53,15 @@ val Count.coverTitleSize: Float get() {
     val length = (heading + suffix).titleUnits().coerceAtLeast(1f)
     return ((COVER_WIDTH * coverTitleWidth / length) - .55f).coerceIn(14f, 18f)
 }
+
+// The original record sleeve has less room than the other classic covers.
+// Keep its existing title width, also reserving that edge for the number and unit.
+internal val Cover.numberEdge: Float? get() = when {
+    this == Cover.VINYL -> 178f
+    hasCaptionBounds -> captionRight.toFloat()
+    else -> null
+}
+
 val Count.coverNumberSize: Float get() = numberSizeFor(number)
 internal fun Count.numberSizeFor(value: Int): Float {
     if (value == 0) return min(43f, coverNumberWidth * COVER_WIDTH / 4f)
@@ -61,7 +70,8 @@ internal fun Count.numberSizeFor(value: Int): Float {
         value >= 1000 -> 59f
         else -> 74f
     }
-    if (day.photo != null || !day.cover.hasCaptionBounds || value < 100) return preferred
+    if (day.photo != null || value < 100) return preferred
+    val edge = day.cover.numberEdge ?: return preferred
     // Keep a stable type size across digit rolls. The widest nonzero leading
     // glyph of Outfit is 0.605 em and the widest following glyph is 0.661 em.
     val rest = when {
@@ -69,7 +79,7 @@ internal fun Count.numberSizeFor(value: Int): Float {
         value >= 1000 -> 3
         else -> 2
     }
-    val room = day.cover.captionRight - 49f + 1.8f * rest
+    val room = edge - 49f + 1.8f * rest
     return min(preferred, room / (.61f + .665f * rest))
 }
 

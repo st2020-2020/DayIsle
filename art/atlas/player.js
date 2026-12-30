@@ -107,7 +107,7 @@ function hashFor(item,sequence=browse) {
 // Banner.kt works in 350 design units. The desktop preview and the
 // editable day in the gallery must reserve the same width for every title.
 function captionMetrics(item, name, days, suffix) {
-    const classic = item.group.startsWith('..')
+    const classic = item.group.startsWith('..') && item.id !== 'vinyl'
     const maxWidth = item.collection === '日屿' ? .54 : item.id === 'vinyl' ? .44 : .49
     const roomFor = edge => Math.min(maxWidth * 350, edge - .068 * 350)
     const space = roomFor(item.titleRight ?? item.captionRight)

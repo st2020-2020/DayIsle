@@ -431,7 +431,7 @@ import java.time.YearMonth
                     formatted.length > 6 -> 29f
                     else -> 36f
                 }
-                val space = count.coverNumberWidth * if (day.photo == null && day.cover.hasCaptionBounds) 1f else 1.15f
+                val space = count.coverNumberWidth * if (day.photo == null && day.cover.numberEdge != null) 1f else 1.15f
                 Box(Modifier.width((w * space).dp).height((typeScale * 83).dp),
                     contentAlignment = Alignment.CenterStart) {
                     AnimatedContent(formatted, transitionSpec = {

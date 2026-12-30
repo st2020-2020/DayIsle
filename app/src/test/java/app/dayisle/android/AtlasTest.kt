@@ -147,6 +147,23 @@ class AtlasTest {
         assertEquals(keys.coverNumberSize, foil.coverNumberSize, .001f)
     }
 
+    @Test fun vinylReservesRoomForTheUnitOnBothSidesOfADigitRoll() {
+        val date = LocalDate.of(2026, 12, 27)
+        val day = Day(title = "演唱会", cover = Cover.VINYL, date = date)
+        val count = day.count(date)
+        val edge = requireNotNull(Cover.VINYL.numberEdge)
+        assertEquals(178f, edge, .01f)
+        assertEquals(74f, count.numberSizeFor(99), .001f)
+        assertEquals(count.numberSizeFor(40000), count.numberSizeFor(73000), .001f)
+        for (n in listOf(100, 345, 999, 1000, 8888, 9999, 10000, 40000, 73000)) {
+            val rest = n.toString().length - 1
+            val width = count.numberSizeFor(n) * (.61f + .665f * rest) - 1.8f * rest
+            assertTrue("黑胶 · $n", COVER_INSET * COVER_WIDTH + width + 5 + 19 <= edge)
+        }
+        val custom = day.copy(photo = "1ed367fc-28da-469a-9204-88f27a3aac3d").count(date)
+        assertEquals(48f, custom.numberSizeFor(40000), .001f)
+    }
+
     @Test fun textStaysInTheSpaceReservedByEachNewPainting() {
         val date = LocalDate.of(2026, 12, 27)
         for (cover in gallery.filter { it.hasCaptionBounds }) {
