@@ -2,6 +2,10 @@ package app.dayisle.android
 
 import android.Manifest
 import android.app.*
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.*
@@ -12,6 +16,7 @@ import android.content.res.Configuration
 import android.util.SizeF
 import android.widget.RemoteViews
 import androidx.core.content.edit
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -27,6 +32,9 @@ private const val REMINDER = "app.dayisle.android.REMINDER"
 private const val MIDNIGHT = "app.dayisle.android.MIDNIGHT"
 private const val PIN_COMPLETE = "app.dayisle.android.WIDGET_PINNED"
 private const val CHANNEL = "important_days"
+private const val WIDGET_REFRESH_JOB_ID = 4201
+private const val RENDERED_DATE = "rendered-date"
+private const val RENDERED_ZONE = "rendered-zone"
 
 private fun Context.activityFor(id: String?, requestCode: Int): PendingIntent {
     val launch = Intent(this, MainActivity::class.java).putExtra(DAY_ID, id)
@@ -39,18 +47,26 @@ private fun Context.alarm(action: String, instant: Long?) {
     val alarms = getSystemService(AlarmManager::class.java)
     val broadcast = PendingIntent.getBroadcast(this, 0, Intent(this, AlertReceiver::class.java).setAction(action),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-    when {
-        instant == null -> alarms.cancel(broadcast)
-        action == MIDNIGHT -> {
-            // Keep the durable fallback non-waking. Bound long scheduling
-            // windows without widening a near-midnight alarm.
-            val window = if (Build.VERSION.SDK_INT >= 31) 600_000L else 60_000L
-            if (instant - System.currentTimeMillis() < window) {
-                alarms.set(AlarmManager.RTC, instant, broadcast)
-            } else alarms.setWindow(AlarmManager.RTC, instant, window, broadcast)
-        }
-        else -> alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, instant, broadcast)
+    if (instant == null) alarms.cancel(broadcast)
+    else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, instant, broadcast)
+}
+
+// Persisted one-shot JobScheduler fallback for the next midnight. Replaced whenever the midnight
+// alarm succeeds, so it adds zero wakeups on normal days while surviving reboots and dropped alarms.
+private fun Context.scheduleWidgetCatchUp(now: ZonedDateTime?, forceReschedule: Boolean = false) {
+    val scheduler = getSystemService(JobScheduler::class.java) ?: return
+    if (now == null) {
+        scheduler.cancel(WIDGET_REFRESH_JOB_ID)
+        return
     }
+    if (!forceReschedule && scheduler.getPendingJob(WIDGET_REFRESH_JOB_ID) != null) return
+    val (minLatency, deadline) = now.midnightCatchUpWindow()
+    val job = JobInfo.Builder(WIDGET_REFRESH_JOB_ID, ComponentName(this, WidgetRefreshJob::class.java))
+        .setPersisted(true)
+        .setMinimumLatency(minLatency)
+        .setOverrideDeadline(deadline)
+        .build()
+    runCatching { scheduler.schedule(job) }
 }
 
 fun Context.notificationsEnabled(): Boolean {
@@ -117,14 +133,43 @@ private fun BroadcastReceiver.dispatch(ctx: Context, task: () -> Unit) {
     }
 }
 
+class WidgetRefreshJob : JobService() {
+    private var running: Job? = null
+
+    override fun onStartJob(params: JobParameters): Boolean {
+        val app = applicationContext as IsleApp
+        running = app.scope.launch {
+            try {
+                runCatching { DayWidget.updateIfStale(applicationContext) }
+            } finally {
+                jobFinished(params, false)
+            }
+        }
+        return true
+    }
+
+    override fun onStopJob(params: JobParameters): Boolean {
+        running?.cancel()
+        running = null
+        return false
+    }
+}
+
 class AlertReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
+        val action = intent.action
         val changed = (ctx.applicationContext as IsleApp).dayClock.sync()
-        // The process timer sometimes wins the race with DATE_CHANGED.
-        if (intent.action == Intent.ACTION_DATE_CHANGED && !changed) return
+        val stale = DayWidget.isStale(ctx)
+        // Unlock check runs in memory only; skip immediately when already up-to-date for today.
+        if (action == Intent.ACTION_USER_PRESENT && !changed && !stale) return
+        // The process timer sometimes wins the race with DATE_CHANGED, while a cold-started
+        // process may still have stale widgets from yesterday.
+        if (action == Intent.ACTION_DATE_CHANGED && !changed && !stale) return
+        val clockReset = action == Intent.ACTION_TIME_CHANGED || action == Intent.ACTION_TIMEZONE_CHANGED ||
+            action == Intent.ACTION_BOOT_COMPLETED || action == Intent.ACTION_MY_PACKAGE_REPLACED || action == MIDNIGHT
         dispatch(ctx) {
-            if (intent.action != MIDNIGHT) Alerts.schedule(ctx)
-            if (intent.action != REMINDER || changed) DayWidget.updateAll(ctx)
+            if (action != MIDNIGHT && action != Intent.ACTION_USER_PRESENT) Alerts.schedule(ctx)
+            if (action != REMINDER || changed || stale) DayWidget.updateAll(ctx, forceReschedule = clockReset)
         }
     }
 }
@@ -175,8 +220,11 @@ open class DayWidget : AppWidgetProvider() {
     }
 
     override fun onDisabled(context: Context) {
-        val manager = AppWidgetManager.getInstance(context)
-        if (WidgetStyle.entries.all { manager.getAppWidgetIds(it.component(context)).isEmpty() }) context.alarm(MIDNIGHT, null)
+        if (!hasInstalled(context)) {
+            context.alarm(MIDNIGHT, null)
+            context.scheduleWidgetCatchUp(null)
+            clearRenderedStamp(context)
+        }
     }
 
     override fun onRestored(context: Context, oldWidgetIds: IntArray, newWidgetIds: IntArray) {
@@ -192,6 +240,57 @@ open class DayWidget : AppWidgetProvider() {
     }
 
     companion object {
+        @Volatile private var cachedHasWidgets: Boolean? = null
+        @Volatile private var cachedRenderedDate: String? = null
+        @Volatile private var cachedRenderedZone: String? = null
+
+        fun hasInstalled(ctx: Context): Boolean {
+            val manager = AppWidgetManager.getInstance(ctx)
+            val present = WidgetStyle.entries.any { manager.getAppWidgetIds(it.component(ctx)).isNotEmpty() }
+            cachedHasWidgets = present
+            return present
+        }
+
+        internal fun isStale(ctx: Context, now: ZonedDateTime = ZonedDateTime.now()): Boolean {
+            if (cachedHasWidgets == false) return false
+            var date = cachedRenderedDate
+            var zone = cachedRenderedZone
+            if (date == null || zone == null) {
+                val prefs = store(ctx)
+                date = prefs.getString(RENDERED_DATE, null)
+                zone = prefs.getString(RENDERED_ZONE, null)
+                if (date == null || zone == null) {
+                    if (!hasInstalled(ctx)) return false
+                    return true
+                }
+                cachedRenderedDate = date
+                cachedRenderedZone = zone
+            }
+            return isWidgetDayStale(date, zone, now)
+        }
+
+        private fun recordRenderedStamp(ctx: Context, now: ZonedDateTime) {
+            val date = now.toLocalDate().toString()
+            val zone = now.zone.id
+            cachedHasWidgets = true
+            cachedRenderedDate = date
+            cachedRenderedZone = zone
+            store(ctx).edit {
+                putString(RENDERED_DATE, date)
+                putString(RENDERED_ZONE, zone)
+            }
+        }
+
+        private fun clearRenderedStamp(ctx: Context) {
+            cachedHasWidgets = false
+            cachedRenderedDate = null
+            cachedRenderedZone = null
+            store(ctx).edit {
+                remove(RENDERED_DATE)
+                remove(RENDERED_ZONE)
+            }
+        }
+
         fun installed(ctx: Context): List<PlacedWidget> {
             val manager = AppWidgetManager.getInstance(ctx)
             return WidgetStyle.entries.flatMap { style ->
@@ -367,11 +466,29 @@ open class DayWidget : AppWidgetProvider() {
                 (exact?.height?.roundToInt() ?: height).coerceIn(42, 1000)
         }
 
-        @Synchronized fun updateAll(ctx: Context) {
+        @Synchronized fun updateIfStale(ctx: Context): Boolean {
+            val now = ZonedDateTime.now()
+            if (!hasInstalled(ctx)) {
+                ctx.alarm(MIDNIGHT, null)
+                ctx.scheduleWidgetCatchUp(null)
+                clearRenderedStamp(ctx)
+                return false
+            }
+            if (!isStale(ctx, now)) {
+                ctx.alarm(MIDNIGHT, now.nextMidnightAlarmMillis())
+                ctx.scheduleWidgetCatchUp(now, forceReschedule = true)
+                return false
+            }
+            updateAll(ctx, forceReschedule = true)
+            return true
+        }
+
+        @Synchronized fun updateAll(ctx: Context, forceReschedule: Boolean = false) {
             val manager = AppWidgetManager.getInstance(ctx)
             val landscape = ctx.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
             val now = ZonedDateTime.now()
             val today = now.toLocalDate()
+            val wasStale = isStale(ctx, now)
             var any = false
             val library by lazy { ctx.repository.load() }
             val effects = mutableMapOf<Int, WidgetEffect>()
@@ -395,7 +512,15 @@ open class DayWidget : AppWidgetProvider() {
                     }
                 }
             }
-            if (any) ctx.alarm(MIDNIGHT, now.nextDayMillis())
+            if (any) {
+                recordRenderedStamp(ctx, now)
+                ctx.alarm(MIDNIGHT, now.nextMidnightAlarmMillis())
+                ctx.scheduleWidgetCatchUp(now, forceReschedule = forceReschedule || wasStale)
+            } else {
+                ctx.alarm(MIDNIGHT, null)
+                ctx.scheduleWidgetCatchUp(null)
+                clearRenderedStamp(ctx)
+            }
             (ctx.applicationContext as IsleApp).widgetPower.track(effects, effects.isNotEmpty() && enabled)
         }
     }

@@ -292,7 +292,7 @@ class WidgetSetup : ComponentActivity() {
             val app = application as IsleApp
             val today by app.dayClock.today.collectAsStateWithLifecycle()
             LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-                if (app.dayClock.sync()) app.refreshWidgets()
+                if (app.dayClock.sync() || DayWidget.isStale(app)) app.refreshWidgets()
             }
             IsleTheme(data?.prefs?.appearance ?: Appearance.AUTO, data?.prefs?.motion ?: MotionStyle.LIVE) {
                 val view = LocalView.current

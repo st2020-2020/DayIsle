@@ -41,9 +41,14 @@ class IsleApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // DATE_CHANGED isn't exempt from manifest broadcast restrictions.
-        // Use the application context for the lifetime of this process.
-        ContextCompat.registerReceiver(this, AlertReceiver(), IntentFilter(Intent.ACTION_DATE_CHANGED),
+        // DATE_CHANGED and USER_PRESENT aren't exempt from manifest broadcast restrictions.
+        // Use the application context for the lifetime of this process; USER_PRESENT is a
+        // fast in-memory check and does zero work unless the calendar date actually rolled over.
+        val clockFilter = IntentFilter().apply {
+            addAction(Intent.ACTION_DATE_CHANGED)
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        ContextCompat.registerReceiver(this, AlertReceiver(), clockFilter,
             ContextCompat.RECEIVER_NOT_EXPORTED)
         dayClock.sync()
     }
